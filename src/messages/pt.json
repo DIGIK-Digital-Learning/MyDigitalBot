@@ -3294,7 +3294,9 @@
       "team_member_invite_resent": "Convite da Equipa reenviado",
       "user_type_created": "Tipo de utilizador criado",
       "user_type_updated": "Tipo de utilizador alterado",
-      "user_type_deleted": "Tipo de utilizador eliminado"
+      "user_type_deleted": "Tipo de utilizador eliminado",
+      "organization_whatsapp_connected": "WhatsApp ligado",
+      "organization_teams_connected": "Teams ligado"
     },
     "Table": {
       "when": "Quando",
@@ -3691,7 +3693,24 @@
       "endConfirm": "Mudar",
       "apply": "Aplicar",
       "undo": "Desfazer",
-      "undoHint": "Volta ao prazo anterior ({date})"
+      "undoHint": "Volta ao prazo anterior ({date})",
+      "whatsappPending": "À espera de WhatsApp",
+      "whatsappConnect": "Ligar WhatsApp",
+      "whatsappChannel": "Canal do Bird (UUID)",
+      "whatsappWaba": "WABA (opcional)",
+      "whatsappSave": "Guardar",
+      "whatsappCancel": "Cancelar",
+      "whatsappErrors": {
+        "INVALID_CHANNEL": "O canal tem de ser o UUID do canal no Bird (por exemplo 8cf69976-36a7-54e2-a60b-871c19b2d7c5).",
+        "INVALID_WABA": "O WABA tem de ser só números.",
+        "CHANNEL_TAKEN": "Este canal já está ligado a outra organização.",
+        "ORG_NOT_FOUND": "A organização já não existe."
+      },
+      "teamsPending": "À espera de Teams",
+      "teamsConnect": "Ligar Teams",
+      "teamsConfirmTitle": "Ligar o Teams?",
+      "teamsConfirmMessage": "A {org} passa a poder enviar por Teams. Confirma primeiro que o bot do Teams chega às pessoas desta organização.",
+      "teamsConfirm": "Ligar Teams"
     },
     "plans": {
       "title": "Planos",
@@ -4018,5 +4037,16 @@
       "team_manage": "Convidar, mudar o tipo e remover",
       "team_user_types": "Gerir tipos de utilizador"
     }
+  },
+  "ChannelPending": {
+    "bannerWhatsapp": "O WhatsApp ainda não está ligado. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por WhatsApp.",
+    "bannerTeams": "O Teams ainda não está disponível. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por Teams.",
+    "bannerBoth": "O WhatsApp e o Teams ainda não estão ligados. A equipa do MyDigitalBot vai ligá-los e avisar-te. Até lá podes preparar tudo, mas ainda não sai nenhuma mensagem.",
+    "sendDisabledWhatsapp": "O WhatsApp ainda não está ligado, por isso ainda não podes enviar por aqui.",
+    "sendDisabledTeams": "O Teams ainda não está disponível, por isso ainda não podes enviar por aqui.",
+    "errorTitleWhatsapp": "WhatsApp ainda não ligado",
+    "errorMessageWhatsapp": "A equipa do MyDigitalBot ainda está a ligar o WhatsApp da tua organização. Quando estiver ligado, vais poder enviar.",
+    "errorTitleTeams": "Teams ainda não disponível",
+    "errorMessageTeams": "A equipa do MyDigitalBot ainda está a ligar o Teams da tua organização. Quando estiver ligado, vais poder enviar."
   }
 }

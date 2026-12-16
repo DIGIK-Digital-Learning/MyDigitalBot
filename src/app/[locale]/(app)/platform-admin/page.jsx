@@ -14,6 +14,8 @@ import UsageCounter from "@/app/components/UsageCounter/UsageCounter";
 import {
   announceAdminPlanChanged,
   changeOrganizationPlan,
+  connectOrganizationTeams,
+  connectOrganizationWhatsapp,
   extendOrganizationPlan,
   fetchAdminOverview,
   setOrganizationPlanEnd,
@@ -74,9 +76,11 @@ const MAX_END_DAYS_AHEAD = 90;
  */
 function attentionRank(org) {
   if (org.expired) return 0;
-  if (org.expiresAt) return 1;
-  if (org.overLimits?.length) return 2;
-  return 3;
+  /* Canais à espera de ligação (#301): a DIGIK tem de agir. */
+  if (org.whatsappConnected === false || org.teamsConnected === false) return 1;
+  if (org.expiresAt) return 2;
+  if (org.overLimits?.length) return 3;
+  return 4;
 }
 
 function compareOrganizations(a, b) {
@@ -151,6 +155,55 @@ export default function AdminPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  /* Formulário «Ligar WhatsApp» aberto: { orgId, channelId, wabaId }. */
+  const [whatsappDraft, setWhatsappDraft] = useState(null);
+
+  async function connectTeams(org) {
+    const confirmed = await confirm({
+      title: translation("Admin.organizations.teamsConfirmTitle"),
+      message: translation("Admin.organizations.teamsConfirmMessage", {
+        org: org.name,
+      }),
+      confirmText: translation("Admin.organizations.teamsConfirm"),
+      cancelText: translation("Admin.cancel"),
+    });
+    if (!confirmed) return;
+
+    setBusy(true);
+    try {
+      await connectOrganizationTeams(org.id);
+      await load();
+    } catch (error) {
+      await showError(error);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function connectWhatsapp(org) {
+    setBusy(true);
+    try {
+      await connectOrganizationWhatsapp(org.id, {
+        channelId: whatsappDraft?.channelId ?? "",
+        wabaId: whatsappDraft?.wabaId ?? "",
+      });
+      setWhatsappDraft(null);
+      await load();
+    } catch (error) {
+      const known = error?.code
+        ? `Admin.organizations.whatsappErrors.${error.code}`
+        : null;
+      await showAlert({
+        title: translation("Common.error"),
+        message:
+          known && translation.has(known) ? translation(known) : error.message,
+        tone: "danger",
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function showError(error) {
     await showAlert({
@@ -454,6 +507,101 @@ export default function AdminPage() {
                           count: org.overLimits.length,
                         })}
                       </span>
+                    ) : null}
+                    {org.whatsappConnected === false ? (
+                      <>
+                        <span className={styles.badge}>
+                          {translation("Admin.organizations.whatsappPending")}
+                        </span>
+                        {whatsappDraft?.orgId === org.id ? (
+                          <form
+                            className={styles.whatsappForm}
+                            onSubmit={(event) => {
+                              event.preventDefault();
+                              connectWhatsapp(org);
+                            }}
+                          >
+                            <input
+                              className={styles.input}
+                              value={whatsappDraft.channelId}
+                              placeholder={translation(
+                                "Admin.organizations.whatsappChannel",
+                              )}
+                              aria-label={translation(
+                                "Admin.organizations.whatsappChannel",
+                              )}
+                              onChange={(e) =>
+                                setWhatsappDraft((draft) => ({
+                                  ...draft,
+                                  channelId: e.target.value,
+                                }))
+                              }
+                            />
+                            <input
+                              className={styles.input}
+                              value={whatsappDraft.wabaId}
+                              inputMode="numeric"
+                              placeholder={translation(
+                                "Admin.organizations.whatsappWaba",
+                              )}
+                              aria-label={translation(
+                                "Admin.organizations.whatsappWaba",
+                              )}
+                              onChange={(e) =>
+                                setWhatsappDraft((draft) => ({
+                                  ...draft,
+                                  wabaId: e.target.value,
+                                }))
+                              }
+                            />
+                            <button
+                              type="submit"
+                              className={styles.linkButton}
+                              disabled={busy || !whatsappDraft.channelId.trim()}
+                            >
+                              {translation("Admin.organizations.whatsappSave")}
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.linkButton}
+                              disabled={busy}
+                              onClick={() => setWhatsappDraft(null)}
+                            >
+                              {translation("Admin.organizations.whatsappCancel")}
+                            </button>
+                          </form>
+                        ) : (
+                          <button
+                            type="button"
+                            className={styles.linkButton}
+                            disabled={busy}
+                            onClick={() =>
+                              setWhatsappDraft({
+                                orgId: org.id,
+                                channelId: "",
+                                wabaId: "",
+                              })
+                            }
+                          >
+                            {translation("Admin.organizations.whatsappConnect")}
+                          </button>
+                        )}
+                      </>
+                    ) : null}
+                    {org.teamsConnected === false ? (
+                      <>
+                        <span className={styles.badge}>
+                          {translation("Admin.organizations.teamsPending")}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.linkButton}
+                          disabled={busy}
+                          onClick={() => connectTeams(org)}
+                        >
+                          {translation("Admin.organizations.teamsConnect")}
+                        </button>
+                      </>
                     ) : null}
                   </td>
                   <td>

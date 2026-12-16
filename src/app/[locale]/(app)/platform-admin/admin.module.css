@@ -209,3 +209,18 @@
   opacity: 0.6;
   cursor: default;
 }
+
+/* «Ligar WhatsApp» de uma organização à espera (#301). */
+.whatsappForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.whatsappForm .input {
+  min-width: 0;
+  width: 100%;
+  max-width: 320px;
+}

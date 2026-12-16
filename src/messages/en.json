@@ -3294,7 +3294,9 @@
       "team_member_invite_resent": "Invitation resent",
       "user_type_created": "User type created",
       "user_type_updated": "User type changed",
-      "user_type_deleted": "User type deleted"
+      "user_type_deleted": "User type deleted",
+      "organization_whatsapp_connected": "WhatsApp connected",
+      "organization_teams_connected": "Teams connected"
     },
     "Table": {
       "when": "When",
@@ -3691,7 +3693,24 @@
       "endConfirm": "Change",
       "apply": "Apply",
       "undo": "Undo",
-      "undoHint": "Back to the previous end ({date})"
+      "undoHint": "Back to the previous end ({date})",
+      "whatsappPending": "Waiting for WhatsApp",
+      "whatsappConnect": "Connect WhatsApp",
+      "whatsappChannel": "Bird channel (UUID)",
+      "whatsappWaba": "WABA (optional)",
+      "whatsappSave": "Save",
+      "whatsappCancel": "Cancel",
+      "whatsappErrors": {
+        "INVALID_CHANNEL": "The channel must be the channel UUID in Bird (for example 8cf69976-36a7-54e2-a60b-871c19b2d7c5).",
+        "INVALID_WABA": "The WABA must be digits only.",
+        "CHANNEL_TAKEN": "This channel is already connected to another organisation.",
+        "ORG_NOT_FOUND": "The organisation no longer exists."
+      },
+      "teamsPending": "Waiting for Teams",
+      "teamsConnect": "Connect Teams",
+      "teamsConfirmTitle": "Connect Teams?",
+      "teamsConfirmMessage": "{org} will be able to send over Teams. First make sure the Teams bot reaches the people in this organisation.",
+      "teamsConfirm": "Connect Teams"
     },
     "plans": {
       "title": "Plans",
@@ -4018,5 +4037,16 @@
       "team_manage": "Invite, change type and remove",
       "team_user_types": "Manage user types"
     }
+  },
+  "ChannelPending": {
+    "bannerWhatsapp": "WhatsApp isn't connected yet. The MyDigitalBot team will connect it and let you know. Until then you can set everything up, but nothing is sent over WhatsApp.",
+    "bannerTeams": "Teams isn't available yet. The MyDigitalBot team will connect it and let you know. Until then you can set everything up, but nothing is sent over Teams.",
+    "bannerBoth": "WhatsApp and Teams aren't connected yet. The MyDigitalBot team will connect them and let you know. Until then you can set everything up, but no messages are sent yet.",
+    "sendDisabledWhatsapp": "WhatsApp isn't connected yet, so you can't send from here.",
+    "sendDisabledTeams": "Teams isn't available yet, so you can't send from here.",
+    "errorTitleWhatsapp": "WhatsApp not connected yet",
+    "errorMessageWhatsapp": "The MyDigitalBot team is still connecting your organisation's WhatsApp. Once it's connected, you'll be able to send.",
+    "errorTitleTeams": "Teams not available yet",
+    "errorMessageTeams": "The MyDigitalBot team is still connecting your organisation's Teams. Once it's connected, you'll be able to send."
   }
 }

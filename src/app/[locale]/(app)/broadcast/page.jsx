@@ -4,6 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import styles from "./broadcast.module.css";
+import {
+  TEAMS_NOT_CONNECTED,
+  WHATSAPP_NOT_CONNECTED,
+  hasChannel,
+} from "@/lib/whatsapp/channel";
 import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import {
@@ -240,6 +245,8 @@ export default function BroadcastPage() {
   );
 
   const isWhatsapp = channel === "whatsapp";
+  /* Canal à espera de ligação (#301): ver e preparar sim, enviar não. */
+  const channelNotConnected = Boolean(org) && !hasChannel(org, channel);
   /* Quiz, sondagem e pergunta aberta nos dois canais (#151). */
   const showStartMenu = composeMode === null;
   const isSurveyMode = composeMode === "survey";
@@ -1700,6 +1707,7 @@ export default function BroadcastPage() {
     !composerContentOverLimit &&
     !whatsappImageTooLarge &&
     !dailySendsFull &&
+    !channelNotConnected &&
     !showStartMenu;
 
   function buildRecipients(chosen) {
@@ -2126,6 +2134,20 @@ export default function BroadcastPage() {
   async function showContentLimitAlert(data) {
     /* A Demo terminou (#209): aviso com "Ativar plano". */
     if (data?.code === "PLAN_EXPIRED") return promptPlanLimit(data);
+
+    /* Canal ainda por ligar (#301). */
+    if (
+      data?.code === WHATSAPP_NOT_CONNECTED ||
+      data?.code === TEAMS_NOT_CONNECTED
+    ) {
+      const which = data.code === TEAMS_NOT_CONNECTED ? "Teams" : "Whatsapp";
+      await showAlert({
+        title: translation(`ChannelPending.errorTitle${which}`),
+        message: translation(`ChannelPending.errorMessage${which}`),
+        tone: "warning",
+      });
+      return true;
+    }
 
     /*
      * Limite diário de envios (#188): o servidor diz quantos sobram e quando
@@ -3063,6 +3085,16 @@ export default function BroadcastPage() {
         }
         translation={translation}
       />
+
+      {channelNotConnected ? (
+        <p className={styles.whatsappPending} role="status">
+          {translation(
+            channel === "teams"
+              ? "ChannelPending.sendDisabledTeams"
+              : "ChannelPending.sendDisabledWhatsapp",
+          )}
+        </p>
+      ) : null}
 
       <input
         ref={fileInputRef}

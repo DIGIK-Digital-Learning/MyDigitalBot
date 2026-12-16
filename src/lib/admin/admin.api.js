@@ -7,6 +7,7 @@ async function request(url, init) {
   if (!res.ok) {
     const error = new Error(data?.error || "Request failed");
     error.status = res.status;
+    error.code = data?.code ?? null;
     throw error;
   }
 
@@ -66,4 +67,24 @@ export const ADMIN_PLAN_CHANGED_EVENT = "mdb:admin-plan-changed";
 
 export function announceAdminPlanChanged() {
   window.dispatchEvent(new Event(ADMIN_PLAN_CHANGED_EVENT));
+}
+
+/* Liga o WhatsApp de uma organização à espera (#301): canal do Bird e WABA. */
+export function connectOrganizationWhatsapp(orgId, { channelId, wabaId }) {
+  return request(
+    `/api/admin/organizations/${encodeURIComponent(orgId)}/whatsapp`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channelId, wabaId }),
+    },
+  );
+}
+
+/* Liga o Teams de uma organização à espera (#301). */
+export function connectOrganizationTeams(orgId) {
+  return request(
+    `/api/admin/organizations/${encodeURIComponent(orgId)}/teams`,
+    { method: "POST" },
+  );
 }

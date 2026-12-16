@@ -21,6 +21,7 @@ import {
 } from "@/lib/services/broadcast/groupBroadcastOptions";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 /* Envio imediato para grupos do Teams (#166). */
 export async function POST(req) {
@@ -29,6 +30,10 @@ export async function POST(req) {
 
     const orgAuth = await requireOwnedOrg(body?.orgId, { permission: PERMISSIONS.SEND_TEAMS });
     if (orgAuth.error) return orgAuth.error;
+
+    /* Teams à espera de ligação (#301). */
+    const notConnected = await channelBlock(orgAuth.orgId, "teams");
+    if (notConnected) return NextResponse.json(notConnected, { status: 409 });
 
     assertGroupBroadcastContent(body);
 
