@@ -9,6 +9,8 @@ import {
   sendSignupEmail,
 } from "@/lib/repos/signup.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
+import { sendEmail } from "@/lib/email/mailjet";
+import { newOrganizationNotice, welcomeEmail } from "@/lib/email/signupEmails";
 
 /*
  * Registo de empresas pelo site (#246).
@@ -124,6 +126,7 @@ const ensureDeps = {
   getPlanByName,
   insertSignupOrganization,
   recordAuditEvent,
+  sendEmail,
 };
 
 /**
@@ -131,7 +134,10 @@ const ensureDeps = {
  * registo. Não faz nada para quem já tem organização, para quem não veio do
  * registo, ou com o email por confirmar. Pode ser chamada várias vezes.
  */
-export async function ensureSignupOrganization(user, { now = new Date(), deps } = {}) {
+export async function ensureSignupOrganization(
+  user,
+  { now = new Date(), appUrl, notifyEmail = process.env.SIGNUP_NOTIFY_EMAIL, deps } = {},
+) {
   const d = { ...ensureDeps, ...deps };
   const signup = user?.user_metadata?.signup;
 
@@ -175,5 +181,71 @@ export async function ensureSignupOrganization(user, { now = new Date(), deps } 
     },
   );
 
+  await sendSignupEmails(d, {
+    organization: created.organization,
+    user,
+    signup,
+    country,
+    now,
+    appUrl,
+    notifyEmail,
+  });
+
   return { organization: created.organization };
+}
+
+/*
+ * Email de boas-vindas ao dono e aviso à DIGIK (#248 parte 2). Uma falha
+ * aqui não desfaz o registo: a organização já existe e aparece na
+ * Administração como «À espera».
+ */
+async function sendSignupEmails(d, { organization, user, signup, country, now, appUrl, notifyEmail }) {
+  const base = String(appUrl || "https://www.mydigitalbot.com").replace(/\/$/, "");
+  const locale = signup.locale === "en" ? "en" : "pt";
+  const name = user.user_metadata?.full_name || user.email;
+
+  const jobs = [
+    {
+      kind: "welcome",
+      to: { email: user.email, name },
+      ...welcomeEmail({ locale, name, company: organization.name, appUrl: base }),
+    },
+  ];
+
+  if (notifyEmail) {
+    jobs.push({
+      kind: "notice",
+      to: { email: notifyEmail },
+      replyTo: user.email,
+      ...newOrganizationNotice({
+        organizationId: organization.id,
+        company: organization.name,
+        country,
+        ownerName: name,
+        ownerEmail: user.email,
+        locale,
+        createdAt: now,
+        appUrl: base,
+      }),
+    });
+  }
+
+  for (const job of jobs) {
+    try {
+      await d.sendEmail({
+        to: job.to,
+        subject: job.subject,
+        html: job.html,
+        text: job.text,
+        replyTo: job.replyTo,
+        customId: `signup-${job.kind}-${organization.id}`,
+      });
+    } catch (error) {
+      console.error("[Signup] email failed", {
+        kind: job.kind,
+        organizationId: organization.id,
+        message: error?.message || String(error),
+      });
+    }
+  }
 }
