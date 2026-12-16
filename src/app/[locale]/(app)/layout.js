@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import RouteLoader from "../../LoadingScreen/RouteLoader";
 import GlobalLoadingOverlay from "../../LoadingScreen/GlobalLoadingOverlay";
@@ -34,6 +35,19 @@ export async function generateMetadata() {
   return getOrganizationMetadata(org);
 }
 
+/* O endereço por onde a pessoa entrou, para os links dos emails do registo. */
+async function getRequestOrigin() {
+  try {
+    const headerStore = await headers();
+    const host = headerStore.get("x-forwarded-host") || headerStore.get("host");
+    if (!host) return undefined;
+    const proto = headerStore.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
+    return new URL(`${proto}://${host}`).origin;
+  } catch {
+    return undefined;
+  }
+}
+
 export default async function AppLayout({ children, params }) {
   const { user } = await getCurrentSession();
 
@@ -48,7 +62,7 @@ export default async function AppLayout({ children, params }) {
    * não faz nada.
    */
   try {
-    await ensureSignupOrganization(user);
+    await ensureSignupOrganization(user, { appUrl: await getRequestOrigin() });
   } catch (error) {
     console.error("[Signup] organization creation failed", {
       userId: user.id,

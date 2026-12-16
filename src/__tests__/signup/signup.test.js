@@ -20,6 +20,7 @@ vi.mock("@/lib/repos/plans.repo", () => ({ getPlanByName: vi.fn() }));
 vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),
 }));
+vi.mock("@/lib/email/mailjet", () => ({ sendEmail: vi.fn() }));
 
 import {
   companyDomainOf,
@@ -165,6 +166,7 @@ function ensureDeps(overrides = {}) {
       organization: { id: 501, name: "Empresa Nova" },
     })),
     recordAuditEvent: vi.fn(async () => {}),
+    sendEmail: vi.fn(async () => ({ sent: true })),
     ...overrides,
   };
 }
@@ -227,5 +229,91 @@ describe("criar a organização na primeira entrada", () => {
     await ensureSignupOrganization(confirmedUser({ email: "rita@gmail.com" }), { deps });
     expect(deps.isSignupDomainTaken).not.toHaveBeenCalled();
     expect(deps.insertSignupOrganization.mock.calls[0][0].signupDomain).toBeNull();
+  });
+});
+
+describe("emails do registo (#248 parte 2)", () => {
+  const options = (deps, extra = {}) => ({
+    now: NOW,
+    appUrl: "https://staging.example.test/",
+    notifyEmail: "geral@digik.pt",
+    deps,
+    ...extra,
+  });
+
+  it("envia as boas-vindas ao dono e o aviso à DIGIK, com links para o site certo", async () => {
+    const deps = ensureDeps();
+    await ensureSignupOrganization(confirmedUser(), options(deps));
+
+    expect(deps.sendEmail).toHaveBeenCalledTimes(2);
+    const [welcome, notice] = deps.sendEmail.mock.calls.map((c) => c[0]);
+
+    expect(welcome.to).toEqual({ email: "rita@empresa-nova.pt", name: "Rita Costa" });
+    expect(welcome.subject).toBe("Boas-vindas ao MyDigitalBot, Empresa Nova");
+    expect(welcome.html).toContain("https://staging.example.test/pt/dashboard");
+    expect(welcome.text).toContain("7 dias");
+    expect(welcome.customId).toBe("signup-welcome-501");
+
+    expect(notice.to).toEqual({ email: "geral@digik.pt" });
+    expect(notice.replyTo).toBe("rita@empresa-nova.pt");
+    expect(notice.subject).toBe(
+      "[MyDigitalBot] Nova organização à espera de WhatsApp e Teams: Empresa Nova",
+    );
+    expect(notice.html).toContain("https://staging.example.test/pt/platform-admin");
+    expect(notice.text).toContain("País: Espanha");
+  });
+
+  it("em inglês, as boas-vindas vão em inglês e o aviso à DIGIK em português", async () => {
+    const deps = ensureDeps();
+    const user = confirmedUser();
+    user.user_metadata.signup.locale = "en";
+    await ensureSignupOrganization(user, options(deps));
+
+    const [welcome, notice] = deps.sendEmail.mock.calls.map((c) => c[0]);
+    expect(welcome.subject).toBe("Welcome to MyDigitalBot, Empresa Nova");
+    expect(welcome.html).toContain("/en/dashboard");
+    expect(notice.text).toContain("Língua: Inglês");
+  });
+
+  it("o nome da empresa não entra como HTML", async () => {
+    const deps = ensureDeps({
+      insertSignupOrganization: vi.fn(async () => ({
+        organization: { id: 9, name: "<b>Má</b> & Cia" },
+      })),
+    });
+    await ensureSignupOrganization(confirmedUser(), options(deps));
+
+    for (const [mail] of deps.sendEmail.mock.calls) {
+      expect(mail.html).not.toContain("<b>Má</b>");
+      expect(mail.html).toContain("&lt;b&gt;Má&lt;/b&gt; &amp; Cia");
+    }
+  });
+
+  it("sem SIGNUP_NOTIFY_EMAIL só envia as boas-vindas", async () => {
+    const deps = ensureDeps();
+    await ensureSignupOrganization(confirmedUser(), options(deps, { notifyEmail: "" }));
+    expect(deps.sendEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it("se o Mailjet falhar, a organização fica criada e o segundo email tenta na mesma", async () => {
+    const deps = ensureDeps({
+      sendEmail: vi.fn(async () => {
+        throw new Error("Mailjet down");
+      }),
+    });
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const result = await ensureSignupOrganization(confirmedUser(), options(deps));
+    spy.mockRestore();
+
+    expect(result).toEqual({ organization: { id: 501, name: "Empresa Nova" } });
+    expect(deps.sendEmail).toHaveBeenCalledTimes(2);
+  });
+
+  it("não envia nada quando não cria a organização", async () => {
+    const deps = ensureDeps({
+      insertSignupOrganization: vi.fn(async () => ({ duplicate: true })),
+    });
+    await ensureSignupOrganization(confirmedUser(), options(deps));
+    expect(deps.sendEmail).not.toHaveBeenCalled();
   });
 });
