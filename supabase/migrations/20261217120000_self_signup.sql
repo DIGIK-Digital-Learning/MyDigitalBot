@@ -63,7 +63,7 @@ begin
       end,
       attempt_count = case
         when bucket.window_started_at <= v_now - interval '15 minutes' then 1
-        else pg_catalog.least(bucket.attempt_count + 1, 1000000)
+        else least(bucket.attempt_count + 1, 1000000)
       end,
       updated_at = v_now
     returning identity_type, attempt_count
