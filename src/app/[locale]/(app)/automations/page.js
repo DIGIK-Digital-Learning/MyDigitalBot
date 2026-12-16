@@ -25,6 +25,7 @@ import { RuleModal } from "./RuleModal/RuleModal";
 import { useTranslations } from "next-intl";
 import usePlanLimits from "@/app/hooks/usePlanLimits";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
+import { WHATSAPP_NOT_CONNECTED } from "@/lib/whatsapp/channel";
 import UsageCounter from "@/app/components/UsageCounter/UsageCounter";
 import RowAction, { RowActions } from "@/app/components/RowAction/RowAction";
 import usePermissions from "@/app/PermissionsContext";
@@ -161,6 +162,7 @@ export default function AutomationsPage() {
 
   const translation = useTranslations("Automations");
   const planTranslation = useTranslations("Plans.limits");
+  const whatsappTranslation = useTranslations("WhatsappPending");
   const usageTranslation = useTranslations("Plans.usage");
   const commonTranslation = useTranslations("Common");
 
@@ -474,6 +476,16 @@ export default function AutomationsPage() {
        */
       /* A Demo terminou (#209): aviso com "Ativar plano". */
       if (await promptPlanLimit(data)) return;
+
+      /* WhatsApp ainda por ligar (#301): a automação não pode ficar ativa. */
+      if (data?.code === WHATSAPP_NOT_CONNECTED) {
+        await showAlert({
+          title: whatsappTranslation("errorTitle"),
+          message: whatsappTranslation("errorMessage"),
+          tone: "warning",
+        });
+        return;
+      }
 
       if (data?.code === "AUTOMATION_LIMIT_REACHED") {
         await showAlert({

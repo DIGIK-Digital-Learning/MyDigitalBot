@@ -22,6 +22,11 @@ const mocks = vi.hoisted(() => ({
   deleteScheduledBroadcast: vi.fn(),
 }));
 
+/* Organização com WhatsApp ligado (#301): o bloqueio não entra aqui. */
+vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
+  whatsappChannelBlock: vi.fn(async () => null),
+}));
+
 vi.mock("@/lib/repos/plans.repo", () => ({
   getOrganizationPlan: mocks.getOrganizationPlan,
 }));

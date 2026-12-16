@@ -13,6 +13,7 @@ import { sanitizeAutomationPayload } from "@/lib/services/automations/automation
 import { checkPlanActive } from "@/lib/services/plans/planLimits";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { whatsappChannelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 function normalizeAssistantId(value, fallback) {
   if (value === undefined) return fallback;
@@ -83,6 +84,22 @@ export async function PATCH(req, { params }) {
       channel: patch.channel ?? existing.channel,
       organization_id: orgAuth.orgId,
     };
+
+    /*
+     * À espera de ligação do WhatsApp (#301): sem canal, não se ativa uma
+     * automação de WhatsApp nem se passa uma ativa para o WhatsApp. Editar e
+     * desativar as que já existem continua.
+     */
+    const becomesActiveWhatsapp =
+      finalRule.channel === "whatsapp" &&
+      finalRule.is_active &&
+      (!existing.is_active || existing.channel !== "whatsapp");
+    if (becomesActiveWhatsapp) {
+      const notConnected = await whatsappChannelBlock(orgAuth.orgId);
+      if (notConnected) {
+        return NextResponse.json(notConnected, { status: 409 });
+      }
+    }
 
     if (finalRule.trigger_type === "user.inactive" && finalRule.is_active) {
       await assertNoActiveInactivityRuleConflict({

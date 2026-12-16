@@ -12,6 +12,11 @@ const mocks = vi.hoisted(() => ({
 }));
 
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */
+/* Organização com WhatsApp ligado (#301): o bloqueio não entra aqui. */
+vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
+  whatsappChannelBlock: vi.fn(async () => null),
+}));
+
 vi.mock("@/lib/repos/adminDailySends.repo", () => ({
   claimAdminDailySend: vi.fn(async () => ({ ok: true, used: 1, limit: 10 })),
   setAdminDailySendSource: vi.fn(async () => {}),

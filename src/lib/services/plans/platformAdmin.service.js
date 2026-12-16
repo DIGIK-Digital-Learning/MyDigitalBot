@@ -24,6 +24,8 @@ import {
 } from "@/lib/plans/dailySends";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { setOrganizationWhatsappChannel } from "@/lib/repos/organizations.repo";
+import { hasWhatsappChannel } from "@/lib/whatsapp/channel";
 
 import { LIMIT_COLUMNS } from "./planLimits";
 
@@ -166,6 +168,8 @@ export async function getAdminOverview({ now = new Date() } = {}) {
         id: org.id,
         name: org.name,
         ownerEmail: ownerEmails[org.owner_user_id] ?? null,
+        /* À espera de ligação do WhatsApp (#301). */
+        whatsappConnected: hasWhatsappChannel(org),
         isPlatformOrg: isPlatformOrg(org.id),
         overLimits: limitsOver(usage, limits),
         plan: plan ? { id: plan.id, name: plan.name } : null,
@@ -393,4 +397,51 @@ export async function updatePlanLimits(planId, input) {
   if (!row) return { error: "PLAN_NOT_FOUND" };
 
   return { plan: toPlanView(row) };
+}
+
+/* Os canais do Bird são UUID; o WABA é um número. */
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const WABA_RE = /^\d{5,30}$/;
+
+/**
+ * A DIGIK liga o WhatsApp de uma organização à espera (#301): o canal do
+ * Bird e, se o tiver, o WABA. O canal não pode estar noutra organização.
+ * Fica no histórico do cliente.
+ */
+export async function connectOrganizationWhatsapp({
+  orgId,
+  channelId,
+  wabaId,
+  adminOrgId,
+  deps = { setOrganizationWhatsappChannel, recordSystemAuditEvent },
+}) {
+  const channel = String(channelId ?? "").trim().toLowerCase();
+  if (!UUID_RE.test(channel)) return { error: "INVALID_CHANNEL" };
+
+  const waba = String(wabaId ?? "").trim();
+  if (waba && !WABA_RE.test(waba)) return { error: "INVALID_WABA" };
+
+  let org;
+  try {
+    org = await deps.setOrganizationWhatsappChannel(orgId, {
+      channelId: channel,
+      ...(waba ? { wabaId: waba } : {}),
+    });
+  } catch (error) {
+    if (error?.code === "CHANNEL_TAKEN") return { error: "CHANNEL_TAKEN" };
+    throw error;
+  }
+  if (!org) return { error: "ORG_NOT_FOUND" };
+
+  if (Number(orgId) !== Number(adminOrgId)) {
+    await deps.recordSystemAuditEvent(orgId, {
+      action: AUDIT_ACTIONS.ORGANIZATION_WHATSAPP_CONNECTED,
+      entityType: "organization",
+      entityId: orgId,
+      details: { wabaId: waba || null },
+    });
+  }
+
+  return { channelId: org.channel_id, wabaId: org.waba_id ?? null };
 }

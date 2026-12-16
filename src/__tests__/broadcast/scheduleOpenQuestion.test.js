@@ -1,4 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+/* Organização com WhatsApp ligado (#301): o bloqueio não entra aqui. */
+vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
+  whatsappChannelBlock: vi.fn(async () => null),
+}));
+
 vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
   createScheduledBroadcast: vi.fn(async (row) => ({
     id: "schedule-1",

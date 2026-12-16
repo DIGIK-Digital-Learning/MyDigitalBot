@@ -62,7 +62,11 @@ describe("BroadcastPage", () => {
   beforeEach(() => {
     resetAppMocks();
     setDefaultAppMockReturns({
-      org: { org: { id: ORG_ID, name: "Digik" }, loading: false },
+      org: {
+        /* Com o WhatsApp ligado (#301). */
+        org: { id: ORG_ID, name: "Digik", channel_id: "11111111-2222-4333-8444-555555555555" },
+        loading: false,
+      },
     });
 
     mocks.fetch.mockImplementation((input, init = {}) => {
@@ -184,6 +188,37 @@ describe("BroadcastPage", () => {
           expect.objectContaining({ title: "Plans.limits.messageTooLongTitle" }),
         ),
       );
+    });
+  });
+
+  describe("WhatsApp à espera de ligação (#301)", () => {
+    it("sem canal, avisa e não deixa enviar por WhatsApp", async () => {
+      setDefaultAppMockReturns({
+        org: { org: { id: ORG_ID, name: "Nova", channel_id: null }, loading: false },
+      });
+
+      await openWhatsapp();
+      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      typeInEditor(
+        screen.getByRole("textbox", { name: "Broadcast.message" }),
+        "Olá",
+      );
+      fireEvent.click(screen.getByText("Pedro Silva"));
+
+      expect(
+        screen.getByText("WhatsappPending.sendDisabled"),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+    });
+
+    it("no Teams, o aviso não aparece", async () => {
+      setDefaultAppMockReturns({
+        org: { org: { id: ORG_ID, name: "Nova", channel_id: null }, loading: false },
+      });
+
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+      expect(screen.queryByText("WhatsappPending.sendDisabled")).toBeNull();
     });
   });
 

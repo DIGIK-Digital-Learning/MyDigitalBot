@@ -25,6 +25,11 @@ import {
 } from "@/lib/whatsapp/question";
 import { BroadcastError, normalizeFiles, isImageType } from "./shared";
 import {
+  WHATSAPP_NOT_CONNECTED,
+  hasWhatsappChannel,
+  whatsappNotConnectedBody,
+} from "@/lib/whatsapp/channel";
+import {
   buildOpeningTemplateParams,
   getOpeningTemplateConfig,
   openingTemplateLocale,
@@ -142,8 +147,18 @@ async function loadOrgForWhatsapp(orgId) {
     .eq("id", orgId)
     .single();
 
-  if (error || !org?.channel_id) {
-    throw new BroadcastError("Could not load organization/channel_id", 400);
+  if (error || !org) {
+    throw new BroadcastError("Could not load organization", 400);
+  }
+
+  /* À espera de ligação (#301): nada sai por WhatsApp até a DIGIK ligar o canal. */
+  if (!hasWhatsappChannel(org)) {
+    const notConnected = new BroadcastError(
+      whatsappNotConnectedBody().error,
+      409,
+    );
+    notConnected.code = WHATSAPP_NOT_CONNECTED;
+    throw notConnected;
   }
 
   return org;

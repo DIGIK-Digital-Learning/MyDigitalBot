@@ -36,7 +36,9 @@ export async function listOrganizationsWithPlan() {
 
   const { data, error } = await sb
     .from("organization")
-    .select("id, name, owner_user_id, plan_started_at, max_users_override, plan_id")
+    .select(
+      "id, name, owner_user_id, plan_started_at, max_users_override, plan_id, channel_id",
+    )
     .order("name", { ascending: true });
 
   if (error) throw error;

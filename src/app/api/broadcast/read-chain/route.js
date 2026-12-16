@@ -32,6 +32,7 @@ import {
   requireOwnedOrg,
 } from "@/lib/auth/guards";
 import { sendPermissionFor } from "@/lib/auth/permissions";
+import { whatsappChannelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 function normalizeRecipient(raw) {
   if (!raw || typeof raw !== "object") return null;
@@ -117,6 +118,14 @@ export async function POST(req) {
         { error: "Message sequences only support WhatsApp and Teams." },
         { status: 400 },
       );
+    }
+
+    /* À espera de ligação do WhatsApp (#301): ainda não há canal. */
+    if (channel === "whatsapp") {
+      const notConnected = await whatsappChannelBlock(orgAuth.orgId);
+      if (notConnected) {
+        return NextResponse.json(notConnected, { status: 409 });
+      }
     }
 
     const scheduledForIso = parseScheduledFor(scheduledFor);

@@ -3294,7 +3294,8 @@
       "team_member_invite_resent": "Convite da Equipa reenviado",
       "user_type_created": "Tipo de utilizador criado",
       "user_type_updated": "Tipo de utilizador alterado",
-      "user_type_deleted": "Tipo de utilizador eliminado"
+      "user_type_deleted": "Tipo de utilizador eliminado",
+      "organization_whatsapp_connected": "WhatsApp ligado"
     },
     "Table": {
       "when": "Quando",
@@ -3691,7 +3692,19 @@
       "endConfirm": "Mudar",
       "apply": "Aplicar",
       "undo": "Desfazer",
-      "undoHint": "Volta ao prazo anterior ({date})"
+      "undoHint": "Volta ao prazo anterior ({date})",
+      "whatsappPending": "À espera de WhatsApp",
+      "whatsappConnect": "Ligar WhatsApp",
+      "whatsappChannel": "Canal do Bird (UUID)",
+      "whatsappWaba": "WABA (opcional)",
+      "whatsappSave": "Guardar",
+      "whatsappCancel": "Cancelar",
+      "whatsappErrors": {
+        "INVALID_CHANNEL": "O canal tem de ser o UUID do canal no Bird (por exemplo 8cf69976-36a7-54e2-a60b-871c19b2d7c5).",
+        "INVALID_WABA": "O WABA tem de ser só números.",
+        "CHANNEL_TAKEN": "Este canal já está ligado a outra organização.",
+        "ORG_NOT_FOUND": "A organização já não existe."
+      }
     },
     "plans": {
       "title": "Planos",
@@ -4018,5 +4031,11 @@
       "team_manage": "Convidar, mudar o tipo e remover",
       "team_user_types": "Gerir tipos de utilizador"
     }
+  },
+  "WhatsappPending": {
+    "banner": "O WhatsApp ainda não está ligado. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por WhatsApp.",
+    "sendDisabled": "O WhatsApp ainda não está ligado, por isso ainda não podes enviar por aqui.",
+    "errorTitle": "WhatsApp ainda não ligado",
+    "errorMessage": "A equipa do MyDigitalBot ainda está a ligar o WhatsApp da tua organização. Quando estiver ligado, vais poder enviar."
   }
 }

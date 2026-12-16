@@ -62,6 +62,8 @@ export const AUDIT_ACTIONS = Object.freeze({
   ORGANIZATION_PLAN_CHANGED: "organization.plan_changed",
   ORGANIZATION_PLAN_EXTENDED: "organization.plan_extended",
   ORGANIZATION_PLAN_END_CHANGED: "organization.plan_end_changed",
+  /* A DIGIK ligou o WhatsApp de uma organização à espera (#301). */
+  ORGANIZATION_WHATSAPP_CONNECTED: "organization.whatsapp_connected",
 
   TEAMS_GROUP_UPDATED: "teams_group.updated",
 

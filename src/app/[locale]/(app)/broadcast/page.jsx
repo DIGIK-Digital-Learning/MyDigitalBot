@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import styles from "./broadcast.module.css";
+import {
+  WHATSAPP_NOT_CONNECTED,
+  hasWhatsappChannel,
+} from "@/lib/whatsapp/channel";
 import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import {
@@ -240,6 +244,8 @@ export default function BroadcastPage() {
   );
 
   const isWhatsapp = channel === "whatsapp";
+  /* À espera de ligação do WhatsApp (#301): ver e preparar sim, enviar não. */
+  const whatsappNotConnected = isWhatsapp && Boolean(org) && !hasWhatsappChannel(org);
   /* Quiz, sondagem e pergunta aberta nos dois canais (#151). */
   const showStartMenu = composeMode === null;
   const isSurveyMode = composeMode === "survey";
@@ -1700,6 +1706,7 @@ export default function BroadcastPage() {
     !composerContentOverLimit &&
     !whatsappImageTooLarge &&
     !dailySendsFull &&
+    !whatsappNotConnected &&
     !showStartMenu;
 
   function buildRecipients(chosen) {
@@ -2126,6 +2133,16 @@ export default function BroadcastPage() {
   async function showContentLimitAlert(data) {
     /* A Demo terminou (#209): aviso com "Ativar plano". */
     if (data?.code === "PLAN_EXPIRED") return promptPlanLimit(data);
+
+    /* WhatsApp ainda por ligar (#301). */
+    if (data?.code === WHATSAPP_NOT_CONNECTED) {
+      await showAlert({
+        title: translation("WhatsappPending.errorTitle"),
+        message: translation("WhatsappPending.errorMessage"),
+        tone: "warning",
+      });
+      return true;
+    }
 
     /*
      * Limite diário de envios (#188): o servidor diz quantos sobram e quando
@@ -3063,6 +3080,12 @@ export default function BroadcastPage() {
         }
         translation={translation}
       />
+
+      {whatsappNotConnected ? (
+        <p className={styles.whatsappPending} role="status">
+          {translation("WhatsappPending.sendDisabled")}
+        </p>
+      ) : null}
 
       <input
         ref={fileInputRef}
