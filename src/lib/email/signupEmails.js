@@ -35,10 +35,29 @@ ${inner}
 </div>`;
 }
 
+/*
+ * Botão que fica arredondado também no Outlook do computador: o Outlook
+ * ignora border-radius e padding num link, por isso recebe um botão VML
+ * (v:roundrect) só para ele; os outros programas veem a tabela normal.
+ */
 function button(href, label) {
-  return `<p style="margin: 28px 0;">
-    <a href="${escapeHtml(href)}" style="background: #2563eb; color: #ffffff; padding: 12px 22px; border-radius: 6px; text-decoration: none; font-weight: bold;">${escapeHtml(label)}</a>
-  </p>`;
+  const url = escapeHtml(href);
+  const text = escapeHtml(label);
+  const width = Math.max(180, Math.round(String(label).length * 9 + 48));
+  return `<div style="margin: 28px 0;">
+<!--[if mso]>
+<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${url}" style="height:44px;v-text-anchor:middle;width:${width}px;" arcsize="14%" stroke="f" fillcolor="#2563eb">
+<w:anchorlock/>
+<center style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;">${text}</center>
+</v:roundrect>
+<![endif]-->
+<!--[if !mso]><!-->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
+<td style="border-radius: 6px; background: #2563eb;">
+<a href="${url}" style="display: inline-block; padding: 12px 22px; border-radius: 6px; background: #2563eb; color: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; text-decoration: none;">${text}</a>
+</td></tr></table>
+<!--<![endif]-->
+</div>`;
 }
 
 const WELCOME = {
