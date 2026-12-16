@@ -7,7 +7,7 @@ import AdminPlanBanner from "../../components/AdminPlanBanner/AdminPlanBanner";
 import { ViewAsBanner } from "../../components/ViewAs/ViewAs";
 import { PermissionsProvider } from "@/app/PermissionsContext";
 import DemoPlanBanner from "../../components/DemoPlanBanner/DemoPlanBanner";
-import WhatsappPendingBanner from "../../components/WhatsappPendingBanner/WhatsappPendingBanner";
+import ChannelPendingBanner from "../../components/ChannelPendingBanner/ChannelPendingBanner";
 import { MobileNavProvider } from "@/app/components/MobileNav/MobileNavContext";
 import { getCurrentSession } from "@/lib/auth/session";
 import { getOrganizationMetadata } from "@/lib/helpers/organizationBranding.helpers";
@@ -52,7 +52,7 @@ export default async function AppLayout({ children, params }) {
             <AdminPlanBanner />
             <ViewAsBanner />
             <DemoPlanBanner />
-            <WhatsappPendingBanner />
+            <ChannelPendingBanner />
             <div className="page-content">
               <GlobalLoadingOverlay />
               <main className="app-main">{children}</main>

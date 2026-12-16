@@ -65,17 +65,25 @@ vi.mock("@/lib/db/readAccess", () => ({
 }));
 
 import {
+  TEAMS_NOT_CONNECTED,
   WHATSAPP_NOT_CONNECTED,
+  hasTeamsChannel,
   hasWhatsappChannel,
   normalizeChannelId,
   whatsappNotConnectedBody,
 } from "@/lib/whatsapp/channel";
-import { whatsappChannelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import {
+  channelBlock,
+  whatsappChannelBlock,
+} from "@/lib/services/broadcast/whatsappChannel";
 import {
   createOrganization,
   setOrganizationWhatsappChannel,
 } from "@/lib/repos/organizations.repo";
-import { connectOrganizationWhatsapp } from "@/lib/services/plans/platformAdmin.service";
+import {
+  connectOrganizationTeams,
+  connectOrganizationWhatsapp,
+} from "@/lib/services/plans/platformAdmin.service";
 
 const CHANNEL = "8cf69976-36a7-54e2-a60b-871c19b2d7c5";
 
@@ -104,14 +112,14 @@ describe("o canal da organização", () => {
 describe("bloqueio à entrada das rotas de WhatsApp", () => {
   it("sem canal, devolve o corpo do 409", async () => {
     const body = await whatsappChannelBlock(7, {
-      deps: { getOrganizationChannelId: async () => null },
+      deps: { getOrganizationChannels: async () => ({ channel_id: null, teams_enabled: true }) },
     });
     expect(body).toEqual(whatsappNotConnectedBody());
   });
 
   it("com canal, deixa passar", async () => {
     const body = await whatsappChannelBlock(7, {
-      deps: { getOrganizationChannelId: async () => CHANNEL },
+      deps: { getOrganizationChannels: async () => ({ channel_id: CHANNEL, teams_enabled: true }) },
     });
     expect(body).toBeNull();
   });
@@ -211,5 +219,70 @@ describe("a DIGIK liga o WhatsApp na Administração", () => {
     mocks.rows = [{ id: 7, channel_id: CHANNEL }];
     const org = await setOrganizationWhatsappChannel(7, { channelId: CHANNEL });
     expect(org.channel_id).toBe(CHANNEL);
+  });
+});
+
+describe("o Teams da organização (#301)", () => {
+  it("só fica indisponível quando está desligado de propósito", () => {
+    expect(hasTeamsChannel({ teams_enabled: false })).toBe(false);
+    expect(hasTeamsChannel({ teams_enabled: true })).toBe(true);
+    /* Uma leitura que não pediu a coluna conta como ligado, como até aqui. */
+    expect(hasTeamsChannel({})).toBe(true);
+  });
+
+  it("sem Teams, as rotas de Teams recusam e as de WhatsApp não", async () => {
+    const deps = {
+      getOrganizationChannels: async () => ({
+        channel_id: CHANNEL,
+        teams_enabled: false,
+      }),
+    };
+    expect((await channelBlock(7, "teams", { deps }))?.code).toBe(
+      TEAMS_NOT_CONNECTED,
+    );
+    expect(await channelBlock(7, "whatsapp", { deps })).toBeNull();
+  });
+
+  it("sem os dois canais, os dois recusam", async () => {
+    const deps = {
+      getOrganizationChannels: async () => ({
+        channel_id: null,
+        teams_enabled: false,
+      }),
+    };
+    expect((await channelBlock(7, "teams", { deps }))?.code).toBe(
+      TEAMS_NOT_CONNECTED,
+    );
+    expect((await channelBlock(7, "whatsapp", { deps }))?.code).toBe(
+      WHATSAPP_NOT_CONNECTED,
+    );
+  });
+
+  it("a DIGIK liga o Teams e fica no histórico do cliente", async () => {
+    const set = vi.fn(async () => ({ id: 7, teams_enabled: true }));
+    const audit = vi.fn();
+    const result = await connectOrganizationTeams({
+      orgId: 7,
+      adminOrgId: 1,
+      deps: { setOrganizationTeamsEnabled: set, recordSystemAuditEvent: audit },
+    });
+    expect(set).toHaveBeenCalledWith(7, true);
+    expect(result).toEqual({ teamsEnabled: true });
+    expect(audit).toHaveBeenCalledWith(
+      7,
+      expect.objectContaining({ action: "organization.teams_connected" }),
+    );
+  });
+
+  it("uma organização que não existe dá ORG_NOT_FOUND", async () => {
+    const result = await connectOrganizationTeams({
+      orgId: 99,
+      adminOrgId: 1,
+      deps: {
+        setOrganizationTeamsEnabled: async () => null,
+        recordSystemAuditEvent: vi.fn(),
+      },
+    });
+    expect(result).toEqual({ error: "ORG_NOT_FOUND" });
   });
 });

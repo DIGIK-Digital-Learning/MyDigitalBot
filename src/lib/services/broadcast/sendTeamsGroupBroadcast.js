@@ -3,6 +3,11 @@ import { openai } from "@/lib/openai/client";
 import { getBotToken } from "@/lib/teams/auth";
 import { isTrustedTeamsServiceUrl } from "@/lib/teams/serviceUrl";
 import { getOrganization } from "@/lib/repos/organizations.repo";
+import {
+  TEAMS_NOT_CONNECTED,
+  channelNotConnectedBody,
+  hasTeamsChannel,
+} from "@/lib/whatsapp/channel";
 import { getGroupInstallationsByIds } from "@/lib/repos/teamsInstallations.repo";
 import { createMessage } from "@/lib/repos/messages.repo";
 import {
@@ -115,6 +120,16 @@ export async function sendTeamsGroupBroadcast(input = {}) {
 
   const org = await getOrganization(orgId);
   if (!org) throw new BroadcastError("Organization not found", 400);
+
+  /* Teams à espera de ligação (#301): nada sai por Teams. */
+  if (!hasTeamsChannel(org)) {
+    const notConnected = new BroadcastError(
+      channelNotConnectedBody("teams").error,
+      409,
+    );
+    notConnected.code = TEAMS_NOT_CONNECTED;
+    throw notConnected;
+  }
 
   const groups = await getGroupInstallationsByIds({
     organizationId: orgId,

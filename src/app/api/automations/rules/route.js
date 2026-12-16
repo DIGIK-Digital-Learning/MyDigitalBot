@@ -20,7 +20,7 @@ import { PERMISSIONS } from "@/lib/auth/permissions";
 import { sanitizeAutomationPayload } from "@/lib/services/automations/automationEngine";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
-import { whatsappChannelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 function normalizeAssistantId(value) {
   if (value === "" || value === undefined || value === null) return null;
@@ -75,9 +75,9 @@ export async function POST(req) {
     const orgAuth = await requireOwnedOrg(organizationId, { permission: PERMISSIONS.AUTOMATIONS_EDIT });
     if (orgAuth.error) return orgAuth.error;
 
-    /* À espera de ligação do WhatsApp (#301): ainda não há canal. */
-    if (channel === "whatsapp" && isActive) {
-      const notConnected = await whatsappChannelBlock(orgAuth.orgId);
+    /* Canal à espera de ligação (#301): a automação não pode ficar ativa. */
+    if (isActive) {
+      const notConnected = await channelBlock(orgAuth.orgId, channel);
       if (notConnected) {
         return NextResponse.json(notConnected, { status: 409 });
       }

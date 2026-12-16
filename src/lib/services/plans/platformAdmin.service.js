@@ -24,8 +24,11 @@ import {
 } from "@/lib/plans/dailySends";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
-import { setOrganizationWhatsappChannel } from "@/lib/repos/organizations.repo";
-import { hasWhatsappChannel } from "@/lib/whatsapp/channel";
+import {
+  setOrganizationTeamsEnabled,
+  setOrganizationWhatsappChannel,
+} from "@/lib/repos/organizations.repo";
+import { hasTeamsChannel, hasWhatsappChannel } from "@/lib/whatsapp/channel";
 
 import { LIMIT_COLUMNS } from "./planLimits";
 
@@ -170,6 +173,7 @@ export async function getAdminOverview({ now = new Date() } = {}) {
         ownerEmail: ownerEmails[org.owner_user_id] ?? null,
         /* À espera de ligação do WhatsApp (#301). */
         whatsappConnected: hasWhatsappChannel(org),
+        teamsConnected: hasTeamsChannel(org),
         isPlatformOrg: isPlatformOrg(org.id),
         overLimits: limitsOver(usage, limits),
         plan: plan ? { id: plan.id, name: plan.name } : null,
@@ -444,4 +448,28 @@ export async function connectOrganizationWhatsapp({
   }
 
   return { channelId: org.channel_id, wabaId: org.waba_id ?? null };
+}
+
+/**
+ * A DIGIK liga o Teams de uma organização à espera (#301). Fica no
+ * histórico do cliente.
+ */
+export async function connectOrganizationTeams({
+  orgId,
+  adminOrgId,
+  deps = { setOrganizationTeamsEnabled, recordSystemAuditEvent },
+}) {
+  const org = await deps.setOrganizationTeamsEnabled(orgId, true);
+  if (!org) return { error: "ORG_NOT_FOUND" };
+
+  if (Number(orgId) !== Number(adminOrgId)) {
+    await deps.recordSystemAuditEvent(orgId, {
+      action: AUDIT_ACTIONS.ORGANIZATION_TEAMS_CONNECTED,
+      entityType: "organization",
+      entityId: orgId,
+      details: {},
+    });
+  }
+
+  return { teamsEnabled: org.teams_enabled === true };
 }

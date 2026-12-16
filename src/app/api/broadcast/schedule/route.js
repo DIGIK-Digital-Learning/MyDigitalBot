@@ -19,7 +19,7 @@ import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { sendPermissionFor } from "@/lib/auth/permissions";
 import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
 import { messageContentProblem } from "@/lib/plans/messageLimits";
-import { whatsappChannelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 export async function POST(req) {
   try {
@@ -41,12 +41,10 @@ export async function POST(req) {
       return NextResponse.json({ error: "Invalid channel" }, { status: 400 });
     }
 
-    /* À espera de ligação do WhatsApp (#301): ainda não há canal. */
-    if (channel === "whatsapp") {
-      const notConnected = await whatsappChannelBlock(orgAuth.orgId);
-      if (notConnected) {
-        return NextResponse.json(notConnected, { status: 409 });
-      }
+    /* Canal à espera de ligação (#301): WhatsApp ou Teams. */
+    const notConnected = await channelBlock(orgAuth.orgId, channel);
+    if (notConnected) {
+      return NextResponse.json(notConnected, { status: 409 });
     }
 
     const when = new Date(scheduledFor);

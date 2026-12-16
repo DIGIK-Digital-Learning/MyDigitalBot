@@ -89,17 +89,31 @@ export async function setOrganizationWhatsappChannel(
   return data;
 }
 
-/* Só o canal de uma organização (null se não tiver, ou se não existir). */
-export async function getOrganizationChannelId(orgId) {
+/* Os canais de uma organização (#301): WhatsApp e Teams. */
+export async function getOrganizationChannels(orgId) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("organization")
-    .select("channel_id")
+    .select("channel_id, teams_enabled")
     .eq("id", orgId)
     .maybeSingle();
 
   if (error) throw error;
-  return normalizeChannelId(data?.channel_id);
+  return data ?? null;
+}
+
+/* A DIGIK liga (ou desliga) o Teams de uma organização (#301). */
+export async function setOrganizationTeamsEnabled(orgId, enabled) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("organization")
+    .update({ teams_enabled: Boolean(enabled) })
+    .eq("id", orgId)
+    .select("id, teams_enabled")
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
 }
 
 export async function getAllOrganization() {

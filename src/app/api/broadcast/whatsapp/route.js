@@ -18,7 +18,7 @@ import {
   releaseDailySend,
   saveTrackedLinksWithinPlan,
 } from "@/lib/services/plans/planLimits";
-import { whatsappChannelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 export async function POST(req) {
   try {
@@ -28,7 +28,7 @@ export async function POST(req) {
     if (orgAuth.error) return orgAuth.error;
 
     /* À espera de ligação do WhatsApp (#301): ainda não há canal. */
-    const notConnected = await whatsappChannelBlock(orgAuth.orgId);
+    const notConnected = await channelBlock(orgAuth.orgId, "whatsapp");
     if (notConnected) return NextResponse.json(notConnected, { status: 409 });
 
     const recipientUserIds = requireAllRecipientsToBeKnownUsers(

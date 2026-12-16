@@ -80,3 +80,11 @@ export function connectOrganizationWhatsapp(orgId, { channelId, wabaId }) {
     },
   );
 }
+
+/* Liga o Teams de uma organização à espera (#301). */
+export function connectOrganizationTeams(orgId) {
+  return request(
+    `/api/admin/organizations/${encodeURIComponent(orgId)}/teams`,
+    { method: "POST" },
+  );
+}

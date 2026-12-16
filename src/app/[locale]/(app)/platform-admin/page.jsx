@@ -14,6 +14,7 @@ import UsageCounter from "@/app/components/UsageCounter/UsageCounter";
 import {
   announceAdminPlanChanged,
   changeOrganizationPlan,
+  connectOrganizationTeams,
   connectOrganizationWhatsapp,
   extendOrganizationPlan,
   fetchAdminOverview,
@@ -75,8 +76,8 @@ const MAX_END_DAYS_AHEAD = 90;
  */
 function attentionRank(org) {
   if (org.expired) return 0;
-  /* À espera de ligação do WhatsApp (#301): a DIGIK tem de agir. */
-  if (org.whatsappConnected === false) return 1;
+  /* Canais à espera de ligação (#301): a DIGIK tem de agir. */
+  if (org.whatsappConnected === false || org.teamsConnected === false) return 1;
   if (org.expiresAt) return 2;
   if (org.overLimits?.length) return 3;
   return 4;
@@ -157,6 +158,28 @@ export default function AdminPage() {
 
   /* Formulário «Ligar WhatsApp» aberto: { orgId, channelId, wabaId }. */
   const [whatsappDraft, setWhatsappDraft] = useState(null);
+
+  async function connectTeams(org) {
+    const confirmed = await confirm({
+      title: translation("Admin.organizations.teamsConfirmTitle"),
+      message: translation("Admin.organizations.teamsConfirmMessage", {
+        org: org.name,
+      }),
+      confirmText: translation("Admin.organizations.teamsConfirm"),
+      cancelText: translation("Admin.cancel"),
+    });
+    if (!confirmed) return;
+
+    setBusy(true);
+    try {
+      await connectOrganizationTeams(org.id);
+      await load();
+    } catch (error) {
+      await showError(error);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function connectWhatsapp(org) {
     setBusy(true);
@@ -563,6 +586,21 @@ export default function AdminPage() {
                             {translation("Admin.organizations.whatsappConnect")}
                           </button>
                         )}
+                      </>
+                    ) : null}
+                    {org.teamsConnected === false ? (
+                      <>
+                        <span className={styles.badge}>
+                          {translation("Admin.organizations.teamsPending")}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.linkButton}
+                          disabled={busy}
+                          onClick={() => connectTeams(org)}
+                        >
+                          {translation("Admin.organizations.teamsConnect")}
+                        </button>
                       </>
                     ) : null}
                   </td>

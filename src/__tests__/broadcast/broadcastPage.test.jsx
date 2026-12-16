@@ -206,19 +206,35 @@ describe("BroadcastPage", () => {
       fireEvent.click(screen.getByText("Pedro Silva"));
 
       expect(
-        screen.getByText("WhatsappPending.sendDisabled"),
+        screen.getByText("ChannelPending.sendDisabledWhatsapp"),
       ).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 
-    it("no Teams, o aviso não aparece", async () => {
+    it("sem Teams, avisa no separador Teams", async () => {
+      setDefaultAppMockReturns({
+        org: {
+          org: { id: ORG_ID, name: "Nova", channel_id: null, teams_enabled: false },
+          loading: false,
+        },
+      });
+
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+      expect(
+        screen.getByText("ChannelPending.sendDisabledTeams"),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+    });
+
+    it("no Teams ligado, o aviso do WhatsApp não aparece", async () => {
       setDefaultAppMockReturns({
         org: { org: { id: ORG_ID, name: "Nova", channel_id: null }, loading: false },
       });
 
       render(<BroadcastPage />);
       await screen.findByText("Pedro Silva");
-      expect(screen.queryByText("WhatsappPending.sendDisabled")).toBeNull();
+      expect(screen.queryByText("ChannelPending.sendDisabledWhatsapp")).toBeNull();
     });
   });
 
