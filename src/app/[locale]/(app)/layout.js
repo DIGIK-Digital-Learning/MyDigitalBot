@@ -13,6 +13,7 @@ import { getCurrentSession } from "@/lib/auth/session";
 import { getOrganizationMetadata } from "@/lib/helpers/organizationBranding.helpers";
 import { fetchCurrentOrganization } from "@/lib/helpers/currentOrganization";
 import { routing } from "@/i18n/routing";
+import { ensureSignupOrganization } from "@/lib/services/signup/signup.service";
 import "react-datepicker/dist/react-datepicker.css";
 
 export async function generateMetadata() {
@@ -39,6 +40,20 @@ export default async function AppLayout({ children, params }) {
   if (!user) {
     const { locale } = await params;
     redirect(locale === routing.defaultLocale ? "/login" : `/${locale}/login`);
+  }
+
+  /*
+   * Registo pelo site (#246): na primeira entrada com o email confirmado,
+   * cria a organização da pessoa (Demo, sem canais). Para as outras contas
+   * não faz nada.
+   */
+  try {
+    await ensureSignupOrganization(user);
+  } catch (error) {
+    console.error("[Signup] organization creation failed", {
+      userId: user.id,
+      message: error?.message || String(error),
+    });
   }
 
   return (
