@@ -2837,7 +2837,8 @@
       "forgot": "Forgot your password?",
       "working": "Working…",
       "success": "Success! Redirecting…",
-      "genericError": "Couldn't log in. Check your details and try again."
+      "genericError": "Couldn't log in. Check your details and try again.",
+      "createAccount": "No account yet? Create one"
     },
     "reset": {
       "title": "Reset password",
@@ -2856,9 +2857,59 @@
       "invalid": "Invalid or expired link",
       "updating": "Updating…",
       "updated": "Password updated! Redirecting…",
-      "passwordPolicy": "The password must be at least 8 characters long and include an uppercase letter, a lowercase letter and a special character.",
+      "passwordPolicy": "The password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number and a special character.",
       "genericError": "Couldn't update the password. Try again.",
-      "inviteTitle": "Welcome! Choose your password"
+      "inviteTitle": "Welcome! Choose your password",
+      "signupTitle": "Email confirmed! Choose your password"
+    },
+    "signup": {
+      "title": "Create account",
+      "subtitle": "Try MyDigitalBot for 7 days, no card needed. We'll email you to confirm and choose your password.",
+      "name": "Your name",
+      "email": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "company": "Company",
+      "country": "Country",
+      "countryPlaceholder": "Choose your country",
+      "countries": {
+        "PT": "Portugal",
+        "ES": "Spain",
+        "FR": "France",
+        "GB": "United Kingdom",
+        "IE": "Ireland",
+        "DE": "Germany",
+        "IT": "Italy",
+        "NL": "Netherlands",
+        "BE": "Belgium",
+        "CH": "Switzerland",
+        "LU": "Luxembourg",
+        "BR": "Brazil",
+        "AO": "Angola",
+        "MZ": "Mozambique",
+        "CV": "Cape Verde",
+        "US": "United States",
+        "OTHER": "Other country"
+      },
+      "terms": "I have read and accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
+      "submit": "Create account",
+      "working": "Sending…",
+      "haveAccount": "Already have an account? Sign in",
+      "sentTitle": "Confirm your email",
+      "sent": "If {email} can be used, you'll receive a message with a link to confirm and choose your password.",
+      "sentHint": "Didn't get it? Check your spam folder. The link is valid for 1 hour.",
+      "backToLogin": "Back to sign in",
+      "errors": {
+        "invalid_email": "Enter a valid email.",
+        "invalid_name": "Enter your name.",
+        "invalid_company": "Enter your company name.",
+        "invalid_country": "Choose your country.",
+        "terms_required": "To create an account you need to accept the Terms of Service.",
+        "domain_taken": "Your company already has a MyDigitalBot account. Ask its administrator to invite you to the Team.",
+        "captcha_failed": "We couldn't confirm you're not a robot. Please try again.",
+        "too_many": "Too many attempts. Wait a few minutes and try again.",
+        "disabled": "Sign-up isn't available yet.",
+        "failed": "We couldn't create the account. Please try again."
+      }
     }
   },
   "Alert": {

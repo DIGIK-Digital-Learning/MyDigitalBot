@@ -1,0 +1,38 @@
+/* Registo (#246): o resto vem de login.module.css. */
+.text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #304059;
+}
+
+.hint {
+  margin: -0.25rem 0 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #5b6b82;
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #304059;
+}
+
+.terms input {
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.terms a {
+  color: var(--brand-1);
+  text-decoration: underline;
+}
+
+.captcha {
+  min-height: 65px;
+}
