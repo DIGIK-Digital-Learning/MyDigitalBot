@@ -249,7 +249,7 @@ describe("emails do registo (#248 parte 2)", () => {
     const [welcome, notice] = deps.sendEmail.mock.calls.map((c) => c[0]);
 
     expect(welcome.to).toEqual({ email: "rita@empresa-nova.pt", name: "Rita Costa" });
-    expect(welcome.subject).toBe("Bem-vindo ao MyDigitalBot, Empresa Nova");
+    expect(welcome.subject).toBe("Boas-vindas ao MyDigitalBot, Empresa Nova");
     expect(welcome.html).toContain("https://staging.example.test/pt/dashboard");
     expect(welcome.text).toContain("7 dias");
     expect(welcome.customId).toBe("signup-welcome-501");

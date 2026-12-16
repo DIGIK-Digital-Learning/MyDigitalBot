@@ -43,7 +43,7 @@ function button(href, label) {
 
 const WELCOME = {
   pt: {
-    subject: (c) => `Bem-vindo ao MyDigitalBot, ${c}`,
+    subject: (c) => `Boas-vindas ao MyDigitalBot, ${c}`,
     hello: (n) => `Olá ${n},`,
     intro: (c) =>
       `A conta da <strong>${c}</strong> está criada. Tens <strong>7 dias</strong> para experimentar o MyDigitalBot.`,
