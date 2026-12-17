@@ -124,9 +124,11 @@ export default function ResetConfirmPage() {
       <form onSubmit={handleSubmit} className={styles.card}>
         <h1 className={styles.title}>
           {/* Quem chega por um convite para a Equipa (#247) escolhe a primeira palavra-passe. */}
-          {searchParams.get("invite") === "1"
-            ? t("Auth.resetConfirm.inviteTitle")
-            : t("Auth.resetConfirm.title")}
+          {searchParams.get("signup") === "1"
+            ? t("Auth.resetConfirm.signupTitle")
+            : searchParams.get("invite") === "1"
+              ? t("Auth.resetConfirm.inviteTitle")
+              : t("Auth.resetConfirm.title")}
         </h1>
         <label className={styles.label}>
           {t("Auth.resetConfirm.newPassword")}

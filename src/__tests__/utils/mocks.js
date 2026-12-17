@@ -49,7 +49,12 @@ export function registerAppModulePacks() {
 export function setDefaultAppMockReturns({
   auth = { user: { id: "auth_user_1" }, loading: false, supabase: null },
   org = {
-    org: { id: "org_1", default_phone_country_code: "+351" },
+    /* Com o WhatsApp ligado (#301), como as organizações que já existem. */
+    org: {
+      id: "org_1",
+      default_phone_country_code: "+351",
+      channel_id: "11111111-2222-4333-8444-555555555555",
+    },
     loading: false,
   },
   confirm = true,

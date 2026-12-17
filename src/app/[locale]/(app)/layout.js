@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import RouteLoader from "../../LoadingScreen/RouteLoader";
 import GlobalLoadingOverlay from "../../LoadingScreen/GlobalLoadingOverlay";
@@ -7,11 +8,13 @@ import AdminPlanBanner from "../../components/AdminPlanBanner/AdminPlanBanner";
 import { ViewAsBanner } from "../../components/ViewAs/ViewAs";
 import { PermissionsProvider } from "@/app/PermissionsContext";
 import DemoPlanBanner from "../../components/DemoPlanBanner/DemoPlanBanner";
+import ChannelPendingBanner from "../../components/ChannelPendingBanner/ChannelPendingBanner";
 import { MobileNavProvider } from "@/app/components/MobileNav/MobileNavContext";
 import { getCurrentSession } from "@/lib/auth/session";
 import { getOrganizationMetadata } from "@/lib/helpers/organizationBranding.helpers";
 import { fetchCurrentOrganization } from "@/lib/helpers/currentOrganization";
 import { routing } from "@/i18n/routing";
+import { ensureSignupOrganization } from "@/lib/services/signup/signup.service";
 import "react-datepicker/dist/react-datepicker.css";
 
 export async function generateMetadata() {
@@ -32,12 +35,39 @@ export async function generateMetadata() {
   return getOrganizationMetadata(org);
 }
 
+/* O endereço por onde a pessoa entrou, para os links dos emails do registo. */
+async function getRequestOrigin() {
+  try {
+    const headerStore = await headers();
+    const host = headerStore.get("x-forwarded-host") || headerStore.get("host");
+    if (!host) return undefined;
+    const proto = headerStore.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
+    return new URL(`${proto}://${host}`).origin;
+  } catch {
+    return undefined;
+  }
+}
+
 export default async function AppLayout({ children, params }) {
   const { user } = await getCurrentSession();
 
   if (!user) {
     const { locale } = await params;
     redirect(locale === routing.defaultLocale ? "/login" : `/${locale}/login`);
+  }
+
+  /*
+   * Registo pelo site (#246): na primeira entrada com o email confirmado,
+   * cria a organização da pessoa (Demo, sem canais). Para as outras contas
+   * não faz nada.
+   */
+  try {
+    await ensureSignupOrganization(user, { appUrl: await getRequestOrigin() });
+  } catch (error) {
+    console.error("[Signup] organization creation failed", {
+      userId: user.id,
+      message: error?.message || String(error),
+    });
   }
 
   return (
@@ -51,6 +81,7 @@ export default async function AppLayout({ children, params }) {
             <AdminPlanBanner />
             <ViewAsBanner />
             <DemoPlanBanner />
+            <ChannelPendingBanner />
             <div className="page-content">
               <GlobalLoadingOverlay />
               <main className="app-main">{children}</main>

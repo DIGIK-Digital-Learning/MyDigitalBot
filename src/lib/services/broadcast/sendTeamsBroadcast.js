@@ -1,6 +1,11 @@
 import crypto from "crypto";
 import { getBotToken } from "@/lib/teams/auth";
 import { getOrganization } from "@/lib/repos/organizations.repo";
+import {
+  TEAMS_NOT_CONNECTED,
+  channelNotConnectedBody,
+  hasTeamsChannel,
+} from "@/lib/whatsapp/channel";
 import { getTeamsUserInstallation } from "@/lib/repos/teamsInstallations.repo";
 import { getUserById } from "@/lib/repos/user.repo";
 import { createMessage } from "@/lib/repos/messages.repo";
@@ -78,6 +83,16 @@ export async function sendTeamsBroadcast(input = {}) {
   const org = await getOrganization(orgId);
   if (!org) {
     throw new BroadcastError("Organization not found", 400);
+  }
+
+  /* Teams à espera de ligação (#301): nada sai por Teams. */
+  if (!hasTeamsChannel(org)) {
+    const notConnected = new BroadcastError(
+      channelNotConnectedBody("teams").error,
+      409,
+    );
+    notConnected.code = TEAMS_NOT_CONNECTED;
+    throw notConnected;
   }
 
   if (question && !questionRow) {

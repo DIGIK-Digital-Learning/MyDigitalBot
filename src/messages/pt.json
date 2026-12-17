@@ -2837,7 +2837,8 @@
       "forgot": "Esqueceu a palavra-passe?",
       "working": "A trabalhar…",
       "success": "Sucesso! A redirecionar…",
-      "genericError": "Não foi possível iniciar sessão. Verifica os dados e tenta novamente."
+      "genericError": "Não foi possível iniciar sessão. Verifica os dados e tenta novamente.",
+      "createAccount": "Ainda não tens conta? Cria uma"
     },
     "reset": {
       "title": "Recuperar palavra-passe",
@@ -2856,9 +2857,59 @@
       "invalid": "Link inválido ou expirado",
       "updating": "A atualizar…",
       "updated": "Palavra-passe atualizada! A redirecionar…",
-      "passwordPolicy": "A palavra-passe tem de ter pelo menos 8 caracteres e incluir uma letra maiúscula, uma letra minúscula e um caráter especial.",
+      "passwordPolicy": "A palavra-passe tem de ter pelo menos 8 caracteres e incluir uma letra maiúscula, uma letra minúscula, um número e um caráter especial.",
       "genericError": "Não foi possível atualizar a palavra-passe. Tenta novamente.",
-      "inviteTitle": "Bem-vindo! Escolhe a tua palavra-passe"
+      "inviteTitle": "Bem-vindo! Escolhe a tua palavra-passe",
+      "signupTitle": "Email confirmado! Escolhe a tua palavra-passe"
+    },
+    "signup": {
+      "title": "Criar conta",
+      "subtitle": "Experimenta o MyDigitalBot durante 7 dias, sem cartão. Enviamos-te um email para confirmares e escolheres a palavra-passe.",
+      "name": "O teu nome",
+      "email": "Email profissional",
+      "emailPlaceholder": "nome@empresa.pt",
+      "company": "Empresa",
+      "country": "País",
+      "countryPlaceholder": "Escolhe o país",
+      "countries": {
+        "PT": "Portugal",
+        "ES": "Espanha",
+        "FR": "França",
+        "GB": "Reino Unido",
+        "IE": "Irlanda",
+        "DE": "Alemanha",
+        "IT": "Itália",
+        "NL": "Países Baixos",
+        "BE": "Bélgica",
+        "CH": "Suíça",
+        "LU": "Luxemburgo",
+        "BR": "Brasil",
+        "AO": "Angola",
+        "MZ": "Moçambique",
+        "CV": "Cabo Verde",
+        "US": "Estados Unidos",
+        "OTHER": "Outro país"
+      },
+      "terms": "Li e aceito os <terms>Termos de Utilização</terms> e a <privacy>Política de Privacidade</privacy>.",
+      "submit": "Criar conta",
+      "working": "A enviar…",
+      "haveAccount": "Já tens conta? Inicia sessão",
+      "sentTitle": "Confirma o teu email",
+      "sent": "Se o email {email} puder ser usado, vais receber uma mensagem com um link para confirmares e escolheres a palavra-passe.",
+      "sentHint": "Não chegou? Vê no spam. O link é válido durante 1 hora.",
+      "backToLogin": "Voltar ao login",
+      "errors": {
+        "invalid_email": "Escreve um email válido.",
+        "invalid_name": "Escreve o teu nome.",
+        "invalid_company": "Escreve o nome da empresa.",
+        "invalid_country": "Escolhe o país.",
+        "terms_required": "Para criar a conta tens de aceitar os Termos de Utilização.",
+        "domain_taken": "A tua empresa já tem uma conta no MyDigitalBot. Pede ao administrador que te convide para a Equipa.",
+        "captcha_failed": "Não foi possível confirmar que não és um robô. Tenta outra vez.",
+        "too_many": "Demasiadas tentativas. Espera alguns minutos e tenta outra vez.",
+        "disabled": "O registo ainda não está disponível.",
+        "failed": "Não foi possível criar a conta. Tenta outra vez."
+      }
     }
   },
   "Alert": {
@@ -3294,7 +3345,9 @@
       "team_member_invite_resent": "Convite da Equipa reenviado",
       "user_type_created": "Tipo de utilizador criado",
       "user_type_updated": "Tipo de utilizador alterado",
-      "user_type_deleted": "Tipo de utilizador eliminado"
+      "user_type_deleted": "Tipo de utilizador eliminado",
+      "organization_whatsapp_connected": "WhatsApp ligado",
+      "organization_teams_connected": "Teams ligado"
     },
     "Table": {
       "when": "Quando",
@@ -3691,7 +3744,24 @@
       "endConfirm": "Mudar",
       "apply": "Aplicar",
       "undo": "Desfazer",
-      "undoHint": "Volta ao prazo anterior ({date})"
+      "undoHint": "Volta ao prazo anterior ({date})",
+      "whatsappPending": "À espera de WhatsApp",
+      "whatsappConnect": "Ligar WhatsApp",
+      "whatsappChannel": "Canal do Bird (UUID)",
+      "whatsappWaba": "WABA (opcional)",
+      "whatsappSave": "Guardar",
+      "whatsappCancel": "Cancelar",
+      "whatsappErrors": {
+        "INVALID_CHANNEL": "O canal tem de ser o UUID do canal no Bird (por exemplo 8cf69976-36a7-54e2-a60b-871c19b2d7c5).",
+        "INVALID_WABA": "O WABA tem de ser só números.",
+        "CHANNEL_TAKEN": "Este canal já está ligado a outra organização.",
+        "ORG_NOT_FOUND": "A organização já não existe."
+      },
+      "teamsPending": "À espera de Teams",
+      "teamsConnect": "Ligar Teams",
+      "teamsConfirmTitle": "Ligar o Teams?",
+      "teamsConfirmMessage": "A {org} passa a poder enviar por Teams. Confirma primeiro que o bot do Teams chega às pessoas desta organização.",
+      "teamsConfirm": "Ligar Teams"
     },
     "plans": {
       "title": "Planos",
@@ -4018,5 +4088,16 @@
       "team_manage": "Convidar, mudar o tipo e remover",
       "team_user_types": "Gerir tipos de utilizador"
     }
+  },
+  "ChannelPending": {
+    "bannerWhatsapp": "O WhatsApp ainda não está ligado. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por WhatsApp.",
+    "bannerTeams": "O Teams ainda não está disponível. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por Teams.",
+    "bannerBoth": "O WhatsApp e o Teams ainda não estão ligados. A equipa do MyDigitalBot vai ligá-los e avisar-te. Até lá podes preparar tudo, mas ainda não sai nenhuma mensagem.",
+    "sendDisabledWhatsapp": "O WhatsApp ainda não está ligado, por isso ainda não podes enviar por aqui.",
+    "sendDisabledTeams": "O Teams ainda não está disponível, por isso ainda não podes enviar por aqui.",
+    "errorTitleWhatsapp": "WhatsApp ainda não ligado",
+    "errorMessageWhatsapp": "A equipa do MyDigitalBot ainda está a ligar o WhatsApp da tua organização. Quando estiver ligado, vais poder enviar.",
+    "errorTitleTeams": "Teams ainda não disponível",
+    "errorMessageTeams": "A equipa do MyDigitalBot ainda está a ligar o Teams da tua organização. Quando estiver ligado, vais poder enviar."
   }
 }

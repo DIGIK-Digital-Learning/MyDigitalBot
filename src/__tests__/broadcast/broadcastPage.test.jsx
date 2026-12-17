@@ -62,7 +62,11 @@ describe("BroadcastPage", () => {
   beforeEach(() => {
     resetAppMocks();
     setDefaultAppMockReturns({
-      org: { org: { id: ORG_ID, name: "Digik" }, loading: false },
+      org: {
+        /* Com o WhatsApp ligado (#301). */
+        org: { id: ORG_ID, name: "Digik", channel_id: "11111111-2222-4333-8444-555555555555" },
+        loading: false,
+      },
     });
 
     mocks.fetch.mockImplementation((input, init = {}) => {
@@ -184,6 +188,53 @@ describe("BroadcastPage", () => {
           expect.objectContaining({ title: "Plans.limits.messageTooLongTitle" }),
         ),
       );
+    });
+  });
+
+  describe("WhatsApp à espera de ligação (#301)", () => {
+    it("sem canal, avisa e não deixa enviar por WhatsApp", async () => {
+      setDefaultAppMockReturns({
+        org: { org: { id: ORG_ID, name: "Nova", channel_id: null }, loading: false },
+      });
+
+      await openWhatsapp();
+      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      typeInEditor(
+        screen.getByRole("textbox", { name: "Broadcast.message" }),
+        "Olá",
+      );
+      fireEvent.click(screen.getByText("Pedro Silva"));
+
+      expect(
+        screen.getByText("ChannelPending.sendDisabledWhatsapp"),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+    });
+
+    it("sem Teams, avisa no separador Teams", async () => {
+      setDefaultAppMockReturns({
+        org: {
+          org: { id: ORG_ID, name: "Nova", channel_id: null, teams_enabled: false },
+          loading: false,
+        },
+      });
+
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+      expect(
+        screen.getByText("ChannelPending.sendDisabledTeams"),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+    });
+
+    it("no Teams ligado, o aviso do WhatsApp não aparece", async () => {
+      setDefaultAppMockReturns({
+        org: { org: { id: ORG_ID, name: "Nova", channel_id: null }, loading: false },
+      });
+
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+      expect(screen.queryByText("ChannelPending.sendDisabledWhatsapp")).toBeNull();
     });
   });
 

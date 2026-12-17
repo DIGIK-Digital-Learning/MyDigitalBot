@@ -18,6 +18,7 @@ import {
 
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
 
 /*
  * The composer sends `userIds` (same as the Teams
@@ -49,6 +50,10 @@ export async function POST(req) {
     if (orgAuth.error) {
       return orgAuth.error;
     }
+
+    /* Teams à espera de ligação (#301). */
+    const notConnected = await channelBlock(orgAuth.orgId, "teams");
+    if (notConnected) return NextResponse.json(notConnected, { status: 409 });
 
     /*
      * =========================================================

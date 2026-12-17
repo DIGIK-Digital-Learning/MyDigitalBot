@@ -2117,3 +2117,15 @@
     animation: none;
   }
 }
+
+/* WhatsApp à espera de ligação (#301): enviar fica desativado. */
+.whatsappPending {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border: 1px solid #f3d98b;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #6d4c00;
+  font-size: 14px;
+  font-weight: 600;
+}

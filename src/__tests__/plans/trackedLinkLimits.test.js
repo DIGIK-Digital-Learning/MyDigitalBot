@@ -17,6 +17,12 @@ const mocks = vi.hoisted(() => ({
   recordAuditEvent: vi.fn(),
 }));
 
+/* Organização com WhatsApp e Teams ligados (#301): o bloqueio não entra aqui. */
+vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
+  channelBlock: vi.fn(async () => null),
+  whatsappChannelBlock: vi.fn(async () => null),
+}));
+
 vi.mock("@/lib/repos/plans.repo", () => ({
   getOrganizationPlan: mocks.getOrganizationPlan,
 }));

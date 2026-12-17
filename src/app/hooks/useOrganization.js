@@ -24,7 +24,7 @@ export default function useOrganization(user) {
     const { data, error } = await fetchCurrentOrganization(
       supabase,
       user.id,
-      "id, name, logo_url, theme, channel_id, waba_id, waba_namespace, teams_tenant_id, default_phone_country_code",
+      "id, name, logo_url, theme, channel_id, teams_enabled, waba_id, waba_namespace, teams_tenant_id, default_phone_country_code",
     );
 
     if (error) console.error("[useOrganization]", error.message);

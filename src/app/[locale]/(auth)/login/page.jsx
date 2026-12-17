@@ -13,6 +13,7 @@ import { useAuth } from "@/app/AuthContext";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { login } from "./actions";
+import { isSignupEnabled } from "@/lib/auth/signupEnabled";
 
 export default function LoginPage() {
   const t = useTranslations();
@@ -156,6 +157,13 @@ export default function LoginPage() {
         >
           {t("Auth.login.forgot")}
         </LoaderLink>
+
+        {/* Registo pelo site (#246), só com o interruptor ligado. */}
+        {isSignupEnabled() ? (
+          <LoaderLink href={`/${locale}/signup`} className={styles.link}>
+            {t("Auth.login.createAccount")}
+          </LoaderLink>
+        ) : null}
 
         {errorMsg && <p className={styles.message}>{errorMsg}</p>}
       </form>
