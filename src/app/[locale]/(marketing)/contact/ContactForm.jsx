@@ -1,6 +1,9 @@
 "use client";
-import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { formatCount, formatPrice, getPlan } from "../pricing/plans";
+import { lerOrigemVisita } from "@/lib/origemVisita";
 import styles from "./contact.module.css";
 
 const INITIAL_FORM = {
@@ -13,7 +16,40 @@ const INITIAL_FORM = {
 
 export default function ContactForm() {
   const t = useTranslations("LandingPage.Contact");
+  const tPlans = useTranslations("PricingPage.plans");
+  const locale = useLocale();
   const [form, setForm] = useState(INITIAL_FORM);
+  const [plan, setPlan] = useState(null);
+
+  // Vindo da página de preços (?plano=team): mostra o plano escolhido e
+  // começa a mensagem por ele. A pessoa pode editar ou tirar o plano.
+  // Lê o ?plano de window.location e não do useSearchParams: com o
+  // useSearchParams o formulário só aparecia depois de o JS carregar (a
+  // página é estática) e empurrava o hero (CLS 0,31 no /contacto).
+  useEffect(() => {
+    const chosen = getPlan(
+      new URLSearchParams(window.location.search).get("plano"),
+    );
+    if (!chosen) return;
+
+    setPlan(chosen);
+    setForm((current) =>
+      current.message
+        ? current
+        : {
+            ...current,
+            message: t("form.planMessage", {
+              plan: tPlans(`${chosen.id}.name`),
+              users: formatCount(chosen.users, locale),
+            }),
+          },
+    );
+  }, [t, tPlans, locale]);
+
+  function clearPlan() {
+    setPlan(null);
+    setForm((current) => ({ ...current, message: "" }));
+  }
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
 
@@ -33,20 +69,29 @@ export default function ContactForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        // Plano, origem da visita e página seguem para o HubSpot (ver api/contact).
+        body: JSON.stringify({
+          ...form,
+          plan: plan?.id ?? null,
+          origem: lerOrigemVisita(),
+          pageUri: window.location.href,
+          pageName: document.title,
+        }),
       });
 
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(data?.error || t("form.errors.generic"));
+        // A API responde em inglês; mostramos sempre a mensagem traduzida.
+        throw new Error(data?.error || "contact-failed");
       }
 
       setStatus("success");
       setForm(INITIAL_FORM);
-    } catch (err) {
+      setPlan(null);
+    } catch {
       setStatus("error");
-      setError(err.message || t("form.errors.generic"));
+      setError(t("form.errors.generic"));
     }
   }
 
@@ -62,6 +107,28 @@ export default function ContactForm() {
           onChange={updateField}
         />
       </div>
+      {plan ? (
+        <div className={styles.planChip}>
+          <span>
+            <span className={styles.planChipLabel}>{t("form.planLabel")}</span>{" "}
+            <strong>{tPlans(`${plan.id}.name`)}</strong>
+            {" · "}
+            {t("form.planUsers", { users: formatCount(plan.users, locale) })}
+            {" · "}
+            {plan.price === 0
+              ? t("form.planFree")
+              : t("form.planPrice", { price: formatPrice(plan.price, locale) })}
+          </span>
+          <button
+            type="button"
+            className={styles.planChipRemove}
+            onClick={clearPlan}
+          >
+            {t("form.planRemove")}
+          </button>
+        </div>
+      ) : null}
+
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor="name" className={styles.label}>
@@ -138,14 +205,27 @@ export default function ContactForm() {
           {status === "loading" ? t("form.sending") : t("form.submit")}
         </button>
 
-        {/* <p className={styles.helper}>{t("form.helper")}</p> */}
+        <p className={styles.helper}>
+          {t.rich("form.consent", {
+            privacy: (chunks) => (
+              <Link
+                href="/legal?doc=privacy-policy"
+                className={styles.helperLink}
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </div>
 
-      {status === "success" ? (
-        <p className={styles.success}>{t("form.success")}</p>
-      ) : null}
+      <div aria-live="polite">
+        {status === "success" ? (
+          <p className={styles.success}>{t("form.success")}</p>
+        ) : null}
 
-      {status === "error" ? <p className={styles.error}>{error}</p> : null}
+        {status === "error" ? <p className={styles.error}>{error}</p> : null}
+      </div>
     </form>
   );
 }

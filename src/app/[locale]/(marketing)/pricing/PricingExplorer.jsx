@@ -1,287 +1,228 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import LoaderLink from "../components/TopLoader/LoaderLink";
-import content from "./pricingPage.json";
+import {
+  FEATURED_PLAN_ID,
+  PLANS,
+  formatCount,
+  formatPrice,
+  pricePerUser,
+} from "./plans";
 import styles from "./pricingPage.module.css";
+import site from "../components/Site/site.module.css";
+import planStyles from "./plans.module.css";
+import { freeTrialHref } from "../components/Site/freeTrialHref";
 
-function StatePill({ value, children }) {
-  return (
-    <span
-      className={`${styles.statePill} ${value === "included"
-        ? styles.stateIncluded
-        : value === "limited"
-          ? styles.stateLimited
-          : styles.stateCustom
-        }`}
-    >
-      {children}
-    </span>
-  );
+const INCLUDED_KEYS = ["channels", "messages", "assistants", "metrics"];
+const FAQ_KEYS = ["users", "free", "limits", "teams", "vat", "bigger"];
+
+// Escada de tom: o fundo escurece à medida que o plano cresce. Estes planos
+// usam o cartão escuro (texto claro, CTA azul da marca).
+const DARK_TIERS = ["organization", "enterprise"];
+
+function contactHref(planId) {
+  return { pathname: "/contact", query: { plano: planId } };
 }
 
-function FeatureBand({ band, plans, t }) {
+function PlanCard({ plan, featured, t, locale }) {
+  const name = t(`plans.${plan.id}.name`);
+  const dark = DARK_TIERS.includes(plan.id);
+
   return (
-    <section className={styles.bandCard}>
-      <div className={styles.bandTop}>
-        <h3 className={styles.bandTitle}>{t(band.titleKey)}</h3>
-        <p className={styles.bandText}>{t(band.descriptionKey)}</p>
+    <article
+      className={`${planStyles.card} ${featured ? planStyles.cardFeatured : ""}`}
+      data-tier={plan.id}
+      data-tone={dark ? "dark" : undefined}
+      aria-labelledby={`plan-${plan.id}`}
+    >
+      <div className={planStyles.cardHead}>
+        <h3 className={planStyles.cardName} id={`plan-${plan.id}`}>
+          {name}
+        </h3>
+        {featured ? (
+          <span className={planStyles.badge}>{t("featuredBadge")}</span>
+        ) : null}
       </div>
 
-      <div className={styles.bandTable}>
-        <div className={styles.bandHead}>
-          <div className={styles.bandFeatureCol}>{t("bands.feature")}</div>
-          {plans.map((plan) => (
-            <div key={plan.id} className={styles.bandPlanCol}>
-              <span className={styles.bandHeadPlanName}>{plan.name}</span>
-            </div>
-          ))}
-        </div>
+      <p className={planStyles.users}>
+        {t.rich("usersUpTo", {
+          users: formatCount(plan.users, locale),
+          strong: (chunks) => <strong>{chunks}</strong>,
+        })}
+      </p>
 
-        <div className={styles.bandBody}>
-          {band.rows.map((row) => (
-            <div key={row.labelKey} className={styles.bandRow}>
-              <div className={styles.bandFeatureCol}>{t(row.labelKey)}</div>
+      <p className={planStyles.price}>
+        <span className={planStyles.priceValue}>
+          {formatPrice(plan.price, locale)}
+        </span>
+        <span className={planStyles.priceUnit}>{t("perMonth")}</span>
+      </p>
+      <p className={planStyles.perUser}>
+        <span className={planStyles.perUserChip}>
+          {t.rich("perUser", {
+            price: formatPrice(pricePerUser(plan), locale, { decimals: 2 }),
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
+        </span>
+        <span className={planStyles.flatNote}>{t("flatNote")}</span>
+      </p>
 
-              {plans.map((plan) => {
-                const state = row.values[plan.id];
-
-                return (
-                  <div key={plan.id} className={styles.bandPlanCol}>
-                    <span className={styles.mobilePlanName}>{plan.name}</span>
-                    <StatePill value={state}>{t(`states.${state}`)}</StatePill>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      <LoaderLink
+        href={contactHref(plan.id)}
+        className={`${site.primary} ${planStyles.tierCta}`}
+      >
+        <span>{t("choose", { plan: name })}</span>
+        <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+      </LoaderLink>
+    </article>
   );
 }
 
 export default function PricingExplorer() {
   const t = useTranslations("PricingPage");
+  const locale = useLocale();
+  const [openFaq, setOpenFaq] = useState(-1);
 
-  const plans = content.plans.map((plan) => ({
-    ...plan,
-    name: t(plan.nameKey),
-    badge: plan.badgeKey ? t(plan.badgeKey) : null,
-    tagline: t(plan.taglineKey),
-    summary: t(plan.summaryKey),
-    idealFor: t(plan.idealForKey),
-    ctaLabel: t(plan.cta.labelKey),
-    highlights: plan.highlightsKeys.map((key) => t(key)),
-    included: plan.includedKeys.map((key) => t(key)),
-    metrics: plan.metrics.map((metric) => ({
-      ...metric,
-      label: t(metric.labelKey),
-    })),
-  }));
-
-  const [billing, setBilling] = useState(content.defaultBilling || "monthly");
-  const [selectedId, setSelectedId] = useState(
-    content.defaultPlanId || plans[0]?.id,
-  );
-
-  const activePlan = useMemo(() => {
-    return plans.find((plan) => plan.id === selectedId) || plans[0];
-  }, [plans, selectedId]);
-
-  const activePrice =
-    billing === "yearly" ? activePlan.priceYearly : activePlan.priceMonthly;
+  const freePlan = PLANS.find((plan) => plan.price === 0);
+  const paidPlans = PLANS.filter((plan) => plan.price > 0);
+  const largestPlan = paidPlans[paidPlans.length - 1];
+  const paidDailyMessages = paidPlans[0]?.dailyMessages;
 
   return (
-    <section className={styles.explorer}>
-      <div className={styles.explorerInner}>
-        <div className={styles.topRow}>
-          <div>
-            <p className={styles.sectionEyebrow}>{t("explorer.eyebrow")}</p>
-            <h2 className={styles.sectionTitle}>{t("explorer.title")}</h2>
-            <p className={styles.sectionText}>{t("explorer.subhead")}</p>
-          </div>
-        </div>
+    <section className={site.section}>
+      <div className={site.wrap}>
+        <header className={planStyles.header}>
+          <h2 className={site.sectionTitle}>{t("explorer.title")}</h2>
+          <p className={planStyles.headerNote}>{t("explorer.note")}</p>
+        </header>
 
-        <div className={styles.railControls}>
-          <div className={styles.billingSwitch}>
-            <button
-              type="button"
-              onClick={() => setBilling("monthly")}
-              className={`${styles.billingBtn} ${billing === "monthly" ? styles.billingBtnActive : ""}`}
-            >
-              {t("billing.monthly")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setBilling("yearly")}
-              className={`${styles.billingBtn} ${billing === "yearly" ? styles.billingBtnActive : ""}`}
-            >
-              {t("billing.yearly")}
-              <span className={styles.billingBadge}>{t("billing.save")}</span>
-            </button>
-          </div>
-        </div>
-
-        <div className={styles.planRail}>
-          {plans.map((plan) => {
-            const railPrice =
-              billing === "yearly" ? plan.priceYearly : plan.priceMonthly;
-
-            return (
-              <button
-                key={plan.id}
-                type="button"
-                onClick={() => setSelectedId(plan.id)}
-                aria-pressed={selectedId === plan.id}
-                className={`${styles.railCard} ${selectedId === plan.id ? styles.railCardActive : ""}`}
-              >
-                <div className={styles.railTop}>
-                  <div>
-                    <div className={styles.railNameRow}>
-                      <span className={styles.railName}>{plan.name}</span>
-                      {plan.badge ? (
-                        <span className={styles.railBadge}>{plan.badge}</span>
-                      ) : null}
-                    </div>
-                    <p className={styles.railTagline}>{plan.tagline}</p>
-                  </div>
-
-                  <div className={styles.railPriceWrap}>
-                    <span className={styles.railPrice}>{railPrice}</span>
-                    <span className={styles.railUnit}>{t("billing.unit")}</span>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className={styles.canvasGrid}>
-          <article className={styles.canvasMain}>
-            <div className={styles.canvasHead}>
-              <div>
-                <div className={styles.canvasNameRow}>
-                  <h3 className={styles.canvasName}>{activePlan.name}</h3>
-                  {activePlan.badge ? (
-                    <span className={styles.canvasBadge}>
-                      {activePlan.badge}
-                    </span>
-                  ) : null}
-                </div>
-
-                {/* <p className={styles.canvasTagline}>{activePlan.tagline}</p> */}
-              </div>
-              <div className={styles.canvasPriceBox}>
-                <div className={styles.canvasPrice}>{activePrice}</div>
-                <div className={styles.canvasPriceUnit}>
-                  {t("billing.unit")}
-                </div>
-              </div>
-            </div>
-
-            <p className={styles.canvasSummary}>{activePlan.summary}</p>
-
-            <div className={styles.metricGrid}>
-              {activePlan.metrics.map((metric) => (
-                <div key={metric.label} className={styles.metricCard}>
-                  <span className={styles.metricValue}>{metric.value}</span>
-                  <span className={styles.metricLabel}>{metric.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.canvasSplit}>
-              <div className={styles.canvasInfoBlock}>
-                <p className={styles.blockEyebrow}>{t("explorer.bestFor")}</p>
-                <p className={styles.blockText}>{activePlan.idealFor}</p>
-              </div>
-
-              <div className={styles.canvasInfoBlock}>
-                <p className={styles.blockEyebrow}>{t("explorer.outcomes")}</p>
-                <ul className={styles.bulletList}>
-                  {/* {activePlan.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))} */}
-                  {activePlan.included.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className={styles.canvasActions}>
-              <LoaderLink
-                href={activePlan.cta.href}
-                className={styles.primaryBtn}
-              >
-                {activePlan.ctaLabel}
-              </LoaderLink>
-
-              <LoaderLink href="/contact" className={styles.secondaryBtn}>
-                {t("explorer.secondaryCta")}
-              </LoaderLink>
-            </div>
-          </article>
-
-          {/* <aside className={styles.canvasSide}>
-            <div className={styles.sideCard}>
-              <p className={styles.sideEyebrow}>{t("included.eyebrow")}</p>
-              <h3 className={styles.sideTitle}>{t("included.title")}</h3>
-
-              <ul className={styles.sideList}>
-                {activePlan.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.sideCard}>
-              <p className={styles.sideEyebrow}>{t("billingInfo.eyebrow")}</p>
-              <h3 className={styles.sideTitle}>{t("billingInfo.title")}</h3>
-              <p className={styles.sideText}>{t("billingInfo.text")}</p>
-            </div>
-          </aside> */}
-        </div>
-
-        <div className={styles.bandGrid}>
-          {content.bands.map((band) => (
-            <FeatureBand key={band.id} band={band} plans={plans} t={t} />
+        <div className={planStyles.grid}>
+          {paidPlans.map((plan) => (
+            <PlanCard
+              key={plan.id}
+              plan={plan}
+              featured={plan.id === FEATURED_PLAN_ID}
+              t={t}
+              locale={locale}
+            />
           ))}
         </div>
 
-        <section className={styles.faqWrap}>
-          <div className={styles.faqHeader}>
-            <p className={styles.sectionEyebrow}>{t("faq.eyebrow")}</p>
-            <h2 className={styles.sectionTitle}>{t("faq.title")}</h2>
-          </div>
-
-          <div className={styles.faqGrid}>
-            {content.faq.map((item) => (
-              <article key={item.questionKey} className={styles.faqCard}>
-                <h3 className={styles.faqQuestion}>{t(item.questionKey)}</h3>
-                <p className={styles.faqAnswer}>{t(item.answerKey)}</p>
-              </article>
+        <div className={planStyles.included}>
+          <p className={planStyles.includedTitle}>{t("included.title")}</p>
+          <ul className={planStyles.includedList}>
+            {INCLUDED_KEYS.map((key) => (
+              <li key={key}>
+                <span className={styles.featureCheck} aria-hidden="true">
+                  <Check size={13} strokeWidth={2.7} />
+                </span>
+                <span>
+                  {t(`included.items.${key}`, {
+                    messages: paidDailyMessages,
+                  })}
+                </span>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </div>
 
-        <section className={styles.finalCta}>
-          <div className={styles.finalCtaCard}>
-            <p className={styles.sectionEyebrow}>{t("finalCta.eyebrow")}</p>
-            <h2 className={styles.sectionTitle}>{t("finalCta.title")}</h2>
-            <p className={styles.sectionText}>{t("finalCta.text")}</p>
-
-            <div className={styles.canvasActions}>
-              <LoaderLink href="/contact" className={styles.primaryBtn}>
-                {t("finalCta.primary")}
+        <div className={planStyles.bands}>
+          {freePlan ? (
+            <article className={`${planStyles.band} ${planStyles.bandFree}`}>
+              <div>
+                <h3 className={planStyles.bandTitle}>
+                  {t(`plans.${freePlan.id}.name`)}
+                  <span className={planStyles.bandPrice}>
+                    {formatPrice(0, locale)}
+                  </span>
+                </h3>
+                <p className={planStyles.bandText}>
+                  {t("freeBand.text", {
+                    users: formatCount(freePlan.users, locale),
+                    messages: freePlan.dailyMessages,
+                  })}
+                </p>
+              </div>
+              <LoaderLink
+                href={freeTrialHref(freePlan.id)}
+                className={planStyles.bandButton}
+              >
+                <span>{t("freeBand.cta")}</span>
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
               </LoaderLink>
+            </article>
+          ) : null}
 
-              <LoaderLink href="/" className={styles.secondaryBtn}>
-                {t("finalCta.secondary")}
-              </LoaderLink>
+          <article className={planStyles.band}>
+            <div>
+              <h3 className={planStyles.bandTitle}>
+                {t("customBand.title", {
+                  users: formatCount(largestPlan.users, locale),
+                })}
+              </h3>
+              <p className={planStyles.bandText}>{t("customBand.text")}</p>
             </div>
+            <LoaderLink href="/contact" className={planStyles.bandButtonGhost}>
+              <span>{t("customBand.cta")}</span>
+              <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            </LoaderLink>
+          </article>
+        </div>
+
+        <section className={styles.faqWrap}>
+          <header className={styles.faqHeader}>
+            <h2 className={styles.faqTitle}>{t("faq.title")}</h2>
+          </header>
+
+          <div className={styles.faqList}>
+            {FAQ_KEYS.map((key, index) => {
+              const isOpen = openFaq === index;
+              const answerId = `pricing-faq-answer-${key}`;
+
+              return (
+                <div
+                  key={key}
+                  className={`${styles.faqItem} ${
+                    isOpen ? styles.faqItemOpen : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    className={styles.faqTrigger}
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                  >
+                    <span>
+                      {t(`faq.items.${key}.question`, {
+                        users: formatCount(largestPlan.users, locale),
+                      })}
+                    </span>
+                    <ChevronDown size={20} strokeWidth={2} aria-hidden="true" />
+                  </button>
+
+                  <div
+                    id={answerId}
+                    className={styles.faqAnswerWrap}
+                    aria-hidden={!isOpen}
+                  >
+                    <div>
+                      <p className={styles.faqAnswer}>
+                        {t(`faq.items.${key}.answer`, {
+                          freeUsers: formatCount(freePlan?.users ?? 0, locale),
+                          freeMessages: freePlan?.dailyMessages ?? 0,
+                          messages: paidDailyMessages,
+                          users: formatCount(largestPlan.users, locale),
+                        })}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

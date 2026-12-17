@@ -1,0 +1,270 @@
+.wrap {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+
+.frame {
+  --comparison-position: 50%;
+  position: relative;
+  aspect-ratio: 2.32 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  background: #101b33;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.26);
+  opacity: 0;
+  transform: translateY(18px);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  transition:
+    opacity 650ms ease,
+    transform 650ms ease;
+}
+
+.frame.entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.image,
+.beforeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.beforeLayer {
+  clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+}
+
+.label {
+  position: absolute;
+  top: 22px;
+  z-index: 3;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #f7fbff;
+  background: rgba(8, 20, 38, 0.58);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.beforeLabel {
+  left: 22px;
+}
+
+.afterLabel {
+  right: 22px;
+}
+
+.divider {
+  position: absolute;
+  inset: 0 auto 0 var(--comparison-position);
+  z-index: 4;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 0 1px rgba(8, 20, 38, 0.16);
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  box-shadow: 0 8px 22px rgba(8, 20, 38, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.divider:hover .handle {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.divider:focus-visible {
+  outline: none;
+}
+
+.divider:focus-visible .handle {
+  box-shadow:
+    0 0 0 4px rgba(74, 176, 255, 0.45),
+    0 8px 22px rgba(8, 20, 38, 0.3);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 6vw, 100px);
+  margin: 24px auto 0;
+  padding: 0 16px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(247, 251, 255, 0.64);
+  font-size: 18px;
+  line-height: 1.5;
+  opacity: 0.28;
+  transition: opacity 360ms ease;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/*
+ * Traço simples para o estado "Antes" — linguagem neutra/negativa.
+ */
+.beforeDetails li::before {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 0;
+  margin-top: 13px;
+  border: 0;
+  border-top: 2px solid #ff6b6b;
+}
+
+/*
+ * Checkmark desenhado para o estado "Agora" — reforça confirmação/benefício.
+ * Círculo subtil em azul de marca, sem verde e sem aparência de emoji.
+ */
+.checkIcon {
+  display: flex;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3px;
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.32);
+  border-radius: 50%;
+  color: var(--brand-accent);
+  background: rgba(var(--brand-accent-rgb), 0.12);
+  transform: scale(0.9);
+  transition: transform 360ms ease;
+}
+
+.afterActive .afterDetails .checkIcon {
+  transform: scale(1);
+}
+
+.checkIcon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.beforeActive .beforeDetails,
+.afterActive .afterDetails {
+  opacity: 1;
+}
+
+.balancedActive .list {
+  opacity: 0.72;
+}
+
+@media (max-width: 680px) {
+  .frame {
+    aspect-ratio: 1.18 / 1;
+    border-radius: 20px;
+  }
+
+  .label {
+    top: 14px;
+    font-size: 10px;
+  }
+
+  .beforeLabel {
+    left: 14px;
+  }
+
+  .afterLabel {
+    right: 14px;
+  }
+
+  .divider {
+    width: 52px;
+  }
+
+  .handle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .details {
+    gap: 18px;
+    padding: 0 4px;
+  }
+
+  .list {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .list li {
+    gap: 12px;
+  }
+
+  .beforeDetails li::before {
+    margin-top: 9px;
+  }
+
+  .checkIcon {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+
+  .checkIcon svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition: none;
+  }
+}
