@@ -24,11 +24,11 @@ export function escapeHtml(value) {
 }
 
 /* Nos assuntos e no texto simples: sem quebras de linha nem excesso. */
-function plain(value, max = 120) {
+export function plain(value, max = 120) {
   return String(value ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
 }
 
-function layout(inner) {
+export function layout(inner) {
   return `<div style="font-family: Arial, Helvetica, sans-serif; max-width: 560px; margin: 0 auto; color: #1f2937; line-height: 1.5;">
 ${inner}
   <p style="font-size: 12px; color: #9ca3af;">MyDigitalBot · support@mydigitalbot.com</p>
@@ -40,7 +40,7 @@ ${inner}
  * ignora border-radius e padding num link, por isso recebe um botão VML
  * (v:roundrect) só para ele; os outros programas veem a tabela normal.
  */
-function button(href, label) {
+export function button(href, label) {
   const url = escapeHtml(href);
   const text = escapeHtml(label);
   const width = Math.max(180, Math.round(String(label).length * 9 + 48));
