@@ -333,7 +333,7 @@ export default function LoginPage() {
         </button>
 
         <LoaderLink
-          href={`/${locale}/reset?next=${encodeURIComponent(redirectPath)}`}
+          href={`/reset?next=${encodeURIComponent(redirectPath)}`}
           className={styles.link}
         >
           {t("Auth.login.forgot")}
@@ -341,7 +341,7 @@ export default function LoginPage() {
 
         {/* Registo pelo site (#246), só com o interruptor ligado. */}
         {isSignupEnabled() ? (
-          <LoaderLink href={`/${locale}/signup`} className={styles.link}>
+          <LoaderLink href="/signup" className={styles.link}>
             {t("Auth.login.createAccount")}
           </LoaderLink>
         ) : null}
