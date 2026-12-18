@@ -484,7 +484,7 @@
     },
     "metadata": {
       "title": "Pricing and plans",
-      "description": "MyDigitalBot plans by number of employees: free for up to 3 people and from €299 a month for 100 employees. VAT (23%) included."
+      "description": "MyDigitalBot plans by number of employees: free for up to 3 people and from {price} a month for {users} employees. VAT (23%) included."
     }
   },
   "HowItWorksPage": {
@@ -3937,7 +3937,9 @@
         "DATE_IN_PAST": "The date can't be in the past.",
         "INVALID_DATE": "The date isn't valid.",
         "PLAN_NOT_PRICED": "This plan has no public price."
-      }
+      },
+      "cancelConfirm": "Cancel the change",
+      "keepScheduled": "Keep it"
     }
   },
   "Pagination": {

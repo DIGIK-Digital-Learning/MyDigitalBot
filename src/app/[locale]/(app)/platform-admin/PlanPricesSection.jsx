@@ -54,7 +54,7 @@ export default function PlanPricesSection() {
   const day = (iso) =>
     new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "pt-PT", {
       day: "numeric",
-      month: "short",
+      month: "long",
       year: "numeric",
       timeZone: "Europe/Lisbon",
     }).format(new Date(iso));
@@ -100,8 +100,8 @@ export default function PlanPricesSection() {
     const confirmed = await confirm({
       title: t("cancelTitle", { plan: item.name }),
       message: t("cancelMessage", { amount: money(price.amountCents), date: day(price.validFrom) }),
-      confirmText: t("cancelScheduled"),
-      cancelText: translation("Admin.cancel"),
+      confirmText: t("cancelConfirm"),
+      cancelText: t("keepScheduled"),
     });
     if (!confirmed) return;
     setBusy(true);

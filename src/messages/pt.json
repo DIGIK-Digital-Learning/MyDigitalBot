@@ -484,7 +484,7 @@
     },
     "metadata": {
       "title": "Preços e planos",
-      "description": "Planos do MyDigitalBot por número de colaboradores: grátis até 3 pessoas e a partir de 299 € por mês para 100 colaboradores. IVA (23%) incluído."
+      "description": "Planos do MyDigitalBot por número de colaboradores: grátis até 3 pessoas e a partir de {price} por mês para {users} colaboradores. IVA (23%) incluído."
     }
   },
   "HowItWorksPage": {
@@ -3937,7 +3937,9 @@
         "DATE_IN_PAST": "A data não pode ser no passado.",
         "INVALID_DATE": "A data não é válida.",
         "PLAN_NOT_PRICED": "Este plano não tem preço público."
-      }
+      },
+      "cancelConfirm": "Cancelar a mudança",
+      "keepScheduled": "Manter"
     }
   },
   "Pagination": {
