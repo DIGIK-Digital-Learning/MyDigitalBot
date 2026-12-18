@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { useAlert } from "@/app/components/Alert/AlertProvider";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
+import PlanPricesSection from "./PlanPricesSection";
 import {
   Skeleton,
   SkeletonRows,
@@ -813,6 +814,8 @@ export default function AdminPage() {
         </div>
         <p className={styles.muted}>{translation("Admin.plans.hint")}</p>
       </section>
+
+      <PlanPricesSection />
     </div>
   );
 }

@@ -67,9 +67,9 @@ export async function upsertBillingProfile(orgId, profile, { now = new Date() } 
 }
 
 const PURCHASE_COLUMNS =
-  "id, organization_id, plan_id, status, provider, provider_ref, tax_treatment, currency, failure_reason, created_at, paid_at";
+  "id, organization_id, plan_id, status, provider, provider_ref, tax_treatment, currency, amount_cents, failure_reason, created_at, paid_at";
 
-export async function insertPurchase({ orgId, planId, provider, requestedBy, billing, taxTreatment, currency }) {
+export async function insertPurchase({ orgId, planId, provider, requestedBy, billing, taxTreatment, currency, amountCents }) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("plan_purchase")
@@ -81,6 +81,7 @@ export async function insertPurchase({ orgId, planId, provider, requestedBy, bil
       billing: billing ?? {},
       tax_treatment: taxTreatment,
       currency: currency ?? "EUR",
+      amount_cents: amountCents ?? null,
     })
     .select(PURCHASE_COLUMNS)
     .single();

@@ -142,6 +142,7 @@ function purchaseDeps(overrides = {}) {
     upsertBillingProfile: vi.fn(async (_orgId, profile) => profile),
     insertPurchase: vi.fn(async (row) => ({ id: 41, ...row })),
     checkEuVatNumber: vi.fn(async () => ({ valid: true, name: "EMPRESA SL" })),
+    getCurrentPlanPrice: vi.fn(async () => ({ id: 1, amount_cents: 29900 })),
     setPurchaseProviderRef: vi.fn(),
     ...overrides,
   };
@@ -172,6 +173,7 @@ describe("começar a compra", () => {
         requestedBy: "u1",
         taxTreatment: "pt_vat",
         currency: "EUR",
+        amountCents: 29900,
       }),
     );
     expect(deps.checkEuVatNumber).not.toHaveBeenCalled();

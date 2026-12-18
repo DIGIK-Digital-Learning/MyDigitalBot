@@ -43,9 +43,9 @@ Em `src/lib/billing/paymentProviders.js` há um registo `PROVIDERS`. Criar um
 ```js
 export const stripeProvider = {
   name: "stripe",
-  async createCheckout({ purchase, plan, billing, taxTreatment, currency, customerEmail, locale, successUrl, cancelUrl }) {
+  async createCheckout({ purchase, plan, billing, taxTreatment, currency, amountCents, customerEmail, locale, successUrl, cancelUrl }) {
     // Criar uma sessão do Stripe Checkout (mode "subscription" ou "payment").
-    // - o preço do plano: o Price ID do Stripe para `plan.name`/`plan.id`;
+    // - o preço: `amountCents` (EUR, por mês, sem IVA), com price_data inline;
     // - client_reference_id / metadata: purchase.id e purchase.organization_id;
     // - customer_email: customerEmail; locale: "pt" | "en";
     // - success_url: successUrl; cancel_url: cancelUrl.
@@ -56,11 +56,16 @@ export const stripeProvider = {
 
 e acrescentá-lo a `PROVIDERS` (`stripe: stripeProvider`).
 
-**Os preços não estão na base de dados.** A forma de ligar cada plano ao
-Price ID do Stripe fica à tua escolha (por exemplo, variáveis
-`STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_PRO`, ou uma
-coluna nova em `plan`). Os nomes dos planos à venda vêm de
-`plan.is_purchasable = true`.
+**Os preços estão na base de dados (decidido a 18/12).** Editam-se na
+Administração → «Preços dos planos» (tabela `plan_price`, com histórico e
+preços agendados). A loja lê o preço em vigor e passa-o em `amountCents`, e
+guarda-o em `plan_purchase.amount_cents`: quem já é cliente mantém o preço que
+pagou. **Não é preciso criar um Price no Stripe por plano:** usa
+`price_data` (`unit_amount: amountCents`, `currency: "eur"`, `recurring:
+{ interval: "month" }`) e `product_data` com o nome do plano. Assim, mudar um
+preço na Administração não obriga a mexer no Stripe. Os planos à venda vêm de
+`plan.is_purchasable = true`. Numa renovação, cobra-se o preço da compra
+(`amount_cents`), não o preço em vigor; a atualização anual avisa-se antes.
 
 ### Países, IVA e moeda (decidido a 18/12)
 
@@ -107,7 +112,6 @@ O `proxy.js` não toca em `/api`, por isso a rota recebe o pedido do Stripe sem 
 | `PAYMENT_PROVIDER` | `stripe` (sem ela, a app usa o simulado; na produção recusa) |
 | `STRIPE_SECRET_KEY` | chave secreta (Secret) |
 | `STRIPE_WEBHOOK_SECRET` | segredo do webhook (Secret) |
-| `STRIPE_PRICE_…` | os Price IDs, se for essa a escolha |
 | `NEXT_PUBLIC_STORE_ENABLED` | `true` para mostrar a página (deploy novo) |
 
 Usar as chaves **de teste** do Stripe na staging e nas pré-visualizações.

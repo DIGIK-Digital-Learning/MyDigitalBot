@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { formatCount, formatPrice, getPlan } from "../pricing/plans";
+import { PLANS, formatCount, formatPrice } from "../pricing/plans";
 import { lerOrigemVisita } from "@/lib/origemVisita";
 import styles from "./contact.module.css";
 
@@ -14,7 +14,8 @@ const INITIAL_FORM = {
   website: "",
 };
 
-export default function ContactForm() {
+/* `plans`: os planos com os preços da base de dados (sitePlans.js). */
+export default function ContactForm({ plans = PLANS }) {
   const t = useTranslations("LandingPage.Contact");
   const tPlans = useTranslations("PricingPage.plans");
   const locale = useLocale();
@@ -27,9 +28,8 @@ export default function ContactForm() {
   // useSearchParams o formulário só aparecia depois de o JS carregar (a
   // página é estática) e empurrava o hero (CLS 0,31 no /contacto).
   useEffect(() => {
-    const chosen = getPlan(
-      new URLSearchParams(window.location.search).get("plano"),
-    );
+    const wanted = new URLSearchParams(window.location.search).get("plano");
+    const chosen = plans.find((item) => item.id === wanted) ?? null;
     if (!chosen) return;
 
     setPlan(chosen);
@@ -44,7 +44,7 @@ export default function ContactForm() {
             }),
           },
     );
-  }, [t, tPlans, locale]);
+  }, [t, tPlans, locale, plans]);
 
   function clearPlan() {
     setPlan(null);

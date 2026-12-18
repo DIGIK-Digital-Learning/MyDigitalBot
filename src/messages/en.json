@@ -3658,7 +3658,8 @@
       "PAYMENT_PROVIDER_NOT_CONFIGURED": "Payments aren't available yet. Please contact us.",
       "PAYMENT_PROVIDER_UNKNOWN": "Payments aren't available yet. Please contact us.",
       "generic": "We couldn't open the payment. Please try again.",
-      "VIES_UNAVAILABLE": "We couldn't check the EU VAT number right now (VIES didn't respond). Please try again in a few minutes."
+      "VIES_UNAVAILABLE": "We couldn't check the EU VAT number right now (VIES didn't respond). Please try again in a few minutes.",
+      "PLAN_PRICE_MISSING": "This plan doesn't have a price yet. Please contact us."
     },
     "result": {
       "success": "Payment confirmed. Your plan is now active.",
@@ -3911,6 +3912,32 @@
       "filesPerMessage": "Files per message",
       "fileSizeMb": "MB per file",
       "chainMessages": "Messages per sequence"
+    },
+    "prices": {
+      "title": "Plan prices",
+      "description": "Each plan's monthly price, in euros, excluding VAT. The website and the store use these values. It can start now or on a chosen date.",
+      "plan": "Plan",
+      "current": "Current",
+      "scheduled": "Scheduled",
+      "newPrice": "New price (€/month)",
+      "from": "Starting on",
+      "save": "Save price",
+      "since": "since {date}",
+      "on": "on {date}",
+      "none": "No price",
+      "cancelScheduled": "Cancel",
+      "confirmTitle": "Change the {plan} price?",
+      "confirmNow": "The price changes now to €{amount}/month. The website updates within seconds. Existing customers keep the price they paid.",
+      "confirmScheduled": "The price changes to €{amount}/month on {date}. Until then, the current one stays. Existing customers keep the price they paid.",
+      "cancelTitle": "Cancel the scheduled {plan} price?",
+      "cancelMessage": "The {amount} price scheduled for {date} won't take effect.",
+      "hint": "Leave the date empty for the price to start now. Purchases keep the price charged: changing it here doesn't change what current customers pay.",
+      "errors": {
+        "INVALID_AMOUNT": "Enter a valid amount, e.g. 299 or 299.90.",
+        "DATE_IN_PAST": "The date can't be in the past.",
+        "INVALID_DATE": "The date isn't valid.",
+        "PLAN_NOT_PRICED": "This plan has no public price."
+      }
     }
   },
   "Pagination": {

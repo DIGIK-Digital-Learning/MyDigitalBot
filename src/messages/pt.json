@@ -3658,7 +3658,8 @@
       "PAYMENT_PROVIDER_NOT_CONFIGURED": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
       "PAYMENT_PROVIDER_UNKNOWN": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
       "generic": "Não foi possível abrir o pagamento. Tenta de novo.",
-      "VIES_UNAVAILABLE": "Não foi possível confirmar o NIF europeu agora (o VIES não respondeu). Tenta daqui a uns minutos."
+      "VIES_UNAVAILABLE": "Não foi possível confirmar o NIF europeu agora (o VIES não respondeu). Tenta daqui a uns minutos.",
+      "PLAN_PRICE_MISSING": "Este plano ainda não tem preço. Fala connosco."
     },
     "result": {
       "success": "Pagamento confirmado. O teu plano já está ativo.",
@@ -3911,6 +3912,32 @@
       "filesPerMessage": "Ficheiros por mensagem",
       "fileSizeMb": "MB por ficheiro",
       "chainMessages": "Mensagens por sequência"
+    },
+    "prices": {
+      "title": "Preços dos planos",
+      "description": "O preço mensal de cada plano, em euros e sem IVA. O site e a loja usam estes valores. Pode entrar já ou numa data escolhida.",
+      "plan": "Plano",
+      "current": "Em vigor",
+      "scheduled": "Agendado",
+      "newPrice": "Preço novo (€/mês)",
+      "from": "A partir de",
+      "save": "Gravar preço",
+      "since": "desde {date}",
+      "on": "a {date}",
+      "none": "Sem preço",
+      "cancelScheduled": "Cancelar",
+      "confirmTitle": "Mudar o preço do {plan}?",
+      "confirmNow": "O preço passa já a {amount} €/mês. O site atualiza-se em segundos. Quem já é cliente mantém o preço que pagou.",
+      "confirmScheduled": "O preço passa a {amount} €/mês a {date}. Até lá, fica o atual. Quem já é cliente mantém o preço que pagou.",
+      "cancelTitle": "Cancelar o preço agendado do {plan}?",
+      "cancelMessage": "O preço de {amount} marcado para {date} deixa de entrar em vigor.",
+      "hint": "Deixa a data vazia para o preço entrar já. As compras guardam o preço cobrado: mudar aqui não muda o que os clientes atuais pagam.",
+      "errors": {
+        "INVALID_AMOUNT": "Escreve um valor válido, por exemplo 299 ou 299,90.",
+        "DATE_IN_PAST": "A data não pode ser no passado.",
+        "INVALID_DATE": "A data não é válida.",
+        "PLAN_NOT_PRICED": "Este plano não tem preço público."
+      }
     }
   },
   "Pagination": {

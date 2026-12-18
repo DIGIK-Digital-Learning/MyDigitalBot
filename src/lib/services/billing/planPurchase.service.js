@@ -21,6 +21,7 @@ import { planExpiresAt } from "@/lib/services/plans/planLimits";
 import { taxTreatment, validateBillingProfile } from "@/lib/billing/billingProfile";
 import { isEuCountry } from "@/lib/billing/countries";
 import { checkEuVatNumber } from "@/lib/billing/vies";
+import { getCurrentPlanPrice } from "@/lib/services/plans/planPrices.service";
 import { getPaymentProvider } from "@/lib/billing/paymentProviders";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
@@ -65,6 +66,7 @@ const defaultDeps = {
   getPaymentProvider,
   recordSystemAuditEvent,
   checkEuVatNumber,
+  getCurrentPlanPrice,
 };
 
 function planView(plan) {
@@ -149,6 +151,10 @@ export async function startPlanPurchase({
     return { error: "PLAN_ALREADY_ACTIVE" };
   }
 
+  /* O preço em vigor (Administração → Preços dos planos) é o que se cobra. */
+  const price = await d.getCurrentPlanPrice(plan.id);
+  if (!price) return { error: "PLAN_PRICE_MISSING" };
+
   const checked = validateBillingProfile(billingInput);
   if (checked.errors) return { error: "INVALID_BILLING", fields: checked.errors };
 
@@ -176,6 +182,7 @@ export async function startPlanPurchase({
     billing: profile,
     taxTreatment: tax,
     currency: CURRENCY,
+    amountCents: price.amount_cents,
   });
 
   const lang = locale === "en" ? "en" : "pt";
@@ -188,6 +195,7 @@ export async function startPlanPurchase({
     billing,
     taxTreatment: tax,
     currency: CURRENCY,
+    amountCents: price.amount_cents,
     customerEmail,
     locale: lang,
     successUrl: `${base}${prefix}/settings/plan?purchase=${purchase.id}&result=success`,
