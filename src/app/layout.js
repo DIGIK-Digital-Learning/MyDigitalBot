@@ -1,45 +1,25 @@
-import localFont from "next/font/local";
 import "./globals.css";
-import { getLocale } from "next-intl/server";
-import { AuthProvider } from "./AuthContext";
-import { GlobalLoaderProvider } from "./LoadingScreen/GlobalLoaderContext";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/metadata";
 
-const inter = localFont({
-  src: [
-    {
-      path: "./fonts/InterVariable.woff2",
-      style: "normal",
-      weight: "100 900",
-    },
-  ],
-  variable: "--font-inter",
-  display: "swap",
-});
-
+// Base fixa: canonical, og:image e sitemap apontam sempre para o domínio
+// público (e não para www, previews ou localhost). Títulos e descrições
+// vêm do generateMetadata de cada página.
 export const metadata = {
-  title: "MyDigitalBot",
-  description:
-    "Send any type of messages to your employees or let them have a chat on WhatsApp with a Virtual Assistant powered by AI",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Microlearning no Microsoft Teams e no WhatsApp`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  applicationName: SITE_NAME,
   icons: {
     icon: "/favicon.ico",
   },
 };
 
-export default async function RootLayout({ children }) {
-  /*
-   * #243: a língua da página vem do pedido (o URL, via next-intl) e não do
-   * cookie NEXT_LOCALE. Na primeira visita não há cookie e uma página em PT
-   * dizia ao browser que estava em inglês (e o Chrome oferecia traduzi-la).
-   */
-  const locale = await getLocale();
-
-  return (
-    <html lang={locale} className={inter.variable}>
-      <body>
-        <GlobalLoaderProvider>
-          <AuthProvider>{children}</AuthProvider>
-        </GlobalLoaderProvider>
-      </body>
-    </html>
-  );
+// O <html> e o <body> estão em [locale]/layout.js, que recebe a língua pelos
+// params. Ler a língua aqui (getLocale) obrigava a ler os headers do pedido e
+// tornava todas as páginas dinâmicas (sem cache na CDN). O not-found.jsx
+// daqui tem o seu próprio <html>, porque fica fora do [locale].
+export default function RootLayout({ children }) {
+  return children;
 }

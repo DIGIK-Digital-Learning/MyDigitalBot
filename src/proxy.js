@@ -29,6 +29,12 @@ const MARKETING_ROUTE_ROOTS = new Set([
   "pricing",
   "product",
   "solution",
+  // Os mesmos endereços em português (site do Diogo, routing.pathnames).
+  "contacto",
+  "como-funciona",
+  "precos",
+  "produto",
+  "solucao",
 ]);
 const UNDER_CONSTRUCTION_ROOT = "under-construction";
 
@@ -46,6 +52,33 @@ function getRouteInfo(pathname) {
     locale: requestedLocale,
     root: segments[0] ?? "",
   };
+}
+
+// Língua de um caminho: /en/... = en, /pt/... = pt, sem prefixo = default (pt).
+function localeOfPath(pathname) {
+  const first = pathname.split("/")[1];
+  return routing.locales.includes(first) ? first : routing.defaultLocale;
+}
+
+// O next-intl redireciona sempre com 307 (temporário). Quando o redirect só
+// corrige o URL dentro da mesma língua (/how-it-works -> /como-funciona,
+// /pt/solucao -> /solucao, /en/solucao -> /en/solution), passa a 308 para o
+// Google transferir a autoridade para o URL novo. Os que mudam de língua
+// (/ -> /en pelo cookie ou Accept-Language) ficam 307: dependem do visitante.
+function makeCanonicalRedirectsPermanent(request, response) {
+  if (response.status !== 307) return response;
+  const location = response.headers.get("location");
+  if (!location) return response;
+
+  const from = new URL(request.url).pathname;
+  const to = new URL(location, request.url).pathname;
+  if (localeOfPath(from) !== localeOfPath(to)) return response;
+
+  const permanent = NextResponse.redirect(new URL(location, request.url), 308);
+  response.headers.forEach((value, key) => {
+    if (key.toLowerCase() !== "location") permanent.headers.set(key, value);
+  });
+  return permanent;
 }
 
 function copyResponseCookies(source, target) {
@@ -95,7 +128,10 @@ export async function proxy(request) {
     );
   }
 
-  return copyResponseCookies(sessionResponse, intl(request));
+  return copyResponseCookies(
+    sessionResponse,
+    makeCanonicalRedirectsPermanent(request, intl(request)),
+  );
 }
 
 export const config = {

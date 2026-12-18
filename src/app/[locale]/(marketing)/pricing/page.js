@@ -1,37 +1,28 @@
-import { useTranslations } from "next-intl";
-import MarketingNavbar from "@/app/components/Navbar/MarketingNavbar/Navbar";
-import LanguageSwitch from "@/app/components/TopBar/LanguageSwitch";
-import Footer from "../components/Footer/Footer";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import SiteShell from "../components/Site/SiteShell";
+import PageHero from "../components/Site/PageHero";
+import FinalCta from "../components/Site/FinalCta";
 import PricingExplorer from "./PricingExplorer.jsx";
-import styles from "./pricingPage.module.css";
+import { getPageMetadata } from "@/lib/seo/metadata";
 
-export default function PricingPage() {
-  const t = useTranslations("PricingPage");
+export async function generateMetadata({ params }) {
+  return getPageMetadata({
+    params,
+    namespace: "PricingPage",
+    path: "/pricing",
+  });
+}
+
+export default async function PricingPage({ params }) {
+  // Língua pelo URL: deixa a página ser gerada no build (estática).
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("PricingPage");
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.background} aria-hidden="true" />
-
-        <div className={styles.lang}>
-          <LanguageSwitch />
-        </div>
-
-        <div className={styles.navRow}>
-          <MarketingNavbar />
-        </div>
-
-        <div className={styles.container}>
-          <header className={styles.header}>
-            <p className={styles.eyebrow}>{t("hero.eyebrow")}</p>
-            <h1 className={styles.title}>{t("hero.title")}</h1>
-            <p className={styles.subhead}>{t("hero.subhead")}</p>
-          </header>
-        </div>
-      </section>
-
+    <SiteShell>
+      <PageHero title={t("hero.title")} lead={t("hero.subhead")} />
       <PricingExplorer />
-      <Footer />
-    </main>
+      <FinalCta />
+    </SiteShell>
   );
 }

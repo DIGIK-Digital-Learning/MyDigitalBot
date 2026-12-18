@@ -17,10 +17,13 @@ import HtmlLang from "@/app/components/HtmlLang/HtmlLang";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 describe("língua da página (<html lang>)", () => {
-  it("o layout de topo usa a língua do pedido e não o cookie", () => {
-    const layout = read("../../app/layout.js");
-    expect(layout).toContain("await getLocale()");
+  it("o <html lang> vem da língua do URL e não do cookie", () => {
+    // Site do Diogo: o <html> passou para o layout de cada língua (params),
+    // para as páginas de marketing poderem ser estáticas.
+    const layout = read("../../app/[locale]/layout.js");
+    expect(layout).toContain("<html lang={locale}");
     expect(layout).not.toContain('get("NEXT_LOCALE")');
+    expect(read("../../app/layout.js")).not.toContain("NEXT_LOCALE");
   });
 
   it("acompanha a mudança de língua sem recarregar", () => {
@@ -34,9 +37,11 @@ describe("língua da página (<html lang>)", () => {
   });
 
   it("a página «não encontrada» usa a língua do pedido (/en/... em inglês)", () => {
-    const notFound = read("../../app/not-found.jsx");
-    expect(notFound).toContain("await getLocale()");
-    expect(notFound).not.toContain("x-next-url");
+    // Decide no browser pela língua do caminho, sem tornar o site dinâmico.
+    const content = read("../../app/NotFoundAction.jsx");
+    expect(content).toContain("Page not found");
+    expect(content).toContain("document.documentElement.lang = locale");
+    expect(read("../../app/not-found.jsx")).not.toContain("x-next-url");
   });
 
   it("está no layout de cada língua", () => {

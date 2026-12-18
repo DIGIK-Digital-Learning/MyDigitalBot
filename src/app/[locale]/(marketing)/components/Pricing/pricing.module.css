@@ -1,5 +1,6 @@
 .wrap {
   padding: 72px 18px;
+  overflow: hidden;
   /* background:
     radial-gradient(
       1100px 520px at 20% 10%,
@@ -14,17 +15,20 @@
     var(--background); */
 }
 
+
+
 .header {
   max-width: 1120px;
   margin: 0 auto 34px;
   text-align: center;
   padding: 0 6px;
+  
 }
 
 .eyebrow {
   margin: 0 0 10px;
   font-size: 12px;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--marketing-tracking-label);
   text-transform: uppercase;
   color: rgba(var(--ink-rgb), 0.55);
 }
@@ -33,9 +37,10 @@
   margin: 0;
   font-size: clamp(28px, 4vw, 46px);
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--marketing-tracking-section);
   font-weight: 760;
-  color: rgba(var(--ink-rgb), 0.95);
+  color: var(--marketing-heading-color);
+  
 }
 
 .subheading {
@@ -53,6 +58,7 @@
   grid-template-columns: 1.1fr 0.9fr;
   gap: 22px;
   align-items: stretch;
+  
 }
 
 /* Left benefits card */
@@ -216,8 +222,8 @@
   margin: 0;
   font-size: 18px;
   font-weight: 750;
-  color: rgba(var(--ink-rgb), 0.92);
-  letter-spacing: -0.02em;
+  color: var(--marketing-heading-color);
+  letter-spacing: var(--marketing-tracking-card);
 }
 
 .popTag {
