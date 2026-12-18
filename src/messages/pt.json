@@ -254,7 +254,7 @@
         "consent": "Ao enviar, aceita que a DIGIK use estes dados para responder ao seu pedido. Saiba mais na <privacy>Política de Privacidade</privacy>.",
         "planLabel": "Plano escolhido:",
         "planUsers": "até {users} colaboradores",
-        "planPrice": "{price}/mês",
+        "planPrice": "{price}/mês com IVA",
         "planFree": "grátis",
         "planRemove": "Tirar plano",
         "planMessage": "Tenho interesse no plano {plan} (até {users} colaboradores)."
@@ -398,7 +398,7 @@
     },
     "explorer": {
       "title": "Escolha o seu plano",
-      "note": "Preços mensais, com IVA incluído (23%)."
+      "note": "Preços mensais com IVA incluído (23%). Empresas de outros países pagam o valor sem IVA, indicado em cada plano."
     },
     "plans": {
       "free": {
@@ -452,7 +452,7 @@
         },
         "vat": {
           "question": "Os preços incluem IVA?",
-          "answer": "Sim. Os valores são mensais e já incluem IVA à taxa de 23%."
+          "answer": "Sim. Os valores em destaque são mensais e incluem IVA à taxa de 23%, que se aplica a empresas em Portugal. Empresas noutro país da União Europeia, com NIF europeu válido, e empresas fora da UE pagam o valor sem IVA, que também aparece em cada plano."
         },
         "bigger": {
           "question": "E se tivermos mais de {users} colaboradores?",
@@ -470,6 +470,7 @@
     "usersUpTo": "Até <strong>{users}</strong> colaboradores",
     "usersPlain": "Até {users} colaboradores",
     "perMonth": "/mês",
+    "netPrice": "{price} sem IVA",
     "perUser": "Equivale a <strong>{price}</strong> por colaborador",
     "flatNote": "Preço fixo para a equipa toda, IVA incluído",
     "choose": "Escolher {plan}",
@@ -3611,7 +3612,7 @@
     },
     "choose": {
       "title": "Escolher plano",
-      "description": "O que cada plano inclui. Os valores aparecem no passo do pagamento.",
+      "description": "O preço e o que cada plano inclui. O total, com ou sem IVA, depende do país da faturação.",
       "current": "Atual",
       "enterprise": "Mais pessoas, limites à medida e acompanhamento dedicado.",
       "contact": "Falar connosco"
@@ -3687,7 +3688,13 @@
         "help": "O número fiscal da empresa no seu país, se tiver. A fatura sai sem IVA português."
       }
     },
-    "currencyNote": "Os valores são cobrados em euros (EUR). Vendemos só a empresas."
+    "currencyNote": "Os valores são cobrados em euros (EUR). Vendemos só a empresas.",
+    "price": {
+      "gross": "{price}/mês com IVA",
+      "net": "{price}/mês sem IVA",
+      "totalPt": "Total: {total}/mês ({net} + {vat} de IVA a 23%).",
+      "totalNoVat": "Total: {total}/mês, sem IVA."
+    }
   },
   "Dashboard": {
     "title": "Portal",
@@ -3915,11 +3922,11 @@
     },
     "prices": {
       "title": "Preços dos planos",
-      "description": "O preço mensal de cada plano, em euros e sem IVA. O site e a loja usam estes valores. Pode entrar já ou numa data escolhida.",
+      "description": "O preço mensal de cada plano, em euros e com IVA (23%). O site mostra também o valor sem IVA, que é o que pagam as empresas fora de Portugal. Pode entrar já ou numa data escolhida.",
       "plan": "Plano",
       "current": "Em vigor",
       "scheduled": "Agendado",
-      "newPrice": "Preço novo (€/mês)",
+      "newPrice": "Preço novo com IVA (€/mês)",
       "from": "A partir de",
       "save": "Gravar preço",
       "since": "desde {date}",
@@ -3927,8 +3934,8 @@
       "none": "Sem preço",
       "cancelScheduled": "Cancelar",
       "confirmTitle": "Mudar o preço do {plan}?",
-      "confirmNow": "O preço passa já a {amount} €/mês. O site atualiza-se em segundos. Quem já é cliente mantém o preço que pagou.",
-      "confirmScheduled": "O preço passa a {amount} €/mês a {date}. Até lá, fica o atual. Quem já é cliente mantém o preço que pagou.",
+      "confirmNow": "O preço passa já a {amount} €/mês com IVA. O site atualiza-se em segundos. Quem já é cliente mantém o preço que pagou.",
+      "confirmScheduled": "O preço passa a {amount} €/mês com IVA a {date}. Até lá, fica o atual. Quem já é cliente mantém o preço que pagou.",
       "cancelTitle": "Cancelar o preço agendado do {plan}?",
       "cancelMessage": "O preço de {amount} marcado para {date} deixa de entrar em vigor.",
       "hint": "Deixa a data vazia para o preço entrar já. As compras guardam o preço cobrado: mudar aqui não muda o que os clientes atuais pagam.",
@@ -3939,7 +3946,8 @@
         "PLAN_NOT_PRICED": "Este plano não tem preço público."
       },
       "cancelConfirm": "Cancelar a mudança",
-      "keepScheduled": "Manter"
+      "keepScheduled": "Manter",
+      "net": "{price} sem IVA"
     }
   },
   "Pagination": {
@@ -4528,7 +4536,7 @@
     },
     "pricing": {
       "title": "Comece grátis. Cresça quando fizer sentido.",
-      "text": "Gratuito até {freeUsers} colaboradores. Planos pagos a partir de {price} por mês, para até {users} colaboradores.",
+      "text": "Gratuito até {freeUsers} colaboradores. Planos pagos a partir de {price} por mês com IVA, para até {users} colaboradores.",
       "cta": "Ver planos e preços"
     },
     "final": {

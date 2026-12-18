@@ -11,6 +11,7 @@ import usePermissions from "@/app/PermissionsContext";
 import { Link } from "@/i18n/navigation";
 import { fetchBilling, startCheckout } from "@/lib/billing/billing.api";
 import { COUNTRY_CODES, isEuCountry, postalCodeRequired } from "@/lib/billing/countries";
+import { chargeFor, netFromGross, taxTreatmentForCountry } from "@/lib/billing/vat";
 
 import settingsStyles from "../settings.module.css";
 import styles from "./plan.module.css";
@@ -161,6 +162,22 @@ export default function PlanSettings() {
   const country = billing.country;
   const vatKind = country === "PT" ? "pt" : isEuCountry(country) ? "eu" : "other";
 
+  const money = (cents) =>
+    new Intl.NumberFormat(locale === "en" ? "en-GB" : "pt-PT", {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+      maximumFractionDigits: 2,
+      useGrouping: "always",
+    }).format(cents / 100);
+
+  /* O total do plano escolhido para o país da faturação (com IVA só em Portugal). */
+  const selectedPlan = (overview?.plans ?? []).find((plan) => plan.id === planId);
+  const charge =
+    selectedPlan?.priceCents != null
+      ? chargeFor(selectedPlan.priceCents, taxTreatmentForCountry(country, isEuCountry))
+      : null;
+
   const textField = (field, { optional = false, placeholder, label, help } = {}) => (
     <label className={settingsStyles.field}>
       <span>
@@ -257,6 +274,12 @@ export default function PlanSettings() {
                     {plan.name}
                     {isCurrent ? <em className={styles.badge}>{t("choose.current")}</em> : null}
                   </span>
+                  {plan.priceCents != null ? (
+                    <span className={styles.planPrice}>
+                      <strong>{t("price.gross", { price: money(plan.priceCents) })}</strong>
+                      <small>{t("price.net", { price: money(netFromGross(plan.priceCents)) })}</small>
+                    </span>
+                  ) : null}
                   <ul className={styles.limits}>
                     {LIMIT_KEYS.map((key) => (
                       <li key={key}>
@@ -321,6 +344,18 @@ export default function PlanSettings() {
           {submitError ? (
             <p className={settingsStyles.errorMessage} role="alert">
               {submitError}
+            </p>
+          ) : null}
+
+          {charge ? (
+            <p className={styles.total} aria-live="polite">
+              {charge.vatCents > 0
+                ? t("price.totalPt", {
+                    total: money(charge.amountCents),
+                    net: money(charge.netCents),
+                    vat: money(charge.vatCents),
+                  })
+                : t("price.totalNoVat", { total: money(charge.amountCents) })}
             </p>
           ) : null}
 

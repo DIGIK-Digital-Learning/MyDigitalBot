@@ -43,9 +43,9 @@ Em `src/lib/billing/paymentProviders.js` há um registo `PROVIDERS`. Criar um
 ```js
 export const stripeProvider = {
   name: "stripe",
-  async createCheckout({ purchase, plan, billing, taxTreatment, currency, amountCents, customerEmail, locale, successUrl, cancelUrl }) {
+  async createCheckout({ purchase, plan, billing, taxTreatment, currency, amountCents, netCents, vatCents, vatRate, customerEmail, locale, successUrl, cancelUrl }) {
     // Criar uma sessão do Stripe Checkout (mode "subscription" ou "payment").
-    // - o preço: `amountCents` (EUR, por mês, sem IVA), com price_data inline;
+    // - o total a cobrar: `amountCents` (EUR, por mês; já com o IVA, se houver), com price_data inline;
     // - client_reference_id / metadata: purchase.id e purchase.organization_id;
     // - customer_email: customerEmail; locale: "pt" | "en";
     // - success_url: successUrl; cancel_url: cancelUrl.
@@ -58,8 +58,12 @@ e acrescentá-lo a `PROVIDERS` (`stripe: stripeProvider`).
 
 **Os preços estão na base de dados (decidido a 18/12).** Editam-se na
 Administração → «Preços dos planos» (tabela `plan_price`, com histórico e
-preços agendados). A loja lê o preço em vigor e passa-o em `amountCents`, e
-guarda-o em `plan_purchase.amount_cents`: quem já é cliente mantém o preço que
+preços agendados). **Os preços são COM IVA (23%)** (decidido a 18/12): o site
+mostra o valor com IVA e o valor sem IVA. A loja calcula o que se cobra
+(`src/lib/billing/vat.js`): em Portugal, o preço com IVA; fora de Portugal, o
+preço sem IVA. Passa ao `createCheckout` o total em `amountCents`, e a base,
+o IVA e a taxa em `netCents`, `vatCents` e `vatRate` (para a fatura). O total
+fica em `plan_purchase.amount_cents`: quem já é cliente mantém o preço que
 pagou. **Não é preciso criar um Price no Stripe por plano:** usa
 `price_data` (`unit_amount: amountCents`, `currency: "eur"`, `recurring:
 { interval: "month" }`) e `product_data` com o nome do plano. Assim, mudar um
@@ -82,9 +86,10 @@ valida a faturação e decide o regime de IVA de cada compra
 - O NIF europeu fica guardado com o prefixo do país (ex.: `ESB12345678`; a
   Grécia é `EL`), e o nome que o VIES devolve em `organization_billing.vies_name`.
 - `currency` é sempre `"EUR"`.
-- No Stripe: aplicar a taxa de IVA só quando `taxTreatment === "pt_vat"`
-  (por exemplo, uma Tax Rate de 23% nesse caso e nenhuma nos outros), ou usar
-  o Stripe Tax com o NIF do cliente. Não é preciso pedir outra vez a morada
+- No Stripe: `amountCents` já é o total certo para cada regime. Se quiseres
+  que o Stripe mostre o IVA na fatura dele, usa em `pt_vat` uma Tax Rate de
+  23% **inclusiva** (`inclusive: true`), para não somar o IVA duas vezes, e
+  nenhuma nos outros casos. A fatura (Ifthenpay) usa `netCents` + `vatCents`. Não é preciso pedir outra vez a morada
   nem o NIF no Checkout: estão em `billing`.
 
 ### 2. O webhook

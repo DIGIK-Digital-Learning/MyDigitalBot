@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useAlert } from "@/app/components/Alert/AlertProvider";
+import { netFromGross } from "@/lib/billing/vat";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import {
   cancelPlanPrice,
@@ -49,6 +50,7 @@ export default function PlanPricesSection() {
       currency: "EUR",
       minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
       maximumFractionDigits: 2,
+      useGrouping: "always",
     }).format(cents / 100);
 
   const day = (iso) =>
@@ -145,6 +147,9 @@ export default function PlanPricesSection() {
                   {item.current ? (
                     <>
                       {money(item.current.amountCents)}
+                      <span className={styles.muted}>
+                        {t("net", { price: money(netFromGross(item.current.amountCents)) })}
+                      </span>
                       <span className={styles.muted}>
                         {t("since", { date: day(item.current.validFrom) })}
                       </span>

@@ -1,7 +1,7 @@
 // Planos do MyDigitalBot: fonte única para a página de preços, a secção de
 // preços da homepage e o formulário de contacto (?plano=<id>).
 // Valores de MyDigitalBot\Planos e Preços\MDB_Planos_SIMPLE.xlsx (folha
-// "Serviços (editavel)", tabela Planos). Preço mensal, sem IVA.
+// "Serviços (editavel)", tabela Planos). Preço mensal, com IVA (23%).
 export const PLANS = [
   { id: "free", users: 3, price: 0, dailyMessages: 5 },
   { id: "team", users: 100, price: 299, dailyMessages: 10 },

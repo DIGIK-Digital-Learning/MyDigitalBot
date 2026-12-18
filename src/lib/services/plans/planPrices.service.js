@@ -10,7 +10,7 @@ import { getPlanById } from "@/lib/repos/plans.repo";
 /*
  * Preços dos planos (L1, decidido a 18/12): vivem na base de dados, editam-se
  * na Administração, e o site e a loja leem-nos daqui. Cada mudança fica no
- * histórico e pode ser agendada. Em euros, por mês, sem IVA.
+ * histórico e pode ser agendada. Em euros, por mês, COM IVA (23%); ver vat.js.
  */
 
 /* Tag da cache das páginas do site que mostram preços (revalidateTag). */
