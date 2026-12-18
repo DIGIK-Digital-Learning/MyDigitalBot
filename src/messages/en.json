@@ -3612,7 +3612,7 @@
     },
     "choose": {
       "title": "Choose a plan",
-      "description": "What each plan includes. Prices appear in the payment step.",
+      "description": "Each plan's price and what it includes. The total, with or without VAT, depends on the billing country.",
       "current": "Current",
       "enterprise": "More people, tailored limits and dedicated support.",
       "contact": "Contact us"

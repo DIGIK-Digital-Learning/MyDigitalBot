@@ -168,6 +168,7 @@ export default function PlanSettings() {
       currency: "EUR",
       minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
       maximumFractionDigits: 2,
+      useGrouping: "always",
     }).format(cents / 100);
 
   /* O total do plano escolhido para o país da faturação (com IVA só em Portugal). */

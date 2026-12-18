@@ -50,6 +50,7 @@ export default function PlanPricesSection() {
       currency: "EUR",
       minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
       maximumFractionDigits: 2,
+      useGrouping: "always",
     }).format(cents / 100);
 
   const day = (iso) =>

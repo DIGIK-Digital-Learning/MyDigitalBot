@@ -3612,7 +3612,7 @@
     },
     "choose": {
       "title": "Escolher plano",
-      "description": "O que cada plano inclui. Os valores aparecem no passo do pagamento.",
+      "description": "O preço e o que cada plano inclui. O total, com ou sem IVA, depende do país da faturação.",
       "current": "Atual",
       "enterprise": "Mais pessoas, limites à medida e acompanhamento dedicado.",
       "contact": "Falar connosco"
