@@ -130,7 +130,10 @@
 
 .testPayment {
   max-width: 520px;
+  width: 100%;
   justify-self: center;
+  align-self: start;
+  align-content: start;
   justify-items: center;
   text-align: center;
 }
@@ -148,5 +151,6 @@
 
 .testActions {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
