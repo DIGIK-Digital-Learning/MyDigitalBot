@@ -1,0 +1,118 @@
+# Pagamentos: ligar o Stripe à loja
+
+Guia para quem liga o Stripe (Diogo). A loja já está feita do lado da app:
+a página **Definições → Plano e pagamento**, os dados de faturação, o registo
+das compras e a mudança de plano. Hoje o pagamento é **simulado**. Ligar o
+Stripe é trocar só essa peça.
+
+## Como funciona hoje
+
+1. O dono ou um Administrador abre `/settings/plan`, escolhe um plano
+   (Starter, Growth ou Pro), preenche a faturação e carrega em **Ativar plano**.
+2. `POST /api/billing/checkout` chama `startPlanPurchase`
+   (`src/lib/services/billing/planPurchase.service.js`), que:
+   - valida e grava a faturação em `organization_billing`;
+   - cria uma compra em `plan_purchase` com `status = 'pending'`;
+   - pede ao **fornecedor de pagamento** um link (`createCheckout`) e guarda o
+     `provider_ref` que ele devolver;
+   - devolve o link, e o browser vai para lá.
+3. O fornecedor avisa a app do resultado, e a app chama:
+   - `confirmPlanPurchase(ref)`: a compra passa a `paid` e a organização
+     passa para o plano comprado (fica no histórico de atividade);
+   - `failPlanPurchase(ref, { reason })`: a compra passa a `failed`; o plano
+     não muda.
+4. O cliente volta a `/settings/plan?purchase=<id>&result=success|canceled`.
+
+Com o fornecedor **simulado**, o passo 3 é a página
+`/settings/plan/test-payment` (botões «Pagar» e «Falhar»), que chama
+`POST /api/billing/test-payment`. O simulado nunca funciona na produção da
+Vercel (`VERCEL_ENV=production`).
+
+`ref` é `{ purchaseId }` (id da compra na app) ou
+`{ provider: "stripe", providerRef }` (id do pagamento no Stripe).
+As duas funções podem ser chamadas **várias vezes** para o mesmo pagamento
+sem fazer nada a dobrar (o Stripe repete os webhooks).
+
+## O que falta fazer (Stripe)
+
+### 1. O fornecedor `stripe`
+
+Em `src/lib/billing/paymentProviders.js` há um registo `PROVIDERS`. Criar um
+`stripeProvider` (por exemplo em `src/lib/billing/stripeProvider.js`) com:
+
+```js
+export const stripeProvider = {
+  name: "stripe",
+  async createCheckout({ purchase, plan, billing, customerEmail, locale, successUrl, cancelUrl }) {
+    // Criar uma sessão do Stripe Checkout (mode "subscription" ou "payment").
+    // - o preço do plano: o Price ID do Stripe para `plan.name`/`plan.id`;
+    // - client_reference_id / metadata: purchase.id e purchase.organization_id;
+    // - customer_email: customerEmail; locale: "pt" | "en";
+    // - success_url: successUrl; cancel_url: cancelUrl.
+    return { providerRef: session.id, redirectUrl: session.url };
+  },
+};
+```
+
+e acrescentá-lo a `PROVIDERS` (`stripe: stripeProvider`).
+
+**Os preços não estão na base de dados.** A forma de ligar cada plano ao
+Price ID do Stripe fica à tua escolha (por exemplo, variáveis
+`STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_PRO`, ou uma
+coluna nova em `plan`). Os nomes dos planos à venda vêm de
+`plan.is_purchasable = true`.
+
+### 2. O webhook
+
+Criar `src/app/api/billing/webhook/route.js` (sem sessão, `runtime = "nodejs"`):
+
+- validar a assinatura com `STRIPE_WEBHOOK_SECRET` (ler o corpo em bruto);
+- `checkout.session.completed` (pago) →
+  `confirmPlanPurchase({ provider: "stripe", providerRef: session.id })`;
+- `checkout.session.expired` / pagamento falhado →
+  `failPlanPurchase({ provider: "stripe", providerRef: session.id }, { reason })`;
+- subscrição terminada (`customer.subscription.deleted`, ou a renovação falhou
+  de vez) → `endPurchasedPlan(orgId, { reason })`: a organização volta a uma
+  Demo já terminada (vê tudo, mas não cria nem envia).
+  Para saber o `orgId`, guardar `organization_id` nos `metadata` da sessão e
+  da subscrição.
+- responder 200 depressa; um erro 5xx faz o Stripe repetir.
+
+O `proxy.js` não toca em `/api`, por isso a rota recebe o pedido do Stripe sem sessão.
+
+### 3. As variáveis na Vercel
+
+| Variável | Valor |
+|---|---|
+| `PAYMENT_PROVIDER` | `stripe` (sem ela, a app usa o simulado; na produção recusa) |
+| `STRIPE_SECRET_KEY` | chave secreta (Secret) |
+| `STRIPE_WEBHOOK_SECRET` | segredo do webhook (Secret) |
+| `STRIPE_PRICE_…` | os Price IDs, se for essa a escolha |
+| `NEXT_PUBLIC_STORE_ENABLED` | `true` para mostrar a página (deploy novo) |
+
+Usar as chaves **de teste** do Stripe na staging e nas pré-visualizações.
+
+### 4. Faturação (Ifthenpay)
+
+Os dados para a fatura estão em `organization_billing` (nome, NIF, morada,
+código postal, localidade, país) e uma cópia em `plan_purchase.billing` no
+momento da compra. A emissão da fatura pode ficar no webhook, a seguir ao
+`confirmPlanPurchase`.
+
+## Como testar sem o Stripe
+
+Na réplica local (ou numa pré-visualização) com
+`NEXT_PUBLIC_STORE_ENABLED=true` e sem `PAYMENT_PROVIDER`:
+Definições → Plano e pagamento → escolher plano → faturação → Ativar plano →
+«Pagar» ou «Falhar».
+
+## Ficheiros
+
+- `supabase/migrations/20261219120000_plan_purchase.sql`: tabelas e `plan.is_purchasable`
+- `src/lib/billing/paymentProviders.js`: os fornecedores (**aqui entra o Stripe**)
+- `src/lib/services/billing/planPurchase.service.js`: `startPlanPurchase`, `confirmPlanPurchase`, `failPlanPurchase`, `endPurchasedPlan`
+- `src/lib/repos/billing.repo.js`: acesso às tabelas
+- `src/lib/billing/billingProfile.js`: validação da faturação (NIF PT)
+- `src/app/api/billing/*`: rotas (`checkout`, `test-payment`; falta `webhook`)
+- `src/app/[locale]/(app)/settings/plan/*`: a página e o pagamento de teste
+- `src/__tests__/billing/planPurchase.test.js`: testes

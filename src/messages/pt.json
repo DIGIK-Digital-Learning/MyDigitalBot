@@ -3589,7 +3589,84 @@
       "team": "Equipa",
       "userTypes": "Tipos de utilizador",
       "integrations": "Integrações",
-      "activity": "Histórico de atividade"
+      "activity": "Histórico de atividade",
+      "plan": "Plano e pagamento"
+    }
+  },
+  "Billing": {
+    "description": "Escolhe o plano da tua organização e ativa-o.",
+    "adminsOnly": "Só os Administradores da organização podem ver e mudar o plano.",
+    "loadError": "Não foi possível carregar o plano.",
+    "retry": "Tentar de novo",
+    "optional": "(opcional)",
+    "activate": "Ativar plano",
+    "activating": "A abrir o pagamento…",
+    "paymentNote": "Ao carregar em «Ativar plano», segues para o pagamento. O plano muda assim que o pagamento for confirmado.",
+    "current": {
+      "title": "O teu plano",
+      "none": "Sem plano.",
+      "endsAt": "acaba a {date}",
+      "ended": "acabou a {date}",
+      "pending": "Há um pagamento à espera de confirmação."
+    },
+    "choose": {
+      "title": "Escolher plano",
+      "description": "O que cada plano inclui. Os valores aparecem no passo do pagamento.",
+      "current": "Atual",
+      "enterprise": "Mais pessoas, limites à medida e acompanhamento dedicado.",
+      "contact": "Falar connosco"
+    },
+    "limits": {
+      "users": "Até {count} colaboradores",
+      "teamMembers": "Até {count} contas na Equipa",
+      "assistants": "Até {count} assistentes",
+      "automations": "Até {count} automações",
+      "dailyMessagesPerChannel": "{count} envios por dia em cada canal",
+      "customUserTypes": "{count} tipos de utilizador personalizados"
+    },
+    "limitsUnlimited": {
+      "users": "Colaboradores sem limite",
+      "teamMembers": "Contas na Equipa sem limite",
+      "assistants": "Assistentes sem limite",
+      "automations": "Automações sem limite",
+      "dailyMessagesPerChannel": "Envios diários sem limite",
+      "customUserTypes": "Tipos de utilizador sem limite"
+    },
+    "billing": {
+      "title": "Dados de faturação",
+      "description": "Para a fatura. Ficam guardados para as próximas vezes."
+    },
+    "fields": {
+      "company_name": "Nome da empresa",
+      "vat_number": "NIF",
+      "address": "Morada",
+      "postal_code": "Código postal",
+      "city": "Localidade",
+      "country": "País"
+    },
+    "fieldErrors": {
+      "required": "Preenche este campo.",
+      "invalid": "Não parece válido.",
+      "tooLong": "É demasiado longo."
+    },
+    "errors": {
+      "INVALID_BILLING": "Revê os dados de faturação assinalados.",
+      "PLAN_NOT_PURCHASABLE": "Este plano não está disponível.",
+      "PLAN_ALREADY_ACTIVE": "Este já é o teu plano.",
+      "PAYMENT_PROVIDER_NOT_CONFIGURED": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
+      "PAYMENT_PROVIDER_UNKNOWN": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
+      "generic": "Não foi possível abrir o pagamento. Tenta de novo."
+    },
+    "result": {
+      "success": "Pagamento confirmado. O teu plano já está ativo.",
+      "failed": "O pagamento não foi concluído. O teu plano não mudou."
+    },
+    "testPayment": {
+      "title": "Pagamento de teste",
+      "description": "Isto não é um pagamento verdadeiro: faz de conta que o pagamento correu bem ou mal, para testar a loja antes do Stripe.",
+      "pay": "Pagar",
+      "fail": "Falhar",
+      "error": "Não foi possível registar o pagamento de teste."
     }
   },
   "Dashboard": {
