@@ -108,7 +108,7 @@ export default function SignupForm({ turnstileSiteKey }) {
           <h1 className={styles.title}>{t("sentTitle")}</h1>
           <p className={signupStyles.text}>{t("sent", { email: form.email })}</p>
           <p className={signupStyles.hint}>{t("sentHint")}</p>
-          <LoaderLink href={`/${locale}/login`} className={styles.link}>
+          <LoaderLink href="/login" className={styles.link}>
             {t("backToLogin")}
           </LoaderLink>
         </div>
@@ -228,7 +228,7 @@ export default function SignupForm({ turnstileSiteKey }) {
             )}
           </button>
 
-          <LoaderLink href={`/${locale}/login`} className={styles.link}>
+          <LoaderLink href="/login" className={styles.link}>
             {t("haveAccount")}
           </LoaderLink>
 

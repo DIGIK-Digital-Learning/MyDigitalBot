@@ -1,5 +1,5 @@
 .navWrap {
-  padding-top: 10px;
+  padding-top: 0;
   display: flex;
   justify-content: center;
   position: relative;
@@ -9,14 +9,22 @@
 .navbar {
   position: relative;
   width: 100%;
-  max-width: 1500px;
-  padding: 10px 14px;
-  border-radius: 28px;
+  max-width: 1320px;
+  min-height: 66px;
+  padding: 11px 14px;
+  border-radius: 999px;
 
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  /* Vidro "Refraction" (tokens --glass-* em globals.css). O fundo continua
+     com tinta escura (0.55) porque a barra é persistente e tem de se ler
+     por cima das secções claras (funcionalidades, preços). A borda é
+     transparente só para manter a altura de sempre (1px). */
+  border: 1px solid transparent;
+  background: rgba(8, 20, 38, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    var(--glass-edge),
+    0 18px 50px rgba(0, 0, 0, 0.22);
 }
 
 .topBar {
@@ -24,6 +32,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.mobileTrailing {
+  display: none;
+  align-items: center;
+  flex: 0 0 auto;
 }
 
 .brand {
@@ -35,12 +49,46 @@
   min-width: 0;
 }
 
-.logoMark {
-  display: block;
-  width: 180px;
-  height: auto;
-  object-fit: contain;
+/* Tudo em em a partir do font-size: a 20.5px o logo mede os mesmos 174px
+   que o PNG antigo (símbolo 23px, espaço 15px, texto 129px). */
+.logoVisual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.73em;
+  font-size: 20.5px;
+  line-height: 1;
   flex: 0 0 auto;
+}
+
+.logoSymbol {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.13em;
+  height: 0.69em;
+  overflow: visible;
+  pointer-events: none;
+  /* Mesmo ponto de rotação da animação elástica de antes. */
+  transform-origin: 42% 63%;
+  will-change: transform;
+}
+
+.logoWordmark {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.logoHitArea {
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  bottom: -8px;
+  left: -6px;
+  width: calc(20% + 12px);
 }
 
 .brandText {
@@ -56,40 +104,61 @@
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
+  border: 0;
+  background: var(--glass-fill-hover);
+  box-shadow: var(--glass-edge);
   color: white;
   cursor: pointer;
   flex: 0 0 auto;
 }
 
 .navLink {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   text-decoration: none;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.75);
-  padding: 6px 8px;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 9px 12px;
   border-radius: 999px;
-  transition: background 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .navLink:hover {
-  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  background: var(--glass-fill-hover);
+}
+
+/* Current-page state (see aria-current="page" in Navbar.jsx). A box-shadow
+   ring is used instead of a border so the pill's box size never changes
+   between default/hover/active — the navbar's height must stay fixed
+   regardless of which state a link is in. Kept as a distinct, higher-
+   specificity pair with `.navLink:hover` below so hovering an already-active
+   link can't visually demote it back to the default treatment. */
+.navLink.navLinkActive,
+.navLink.navLinkActive:hover {
+  color: #fff;
+  background: var(--glass-fill-active);
+  box-shadow: var(--glass-edge-active);
 }
 
 .loginLink {
+  white-space: nowrap;
   text-decoration: none;
   font-size: 14px;
-  background: #fff;
-  color: var(--brand-1);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-edge);
+  color: #fff;
   padding: 10px 16px;
   border-radius: 999px;
   transition: background 0.2s ease;
-  transition: color 0.2s ease;
 }
 
 .loginLink:hover {
-  background: var(--brand-1);
-  color: #fff;
+  background: var(--glass-fill-active);
 }
 
 .signupBtn {
@@ -98,17 +167,52 @@
   font-weight: 700;
   padding: 10px 16px;
   border-radius: 999px;
-  color: white;
-  background: var(--brand-1);
-  box-shadow: 0px 10px 125px var(--ink);
+  color: #fff;
+  background: var(--glass-tint);
+  box-shadow:
+    var(--glass-edge),
+    0 12px 30px rgba(var(--brand-accent-rgb), 0.18);
   text-align: center;
-  transition: background 0.2s ease;
-  transition: color 0.2s ease;
+  /* Collapsing to max-width: 0 in .signupBtnHidden must never let the label
+     reflow onto multiple lines — that would grow this element's own
+     (content-driven) height and, with it, the whole navbar's height, since
+     .navActions/.navbar center their content instead of fixing a height. */
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms ease;
 }
 
 .signupBtn:hover {
-  background: #fff;
-  color: var(--brand-1);
+  background: var(--glass-tint-hover);
+  color: #fff;
+}
+
+.signupBtn:active {
+  background: var(--brand-accent-active);
+}
+
+/* Fallback state when the page's own hero CTA (see [data-page-demo-cta]) is
+   already visible. Desktop additionally collapses the button's width (see
+   the [min-width: 1101px] block below) so the login/language group doesn't
+   keep a gap reserved for it in the persistent header bar; on mobile the
+   button lives inside the collapsible menu already, so a plain fade/scale
+   is enough. */
+.signupBtnHidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.96);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signupBtnHidden {
+    transform: none;
+  }
 }
 
 .userPill {
@@ -141,11 +245,14 @@
 }
 
 /* Desktop */
-@media (min-width: 961px) {
+/* Menu completo só a partir de 1101px: abaixo disso os 4 links + Entrar +
+   Pedir demonstração + idioma não cabem numa linha e "Como funciona"
+   partia em duas. */
+@media (min-width: 1101px) {
   .navbar {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
   }
 
   .topBar {
@@ -163,8 +270,9 @@
 
   .navLinks {
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 4px;
     flex: 1;
     min-width: 0;
   }
@@ -175,10 +283,77 @@
     gap: 10px;
     flex: 0 0 auto;
   }
+
+  .signupBtn {
+    max-width: 320px;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 200ms ease,
+      max-width 200ms ease,
+      padding 200ms ease;
+  }
+
+  .signupBtnHidden {
+    max-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    overflow: hidden;
+  }
+}
+
+.mobileCta {
+  display: none;
+}
+
+/* Seletor de idioma: dropdown no desktop, PT | EN no menu do telemóvel. */
+.langSwitch {
+  display: none !important;
 }
 
 /* Mobile / tablet */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
+  .langDropdown {
+    display: none !important;
+  }
+
+  .langSwitch {
+    display: inline-flex !important;
+  }
+
+  .mobileTrailing {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .mobileCta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--glass-tint);
+    box-shadow: var(--glass-edge);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .mobileCta:hover,
+  .mobileCta:active {
+    background: var(--glass-tint-hover);
+  }
+
+  /* O botão da barra já cobre o pedido de demonstração no telemóvel. */
+  .navActions .signupBtn {
+    display: none;
+  }
+
   .menuButton {
     display: inline-flex;
   }
@@ -250,7 +425,7 @@
 @media (max-width: 640px) {
   .navbar {
     padding: 10px 12px;
-    border-radius: 22px;
+    border-radius: 26px;
   }
 
   .brandText {
@@ -258,9 +433,9 @@
   }
 
   @media (max-width: 640px) {
-    .logoMark {
-      width: 150px;
-      height: auto;
+    /* 150px de largura total, como antes. */
+    .logoVisual {
+      font-size: 17.7px;
     }
   }
 

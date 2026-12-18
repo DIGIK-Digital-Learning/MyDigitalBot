@@ -17,6 +17,9 @@ import { routing } from "@/i18n/routing";
 import { ensureSignupOrganization } from "@/lib/services/signup/signup.service";
 import "react-datepicker/dist/react-datepicker.css";
 
+// A app lê a sessão a cada pedido. Só as páginas de marketing são estáticas.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata() {
   const { supabase, user } = await getCurrentSession();
   if (!user) return {};
