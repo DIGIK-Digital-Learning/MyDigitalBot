@@ -31,7 +31,7 @@ export function plain(value, max = 120) {
 export function layout(inner) {
   return `<div style="font-family: Arial, Helvetica, sans-serif; max-width: 560px; margin: 0 auto; color: #1f2937; line-height: 1.5;">
 ${inner}
-  <p style="font-size: 12px; color: #9ca3af;">MyDigitalBot · support@mydigitalbot.com</p>
+  <p style="font-size: 12px; color: #9ca3af;">MyDigitalBot · geral@digik.pt</p>
 </div>`;
 }
 
@@ -69,7 +69,7 @@ const WELCOME = {
     channels:
       "A equipa do MyDigitalBot vai ligar o WhatsApp e o Teams da tua empresa e avisa-te quando estiverem prontos. Até lá podes preparar tudo: criar assistentes, grupos e mensagens, e convidar colegas para a Equipa.",
     cta: "Abrir o MyDigitalBot",
-    help: "Alguma dúvida? Responde a este email ou escreve para support@mydigitalbot.com.",
+    help: "Alguma dúvida? Responde a este email ou escreve para geral@digik.pt.",
   },
   en: {
     subject: (c) => `Welcome to MyDigitalBot, ${c}`,
@@ -79,7 +79,7 @@ const WELCOME = {
     channels:
       "The MyDigitalBot team will connect your company's WhatsApp and Teams and let you know when they're ready. Meanwhile you can set everything up: create assistants, groups and messages, and invite colleagues to your Team.",
     cta: "Open MyDigitalBot",
-    help: "Any questions? Reply to this email or write to support@mydigitalbot.com.",
+    help: "Any questions? Reply to this email or write to geral@digik.pt.",
   },
 };
 

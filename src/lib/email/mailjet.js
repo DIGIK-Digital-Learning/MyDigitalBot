@@ -17,6 +17,10 @@ export const DEFAULT_FROM = Object.freeze({
   name: "MyDigitalBot",
 });
 
+// O domínio mydigitalbot.com não tem caixa de correio (sem MX): as respostas
+// vão para uma caixa da DIGIK que alguém lê.
+export const DEFAULT_REPLY_TO = "geral@digik.pt";
+
 export function isMailjetConfigured(env = process.env) {
   return Boolean(env.MAILJET_API_KEY && env.MAILJET_SECRET_KEY);
 }
@@ -46,7 +50,7 @@ export async function sendEmail(
     TextPart: text,
     HTMLPart: html,
     ...(customId ? { CustomID: customId } : {}),
-    ...(replyTo ? { ReplyTo: { Email: replyTo } } : {}),
+    ReplyTo: { Email: replyTo || DEFAULT_REPLY_TO },
   };
 
   const auth = Buffer.from(

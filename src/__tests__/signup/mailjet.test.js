@@ -54,6 +54,15 @@ describe("sendEmail", () => {
     });
   });
 
+  it("as respostas vão para o geral@digik.pt, salvo outro replyTo", async () => {
+    const fetchImpl = okFetch();
+    await sendEmail(MAIL, { env: KEYS, fetchImpl });
+    await sendEmail({ ...MAIL, replyTo: "dono@empresa.pt" }, { env: KEYS, fetchImpl });
+    const replyTo = (i) => JSON.parse(fetchImpl.mock.calls[i][1].body).Messages[0].ReplyTo;
+    expect(replyTo(0)).toEqual({ Email: "geral@digik.pt" });
+    expect(replyTo(1)).toEqual({ Email: "dono@empresa.pt" });
+  });
+
   it("com MAILJET_SANDBOX=true pede ao Mailjet para não enviar", async () => {
     const fetchImpl = okFetch();
     const result = await sendEmail(MAIL, {

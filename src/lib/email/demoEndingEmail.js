@@ -14,7 +14,7 @@ const TEXTS = {
       "Depois disso continuas a ver tudo o que criaste, mas deixa de ser possível criar e enviar mensagens até ativares um plano.",
     keep: "Para continuar, responde a este email e a equipa do MyDigitalBot ajuda-te a escolher o plano certo.",
     cta: "Abrir o MyDigitalBot",
-    help: "Alguma dúvida? Responde a este email ou escreve para support@mydigitalbot.com.",
+    help: "Alguma dúvida? Responde a este email ou escreve para geral@digik.pt.",
     dateLocale: "pt-PT",
   },
   en: {
@@ -26,7 +26,7 @@ const TEXTS = {
       "After that you can still see everything you created, but you won't be able to create or send messages until you activate a plan.",
     keep: "To keep going, reply to this email and the MyDigitalBot team will help you pick the right plan.",
     cta: "Open MyDigitalBot",
-    help: "Any questions? Reply to this email or write to support@mydigitalbot.com.",
+    help: "Any questions? Reply to this email or write to geral@digik.pt.",
     dateLocale: "en-GB",
   },
 };
