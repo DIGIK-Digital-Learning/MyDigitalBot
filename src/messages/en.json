@@ -484,7 +484,7 @@
     },
     "metadata": {
       "title": "Pricing and plans",
-      "description": "MyDigitalBot plans by number of employees: free for up to 3 people and from €299 a month for 100 employees. VAT (23%) included."
+      "description": "MyDigitalBot plans by number of employees: free for up to 3 people and from {price} a month for {users} employees. VAT (23%) included."
     }
   },
   "HowItWorksPage": {
@@ -3589,8 +3589,105 @@
       "team": "Team",
       "userTypes": "User types",
       "integrations": "Integrations",
-      "activity": "Activity history"
+      "activity": "Activity history",
+      "plan": "Plan and billing"
     }
+  },
+  "Billing": {
+    "description": "Choose your organization's plan and activate it.",
+    "adminsOnly": "Only the organization's Administrators can see and change the plan.",
+    "loadError": "We couldn't load the plan.",
+    "retry": "Try again",
+    "optional": "(optional)",
+    "activate": "Activate plan",
+    "activating": "Opening the payment…",
+    "paymentNote": "When you click «Activate plan», you go to the payment. The plan changes as soon as the payment is confirmed.",
+    "current": {
+      "title": "Your plan",
+      "none": "No plan.",
+      "endsAt": "ends on {date}",
+      "ended": "ended on {date}",
+      "pending": "A payment is waiting for confirmation."
+    },
+    "choose": {
+      "title": "Choose a plan",
+      "description": "What each plan includes. Prices appear in the payment step.",
+      "current": "Current",
+      "enterprise": "More people, tailored limits and dedicated support.",
+      "contact": "Contact us"
+    },
+    "limits": {
+      "users": "Up to {count} collaborators",
+      "teamMembers": "Up to {count} Team accounts",
+      "assistants": "Up to {count} assistants",
+      "automations": "Up to {count} automations",
+      "dailyMessagesPerChannel": "{count} sends per day on each channel",
+      "customUserTypes": "{count} custom user types"
+    },
+    "limitsUnlimited": {
+      "users": "Unlimited collaborators",
+      "teamMembers": "Unlimited Team accounts",
+      "assistants": "Unlimited assistants",
+      "automations": "Unlimited automations",
+      "dailyMessagesPerChannel": "Unlimited daily sends",
+      "customUserTypes": "Unlimited user types"
+    },
+    "billing": {
+      "title": "Billing details",
+      "description": "The company's details for the invoice. They're saved for next time."
+    },
+    "fields": {
+      "company_name": "Company name",
+      "vat_number": "VAT number",
+      "address": "Address",
+      "postal_code": "Postcode",
+      "city": "City",
+      "country": "Country",
+      "region": "Region or state"
+    },
+    "fieldErrors": {
+      "required": "Please fill in this field.",
+      "invalid": "This doesn't look valid.",
+      "tooLong": "This is too long.",
+      "notInVies": "This number doesn't exist in VIES. Please check the company's EU VAT number."
+    },
+    "errors": {
+      "INVALID_BILLING": "Please check the highlighted billing details.",
+      "PLAN_NOT_PURCHASABLE": "This plan isn't available.",
+      "PLAN_ALREADY_ACTIVE": "This is already your plan.",
+      "PAYMENT_PROVIDER_NOT_CONFIGURED": "Payments aren't available yet. Please contact us.",
+      "PAYMENT_PROVIDER_UNKNOWN": "Payments aren't available yet. Please contact us.",
+      "generic": "We couldn't open the payment. Please try again.",
+      "VIES_UNAVAILABLE": "We couldn't check the EU VAT number right now (VIES didn't respond). Please try again in a few minutes.",
+      "PLAN_PRICE_MISSING": "This plan doesn't have a price yet. Please contact us."
+    },
+    "result": {
+      "success": "Payment confirmed. Your plan is now active.",
+      "failed": "The payment wasn't completed. Your plan hasn't changed."
+    },
+    "testPayment": {
+      "title": "Test payment",
+      "description": "This isn't a real payment: it pretends the payment succeeded or failed, to test the store before Stripe.",
+      "pay": "Pay",
+      "fail": "Fail",
+      "error": "We couldn't record the test payment."
+    },
+    "vat": {
+      "pt": {
+        "label": "NIF (Portuguese tax number)",
+        "help": "The company's Portuguese tax number. The invoice includes Portuguese VAT."
+      },
+      "eu": {
+        "label": "EU VAT number",
+        "placeholder": "{country}123456789",
+        "help": "We check the number in VIES, the European Union's system. The invoice is issued without VAT (reverse charge)."
+      },
+      "other": {
+        "label": "Tax number",
+        "help": "The company's tax number in its country, if it has one. The invoice is issued without Portuguese VAT."
+      }
+    },
+    "currencyNote": "Prices are charged in euros (EUR). We only sell to companies."
   },
   "Dashboard": {
     "title": "Portal",
@@ -3815,6 +3912,34 @@
       "filesPerMessage": "Files per message",
       "fileSizeMb": "MB per file",
       "chainMessages": "Messages per sequence"
+    },
+    "prices": {
+      "title": "Plan prices",
+      "description": "Each plan's monthly price, in euros, excluding VAT. The website and the store use these values. It can start now or on a chosen date.",
+      "plan": "Plan",
+      "current": "Current",
+      "scheduled": "Scheduled",
+      "newPrice": "New price (€/month)",
+      "from": "Starting on",
+      "save": "Save price",
+      "since": "since {date}",
+      "on": "on {date}",
+      "none": "No price",
+      "cancelScheduled": "Cancel",
+      "confirmTitle": "Change the {plan} price?",
+      "confirmNow": "The price changes now to €{amount}/month. The website updates within seconds. Existing customers keep the price they paid.",
+      "confirmScheduled": "The price changes to €{amount}/month on {date}. Until then, the current one stays. Existing customers keep the price they paid.",
+      "cancelTitle": "Cancel the scheduled {plan} price?",
+      "cancelMessage": "The {amount} price scheduled for {date} won't take effect.",
+      "hint": "Leave the date empty for the price to start now. Purchases keep the price charged: changing it here doesn't change what current customers pay.",
+      "errors": {
+        "INVALID_AMOUNT": "Enter a valid amount, e.g. 299 or 299.90.",
+        "DATE_IN_PAST": "The date can't be in the past.",
+        "INVALID_DATE": "The date isn't valid.",
+        "PLAN_NOT_PRICED": "This plan has no public price."
+      },
+      "cancelConfirm": "Cancel the change",
+      "keepScheduled": "Keep it"
     }
   },
   "Pagination": {

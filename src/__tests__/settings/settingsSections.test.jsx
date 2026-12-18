@@ -118,6 +118,7 @@ describe("submenu das Definições na barra lateral", () => {
       userTypes: "Tipos de utilizador",
       integrations: "Integrações",
       activity: "Histórico de atividade",
+      plan: "Plano e pagamento",
     });
     expect(en.Settings.tabs).toEqual({
       organization: "Organization",
@@ -125,6 +126,7 @@ describe("submenu das Definições na barra lateral", () => {
       userTypes: "User types",
       integrations: "Integrations",
       activity: "Activity history",
+      plan: "Plan and billing",
     });
   });
 });

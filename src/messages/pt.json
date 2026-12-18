@@ -484,7 +484,7 @@
     },
     "metadata": {
       "title": "Preços e planos",
-      "description": "Planos do MyDigitalBot por número de colaboradores: grátis até 3 pessoas e a partir de 299 € por mês para 100 colaboradores. IVA (23%) incluído."
+      "description": "Planos do MyDigitalBot por número de colaboradores: grátis até 3 pessoas e a partir de {price} por mês para {users} colaboradores. IVA (23%) incluído."
     }
   },
   "HowItWorksPage": {
@@ -3589,8 +3589,105 @@
       "team": "Equipa",
       "userTypes": "Tipos de utilizador",
       "integrations": "Integrações",
-      "activity": "Histórico de atividade"
+      "activity": "Histórico de atividade",
+      "plan": "Plano e pagamento"
     }
+  },
+  "Billing": {
+    "description": "Escolhe o plano da tua organização e ativa-o.",
+    "adminsOnly": "Só os Administradores da organização podem ver e mudar o plano.",
+    "loadError": "Não foi possível carregar o plano.",
+    "retry": "Tentar de novo",
+    "optional": "(opcional)",
+    "activate": "Ativar plano",
+    "activating": "A abrir o pagamento…",
+    "paymentNote": "Ao carregar em «Ativar plano», segues para o pagamento. O plano muda assim que o pagamento for confirmado.",
+    "current": {
+      "title": "O teu plano",
+      "none": "Sem plano.",
+      "endsAt": "acaba a {date}",
+      "ended": "acabou a {date}",
+      "pending": "Há um pagamento à espera de confirmação."
+    },
+    "choose": {
+      "title": "Escolher plano",
+      "description": "O que cada plano inclui. Os valores aparecem no passo do pagamento.",
+      "current": "Atual",
+      "enterprise": "Mais pessoas, limites à medida e acompanhamento dedicado.",
+      "contact": "Falar connosco"
+    },
+    "limits": {
+      "users": "Até {count} colaboradores",
+      "teamMembers": "Até {count} contas na Equipa",
+      "assistants": "Até {count} assistentes",
+      "automations": "Até {count} automações",
+      "dailyMessagesPerChannel": "{count} envios por dia em cada canal",
+      "customUserTypes": "{count} tipos de utilizador personalizados"
+    },
+    "limitsUnlimited": {
+      "users": "Colaboradores sem limite",
+      "teamMembers": "Contas na Equipa sem limite",
+      "assistants": "Assistentes sem limite",
+      "automations": "Automações sem limite",
+      "dailyMessagesPerChannel": "Envios diários sem limite",
+      "customUserTypes": "Tipos de utilizador sem limite"
+    },
+    "billing": {
+      "title": "Dados de faturação",
+      "description": "Os dados da empresa para a fatura. Ficam guardados para as próximas vezes."
+    },
+    "fields": {
+      "company_name": "Nome da empresa",
+      "vat_number": "NIF",
+      "address": "Morada",
+      "postal_code": "Código postal",
+      "city": "Localidade",
+      "country": "País",
+      "region": "Região ou estado"
+    },
+    "fieldErrors": {
+      "required": "Preenche este campo.",
+      "invalid": "Não parece válido.",
+      "tooLong": "É demasiado longo.",
+      "notInVies": "Este número não existe no VIES. Confirma o NIF europeu da empresa."
+    },
+    "errors": {
+      "INVALID_BILLING": "Revê os dados de faturação assinalados.",
+      "PLAN_NOT_PURCHASABLE": "Este plano não está disponível.",
+      "PLAN_ALREADY_ACTIVE": "Este já é o teu plano.",
+      "PAYMENT_PROVIDER_NOT_CONFIGURED": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
+      "PAYMENT_PROVIDER_UNKNOWN": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
+      "generic": "Não foi possível abrir o pagamento. Tenta de novo.",
+      "VIES_UNAVAILABLE": "Não foi possível confirmar o NIF europeu agora (o VIES não respondeu). Tenta daqui a uns minutos.",
+      "PLAN_PRICE_MISSING": "Este plano ainda não tem preço. Fala connosco."
+    },
+    "result": {
+      "success": "Pagamento confirmado. O teu plano já está ativo.",
+      "failed": "O pagamento não foi concluído. O teu plano não mudou."
+    },
+    "testPayment": {
+      "title": "Pagamento de teste",
+      "description": "Isto não é um pagamento verdadeiro: faz de conta que o pagamento correu bem ou mal, para testar a loja antes do Stripe.",
+      "pay": "Pagar",
+      "fail": "Falhar",
+      "error": "Não foi possível registar o pagamento de teste."
+    },
+    "vat": {
+      "pt": {
+        "label": "NIF",
+        "help": "NIF português da empresa. A fatura leva IVA português."
+      },
+      "eu": {
+        "label": "NIF europeu (IVA)",
+        "placeholder": "{country}123456789",
+        "help": "Confirmamos o número no VIES, o sistema da União Europeia. A fatura sai sem IVA (autoliquidação)."
+      },
+      "other": {
+        "label": "Número fiscal",
+        "help": "O número fiscal da empresa no seu país, se tiver. A fatura sai sem IVA português."
+      }
+    },
+    "currencyNote": "Os valores são cobrados em euros (EUR). Vendemos só a empresas."
   },
   "Dashboard": {
     "title": "Portal",
@@ -3815,6 +3912,34 @@
       "filesPerMessage": "Ficheiros por mensagem",
       "fileSizeMb": "MB por ficheiro",
       "chainMessages": "Mensagens por sequência"
+    },
+    "prices": {
+      "title": "Preços dos planos",
+      "description": "O preço mensal de cada plano, em euros e sem IVA. O site e a loja usam estes valores. Pode entrar já ou numa data escolhida.",
+      "plan": "Plano",
+      "current": "Em vigor",
+      "scheduled": "Agendado",
+      "newPrice": "Preço novo (€/mês)",
+      "from": "A partir de",
+      "save": "Gravar preço",
+      "since": "desde {date}",
+      "on": "a {date}",
+      "none": "Sem preço",
+      "cancelScheduled": "Cancelar",
+      "confirmTitle": "Mudar o preço do {plan}?",
+      "confirmNow": "O preço passa já a {amount} €/mês. O site atualiza-se em segundos. Quem já é cliente mantém o preço que pagou.",
+      "confirmScheduled": "O preço passa a {amount} €/mês a {date}. Até lá, fica o atual. Quem já é cliente mantém o preço que pagou.",
+      "cancelTitle": "Cancelar o preço agendado do {plan}?",
+      "cancelMessage": "O preço de {amount} marcado para {date} deixa de entrar em vigor.",
+      "hint": "Deixa a data vazia para o preço entrar já. As compras guardam o preço cobrado: mudar aqui não muda o que os clientes atuais pagam.",
+      "errors": {
+        "INVALID_AMOUNT": "Escreve um valor válido, por exemplo 299 ou 299,90.",
+        "DATE_IN_PAST": "A data não pode ser no passado.",
+        "INVALID_DATE": "A data não é válida.",
+        "PLAN_NOT_PRICED": "Este plano não tem preço público."
+      },
+      "cancelConfirm": "Cancelar a mudança",
+      "keepScheduled": "Manter"
     }
   },
   "Pagination": {

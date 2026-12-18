@@ -4,6 +4,7 @@ import { Mail } from "lucide-react";
 import SiteShell from "../components/Site/SiteShell";
 import PageHero from "../components/Site/PageHero";
 import ContactForm from "./ContactForm.jsx";
+import { getSitePlans } from "../pricing/sitePlans";
 import styles from "./contactV2.module.css";
 import { getPageMetadata } from "@/lib/seo/metadata";
 
@@ -20,6 +21,7 @@ const STEPS = ["one", "two", "three"];
 export default async function ContactPage({ params }) {
   // Língua pelo URL: deixa a página ser gerada no build (estática).
   setRequestLocale((await params).locale);
+  const { plans: sitePlans } = await getSitePlans();
   const t = await getTranslations("LandingPage.Contact");
   const tp = await getTranslations("Pages.contact");
 
@@ -31,7 +33,7 @@ export default async function ContactPage({ params }) {
         aside={
           <section className={styles.formCard} aria-label={t("title")}>
             <Suspense fallback={null}>
-              <ContactForm />
+              <ContactForm plans={sitePlans} />
             </Suspense>
           </section>
         }

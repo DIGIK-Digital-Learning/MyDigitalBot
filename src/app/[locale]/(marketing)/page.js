@@ -20,7 +20,8 @@ import HeroPattern from "./components/Site/HeroPattern";
 import FinalCta from "./components/Site/FinalCta";
 import site from "./components/Site/site.module.css";
 import styles from "./components/HomeV2/homeV2.module.css";
-import { formatCount, formatPrice, getPlan } from "./pricing/plans";
+import { formatCount, formatPrice } from "./pricing/plans";
+import { findPlan, getSitePlans } from "./pricing/sitePlans";
 import { digikUrl, getPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }) {
@@ -59,8 +60,9 @@ export default async function LocaleIndex({ params }) {
   setRequestLocale(locale);
   const t = await getTranslations("HomeV2");
 
-  const freePlan = getPlan("free");
-  const entryPlan = getPlan("team");
+  const { plans } = await getSitePlans();
+  const freePlan = findPlan(plans, "free");
+  const entryPlan = findPlan(plans, "team");
   const freeUsers = formatCount(freePlan.users, locale);
 
   const chatLabels = t.raw("chatLabels");

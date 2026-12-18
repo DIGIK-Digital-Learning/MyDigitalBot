@@ -88,3 +88,23 @@ export function connectOrganizationTeams(orgId) {
     { method: "POST" },
   );
 }
+
+/* Preços dos planos (L1): por plano, o em vigor, os agendados e o histórico. */
+export function fetchPlanPrices() {
+  return request("/api/admin/plan-prices");
+}
+
+/** `{ planId, amount: "299,90", validFrom?: ISO, note? }`: sem validFrom = já. */
+export function savePlanPrice(body) {
+  return request("/api/admin/plan-prices", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+export function cancelPlanPrice(priceId) {
+  return request(`/api/admin/plan-prices/${encodeURIComponent(priceId)}`, {
+    method: "DELETE",
+  });
+}
