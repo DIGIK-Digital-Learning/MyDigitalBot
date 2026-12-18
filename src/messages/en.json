@@ -254,7 +254,7 @@
         "consent": "By sending, you agree that DIGIK may use this data to reply to your request. Read our <privacy>Privacy Policy</privacy>.",
         "planLabel": "Selected plan:",
         "planUsers": "up to {users} employees",
-        "planPrice": "{price}/month",
+        "planPrice": "{price}/month + VAT",
         "planFree": "free",
         "planRemove": "Remove plan",
         "planMessage": "I'm interested in the {plan} plan (up to {users} employees)."
@@ -398,7 +398,7 @@
     },
     "explorer": {
       "title": "Choose your plan",
-      "note": "Monthly prices, VAT included (23%)."
+      "note": "Monthly prices, excluding VAT. VAT at 23% is added for companies in Portugal."
     },
     "plans": {
       "free": {
@@ -452,7 +452,7 @@
         },
         "vat": {
           "question": "Do prices include VAT?",
-          "answer": "Yes. Prices are monthly and already include VAT at 23%."
+          "answer": "No. Prices are monthly and exclude VAT. For companies in Portugal, the invoice adds VAT at 23%. For companies elsewhere in the European Union with a valid EU VAT number, and for companies outside the EU, the invoice has no VAT."
         },
         "bigger": {
           "question": "What if we have more than {users} employees?",
@@ -471,7 +471,7 @@
     "usersPlain": "Up to {users} employees",
     "perMonth": "/month",
     "perUser": "Works out at <strong>{price}</strong> per employee",
-    "flatNote": "One flat price for the whole team, VAT included",
+    "flatNote": "One flat price for the whole team, excluding VAT",
     "choose": "Choose {plan}",
     "freeBand": {
       "text": "Up to {users} employees and {messages} messages a day, on each channel. Try it before you choose.",
@@ -484,7 +484,7 @@
     },
     "metadata": {
       "title": "Pricing and plans",
-      "description": "MyDigitalBot plans by number of employees: free for up to 3 people and from {price} a month for {users} employees. VAT (23%) included."
+      "description": "MyDigitalBot plans by number of employees: free for up to 3 people and from {price} a month for {users} employees. Prices exclude VAT."
     }
   },
   "HowItWorksPage": {
@@ -4528,7 +4528,7 @@
     },
     "pricing": {
       "title": "Start free. Grow when it makes sense.",
-      "text": "Free for up to {freeUsers} employees. Paid plans from {price} a month, for up to {users} employees.",
+      "text": "Free for up to {freeUsers} employees. Paid plans from {price} a month + VAT, for up to {users} employees.",
       "cta": "See plans and pricing"
     },
     "final": {

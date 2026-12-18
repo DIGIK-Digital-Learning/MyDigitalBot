@@ -254,7 +254,7 @@
         "consent": "Ao enviar, aceita que a DIGIK use estes dados para responder ao seu pedido. Saiba mais na <privacy>Política de Privacidade</privacy>.",
         "planLabel": "Plano escolhido:",
         "planUsers": "até {users} colaboradores",
-        "planPrice": "{price}/mês",
+        "planPrice": "{price}/mês + IVA",
         "planFree": "grátis",
         "planRemove": "Tirar plano",
         "planMessage": "Tenho interesse no plano {plan} (até {users} colaboradores)."
@@ -398,7 +398,7 @@
     },
     "explorer": {
       "title": "Escolha o seu plano",
-      "note": "Preços mensais, com IVA incluído (23%)."
+      "note": "Preços mensais, sem IVA. Para empresas em Portugal acresce IVA à taxa de 23%."
     },
     "plans": {
       "free": {
@@ -452,7 +452,7 @@
         },
         "vat": {
           "question": "Os preços incluem IVA?",
-          "answer": "Sim. Os valores são mensais e já incluem IVA à taxa de 23%."
+          "answer": "Não. Os valores são mensais e sem IVA. Para empresas em Portugal, a fatura acrescenta IVA à taxa de 23%. Para empresas noutro país da União Europeia, com NIF europeu válido, e para empresas fora da UE, a fatura sai sem IVA."
         },
         "bigger": {
           "question": "E se tivermos mais de {users} colaboradores?",
@@ -471,7 +471,7 @@
     "usersPlain": "Até {users} colaboradores",
     "perMonth": "/mês",
     "perUser": "Equivale a <strong>{price}</strong> por colaborador",
-    "flatNote": "Preço fixo para a equipa toda, IVA incluído",
+    "flatNote": "Preço fixo para a equipa toda, sem IVA",
     "choose": "Escolher {plan}",
     "freeBand": {
       "text": "Até {users} colaboradores e {messages} mensagens por dia, em cada canal. Para experimentar antes de escolher.",
@@ -484,7 +484,7 @@
     },
     "metadata": {
       "title": "Preços e planos",
-      "description": "Planos do MyDigitalBot por número de colaboradores: grátis até 3 pessoas e a partir de {price} por mês para {users} colaboradores. IVA (23%) incluído."
+      "description": "Planos do MyDigitalBot por número de colaboradores: grátis até 3 pessoas e a partir de {price} por mês para {users} colaboradores. Preços sem IVA."
     }
   },
   "HowItWorksPage": {
@@ -4528,7 +4528,7 @@
     },
     "pricing": {
       "title": "Comece grátis. Cresça quando fizer sentido.",
-      "text": "Gratuito até {freeUsers} colaboradores. Planos pagos a partir de {price} por mês, para até {users} colaboradores.",
+      "text": "Gratuito até {freeUsers} colaboradores. Planos pagos a partir de {price} por mês + IVA, para até {users} colaboradores.",
       "cta": "Ver planos e preços"
     },
     "final": {
