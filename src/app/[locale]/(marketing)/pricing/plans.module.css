@@ -187,6 +187,14 @@
   font-size: 15px;
 }
 
+/* O mesmo preço sem IVA, para empresas fora de Portugal (18/12). */
+.netPrice {
+  margin: 6px 0 0;
+  color: rgba(8, 20, 38, 0.62);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Comparação por colaborador: em destaque (é o argumento), com a nota
    de que o preço é fixo logo por baixo, para não parecer cobrança por
    pessoa. */
@@ -422,6 +430,7 @@
 
 .card[data-tone="dark"] .users,
 .card[data-tone="dark"] .priceUnit,
+.card[data-tone="dark"] .netPrice,
 .card[data-tone="dark"] .flatNote {
   color: rgba(247, 251, 255, 0.7);
 }

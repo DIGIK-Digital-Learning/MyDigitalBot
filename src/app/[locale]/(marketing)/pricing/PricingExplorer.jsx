@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import LoaderLink from "../components/TopLoader/LoaderLink";
 import { formatCount, formatPrice, pricePerUser } from "./plans";
+import { netFromGross } from "@/lib/billing/vat";
 import styles from "./pricingPage.module.css";
 import site from "../components/Site/site.module.css";
 import planStyles from "./plans.module.css";
@@ -53,6 +54,13 @@ function PlanCard({ plan, featured, t, locale }) {
           {formatPrice(plan.price, locale)}
         </span>
         <span className={planStyles.priceUnit}>{t("perMonth")}</span>
+      </p>
+      <p className={planStyles.netPrice}>
+        {t("netPrice", {
+          price: formatPrice(netFromGross(Math.round(plan.price * 100)) / 100, locale, {
+            decimals: 2,
+          }),
+        })}
       </p>
       <p className={planStyles.perUser}>
         <span className={planStyles.perUserChip}>

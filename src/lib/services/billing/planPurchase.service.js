@@ -22,6 +22,7 @@ import { taxTreatment, validateBillingProfile } from "@/lib/billing/billingProfi
 import { isEuCountry } from "@/lib/billing/countries";
 import { checkEuVatNumber } from "@/lib/billing/vies";
 import { getCurrentPlanPrice } from "@/lib/services/plans/planPrices.service";
+import { chargeFor } from "@/lib/billing/vat";
 import { getPaymentProvider } from "@/lib/billing/paymentProviders";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
@@ -69,12 +70,14 @@ const defaultDeps = {
   getCurrentPlanPrice,
 };
 
-function planView(plan) {
+function planView(plan, priceCents = null) {
   if (!plan) return null;
   return {
     id: plan.id,
     name: plan.name,
     level: plan.level,
+    /* Preço em vigor, com IVA (Administração → Preços dos planos). */
+    priceCents,
     limits: {
       users: plan.max_users ?? null,
       teamMembers: plan.max_team_members ?? null,
@@ -108,6 +111,7 @@ export async function getBillingOverview(orgId, { now = new Date(), deps = {} } 
     d.getLatestPurchase(orgId),
   ]);
 
+  const prices = await Promise.all(plans.map((plan) => d.getCurrentPlanPrice(plan.id)));
   const currentPlan = org?.plan ?? null;
   const expiresAt = planExpiresAt(org?.plan_started_at, currentPlan?.duration_days);
 
@@ -120,7 +124,7 @@ export async function getBillingOverview(orgId, { now = new Date(), deps = {} } 
           expired: Boolean(expiresAt && expiresAt <= now),
         }
       : null,
-    plans: plans.map(planView),
+    plans: plans.map((plan, i) => planView(plan, prices[i]?.amount_cents ?? null)),
     billing: billing ?? null,
     latestPurchase: purchaseView(latest),
   };
@@ -172,6 +176,8 @@ export async function startPlanPurchase({
   }
 
   const tax = taxTreatment(profile);
+  /* O preço está com IVA; em Portugal cobra-se assim, fora de Portugal sem IVA. */
+  const charge = chargeFor(price.amount_cents, tax);
   const billing = await d.upsertBillingProfile(orgId, profile);
 
   const purchase = await d.insertPurchase({
@@ -182,7 +188,7 @@ export async function startPlanPurchase({
     billing: profile,
     taxTreatment: tax,
     currency: CURRENCY,
-    amountCents: price.amount_cents,
+    amountCents: charge.amountCents,
   });
 
   const lang = locale === "en" ? "en" : "pt";
@@ -195,7 +201,10 @@ export async function startPlanPurchase({
     billing,
     taxTreatment: tax,
     currency: CURRENCY,
-    amountCents: price.amount_cents,
+    amountCents: charge.amountCents,
+    netCents: charge.netCents,
+    vatCents: charge.vatCents,
+    vatRate: charge.vatRate,
     customerEmail,
     locale: lang,
     successUrl: `${base}${prefix}/settings/plan?purchase=${purchase.id}&result=success`,

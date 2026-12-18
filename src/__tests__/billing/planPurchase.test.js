@@ -204,6 +204,8 @@ describe("começar a compra", () => {
       expect.objectContaining({
         taxTreatment: "eu_reverse_charge",
         billing: expect.objectContaining({ vies_name: "EMPRESA SL" }),
+        /* 299 € com IVA → 243,09 € sem IVA (autoliquidação). */
+        amountCents: 24309,
       }),
     );
   });
@@ -228,7 +230,9 @@ describe("começar a compra", () => {
     const uk = { ...BILLING, country: "GB", vat_number: "", postal_code: "SW1A 1AA", city: "London" };
     await startPlanPurchase({ orgId: 9, planId: 3, billing: uk, deps });
     expect(deps.checkEuVatNumber).not.toHaveBeenCalled();
-    expect(deps.insertPurchase).toHaveBeenCalledWith(expect.objectContaining({ taxTreatment: "outside_eu" }));
+    expect(deps.insertPurchase).toHaveBeenCalledWith(
+      expect.objectContaining({ taxTreatment: "outside_eu", amountCents: 24309 }),
+    );
   });
 
   it("sem fornecedor configurado (produção sem Stripe) não grava nada", async () => {

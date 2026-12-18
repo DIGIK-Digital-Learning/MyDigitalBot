@@ -154,3 +154,22 @@
   align-items: center;
   gap: 12px;
 }
+
+.planPrice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.planPrice strong {
+  font-size: 1.15rem;
+}
+
+.planPrice small {
+  color: var(--ui-muted);
+}
+
+.total {
+  margin: 0 0 12px;
+  font-weight: 600;
+}

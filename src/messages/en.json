@@ -254,7 +254,7 @@
         "consent": "By sending, you agree that DIGIK may use this data to reply to your request. Read our <privacy>Privacy Policy</privacy>.",
         "planLabel": "Selected plan:",
         "planUsers": "up to {users} employees",
-        "planPrice": "{price}/month",
+        "planPrice": "{price}/month incl. VAT",
         "planFree": "free",
         "planRemove": "Remove plan",
         "planMessage": "I'm interested in the {plan} plan (up to {users} employees)."
@@ -398,7 +398,7 @@
     },
     "explorer": {
       "title": "Choose your plan",
-      "note": "Monthly prices, VAT included (23%)."
+      "note": "Monthly prices including VAT (23%). Companies in other countries pay the price excluding VAT, shown on each plan."
     },
     "plans": {
       "free": {
@@ -452,7 +452,7 @@
         },
         "vat": {
           "question": "Do prices include VAT?",
-          "answer": "Yes. Prices are monthly and already include VAT at 23%."
+          "answer": "Yes. The highlighted prices are monthly and include VAT at 23%, which applies to companies in Portugal. Companies elsewhere in the European Union with a valid EU VAT number, and companies outside the EU, pay the price excluding VAT, also shown on each plan."
         },
         "bigger": {
           "question": "What if we have more than {users} employees?",
@@ -470,6 +470,7 @@
     "usersUpTo": "Up to <strong>{users}</strong> employees",
     "usersPlain": "Up to {users} employees",
     "perMonth": "/month",
+    "netPrice": "{price} excl. VAT",
     "perUser": "Works out at <strong>{price}</strong> per employee",
     "flatNote": "One flat price for the whole team, VAT included",
     "choose": "Choose {plan}",
@@ -3687,7 +3688,13 @@
         "help": "The company's tax number in its country, if it has one. The invoice is issued without Portuguese VAT."
       }
     },
-    "currencyNote": "Prices are charged in euros (EUR). We only sell to companies."
+    "currencyNote": "Prices are charged in euros (EUR). We only sell to companies.",
+    "price": {
+      "gross": "{price}/month incl. VAT",
+      "net": "{price}/month excl. VAT",
+      "totalPt": "Total: {total}/month ({net} + {vat} VAT at 23%).",
+      "totalNoVat": "Total: {total}/month, no VAT."
+    }
   },
   "Dashboard": {
     "title": "Portal",
@@ -3915,11 +3922,11 @@
     },
     "prices": {
       "title": "Plan prices",
-      "description": "Each plan's monthly price, in euros, excluding VAT. The website and the store use these values. It can start now or on a chosen date.",
+      "description": "Each plan's monthly price, in euros, including VAT (23%). The website also shows the price excluding VAT, which is what companies outside Portugal pay. It can start now or on a chosen date.",
       "plan": "Plan",
       "current": "Current",
       "scheduled": "Scheduled",
-      "newPrice": "New price (€/month)",
+      "newPrice": "New price incl. VAT (€/month)",
       "from": "Starting on",
       "save": "Save price",
       "since": "since {date}",
@@ -3927,8 +3934,8 @@
       "none": "No price",
       "cancelScheduled": "Cancel",
       "confirmTitle": "Change the {plan} price?",
-      "confirmNow": "The price changes now to €{amount}/month. The website updates within seconds. Existing customers keep the price they paid.",
-      "confirmScheduled": "The price changes to €{amount}/month on {date}. Until then, the current one stays. Existing customers keep the price they paid.",
+      "confirmNow": "The price changes now to €{amount}/month incl. VAT. The website updates within seconds. Existing customers keep the price they paid.",
+      "confirmScheduled": "The price changes to €{amount}/month incl. VAT on {date}. Until then, the current one stays. Existing customers keep the price they paid.",
       "cancelTitle": "Cancel the scheduled {plan} price?",
       "cancelMessage": "The {amount} price scheduled for {date} won't take effect.",
       "hint": "Leave the date empty for the price to start now. Purchases keep the price charged: changing it here doesn't change what current customers pay.",
@@ -3939,7 +3946,8 @@
         "PLAN_NOT_PRICED": "This plan has no public price."
       },
       "cancelConfirm": "Cancel the change",
-      "keepScheduled": "Keep it"
+      "keepScheduled": "Keep it",
+      "net": "{price} excl. VAT"
     }
   },
   "Pagination": {
@@ -4528,7 +4536,7 @@
     },
     "pricing": {
       "title": "Start free. Grow when it makes sense.",
-      "text": "Free for up to {freeUsers} employees. Paid plans from {price} a month, for up to {users} employees.",
+      "text": "Free for up to {freeUsers} employees. Paid plans from {price} a month incl. VAT, for up to {users} employees.",
       "cta": "See plans and pricing"
     },
     "final": {
