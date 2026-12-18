@@ -18,7 +18,9 @@ import {
   setOrganizationPlanStart,
 } from "@/lib/repos/plans.repo";
 import { planExpiresAt } from "@/lib/services/plans/planLimits";
-import { validateBillingProfile } from "@/lib/billing/billingProfile";
+import { taxTreatment, validateBillingProfile } from "@/lib/billing/billingProfile";
+import { isEuCountry } from "@/lib/billing/countries";
+import { checkEuVatNumber } from "@/lib/billing/vies";
 import { getPaymentProvider } from "@/lib/billing/paymentProviders";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
@@ -41,6 +43,9 @@ import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 
 const DEMO_PLAN_NAME = "Demo";
 
+/* Cobra-se só em euros, a todos os países (decidido a 18/12). */
+export const CURRENCY = "EUR";
+
 const defaultDeps = {
   findPurchaseByProviderRef,
   getBillingProfile,
@@ -59,6 +64,7 @@ const defaultDeps = {
   setOrganizationPlanStart,
   getPaymentProvider,
   recordSystemAuditEvent,
+  checkEuVatNumber,
 };
 
 function planView(plan) {
@@ -149,14 +155,27 @@ export async function startPlanPurchase({
   const { provider, error: providerError } = d.getPaymentProvider();
   if (providerError) return { error: providerError };
 
-  const billing = await d.upsertBillingProfile(orgId, checked.profile);
+  /* Empresa noutro país da UE: o NIF europeu tem de existir no VIES (autoliquidação). */
+  const profile = { ...checked.profile, vies_name: null, vies_checked_at: null };
+  if (profile.country !== "PT" && isEuCountry(profile.country)) {
+    const vies = await d.checkEuVatNumber(profile.country, profile.vat_number);
+    if (vies.unavailable) return { error: "VIES_UNAVAILABLE" };
+    if (!vies.valid) return { error: "INVALID_BILLING", fields: { vat_number: "notInVies" } };
+    profile.vies_name = vies.name;
+    profile.vies_checked_at = new Date().toISOString();
+  }
+
+  const tax = taxTreatment(profile);
+  const billing = await d.upsertBillingProfile(orgId, profile);
 
   const purchase = await d.insertPurchase({
     orgId,
     planId: plan.id,
     provider: provider.name,
     requestedBy: userId,
-    billing: checked.profile,
+    billing: profile,
+    taxTreatment: tax,
+    currency: CURRENCY,
   });
 
   const lang = locale === "en" ? "en" : "pt";
@@ -167,6 +186,8 @@ export async function startPlanPurchase({
     purchase,
     plan,
     billing,
+    taxTreatment: tax,
+    currency: CURRENCY,
     customerEmail,
     locale: lang,
     successUrl: `${base}${prefix}/settings/plan?purchase=${purchase.id}&result=success`,

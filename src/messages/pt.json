@@ -3634,7 +3634,7 @@
     },
     "billing": {
       "title": "Dados de faturação",
-      "description": "Para a fatura. Ficam guardados para as próximas vezes."
+      "description": "Os dados da empresa para a fatura. Ficam guardados para as próximas vezes."
     },
     "fields": {
       "company_name": "Nome da empresa",
@@ -3642,12 +3642,14 @@
       "address": "Morada",
       "postal_code": "Código postal",
       "city": "Localidade",
-      "country": "País"
+      "country": "País",
+      "region": "Região ou estado"
     },
     "fieldErrors": {
       "required": "Preenche este campo.",
       "invalid": "Não parece válido.",
-      "tooLong": "É demasiado longo."
+      "tooLong": "É demasiado longo.",
+      "notInVies": "Este número não existe no VIES. Confirma o NIF europeu da empresa."
     },
     "errors": {
       "INVALID_BILLING": "Revê os dados de faturação assinalados.",
@@ -3655,7 +3657,8 @@
       "PLAN_ALREADY_ACTIVE": "Este já é o teu plano.",
       "PAYMENT_PROVIDER_NOT_CONFIGURED": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
       "PAYMENT_PROVIDER_UNKNOWN": "Os pagamentos ainda não estão disponíveis. Fala connosco.",
-      "generic": "Não foi possível abrir o pagamento. Tenta de novo."
+      "generic": "Não foi possível abrir o pagamento. Tenta de novo.",
+      "VIES_UNAVAILABLE": "Não foi possível confirmar o NIF europeu agora (o VIES não respondeu). Tenta daqui a uns minutos."
     },
     "result": {
       "success": "Pagamento confirmado. O teu plano já está ativo.",
@@ -3667,7 +3670,23 @@
       "pay": "Pagar",
       "fail": "Falhar",
       "error": "Não foi possível registar o pagamento de teste."
-    }
+    },
+    "vat": {
+      "pt": {
+        "label": "NIF",
+        "help": "NIF português da empresa. A fatura leva IVA português."
+      },
+      "eu": {
+        "label": "NIF europeu (IVA)",
+        "placeholder": "{country}123456789",
+        "help": "Confirmamos o número no VIES, o sistema da União Europeia. A fatura sai sem IVA (autoliquidação)."
+      },
+      "other": {
+        "label": "Número fiscal",
+        "help": "O número fiscal da empresa no seu país, se tiver. A fatura sai sem IVA português."
+      }
+    },
+    "currencyNote": "Os valores são cobrados em euros (EUR). Vendemos só a empresas."
   },
   "Dashboard": {
     "title": "Portal",

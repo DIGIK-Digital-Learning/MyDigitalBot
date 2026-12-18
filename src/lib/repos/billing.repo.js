@@ -6,6 +6,9 @@ import { getSupabaseAdminClient } from "@/lib/db/admin";
  * 20261219120000_plan_purchase.sql.
  */
 
+const BILLING_COLUMNS =
+  "company_name, vat_number, address, postal_code, city, region, country, vies_name, vies_checked_at, updated_at";
+
 const PLAN_COLUMNS =
   "id, name, level, max_users, max_team_members, max_assistants, max_automations, max_daily_messages_per_channel, max_scheduled_messages, max_custom_user_types";
 
@@ -40,7 +43,7 @@ export async function getBillingProfile(orgId) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("organization_billing")
-    .select("company_name, vat_number, address, postal_code, city, country, updated_at")
+    .select(BILLING_COLUMNS)
     .eq("organization_id", orgId)
     .maybeSingle();
 
@@ -56,7 +59,7 @@ export async function upsertBillingProfile(orgId, profile, { now = new Date() } 
       { organization_id: orgId, ...profile, updated_at: now.toISOString() },
       { onConflict: "organization_id" },
     )
-    .select("company_name, vat_number, address, postal_code, city, country, updated_at")
+    .select(BILLING_COLUMNS)
     .single();
 
   if (error) throw error;
@@ -64,9 +67,9 @@ export async function upsertBillingProfile(orgId, profile, { now = new Date() } 
 }
 
 const PURCHASE_COLUMNS =
-  "id, organization_id, plan_id, status, provider, provider_ref, failure_reason, created_at, paid_at";
+  "id, organization_id, plan_id, status, provider, provider_ref, tax_treatment, currency, failure_reason, created_at, paid_at";
 
-export async function insertPurchase({ orgId, planId, provider, requestedBy, billing }) {
+export async function insertPurchase({ orgId, planId, provider, requestedBy, billing, taxTreatment, currency }) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("plan_purchase")
@@ -76,6 +79,8 @@ export async function insertPurchase({ orgId, planId, provider, requestedBy, bil
       provider,
       requested_by: requestedBy ?? null,
       billing: billing ?? {},
+      tax_treatment: taxTreatment,
+      currency: currency ?? "EUR",
     })
     .select(PURCHASE_COLUMNS)
     .single();

@@ -6,6 +6,9 @@
 -- 2. organization_billing: os dados de faturação (nome, NIF, morada),
 --    pedidos só ao pagar (decidido a 15/12). Numa tabela à parte, só para o
 --    servidor: os membros da organização não os leem pela base de dados.
+--    Vende-se só a empresas, de todos os países, em euros (18/12). Empresas
+--    noutro país da UE: NIF europeu confirmado no VIES (vies_name e
+--    vies_checked_at).
 -- 3. plan_purchase: cada compra de um plano e o seu estado. O fornecedor de
 --    pagamento (hoje «simulated»; depois «stripe», do Diogo) confirma ou
 --    falha a compra, e só então o plano da organização muda.
@@ -25,9 +28,12 @@ create table if not exists public.organization_billing (
   company_name text not null,
   vat_number text,
   address text not null,
-  postal_code text not null,
+  postal_code text,
   city text not null,
+  region text,
   country text not null,
+  vies_name text,
+  vies_checked_at timestamptz,
   updated_at timestamptz not null default now()
 );
 
@@ -46,6 +52,9 @@ create table if not exists public.plan_purchase (
   provider_ref text,
   requested_by uuid,
   billing jsonb not null default '{}'::jsonb,
+  tax_treatment text not null
+    check (tax_treatment in ('pt_vat', 'eu_reverse_charge', 'outside_eu')),
+  currency text not null default 'EUR',
   failure_reason text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -54,6 +63,8 @@ create table if not exists public.plan_purchase (
 
 comment on table public.plan_purchase is
   'Compras de planos pela loja. provider_ref = id do pagamento no fornecedor (ex.: sessão do Stripe Checkout).';
+comment on column public.plan_purchase.tax_treatment is
+  'Regime de IVA: pt_vat (IVA PT), eu_reverse_charge (autoliquidação, empresa UE com NIF no VIES), outside_eu (fora da UE).';
 
 create unique index if not exists plan_purchase_provider_ref_key
   on public.plan_purchase (provider, provider_ref)

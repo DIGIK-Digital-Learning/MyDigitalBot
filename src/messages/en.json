@@ -3634,7 +3634,7 @@
     },
     "billing": {
       "title": "Billing details",
-      "description": "For the invoice. They're saved for next time."
+      "description": "The company's details for the invoice. They're saved for next time."
     },
     "fields": {
       "company_name": "Company name",
@@ -3642,12 +3642,14 @@
       "address": "Address",
       "postal_code": "Postcode",
       "city": "City",
-      "country": "Country"
+      "country": "Country",
+      "region": "Region or state"
     },
     "fieldErrors": {
       "required": "Please fill in this field.",
       "invalid": "This doesn't look valid.",
-      "tooLong": "This is too long."
+      "tooLong": "This is too long.",
+      "notInVies": "This number doesn't exist in VIES. Please check the company's EU VAT number."
     },
     "errors": {
       "INVALID_BILLING": "Please check the highlighted billing details.",
@@ -3655,7 +3657,8 @@
       "PLAN_ALREADY_ACTIVE": "This is already your plan.",
       "PAYMENT_PROVIDER_NOT_CONFIGURED": "Payments aren't available yet. Please contact us.",
       "PAYMENT_PROVIDER_UNKNOWN": "Payments aren't available yet. Please contact us.",
-      "generic": "We couldn't open the payment. Please try again."
+      "generic": "We couldn't open the payment. Please try again.",
+      "VIES_UNAVAILABLE": "We couldn't check the EU VAT number right now (VIES didn't respond). Please try again in a few minutes."
     },
     "result": {
       "success": "Payment confirmed. Your plan is now active.",
@@ -3667,7 +3670,23 @@
       "pay": "Pay",
       "fail": "Fail",
       "error": "We couldn't record the test payment."
-    }
+    },
+    "vat": {
+      "pt": {
+        "label": "NIF (Portuguese tax number)",
+        "help": "The company's Portuguese tax number. The invoice includes Portuguese VAT."
+      },
+      "eu": {
+        "label": "EU VAT number",
+        "placeholder": "{country}123456789",
+        "help": "We check the number in VIES, the European Union's system. The invoice is issued without VAT (reverse charge)."
+      },
+      "other": {
+        "label": "Tax number",
+        "help": "The company's tax number in its country, if it has one. The invoice is issued without Portuguese VAT."
+      }
+    },
+    "currencyNote": "Prices are charged in euros (EUR). We only sell to companies."
   },
   "Dashboard": {
     "title": "Portal",

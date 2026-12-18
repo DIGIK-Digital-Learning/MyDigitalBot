@@ -10,16 +10,11 @@ import useOrganization from "@/app/hooks/useOrganization";
 import usePermissions from "@/app/PermissionsContext";
 import { Link } from "@/i18n/navigation";
 import { fetchBilling, startCheckout } from "@/lib/billing/billing.api";
+import { COUNTRY_CODES, isEuCountry, postalCodeRequired } from "@/lib/billing/countries";
 
 import settingsStyles from "../settings.module.css";
 import styles from "./plan.module.css";
 
-/* Países da faturação: Portugal primeiro, depois a UE e os mais prováveis. */
-const COUNTRIES = [
-  "PT", "ES", "FR", "DE", "IT", "NL", "BE", "LU", "IE", "AT", "DK", "SE", "FI",
-  "PL", "CZ", "GR", "RO", "HU", "SK", "SI", "HR", "BG", "LT", "LV", "EE", "CY",
-  "MT", "GB", "CH", "NO", "BR", "AO", "MZ", "CV", "US",
-];
 
 const LIMIT_KEYS = [
   "users",
@@ -36,6 +31,7 @@ const EMPTY_BILLING = {
   address: "",
   postal_code: "",
   city: "",
+  region: "",
   country: "PT",
 };
 
@@ -64,12 +60,20 @@ export default function PlanSettings() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
-  const countryNames = useMemo(() => {
+  /* Todos os países, pelo nome na língua da página; Portugal primeiro. */
+  const countries = useMemo(() => {
+    let names = null;
     try {
-      return new Intl.DisplayNames([locale], { type: "region" });
+      names = new Intl.DisplayNames([locale], { type: "region" });
     } catch {
-      return null;
+      names = null;
     }
+    const list = COUNTRY_CODES.map((code) => ({ code, name: names?.of(code) ?? code }));
+    const collator = new Intl.Collator(locale);
+    list.sort((a, b) =>
+      a.code === "PT" ? -1 : b.code === "PT" ? 1 : collator.compare(a.name, b.name),
+    );
+    return list;
   }, [locale]);
 
   const load = useCallback(async () => {
@@ -154,10 +158,13 @@ export default function PlanSettings() {
   const fieldError = (field) =>
     fieldErrors[field] ? t(`fieldErrors.${fieldErrors[field]}`) : null;
 
-  const textField = (field, { optional = false, placeholder } = {}) => (
+  const country = billing.country;
+  const vatKind = country === "PT" ? "pt" : isEuCountry(country) ? "eu" : "other";
+
+  const textField = (field, { optional = false, placeholder, label, help } = {}) => (
     <label className={settingsStyles.field}>
       <span>
-        {t(`fields.${field}`)}
+        {label ?? t(`fields.${field}`)}
         {optional ? (
           <small className={settingsStyles.optionalLabel}>{t("optional")}</small>
         ) : null}
@@ -171,6 +178,8 @@ export default function PlanSettings() {
       />
       {fieldError(field) ? (
         <small className={styles.fieldError}>{fieldError(field)}</small>
+      ) : help ? (
+        <small>{help}</small>
       ) : null}
     </label>
   );
@@ -279,27 +288,34 @@ export default function PlanSettings() {
           </div>
 
           <div className={settingsStyles.formGrid}>
-            {textField("company_name")}
-            {textField("vat_number", { optional: billing.country !== "PT" })}
-            {textField("address")}
-            {textField("postal_code", {
-              placeholder: billing.country === "PT" ? "1000-001" : undefined,
-            })}
-            {textField("city")}
             <label className={settingsStyles.field}>
               <span>{t("fields.country")}</span>
               <select
-                value={billing.country}
+                value={country}
                 onChange={(event) => setField("country", event.target.value)}
                 aria-invalid={fieldErrors.country ? "true" : undefined}
               >
-                {COUNTRIES.map((code) => (
+                {countries.map(({ code, name }) => (
                   <option key={code} value={code}>
-                    {countryNames?.of(code) ?? code}
+                    {name}
                   </option>
                 ))}
               </select>
             </label>
+            {textField("company_name")}
+            {textField("vat_number", {
+              label: t(`vat.${vatKind}.label`),
+              optional: vatKind === "other",
+              placeholder: vatKind === "eu" ? t("vat.eu.placeholder", { country }) : undefined,
+              help: t(`vat.${vatKind}.help`),
+            })}
+            {textField("address")}
+            {textField("postal_code", {
+              optional: !postalCodeRequired(country),
+              placeholder: country === "PT" ? "1000-001" : undefined,
+            })}
+            {textField("city")}
+            {textField("region", { optional: true })}
           </div>
 
           {submitError ? (
@@ -318,6 +334,7 @@ export default function PlanSettings() {
             </button>
           </div>
           <p className={settingsStyles.helpText}>{t("paymentNote")}</p>
+          <p className={settingsStyles.helpText}>{t("currencyNote")}</p>
         </section>
       </form>
     </main>

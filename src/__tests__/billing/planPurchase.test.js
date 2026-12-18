@@ -8,8 +8,11 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
 
 import {
   isValidPortugueseNif,
+  normalizeEuVatNumber,
+  taxTreatment,
   validateBillingProfile,
 } from "@/lib/billing/billingProfile";
+import { checkEuVatNumber } from "@/lib/billing/vies";
 import {
   getPaymentProvider,
   simulatedProvider,
@@ -47,14 +50,65 @@ describe("dados de faturação", () => {
     });
   });
 
-  it("fora de Portugal o NIF é opcional", () => {
+  it("noutro país da UE o NIF europeu é obrigatório e fica com o prefixo do país", () => {
+    const spain = { ...BILLING, country: "ES", postal_code: "28001" };
+    expect(validateBillingProfile({ ...spain, vat_number: "" }).errors).toEqual({
+      vat_number: "required",
+    });
+    expect(validateBillingProfile({ ...spain, vat_number: "b-12.345.678" }).profile).toMatchObject({
+      vat_number: "ESB12345678",
+    });
+    expect(normalizeEuVatNumber("GR", "GR 123456789")).toBe("EL123456789");
+    expect(normalizeEuVatNumber("DE", "x")).toBeNull();
+  });
+
+  it("fora da UE o número fiscal é opcional e o código postal depende do país", () => {
     const { profile } = validateBillingProfile({
       ...BILLING,
-      country: "es",
+      country: "br",
       vat_number: "",
-      postal_code: "28001",
+      postal_code: "01310-100",
+      region: "São Paulo",
     });
-    expect(profile).toMatchObject({ country: "ES", vat_number: null });
+    expect(profile).toMatchObject({ country: "BR", vat_number: null, region: "São Paulo" });
+    expect(validateBillingProfile({ ...BILLING, country: "US", vat_number: "", postal_code: "" }).errors).toEqual({
+      postal_code: "required",
+    });
+    expect(
+      validateBillingProfile({ ...BILLING, country: "AE", vat_number: "", postal_code: "" }).profile,
+    ).toMatchObject({ postal_code: null });
+    expect(validateBillingProfile({ ...BILLING, country: "ZZ" }).errors).toEqual({ country: "required" });
+  });
+
+  it("o regime de IVA vem do país", () => {
+    expect(taxTreatment({ country: "PT" })).toBe("pt_vat");
+    expect(taxTreatment({ country: "FR" })).toBe("eu_reverse_charge");
+    expect(taxTreatment({ country: "GB" })).toBe("outside_eu");
+  });
+});
+
+describe("VIES", () => {
+  const reply = (body, ok = true) => vi.fn(async () => ({ ok, status: ok ? 200 : 500, json: async () => body }));
+
+  it("válido, inválido e indisponível", async () => {
+    await expect(
+      checkEuVatNumber("ES", "ESB12345678", { fetchImpl: reply({ valid: true, name: "EMPRESA SL" }) }),
+    ).resolves.toEqual({ valid: true, name: "EMPRESA SL" });
+    await expect(
+      checkEuVatNumber("ES", "ESB12345678", { fetchImpl: reply({ valid: false, userError: "INVALID" }) }),
+    ).resolves.toEqual({ valid: false });
+    await expect(
+      checkEuVatNumber("ES", "ESB12345678", { fetchImpl: reply({ valid: false, userError: "MS_UNAVAILABLE" }) }),
+    ).resolves.toEqual({ unavailable: true });
+    await expect(checkEuVatNumber("ES", "ESB12345678", { fetchImpl: reply(null, false) })).resolves.toEqual({
+      unavailable: true,
+    });
+  });
+
+  it("pede ao VIES com o código do país e o número sem prefixo (Grécia = EL)", async () => {
+    const fetchImpl = reply({ valid: true, name: "---" });
+    await expect(checkEuVatNumber("GR", "EL123456789", { fetchImpl })).resolves.toEqual({ valid: true, name: null });
+    expect(JSON.parse(fetchImpl.mock.calls[0][1].body)).toEqual({ countryCode: "EL", vatNumber: "123456789" });
   });
 });
 
@@ -87,6 +141,7 @@ function purchaseDeps(overrides = {}) {
     })),
     upsertBillingProfile: vi.fn(async (_orgId, profile) => profile),
     insertPurchase: vi.fn(async (row) => ({ id: 41, ...row })),
+    checkEuVatNumber: vi.fn(async () => ({ valid: true, name: "EMPRESA SL" })),
     setPurchaseProviderRef: vi.fn(),
     ...overrides,
   };
@@ -110,8 +165,16 @@ describe("começar a compra", () => {
       redirectUrl: `/pay/41?ok=${encodeURIComponent("https://app.test/settings/plan?purchase=41&result=success")}`,
     });
     expect(deps.insertPurchase).toHaveBeenCalledWith(
-      expect.objectContaining({ orgId: 9, planId: 3, provider: "simulated", requestedBy: "u1" }),
+      expect.objectContaining({
+        orgId: 9,
+        planId: 3,
+        provider: "simulated",
+        requestedBy: "u1",
+        taxTreatment: "pt_vat",
+        currency: "EUR",
+      }),
     );
+    expect(deps.checkEuVatNumber).not.toHaveBeenCalled();
     expect(deps.setPurchaseProviderRef).toHaveBeenCalledWith(41, "sim_41");
   });
 
@@ -128,6 +191,42 @@ describe("começar a compra", () => {
     });
     expect(invalid).toEqual({ error: "INVALID_BILLING", fields: { vat_number: "invalid" } });
     expect(deps.insertPurchase).not.toHaveBeenCalled();
+  });
+
+  it("empresa noutro país da UE: NIF confirmado no VIES e autoliquidação", async () => {
+    const deps = purchaseDeps();
+    const spain = { ...BILLING, country: "ES", vat_number: "B12345678", postal_code: "28001", city: "Madrid" };
+    await startPlanPurchase({ orgId: 9, planId: 3, billing: spain, deps });
+    expect(deps.checkEuVatNumber).toHaveBeenCalledWith("ES", "ESB12345678");
+    expect(deps.insertPurchase).toHaveBeenCalledWith(
+      expect.objectContaining({
+        taxTreatment: "eu_reverse_charge",
+        billing: expect.objectContaining({ vies_name: "EMPRESA SL" }),
+      }),
+    );
+  });
+
+  it("NIF europeu que não existe no VIES, ou VIES em baixo: não grava nada", async () => {
+    const spain = { ...BILLING, country: "ES", vat_number: "B12345678", postal_code: "28001" };
+    const invalid = purchaseDeps({ checkEuVatNumber: vi.fn(async () => ({ valid: false })) });
+    await expect(startPlanPurchase({ orgId: 9, planId: 3, billing: spain, deps: invalid })).resolves.toEqual({
+      error: "INVALID_BILLING",
+      fields: { vat_number: "notInVies" },
+    });
+    const down = purchaseDeps({ checkEuVatNumber: vi.fn(async () => ({ unavailable: true })) });
+    await expect(startPlanPurchase({ orgId: 9, planId: 3, billing: spain, deps: down })).resolves.toEqual({
+      error: "VIES_UNAVAILABLE",
+    });
+    expect(invalid.insertPurchase).not.toHaveBeenCalled();
+    expect(down.upsertBillingProfile).not.toHaveBeenCalled();
+  });
+
+  it("empresa fora da UE: sem VIES e sem IVA português", async () => {
+    const deps = purchaseDeps();
+    const uk = { ...BILLING, country: "GB", vat_number: "", postal_code: "SW1A 1AA", city: "London" };
+    await startPlanPurchase({ orgId: 9, planId: 3, billing: uk, deps });
+    expect(deps.checkEuVatNumber).not.toHaveBeenCalled();
+    expect(deps.insertPurchase).toHaveBeenCalledWith(expect.objectContaining({ taxTreatment: "outside_eu" }));
   });
 
   it("sem fornecedor configurado (produção sem Stripe) não grava nada", async () => {

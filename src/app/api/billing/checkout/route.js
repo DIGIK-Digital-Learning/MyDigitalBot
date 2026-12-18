@@ -14,6 +14,7 @@ const STATUS = {
   ORG_NOT_FOUND: 404,
   PAYMENT_PROVIDER_UNKNOWN: 503,
   PAYMENT_PROVIDER_NOT_CONFIGURED: 503,
+  VIES_UNAVAILABLE: 503,
 };
 
 /* «Ativar plano»: grava a faturação, cria a compra e devolve o link para pagar. */

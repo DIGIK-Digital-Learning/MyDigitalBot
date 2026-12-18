@@ -43,7 +43,7 @@ Em `src/lib/billing/paymentProviders.js` há um registo `PROVIDERS`. Criar um
 ```js
 export const stripeProvider = {
   name: "stripe",
-  async createCheckout({ purchase, plan, billing, customerEmail, locale, successUrl, cancelUrl }) {
+  async createCheckout({ purchase, plan, billing, taxTreatment, currency, customerEmail, locale, successUrl, cancelUrl }) {
     // Criar uma sessão do Stripe Checkout (mode "subscription" ou "payment").
     // - o preço do plano: o Price ID do Stripe para `plan.name`/`plan.id`;
     // - client_reference_id / metadata: purchase.id e purchase.organization_id;
@@ -61,6 +61,26 @@ Price ID do Stripe fica à tua escolha (por exemplo, variáveis
 `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_GROWTH`, `STRIPE_PRICE_PRO`, ou uma
 coluna nova em `plan`). Os nomes dos planos à venda vêm de
 `plan.is_purchasable = true`.
+
+### Países, IVA e moeda (decidido a 18/12)
+
+Vende-se **só a empresas**, de **todos os países**, **só em euros**. A loja já
+valida a faturação e decide o regime de IVA de cada compra
+(`plan_purchase.tax_treatment`, também passado ao `createCheckout`):
+
+| `taxTreatment` | Quando | Na fatura (confirmar com a contabilidade) |
+|---|---|---|
+| `pt_vat` | empresa em Portugal (NIF PT validado) | IVA português (23%) |
+| `eu_reverse_charge` | empresa noutro país da UE, NIF europeu **confirmado no VIES** | sem IVA, autoliquidação |
+| `outside_eu` | empresa fora da UE | sem IVA português |
+
+- O NIF europeu fica guardado com o prefixo do país (ex.: `ESB12345678`; a
+  Grécia é `EL`), e o nome que o VIES devolve em `organization_billing.vies_name`.
+- `currency` é sempre `"EUR"`.
+- No Stripe: aplicar a taxa de IVA só quando `taxTreatment === "pt_vat"`
+  (por exemplo, uma Tax Rate de 23% nesse caso e nenhuma nos outros), ou usar
+  o Stripe Tax com o NIF do cliente. Não é preciso pedir outra vez a morada
+  nem o NIF no Checkout: estão em `billing`.
 
 ### 2. O webhook
 
