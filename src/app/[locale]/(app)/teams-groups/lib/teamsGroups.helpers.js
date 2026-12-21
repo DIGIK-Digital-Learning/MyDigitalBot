@@ -28,3 +28,10 @@ export function formatDateTime(value) {
 export function groupTypeKey(conversationType) {
   return conversationType === "channel" ? "channel" : "groupChat";
 }
+
+/* Endereço do detalhe de um grupo (a linha e o nome abrem o mesmo). */
+export function groupDetailHref(item) {
+  return (
+    `/teams-groups/detail?` + new URLSearchParams({ groupId: String(item.id) })
+  );
+}
