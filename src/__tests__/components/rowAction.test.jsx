@@ -126,7 +126,7 @@ describe("textos e páginas (#238)", () => {
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledTable.jsx",
     "../../app/[locale]/(app)/automations/components/RulesTable.jsx",
     "../../app/[locale]/(app)/broadcast/media/page.jsx",
-    "../../app/[locale]/(app)/assistants/page.jsx",
+    "../../app/[locale]/(app)/assistants/components/AssistantDetailsCard.jsx",
     "../../app/[locale]/(app)/broadcast/tracked-links/page.jsx",
     "../../app/[locale]/(app)/broadcast/tracked-links/components/SavedLinksSection.jsx",
   ])("%s usa as ações partilhadas", (path) => {

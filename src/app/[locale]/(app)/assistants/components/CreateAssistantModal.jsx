@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import styles from "./assistants.module.css";
+import styles from "../assistants.module.css";
+import { createAssistant as createAssistantRequest } from "../lib/assistants.api";
 import { useTranslations } from "next-intl";
 import { useAlert } from "@/app/components/Alert/AlertProvider";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
@@ -73,19 +74,13 @@ export default function CreateAssistantModal({
   }
 
   async function createAssistant() {
-    const res = await fetch("/api/assistants", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        organizationId: orgId, // or dynamic
-        name: name,
-        description: description,
-        instructions: instructions,
-      }),
+    const { ok, error } = await createAssistantRequest(orgId, {
+      name,
+      description,
+      instructions,
     });
 
-    if (!res.ok) {
-      const error = await res.json().catch(() => ({}));
+    if (!ok) {
 
       /* Limite do plano: aviso com o botão "Atualizar plano". */
       if (await promptPlanLimit(error)) return;
