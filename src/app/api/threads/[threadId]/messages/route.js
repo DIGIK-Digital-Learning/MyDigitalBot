@@ -1,7 +1,7 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
 
-import { getMessagesInThread } from "@/lib/repos/conversations/messages.repo";
+import { getMessagesInThread } from "@/lib/services/conversations/conversations.service";
 
 import { handleApiError, requireOrgForThread } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";

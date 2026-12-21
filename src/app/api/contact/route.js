@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
-import { createContact, hasRecentContactFromEmail } from "@/lib/repos/signup/contact.repo";
-import { sendDemoRequestToHubspot } from "@/lib/hubspot";
+import {
+  isContactTooSoon,
+  submitContactRequest,
+} from "@/lib/services/signup/contact.service";
 
 function isValidEmail(email = "") {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -41,49 +43,25 @@ export async function POST(request) {
       );
     }
 
-    const sinceIso = new Date(Date.now() - 10 * 60 * 1000).toISOString();
-    if (await hasRecentContactFromEmail(email, sinceIso)) {
+    if (await isContactTooSoon(email)) {
       return NextResponse.json(
         { error: "Please wait before sending another message." },
         { status: 429 },
       );
     }
 
-    // Grava na BD do bot e envia para o HubSpot da DIGIK. Basta um dos dois
-    // correr bem para o pedido não se perder.
-    const [saved, hubspot] = await Promise.allSettled([
-      createContact({
-        name,
-        email,
-        company: company || null,
-        message,
-        source: "landing_page",
-        status: "new",
-      }),
-      sendDemoRequestToHubspot({
-        name,
-        email,
-        company,
-        message,
-        plan: typeof body?.plan === "string" ? body.plan : null,
-        origem: body?.origem && typeof body.origem === "object" ? body.origem : null,
-        pageUri: body?.pageUri,
-        pageName: body?.pageName,
-      }),
-    ]);
-
-    const hubspotOk =
-      hubspot.status === "fulfilled" && hubspot.value?.status === "ok";
-
-    if (saved.status === "rejected") {
-      console.error("[contact-form] erro na BD:", saved.reason);
-      if (!hubspotOk) throw saved.reason;
-    }
-
-    return NextResponse.json({
-      ok: true,
-      contactId: saved.status === "fulfilled" ? saved.value.id : null,
+    const contactId = await submitContactRequest({
+      name,
+      email,
+      company,
+      message,
+      plan: typeof body?.plan === "string" ? body.plan : null,
+      origem: body?.origem && typeof body.origem === "object" ? body.origem : null,
+      pageUri: body?.pageUri,
+      pageName: body?.pageName,
     });
+
+    return NextResponse.json({ ok: true, contactId });
   } catch (error) {
     console.error("[contact-form] error:", error);
 
