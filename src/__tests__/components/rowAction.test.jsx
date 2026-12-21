@@ -122,7 +122,7 @@ describe("textos e páginas (#238)", () => {
   });
 
   it.each([
-    "../../app/[locale]/(app)/users/page.jsx",
+    "../../app/[locale]/(app)/users/components/UsersTableRow.jsx",
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledTable.jsx",
     "../../app/[locale]/(app)/automations/components/RulesTable.jsx",
     "../../app/[locale]/(app)/broadcast/media/page.jsx",
@@ -134,7 +134,7 @@ describe("textos e páginas (#238)", () => {
   });
 
   it.each([
-    "../../app/[locale]/(app)/users/page.jsx",
+    "../../app/[locale]/(app)/users/components/UsersTableRow.jsx",
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledTable.jsx",
     "../../app/[locale]/(app)/broadcast/tracked-links/page.jsx",
   ])("%s: clicar na linha faz o mesmo que «Ver»", (path) => {

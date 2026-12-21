@@ -1,0 +1,403 @@
+/*
+ * Comportamento da administração da plataforma (#208): ordem e pesquisa das
+ * organizações, mudar de plano, prazo da Demo (aplicar, +7 dias, desfazer),
+ * ligar WhatsApp e Teams, e editar os limites dos planos.
+ *
+ * Escrito antes de dividir a página (Fase 3 da arquitetura por camadas) e
+ * passou igual na versão antiga e na nova.
+ */
+import React from "react";
+import { render, screen, waitFor, fireEvent, within } from "@testing-library/react";
+import { vi, describe, it, expect, beforeEach } from "vitest";
+
+import AdminPage from "@/app/[locale]/(app)/platform-admin/page";
+
+const mocks = vi.hoisted(() => ({
+  api: {
+    fetchAdminOverview: vi.fn(),
+    changeOrganizationPlan: vi.fn(() => Promise.resolve()),
+    extendOrganizationPlan: vi.fn(() => Promise.resolve()),
+    setOrganizationPlanEnd: vi.fn(() => Promise.resolve()),
+    updatePlanLimits: vi.fn(() => Promise.resolve()),
+    announceAdminPlanChanged: vi.fn(),
+    connectOrganizationWhatsapp: vi.fn(() => Promise.resolve()),
+    connectOrganizationTeams: vi.fn(() => Promise.resolve()),
+  },
+  confirm: vi.fn(),
+  alert: vi.fn(() => Promise.resolve()),
+}));
+
+/* Com os valores no texto, para distinguir as linhas; `has` para os erros conhecidos. */
+vi.mock("next-intl", () => {
+  const translate = (key, vars) => (vars ? `${key}|${JSON.stringify(vars)}` : key);
+  translate.has = (key) => key === "Admin.organizations.whatsappErrors.CHANNEL_TAKEN";
+  return {
+    useLocale: () => "pt",
+    useTranslations: () => translate,
+  };
+});
+
+vi.mock("@/lib/admin/admin.api", () => mocks.api);
+vi.mock("@/app/components/Confirm/ConfirmProvider", () => ({
+  useConfirm: () => mocks.confirm,
+}));
+vi.mock("@/app/components/Alert/AlertProvider", () => ({
+  useAlert: () => mocks.alert,
+}));
+vi.mock("@/app/[locale]/(app)/platform-admin/components/PlanPricesSection", () => ({
+  default: () => <section data-testid="plan-prices" />,
+}));
+
+const DAY = 24 * 60 * 60 * 1000;
+const lisbon = (value) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Lisbon",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(value));
+
+const LIMITS = {
+  users: 10,
+  teamMembers: 3,
+  customUserTypes: 1,
+  assistants: 2,
+  assistantInstructionChars: 1000,
+  filesPerAssistant: 5,
+  automations: 4,
+  scheduledMessages: 6,
+  trackedLinks: 7,
+  dailyMessagesPerChannel: 20,
+  collaboratorWeeklyMessages: 100,
+  messageChars: 500,
+  filesPerMessage: 1,
+  fileSizeMb: 5,
+  chainMessages: 3,
+};
+
+function usage(overrides = {}) {
+  return {
+    users: 3,
+    teamMembers: 1,
+    customUserTypes: 0,
+    assistants: 1,
+    automations: 0,
+    scheduledMessages: 2,
+    trackedLinks: 0,
+    dailySends: { whatsapp: 4, teams: 0 },
+    ...overrides,
+  };
+}
+
+const FREE = { id: 1, name: "Free", orgCount: 3, durationDays: null, limits: LIMITS };
+const DEMO = { id: 2, name: "Demo", orgCount: 1, durationDays: 14, limits: { ...LIMITS, users: 5 } };
+const INTERNAL = { id: 3, name: "Interno", orgCount: 1, durationDays: null, limits: {} };
+
+let alphaEnds;
+
+function overview() {
+  alphaEnds = new Date(Date.now() + 5 * DAY).toISOString();
+  const org = (id, name, extra = {}) => ({
+    id,
+    name,
+    ownerEmail: `${name.toLowerCase()}@example.com`,
+    plan: { id: 1, name: "Free" },
+    limits: LIMITS,
+    usage: usage(),
+    overLimits: [],
+    ...extra,
+  });
+
+  return {
+    adminOrgId: 99,
+    plans: [FREE, DEMO, INTERNAL],
+    organizations: [
+      org(10, "Zeta"),
+      org(11, "Alpha", {
+        plan: { id: 2, name: "Demo" },
+        expiresAt: alphaEnds,
+        daysLeft: 5,
+      }),
+      org(12, "Beta", {
+        plan: { id: 2, name: "Demo" },
+        expired: true,
+        expiresAt: new Date(Date.now() - DAY).toISOString(),
+        daysLeft: 0,
+      }),
+      org(13, "Gamma", { whatsappConnected: false, teamsConnected: false }),
+      org(14, "Delta", { overLimits: ["users"] }),
+      org(99, "DIGIK", {
+        isPlatformOrg: true,
+        plan: { id: 3, name: "Interno" },
+        limits: {},
+        usage: usage({ users: 8 }),
+      }),
+    ],
+  };
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.api.fetchAdminOverview.mockImplementation(() => Promise.resolve(overview()));
+  mocks.confirm.mockResolvedValue(true);
+});
+
+async function renderReady() {
+  render(<AdminPage />);
+  await screen.findByText("Admin.organizations.title");
+}
+
+function orgRows() {
+  const table = screen.getByText("Admin.organizations.name").closest("table");
+  return within(table).getAllByRole("row").slice(1);
+}
+
+function rowOf(name) {
+  return orgRows().find((row) => within(row).queryByText(name, { selector: "strong" }));
+}
+
+describe("AdminPage — estados", () => {
+  it("mostra o skeleton e depois a página", async () => {
+    render(<AdminPage />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(await screen.findByText("Admin.organizations.title")).toBeInTheDocument();
+    expect(screen.getByTestId("plan-prices")).toBeInTheDocument();
+  });
+
+  it("403 mostra «sem acesso»", async () => {
+    mocks.api.fetchAdminOverview.mockRejectedValue(Object.assign(new Error("x"), { status: 403 }));
+    render(<AdminPage />);
+    expect(await screen.findByText("Admin.forbidden")).toBeInTheDocument();
+  });
+
+  it("outro erro mostra «falhou» e «Tentar de novo» volta a pedir", async () => {
+    mocks.api.fetchAdminOverview.mockRejectedValueOnce(new Error("x"));
+    render(<AdminPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Admin.retry" }));
+    expect(await screen.findByText("Admin.organizations.title")).toBeInTheDocument();
+    expect(mocks.api.fetchAdminOverview).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("AdminPage — lista das organizações", () => {
+  it("põe primeiro o que pede atenção e depois por nome", async () => {
+    await renderReady();
+    const names = orgRows().map((row) => row.querySelector("strong").textContent);
+    expect(names).toEqual(["Beta", "Gamma", "Alpha", "Delta", "DIGIK", "Zeta"]);
+    expect(rowOf("Delta").className).toMatch(/rowAttention/);
+    expect(rowOf("Beta").className).toMatch(/rowAttention/);
+    expect(rowOf("Zeta").className).not.toMatch(/rowAttention/);
+  });
+
+  it("pesquisa pelo nome ou pelo email do dono", async () => {
+    await renderReady();
+    const search = screen.getByLabelText("Admin.organizations.search");
+
+    fireEvent.change(search, { target: { value: "zeta@" } });
+    expect(orgRows()).toHaveLength(1);
+    fireEvent.change(search, { target: { value: "ALP" } });
+    expect(orgRows().map((r) => r.querySelector("strong").textContent)).toEqual(["Alpha"]);
+  });
+
+  it("mostra o uso com o limite e, sem limite, só o número", async () => {
+    await renderReady();
+    expect(within(rowOf("Zeta")).getByText("3 / 10")).toBeInTheDocument();
+    expect(within(rowOf("Zeta")).getByText("4 / 20")).toBeInTheDocument();
+    expect(within(rowOf("DIGIK")).getByText("8")).toBeInTheDocument();
+  });
+
+  it("o plano Interno só aparece às organizações da DIGIK", async () => {
+    await renderReady();
+    const options = (name) =>
+      [...within(rowOf(name)).getByRole("combobox").options].map((o) => o.textContent);
+    expect(options("Zeta")).toEqual(["Free", "Demo"]);
+    expect(options("DIGIK")).toEqual(["Free", "Demo", "Interno"]);
+  });
+});
+
+describe("AdminPage — mudar de plano", () => {
+  it("confirma e muda o plano de outra organização", async () => {
+    await renderReady();
+    fireEvent.change(within(rowOf("Zeta")).getByRole("combobox"), { target: { value: "2" } });
+
+    await waitFor(() => expect(mocks.api.changeOrganizationPlan).toHaveBeenCalledWith(10, 2));
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("Admin.organizations.confirmMessage");
+    expect(mocks.api.announceAdminPlanChanged).not.toHaveBeenCalled();
+    await waitFor(() => expect(mocks.api.fetchAdminOverview).toHaveBeenCalledTimes(2));
+  });
+
+  it("na própria organização avisa a app («experimentar como»)", async () => {
+    await renderReady();
+    const trySelect = screen.getByText("Admin.try.label").closest("label").querySelector("select");
+    fireEvent.change(trySelect, { target: { value: "1" } });
+
+    await waitFor(() => expect(mocks.api.changeOrganizationPlan).toHaveBeenCalledWith(99, 1));
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("Admin.organizations.confirmOwn");
+    expect(mocks.api.announceAdminPlanChanged).toHaveBeenCalled();
+  });
+
+  it("cancelar não muda nada; um erro aparece no aviso", async () => {
+    mocks.confirm.mockResolvedValueOnce(false);
+    await renderReady();
+    fireEvent.change(within(rowOf("Zeta")).getByRole("combobox"), { target: { value: "2" } });
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.api.changeOrganizationPlan).not.toHaveBeenCalled();
+
+    mocks.api.changeOrganizationPlan.mockRejectedValueOnce(new Error("Recusado"));
+    fireEvent.change(within(rowOf("Zeta")).getByRole("combobox"), { target: { value: "2" } });
+    await waitFor(() =>
+      expect(mocks.alert).toHaveBeenCalledWith({
+        title: "Common.error",
+        message: "Recusado",
+        tone: "danger",
+      }),
+    );
+  });
+});
+
+describe("AdminPage — prazo da Demo", () => {
+  it("aplicar uma data nova, e desfazer volta à anterior", async () => {
+    await renderReady();
+    const row = rowOf("Alpha");
+    const dateInput = row.querySelector('input[type="date"]');
+    expect(dateInput.value).toBe(lisbon(alphaEnds));
+    expect(within(row).queryByRole("button", { name: "Admin.organizations.apply" })).toBeNull();
+
+    const newDate = lisbon(Date.now() + 10 * DAY);
+    fireEvent.change(dateInput, { target: { value: newDate } });
+    fireEvent.click(within(row).getByRole("button", { name: "Admin.organizations.apply" }));
+
+    await waitFor(() =>
+      expect(mocks.api.setOrganizationPlanEnd).toHaveBeenCalledWith(11, newDate),
+    );
+    const [year, month, day] = newDate.split("-");
+    expect(mocks.confirm.mock.calls[0][0].message).toContain(`"date":"${day}/${month}/${year}"`);
+
+    const undo = await within(rowOf("Alpha")).findByRole("button", {
+      name: "Admin.organizations.undo",
+    });
+    fireEvent.click(undo);
+    await waitFor(() =>
+      expect(mocks.api.setOrganizationPlanEnd).toHaveBeenLastCalledWith(11, lisbon(alphaEnds)),
+    );
+    await waitFor(() =>
+      expect(
+        within(rowOf("Alpha")).queryByRole("button", { name: "Admin.organizations.undo" }),
+      ).toBeNull(),
+    );
+  });
+
+  it("+7 dias pede confirmação e permite desfazer", async () => {
+    await renderReady();
+    fireEvent.click(
+      within(rowOf("Alpha")).getByRole("button", { name: "Admin.organizations.extendShort" }),
+    );
+
+    await waitFor(() => expect(mocks.api.extendOrganizationPlan).toHaveBeenCalledWith(11, 7));
+    expect(
+      await within(rowOf("Alpha")).findByRole("button", { name: "Admin.organizations.undo" }),
+    ).toBeInTheDocument();
+  });
+
+  it("desfazer um prazo que já passou volta a hoje", async () => {
+    await renderReady();
+    fireEvent.click(
+      within(rowOf("Beta")).getByRole("button", { name: "Admin.organizations.extendShort" }),
+    );
+    fireEvent.click(
+      await within(rowOf("Beta")).findByRole("button", { name: "Admin.organizations.undo" }),
+    );
+    await waitFor(() =>
+      expect(mocks.api.setOrganizationPlanEnd).toHaveBeenCalledWith(12, lisbon(Date.now())),
+    );
+  });
+});
+
+describe("AdminPage — canais", () => {
+  it("ligar o WhatsApp envia o canal e a WABA", async () => {
+    await renderReady();
+    const row = rowOf("Gamma");
+    fireEvent.click(within(row).getByRole("button", { name: "Admin.organizations.whatsappConnect" }));
+
+    const save = within(rowOf("Gamma")).getByRole("button", { name: "Admin.organizations.whatsappSave" });
+    expect(save).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("Admin.organizations.whatsappChannel"), {
+      target: { value: "chan-1" },
+    });
+    fireEvent.change(screen.getByLabelText("Admin.organizations.whatsappWaba"), {
+      target: { value: "123" },
+    });
+    fireEvent.click(save);
+
+    await waitFor(() =>
+      expect(mocks.api.connectOrganizationWhatsapp).toHaveBeenCalledWith(13, {
+        channelId: "chan-1",
+        wabaId: "123",
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByLabelText("Admin.organizations.whatsappChannel")).toBeNull(),
+    );
+  });
+
+  it("um erro conhecido do WhatsApp mostra o texto traduzido", async () => {
+    mocks.api.connectOrganizationWhatsapp.mockRejectedValueOnce(
+      Object.assign(new Error("raw"), { code: "CHANNEL_TAKEN" }),
+    );
+    await renderReady();
+    fireEvent.click(
+      within(rowOf("Gamma")).getByRole("button", { name: "Admin.organizations.whatsappConnect" }),
+    );
+    fireEvent.change(screen.getByLabelText("Admin.organizations.whatsappChannel"), {
+      target: { value: "chan-1" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Admin.organizations.whatsappSave" }));
+
+    await waitFor(() =>
+      expect(mocks.alert).toHaveBeenCalledWith({
+        title: "Common.error",
+        message: "Admin.organizations.whatsappErrors.CHANNEL_TAKEN",
+        tone: "danger",
+      }),
+    );
+  });
+
+  it("ligar o Teams pede confirmação", async () => {
+    await renderReady();
+    fireEvent.click(
+      within(rowOf("Gamma")).getByRole("button", { name: "Admin.organizations.teamsConnect" }),
+    );
+    await waitFor(() => expect(mocks.api.connectOrganizationTeams).toHaveBeenCalledWith(13));
+  });
+});
+
+describe("AdminPage — limites dos planos", () => {
+  it("só aceita dígitos, vazio = sem limite, e grava depois de confirmar", async () => {
+    await renderReady();
+    const users = screen.getByLabelText("Free: Admin.limits.users");
+    expect(users).toHaveValue("10");
+    fireEvent.change(users, { target: { value: "2a5" } });
+    expect(users).toHaveValue("25");
+    fireEvent.change(screen.getByLabelText("Free: Admin.limits.trackedLinks"), {
+      target: { value: "" },
+    });
+
+    const saveButtons = screen.getAllByRole("button", { name: "Admin.plans.save" });
+    fireEvent.click(saveButtons[0]);
+
+    await waitFor(() => expect(mocks.api.updatePlanLimits).toHaveBeenCalled());
+    const [planId, body] = mocks.api.updatePlanLimits.mock.calls[0];
+    expect(planId).toBe(1);
+    expect(body).toEqual({
+      limits: { ...LIMITS, users: 25, trackedLinks: null },
+      durationDays: null,
+    });
+  });
+
+  it("o Interno não se edita", async () => {
+    await renderReady();
+    expect(screen.getByLabelText("Interno: Admin.limits.users")).toBeDisabled();
+    expect(screen.getByText("Admin.plans.locked")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Admin.plans.save" })).toHaveLength(2);
+  });
+});
