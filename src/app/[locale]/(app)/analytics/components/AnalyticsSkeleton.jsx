@@ -1,5 +1,5 @@
 import { Skeleton, SkeletonStatus } from "@/app/components/Skeleton/Skeleton";
-import styles from "./analytics.module.css";
+import styles from "../analytics.module.css";
 
 function SectionSkeleton({ children }) {
   return (

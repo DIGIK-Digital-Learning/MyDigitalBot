@@ -3,7 +3,7 @@ import {
   SkeletonStatus,
   SkeletonText,
 } from "@/app/components/Skeleton/Skeleton";
-import styles from "./assistants.module.css";
+import styles from "../assistants.module.css";
 
 function ListItems() {
   return ["72%", "56%", "64%", "48%"].map((width) => (

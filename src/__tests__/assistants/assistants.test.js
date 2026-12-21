@@ -14,7 +14,7 @@ registerAppModulePacks();
 
 import AssistantsHub from "@/app/[locale]/(app)/assistants/page.jsx";
 
-vi.mock("@/app/[locale]/(app)/assistants/CreateAssistantModal", () => ({
+vi.mock("@/app/[locale]/(app)/assistants/components/CreateAssistantModal", () => ({
   default: ({ isOpen, onClose, onCreated }) =>
     isOpen
       ? React.createElement(
@@ -569,6 +569,114 @@ describe("AssistantsHub Page", () => {
       storeName: "Knowledge base",
       files: [],
       removedFileIds: [7],
+    });
+  });
+
+  describe("criar a coleção de ficheiros", () => {
+    const upload = vi.fn();
+
+    beforeEach(() => {
+      upload.mockReset();
+      upload.mockResolvedValue({ error: null });
+      setDefaultAppMockReturns({
+        auth: {
+          user: { id: "auth_user_1" },
+          loading: false,
+          supabase: { storage: { from: () => ({ upload }) } },
+        },
+        org: { org: { id: ORG_ID }, loading: false },
+        confirm: true,
+      });
+    });
+
+    async function chooseAndCreate(user, file) {
+      renderPage();
+
+      const name = await screen.findByPlaceholderText(
+        "Assistants.vector.collectionNamePlaceholder Alpha",
+      );
+      await user.type(name, "Base");
+      await user.upload(document.querySelector('input[type="file"]'), file);
+      await user.click(
+        screen.getByRole("button", { name: "Assistants.vector.createAndAttach" }),
+      );
+    }
+
+    const storePosts = () =>
+      mocks.fetch.mock.calls.filter(
+        ([url, init]) =>
+          url === "/api/assistants/asst_1/vector-store" && init?.method === "POST",
+      );
+
+    it("envia os ficheiros para o Storage e cria a coleção com eles", async () => {
+      const user = userEvent.setup();
+      await chooseAndCreate(
+        user,
+        new File(["x"], "guia.pdf", { type: "application/pdf" }),
+      );
+
+      await waitFor(() => expect(storePosts()).toHaveLength(1));
+
+      const [path, file, options] = upload.mock.calls[0];
+      expect(path).toMatch(/^org_1\/asst_1\/\d+-guia\.pdf$/);
+      expect(file.name).toBe("guia.pdf");
+      expect(options).toEqual({ upsert: true, contentType: "application/pdf" });
+      expect(JSON.parse(storePosts()[0][1].body)).toEqual({
+        storeName: "Base",
+        files: [
+          {
+            bucket: "assistant-uploads",
+            path,
+            name: "guia.pdf",
+            size: 1,
+            type: "application/pdf",
+          },
+        ],
+      });
+      await waitFor(() =>
+        expect(
+          mocks.fetch.mock.calls.filter(([url]) => url === "/api/assistants/asst_1"),
+        ).toHaveLength(2),
+      );
+    });
+
+    it("um tipo de ficheiro recusado avisa e não envia nada", async () => {
+      const user = userEvent.setup({ applyAccept: false });
+      await chooseAndCreate(
+        user,
+        new File(["x"], "programa.exe", { type: "application/octet-stream" }),
+      );
+
+      await waitFor(() =>
+        expect(appMocks.alert).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: "Common.error",
+            message: expect.stringContaining("Assistants.errors.loadFiles"),
+            tone: "danger",
+          }),
+        ),
+      );
+      expect(upload).not.toHaveBeenCalled();
+      expect(storePosts()).toHaveLength(0);
+    });
+
+    it("se o Storage recusar, avisa e não cria a coleção", async () => {
+      upload.mockResolvedValue({ error: { message: "quota" } });
+      const user = userEvent.setup();
+      await chooseAndCreate(
+        user,
+        new File(["x"], "guia.pdf", { type: "application/pdf" }),
+      );
+
+      await waitFor(() =>
+        expect(appMocks.alert).toHaveBeenCalledWith(
+          expect.objectContaining({
+            message: expect.stringContaining("Assistants.errors.loadFiles"),
+            tone: "danger",
+          }),
+        ),
+      );
+      expect(storePosts()).toHaveLength(0);
     });
   });
 
