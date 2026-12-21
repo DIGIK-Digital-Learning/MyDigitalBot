@@ -61,6 +61,12 @@ export default function SettingsView({ section }) {
   const { org, loading: orgLoading } = useOrganization(user);
   const { stopLoading } = useGlobalLoader();
   const orgId = org?.id;
+  /*
+   * O Histórico de atividade não usa as definições da organização. Sem isto,
+   * quem pode ver o histórico mas não as definições (por exemplo, o Editor)
+   * recebia «Forbidden» no lugar do histórico.
+   */
+  const needsSettings = section !== "activity";
 
   const [form, setForm] = useState(EMPTY_FORM);
   const [logoUrl, setLogoUrl] = useState(DEFAULT_LOGO_URL);
@@ -101,10 +107,15 @@ export default function SettingsView({ section }) {
       setLoadError(organizationMissingMessage);
       return;
     }
+    if (!needsSettings) {
+      setLoading(false);
+      return;
+    }
     loadSettings();
   }, [
     authLoading,
     loadSettings,
+    needsSettings,
     orgId,
     organizationMissingMessage,
     orgLoading,

@@ -44,6 +44,12 @@ describe("páginas das Definições", () => {
     );
   });
 
+  it("o Histórico não pede as definições da organização (quem só vê o histórico, como o Editor, não recebe «Forbidden»)", () => {
+    const view = read(`${SETTINGS}/SettingsView.jsx`);
+    expect(view).toContain('const needsSettings = section !== "activity";');
+    expect(view).toMatch(/if \(!needsSettings\) \{\s*setLoading\(false\);\s*return;\s*\}\s*loadSettings\(\);/);
+  });
+
   it("os links antigos com ?tab=… levam à página nova", () => {
     expect(hrefFromLegacyTab("integracoes")).toBe("/settings/integrations");
     expect(hrefFromLegacyTab("historico")).toBe("/settings/activity");
