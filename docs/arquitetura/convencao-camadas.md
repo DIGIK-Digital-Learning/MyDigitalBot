@@ -54,6 +54,22 @@ service · repo   400 linhas
 Não são limites rígidos: são o ponto em que vale a pena perguntar o que o
 ficheiro está a fazer a mais.
 
+### Páginas com vários hooks
+
+Quando o estado de uma página se divide por assunto (lista, edição,
+exportar…), um hook `use<X>Hub` / `use<X>Dashboard` junta-os e a `page` só
+chama esse. Se um hook tem de limpar o estado de outro (ex.: recarregar o
+assistente fecha a edição da coleção), o estado a limpar fica num hook à
+parte que devolve uma função `reset` estável (`useCallback`), passada ao
+outro. Ver `assistants/hooks/useAssistantsHub.js`.
+
+Ícones e classes de CSS não vão para `lib/`: um mapa de ícones fica em
+`components/` (ex.: `automations/components/triggerIcons.js`) e a classe
+que uma exportação precisa chega ao hook por argumento.
+
+Testes de página: antes de dividir uma página, escreve-se um teste do ecrã
+que passe na versão antiga; o mesmo teste tem de passar na nova.
+
 ### O browser não fala com a base de dados nem com o backend
 
 - Os dados de domínio chegam sempre por
@@ -63,7 +79,9 @@ ficheiro está a fazer a mais.
   acontecer.
 - Exceções ao cliente Supabase do browser, e só estas: autenticação e
   organização (`AuthContext`, `useOrganization`, `(auth)/*`) e uploads para o
-  Storage feitos antes de existir registo na BD. Cada exceção fica listada em
+  Storage feitos antes de existir registo na BD. O envio pode viver em
+  `lib/<x>.storage.js` desde que receba o cliente por argumento (ex.:
+  `assistants/lib/assistants.storage.js`). Cada exceção fica listada em
   `tools/check-camadas.mjs`, com o motivo.
 
 Server components, server actions (`"use server"`) e `layout.js` correm no
