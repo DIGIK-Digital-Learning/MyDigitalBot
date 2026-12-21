@@ -3,20 +3,20 @@ import {
   getDueScheduledBroadcasts,
   markScheduledBroadcastProcessing,
   finishScheduledBroadcast,
-} from "@/lib/repos/scheduledBroadcasts.repo";
+} from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import {
   getAutomationRunForScheduledBroadcast,
   markAutomationRunFailed,
   markAutomationRunProcessing,
   markAutomationRunSent,
-} from "@/lib/repos/automationRuns.repo";
+} from "@/lib/repos/automations/automationRuns.repo";
 import { sendTeamsBroadcast } from "@/lib/services/broadcast/sendTeamsBroadcast";
 import { sendTeamsGroupBroadcast } from "@/lib/services/broadcast/sendTeamsGroupBroadcast";
 import { sendWhatsappBroadcast } from "@/lib/services/broadcast/sendWhatsappBroadcast";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { summarizeBroadcastPayload } from "@/lib/logging/summarizeBroadcastPayload";
-import { refundScheduledSend } from "@/lib/repos/adminDailySends.repo";
+import { refundScheduledSend } from "@/lib/repos/plans/adminDailySends.repo";
 import { dailySendsDayStart } from "@/lib/plans/dailySends";
 import { getExpiredOrganizationIds } from "@/lib/services/plans/planLimits";
 

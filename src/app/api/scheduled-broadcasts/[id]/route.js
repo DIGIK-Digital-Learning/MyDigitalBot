@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   updateScheduledBroadcast,
   deleteScheduledBroadcast,
-} from "@/lib/repos/scheduledBroadcasts.repo";
+} from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
@@ -12,7 +12,7 @@ import {
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
-import { refundScheduledSend } from "@/lib/repos/adminDailySends.repo";
+import { refundScheduledSend } from "@/lib/repos/plans/adminDailySends.repo";
 import { dailySendsDayStart } from "@/lib/plans/dailySends";
 import { saveTrackedLinksWithinPlan } from "@/lib/services/plans/planLimits";
 

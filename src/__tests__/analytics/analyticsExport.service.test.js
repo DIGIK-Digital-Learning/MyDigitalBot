@@ -31,7 +31,7 @@ vi.mock("@/lib/repos/analytics/analyticsExport.repo", () => ({
   getAssistantNames: mocks.getAssistantNames,
 }));
 
-vi.mock("@/lib/repos/trackedLinks.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinks.repo", () => ({
   getTrackedLinkReportsByOrg: mocks.getTrackedLinkReportsByOrg,
 }));
 

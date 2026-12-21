@@ -1,12 +1,12 @@
 export const runtime = "nodejs";
 
 import { NextResponse } from "next/server";
-import { isReadChainsEnabled } from "@/lib/repos/organizationMessagingFeature.repo";
+import { isReadChainsEnabled } from "@/lib/repos/organizations/organizationMessagingFeature.repo";
 import {
   createMessageChain,
   createMessageChainRecipients,
   createMessageChainSteps,
-} from "@/lib/repos/messageChain.repo";
+} from "@/lib/repos/broadcast/messageChain.repo";
 import { sendReadChainStep } from "@/lib/services/broadcast/readChains/sendReadChainStep";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
@@ -20,7 +20,7 @@ import {
 import {
   refundChainStepSends,
   setAdminDailySendSource,
-} from "@/lib/repos/adminDailySends.repo";
+} from "@/lib/repos/plans/adminDailySends.repo";
 import { dailySendsDayStart } from "@/lib/plans/dailySends";
 import {
   attachChainStepQuestions,

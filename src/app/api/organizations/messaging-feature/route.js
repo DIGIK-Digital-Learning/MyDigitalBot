@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   getOrganizationMessagingFeature,
   setReadChainsEnabled,
-} from "@/lib/repos/organizationMessagingFeature.repo";
+} from "@/lib/repos/organizations/organizationMessagingFeature.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {

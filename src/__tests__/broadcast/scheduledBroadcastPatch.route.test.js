@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   updateScheduledBroadcast: vi.fn(async (id, patch) => ({
     id,
     channel: "whatsapp",
@@ -28,7 +28,7 @@ vi.mock("@/lib/auth/guards", () => ({
   requireOrgForScheduledBroadcast: vi.fn(),
 }));
 
-import { updateScheduledBroadcast } from "@/lib/repos/scheduledBroadcasts.repo";
+import { updateScheduledBroadcast } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { requireOrgForScheduledBroadcast } from "@/lib/auth/guards";
 import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
 import { PATCH } from "@/app/api/scheduled-broadcasts/[id]/route";

@@ -3,7 +3,7 @@ import { isValidHexColor } from "@/lib/helpers/theme.helpers";
 import {
   getOrganizationSettings,
   updateOrganizationSettings,
-} from "@/lib/repos/organizationSettings.repo";
+} from "@/lib/repos/organizations/organizationSettings.repo";
 
 export const ORGANIZATION_SETTINGS_FIELDS = Object.freeze([
   "name",

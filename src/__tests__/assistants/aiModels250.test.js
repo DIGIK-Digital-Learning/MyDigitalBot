@@ -46,7 +46,7 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
   getOrgLimits: mocks.getOrgLimits,
 }));
 
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   countAssistantsByOrg: vi.fn(async () => 0),
   createAssistant: mocks.createAssistant,
   updateAssistant: mocks.updateAssistant,
@@ -54,7 +54,7 @@ vi.mock("@/lib/repos/assistants.repo", () => ({
   deleteAssistant: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/store.repo", () => ({ getStoreById: vi.fn() }));
+vi.mock("@/lib/repos/assistants/store.repo", () => ({ getStoreById: vi.fn() }));
 
 vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),

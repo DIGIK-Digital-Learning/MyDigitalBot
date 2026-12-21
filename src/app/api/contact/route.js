@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createContact, hasRecentContactFromEmail } from "@/lib/repos/contact.repo";
+import { createContact, hasRecentContactFromEmail } from "@/lib/repos/signup/contact.repo";
 import { sendDemoRequestToHubspot } from "@/lib/hubspot";
 
 function isValidEmail(email = "") {

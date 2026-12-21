@@ -5,9 +5,9 @@ import {
   getStoreById,
   updateStoreName,
   deleteStoreById,
-} from "@/lib/repos/store.repo";
+} from "@/lib/repos/assistants/store.repo";
 
-import { createDBFiles, deleteFileById } from "@/lib/repos/files.repo";
+import { createDBFiles, deleteFileById } from "@/lib/repos/assistants/files.repo";
 import {
   getOrgLimits,
   hasRoomFor,
@@ -15,7 +15,7 @@ import {
   limitReachedBody,
 } from "@/lib/services/plans/planLimits";
 
-import { nullifyVectorStoreToDbAssistant } from "@/lib/repos/assistants.repo";
+import { nullifyVectorStoreToDbAssistant } from "@/lib/repos/assistants/assistants.repo";
 
 import {
   attachOpenAiFileToVectorStore,

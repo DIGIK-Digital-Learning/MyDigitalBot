@@ -1,12 +1,12 @@
 import { sendWhatsappBroadcast } from "@/lib/services/broadcast/sendWhatsappBroadcast";
 import { sendTeamsBroadcast } from "@/lib/services/broadcast/sendTeamsBroadcast";
-import { createMessage } from "@/lib/repos/messages.repo";
-import { getLatestUserThreadForChannel } from "@/lib/repos/threads.repo";
+import { createMessage } from "@/lib/repos/conversations/messages.repo";
+import { getLatestUserThreadForChannel } from "@/lib/repos/conversations/threads.repo";
 import {
   createMessageChainDelivery,
   markMessageChainDeliveryFailed,
   updateMessageChainRecipientProgress,
-} from "@/lib/repos/messageChain.repo";
+} from "@/lib/repos/broadcast/messageChain.repo";
 
 function getResultError(result) {
   if (!result) return "Unknown send error.";

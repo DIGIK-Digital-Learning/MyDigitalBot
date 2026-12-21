@@ -4,7 +4,7 @@ import { isAllowedDestinationUrl } from "@/lib/security/destinationUrl";
 import {
   getTrackedLinkByToken,
   createTrackedLinkEvent,
-} from "@/lib/repos/trackedLinks.repo";
+} from "@/lib/repos/broadcast/trackedLinks.repo";
 
 function getClientIp(req) {
   const forwarded = req.headers.get("x-forwarded-for");

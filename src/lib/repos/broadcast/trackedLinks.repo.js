@@ -1,6 +1,6 @@
 import { getRepositoryReadClient } from "@/lib/db/readAccess";
 import { getSupabaseAdminClient } from "@/lib/db/admin";
-import { fetchExportRows } from "./analytics/analyticsBase.repo";
+import { fetchExportRows } from "../analytics/analyticsBase.repo";
 
 export async function createTrackedLink(row) {
   const supabaseAdmin = getSupabaseAdminClient();

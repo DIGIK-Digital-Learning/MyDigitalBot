@@ -5,7 +5,7 @@ import {
   permissionsWithin,
   typePermissions,
 } from "@/lib/auth/permissions";
-import * as userTypesRepo from "@/lib/repos/userTypes.repo";
+import * as userTypesRepo from "@/lib/repos/organizations/userTypes.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { getOrgLimits } from "@/lib/services/plans/planLimits";
 import { TeamError } from "@/lib/services/team/team.service";

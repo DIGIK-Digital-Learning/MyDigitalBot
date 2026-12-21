@@ -1,5 +1,5 @@
 import { detectMessageLanguage } from "@/lib/bot/botLanguage";
-import { getUserLocale, setUserLocale } from "@/lib/repos/userLocale.repo";
+import { getUserLocale, setUserLocale } from "@/lib/repos/users/userLocale.repo";
 
 const defaultDeps = { getUserLocale, setUserLocale };
 

@@ -1,8 +1,8 @@
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { canGrant } from "@/lib/auth/permissions";
-import * as membersRepo from "@/lib/repos/organizationMembers.repo";
-import { getUserType } from "@/lib/repos/userTypes.repo";
-import { countSeatsByOrg } from "@/lib/repos/user.repo";
+import * as membersRepo from "@/lib/repos/organizations/organizationMembers.repo";
+import { getUserType } from "@/lib/repos/organizations/userTypes.repo";
+import { countSeatsByOrg } from "@/lib/repos/users/user.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { getOrgLimits, hasRoomFor } from "@/lib/services/plans/planLimits";
 

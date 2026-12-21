@@ -5,9 +5,9 @@ import {
   uploadOpenAiFilesFromStorage,
 } from "@/lib/services/openaiFiles.service";
 
-import { associateVectorStoreToDbAssistant } from "@/lib/repos/assistants.repo";
+import { associateVectorStoreToDbAssistant } from "@/lib/repos/assistants/assistants.repo";
 
-import { createDBStore } from "@/lib/repos/store.repo";
+import { createDBStore } from "@/lib/repos/assistants/store.repo";
 
 import { requireOrgForAssistant, handleApiError } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";

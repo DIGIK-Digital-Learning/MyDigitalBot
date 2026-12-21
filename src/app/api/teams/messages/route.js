@@ -8,21 +8,21 @@ import { NextResponse } from "next/server";
 import {
   getAssistantById,
   getFirstAssistantInOrg,
-} from "@/lib/repos/assistants.repo";
+} from "@/lib/repos/assistants/assistants.repo";
 
 import {
   createConversation,
   generateAssistantResponse,
 } from "@/lib/services/openaiResponses.service";
 
-import { getOrganizationByTeamsTenantId } from "@/lib/repos/organizations.repo";
+import { getOrganizationByTeamsTenantId } from "@/lib/repos/organizations/organizations.repo";
 
 import {
   createMessage,
   getMessagesInThread,
   getRecentQuestionMessagesForUser,
   markTeamsMessagesReadUpTo,
-} from "@/lib/repos/messages.repo";
+} from "@/lib/repos/conversations/messages.repo";
 
 import { handleQuestionReply } from "@/lib/services/questions/handleQuestionReply";
 import { claimCollaboratorWeeklyMessage } from "@/lib/services/plans/collaboratorWeeklyLimit";
@@ -58,21 +58,21 @@ import {
   getUserByEmail,
   getUserById,
   updateUser,
-} from "@/lib/repos/user.repo";
+} from "@/lib/repos/users/user.repo";
 
 import {
   createThread,
   getUserThreadForChannel,
   getGroupThreadForConversation,
   setThreadConversationId,
-} from "@/lib/repos/threads.repo";
+} from "@/lib/repos/conversations/threads.repo";
 
 import {
   upsertTeamsInstallation,
   getTeamsInstallationByConversation,
   getGroupInstallationForConversation,
   deactivateGroupInstallation,
-} from "@/lib/repos/teamsInstallations.repo";
+} from "@/lib/repos/teams/teamsInstallations.repo";
 
 import { sendReply } from "@/lib/teams/sendReply";
 import { stripBotMention } from "@/lib/teams/mentions";

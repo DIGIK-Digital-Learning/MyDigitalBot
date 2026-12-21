@@ -49,7 +49,7 @@ vi.mock("@/lib/auth/guards", () => ({
 }));
 
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   claimAdminDailySend: vi.fn(async () => ({ ok: true, used: 1, limit: 10 })),
   setAdminDailySendSource: vi.fn(async () => {}),
   releaseAdminDailySend: vi.fn(async () => {}),
@@ -61,7 +61,7 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
   getOrgLimits: mocks.getOrgLimits,
 }));
 
-vi.mock("@/lib/repos/automationRules.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRules.repo", () => ({
   countAutomationRulesByOrg: mocks.countAutomationRulesByOrg,
   createAutomationRule: mocks.createAutomationRule,
   getOrgAutomationRules: vi.fn(),
@@ -73,7 +73,7 @@ vi.mock("@/lib/services/automations/automationEngine", () => ({
 }));
 
 /* Nas rotas, o repo é simulado; o teste da contagem usa o verdadeiro (importActual). */
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   countManualQueuedBroadcasts: mocks.countManualQueuedBroadcasts,
   createScheduledBroadcast: mocks.createScheduledBroadcast,
 }));
@@ -180,7 +180,7 @@ describe("POST /api/broadcast/schedule — 100 agendadas", () => {
 describe("countManualQueuedBroadcasts — só conta as agendadas à mão", () => {
   it("as das automações (de qualquer forma marcadas) não contam", async () => {
     const { countManualQueuedBroadcasts } = await vi.importActual(
-      "@/lib/repos/scheduledBroadcasts.repo",
+      "@/lib/repos/broadcast/scheduledBroadcasts.repo",
     );
     mocks.queryRows.mockReturnValue([
       { id: 1, payload: { recipients: [] } },

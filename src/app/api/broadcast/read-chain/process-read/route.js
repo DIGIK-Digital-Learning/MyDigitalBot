@@ -1,7 +1,7 @@
 export const runtime = "nodejs";
 
 import { NextResponse } from "next/server";
-import { getMessageById } from "@/lib/repos/messages.repo";
+import { getMessageById } from "@/lib/repos/conversations/messages.repo";
 import { processReadChainAfterRead } from "@/lib/services/broadcast/readChains/processReadChainAfterRead";
 
 function isAuthorized(req) {

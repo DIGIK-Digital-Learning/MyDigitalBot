@@ -10,7 +10,7 @@ import {
   VIEW_AS_COOKIE,
   parseViewAs,
 } from "@/lib/auth/permissions";
-import { getUserType } from "@/lib/repos/userTypes.repo";
+import { getUserType } from "@/lib/repos/organizations/userTypes.repo";
 
 /*
  * «Ver como» (#247), como o «Experimentar como» dos planos: um

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   countManualQueuedBroadcasts,
   createScheduledBroadcast,
-} from "@/lib/repos/scheduledBroadcasts.repo";
+} from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import {
   claimDailySend,
   getOrgLimits,
@@ -12,7 +12,7 @@ import {
   releaseDailySend,
   saveTrackedLinksWithinPlan,
 } from "@/lib/services/plans/planLimits";
-import { setAdminDailySendSource } from "@/lib/repos/adminDailySends.repo";
+import { setAdminDailySendSource } from "@/lib/repos/plans/adminDailySends.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";

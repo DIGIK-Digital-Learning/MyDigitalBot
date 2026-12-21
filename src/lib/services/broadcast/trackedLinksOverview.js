@@ -1,7 +1,7 @@
 import {
   getTrackedLinkSendRows,
   listAllSavedTrackedLinks,
-} from "@/lib/repos/trackedLinkSaved.repo";
+} from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 
 /*
  * A página "Links Rastreados" numa só lista: cada link (nome + destino) com

@@ -3,7 +3,7 @@ import {
   assertNoActiveInactivityRuleConflict,
   deleteAutomationRule,
   updateAutomationRule,
-} from "@/lib/repos/automationRules.repo";
+} from "@/lib/repos/automations/automationRules.repo";
 import {
   assertAssistantBelongsToOrg,
   requireOrgForAutomationRule,

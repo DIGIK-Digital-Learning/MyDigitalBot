@@ -1,6 +1,6 @@
-import { getUserById } from "@/lib/repos/user.repo";
-import { getActiveAutomationRules } from "@/lib/repos/automationRules.repo";
-import { createAutomationRunIfMissing } from "@/lib/repos/automationRuns.repo";
+import { getUserById } from "@/lib/repos/users/user.repo";
+import { getActiveAutomationRules } from "@/lib/repos/automations/automationRules.repo";
+import { createAutomationRunIfMissing } from "@/lib/repos/automations/automationRuns.repo";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 

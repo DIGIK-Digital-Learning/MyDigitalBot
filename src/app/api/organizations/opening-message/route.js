@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   getOrganizationOpeningBody,
   updateOrganizationOpeningBody,
-} from "@/lib/repos/organizations.repo";
+} from "@/lib/repos/organizations/organizations.repo";
 import {
   DEFAULT_OPENING_BODY,
   OPENING_BODY_MAX_LENGTH,

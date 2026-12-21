@@ -4,8 +4,8 @@ import { NextResponse } from "next/server";
 import {
   getPendingWhatsappMessagesForReadReceiptSync,
   markMessageRead,
-} from "@/lib/repos/messages.repo";
-import { getOrganizationBirdConfig } from "@/lib/repos/organizations.repo";
+} from "@/lib/repos/conversations/messages.repo";
+import { getOrganizationBirdConfig } from "@/lib/repos/organizations/organizations.repo";
 import { processReadChainAfterRead } from "@/lib/services/broadcast/readChains/processReadChainAfterRead";
 import { parsePositiveInt } from "@/lib/auth/guards";
 

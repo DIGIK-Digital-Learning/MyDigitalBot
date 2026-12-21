@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createOrganization } from "@/lib/repos/organizations.repo";
+import { createOrganization } from "@/lib/repos/organizations/organizations.repo";
 import { handleApiError, requireUser } from "@/lib/auth/guards";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";

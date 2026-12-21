@@ -34,18 +34,18 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
   })),
 }));
 
-vi.mock("@/lib/repos/store.repo", () => ({
+vi.mock("@/lib/repos/assistants/store.repo", () => ({
   getStoreById: mocks.getStoreById,
   updateStoreName: mocks.updateStoreName,
   deleteStoreById: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/files.repo", () => ({
+vi.mock("@/lib/repos/assistants/files.repo", () => ({
   createDBFiles: mocks.createDBFiles,
   deleteFileById: mocks.deleteFileById,
 }));
 
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   nullifyVectorStoreToDbAssistant: vi.fn(),
 }));
 

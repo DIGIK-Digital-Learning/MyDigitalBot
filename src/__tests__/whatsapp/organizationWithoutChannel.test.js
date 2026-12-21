@@ -79,7 +79,7 @@ import {
 import {
   createOrganization,
   setOrganizationWhatsappChannel,
-} from "@/lib/repos/organizations.repo";
+} from "@/lib/repos/organizations/organizations.repo";
 import {
   connectOrganizationTeams,
   connectOrganizationWhatsapp,

@@ -2,11 +2,11 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
-import { getUsersInOrg } from "@/lib/repos/user.repo";
+import { getUsersInOrg } from "@/lib/repos/users/user.repo";
 import {
   getTagsByExactNamesInOrg,
   addTagsToUser,
-} from "@/lib/repos/tag.repo.js";
+} from "@/lib/repos/users/tag.repo.js";
 import { createUserWithAutomations } from "@/lib/services/automations/createUserWithAutomations";
 import { checkPlanActive } from "@/lib/services/plans/planLimits";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";

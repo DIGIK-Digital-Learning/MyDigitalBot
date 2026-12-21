@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/repos/demoEnding.repo", () => ({
+vi.mock("@/lib/repos/plans/demoEnding.repo", () => ({
   listSelfSignupOrganizationsWithPlanDuration: vi.fn(),
   claimDemoEndingNotice: vi.fn(),
   releaseDemoEndingNotice: vi.fn(),

@@ -1,12 +1,12 @@
 import {
   getOrganizationPlan,
   listOrganizationsWithPlanDuration,
-} from "@/lib/repos/plans.repo";
+} from "@/lib/repos/plans/plans.repo";
 import {
   claimAdminDailySend,
   releaseAdminDailySend,
-} from "@/lib/repos/adminDailySends.repo";
-import { saveTrackedLinks } from "@/lib/repos/trackedLinkSaved.repo";
+} from "@/lib/repos/plans/adminDailySends.repo";
+import { saveTrackedLinks } from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 
 import { messageContentProblem } from "@/lib/plans/messageLimits";
 import {

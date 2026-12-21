@@ -6,7 +6,7 @@ import {
   getOrgUsersForGroups,
   listOrgTeamsGroups,
   updateTeamsGroup,
-} from "@/lib/repos/teamsGroups.repo";
+} from "@/lib/repos/teams/teamsGroups.repo";
 import {
   listTeamsConversationMembers,
   memberEmails,

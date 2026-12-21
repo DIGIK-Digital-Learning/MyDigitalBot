@@ -7,7 +7,7 @@ import {
   getStoragePublicUrl,
   listStorageFolder,
   removeStorageObject,
-} from "@/lib/repos/broadcastMedia.repo";
+} from "@/lib/repos/broadcast/broadcastMedia.repo";
 import { throwHttpError } from "@/lib/auth/guards";
 
 /* O caminho leva "<data>-<aleatório>-" antes do nome original. */

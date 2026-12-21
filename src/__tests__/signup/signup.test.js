@@ -7,16 +7,16 @@ import { describe, expect, it, vi } from "vitest";
  */
 
 /* Os testes passam as dependências; os módulos reais não são usados. */
-vi.mock("@/lib/repos/signup.repo", () => ({
+vi.mock("@/lib/repos/signup/signup.repo", () => ({
   hasOrganizationMembership: vi.fn(),
   insertSignupOrganization: vi.fn(),
   isSignupDomainTaken: vi.fn(),
   sendSignupEmail: vi.fn(),
 }));
-vi.mock("@/lib/repos/organizationMembers.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizationMembers.repo", () => ({
   findAuthUserIdByEmail: vi.fn(),
 }));
-vi.mock("@/lib/repos/plans.repo", () => ({ getPlanByName: vi.fn() }));
+vi.mock("@/lib/repos/plans/plans.repo", () => ({ getPlanByName: vi.fn() }));
 vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),
 }));

@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { requireOrgForAssistant } from "@/lib/auth/guards";
 import { createConversation, getConversation, generateAssistantResponse } from "@/lib/services/openaiResponses.service";
-import { updateAssistant } from "@/lib/repos/assistants.repo";
+import { updateAssistant } from "@/lib/repos/assistants/assistants.repo";
 import { POST } from "@/app/api/assistants/[assistantId]/messages/route";
 import { PATCH } from "@/app/api/assistants/[assistantId]/route";
 
@@ -16,7 +16,7 @@ vi.mock("@/lib/services/openaiResponses.service", () => ({
   getConversation: vi.fn(),
   generateAssistantResponse: vi.fn(),
 }));
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   updateAssistant: vi.fn(),
   deleteAssistant: vi.fn(),
 }));

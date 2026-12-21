@@ -4,17 +4,17 @@ import { isTrustedTeamsServiceUrl } from "@/lib/teams/serviceUrl";
 import { sendReply } from "@/lib/teams/sendReply";
 import { getTeamName, getTeamsMember, listTeamsConversationMembers } from "@/lib/teams/members";
 import { getBotToken } from "@/lib/teams/auth";
-import { getGroupInstallationsByIds, getTeamsUserInstallation } from "@/lib/repos/teamsInstallations.repo";
+import { getGroupInstallationsByIds, getTeamsUserInstallation } from "@/lib/repos/teams/teamsInstallations.repo";
 import { sendTeamsBroadcast } from "@/lib/services/broadcast/sendTeamsBroadcast";
 import { sendTeamsGroupBroadcast } from "@/lib/services/broadcast/sendTeamsGroupBroadcast";
 
 vi.mock("@/lib/teams/auth", () => ({ getBotToken: vi.fn() }));
-vi.mock("@/lib/repos/organizations.repo", () => ({ getOrganization: async () => ({ id: 1, name: "Empresa" }) }));
-vi.mock("@/lib/repos/teamsInstallations.repo", () => ({ getTeamsUserInstallation: vi.fn(), getGroupInstallationsByIds: vi.fn() }));
-vi.mock("@/lib/repos/user.repo", () => ({ getUserById: async () => ({ id: 1, name: "João" }) }));
-vi.mock("@/lib/repos/messages.repo", () => ({ createMessage: vi.fn() }));
-vi.mock("@/lib/repos/questions.repo", () => ({ createQuestion: vi.fn(), getQuestionById: vi.fn() }));
-vi.mock("@/lib/repos/threads.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizations.repo", () => ({ getOrganization: async () => ({ id: 1, name: "Empresa" }) }));
+vi.mock("@/lib/repos/teams/teamsInstallations.repo", () => ({ getTeamsUserInstallation: vi.fn(), getGroupInstallationsByIds: vi.fn() }));
+vi.mock("@/lib/repos/users/user.repo", () => ({ getUserById: async () => ({ id: 1, name: "João" }) }));
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({ createMessage: vi.fn() }));
+vi.mock("@/lib/repos/questions/questions.repo", () => ({ createQuestion: vi.fn(), getQuestionById: vi.fn() }));
+vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   getUserThreadForChannel: async () => null,
   getGroupThreadForConversation: async () => ({ id: 1 }),
   createThread: vi.fn(),

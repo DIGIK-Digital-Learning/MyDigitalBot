@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { getActiveAutomationRules } from "@/lib/repos/automationRules.repo";
-import { getUsersInOrg } from "@/lib/repos/user.repo";
+import { getActiveAutomationRules } from "@/lib/repos/automations/automationRules.repo";
+import { getUsersInOrg } from "@/lib/repos/users/user.repo";
 import {
   getInboundAfterForUserAssistant,
   getLastOutboundForUserAssistant,
-} from "@/lib/repos/messages.repo";
+} from "@/lib/repos/conversations/messages.repo";
 import { queueAutomationRunForRule } from "@/lib/services/automations/automationEngine";
-import { getAutomationRunById } from "@/lib/repos/automationRuns.repo";
+import { getAutomationRunById } from "@/lib/repos/automations/automationRuns.repo";
 import { assertAssistantBelongsToOrg } from "@/lib/auth/guards";
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 import { getExpiredOrganizationIds } from "@/lib/services/plans/planLimits";

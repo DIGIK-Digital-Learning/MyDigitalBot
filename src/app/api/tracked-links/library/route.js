@@ -10,7 +10,7 @@ import {
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { listReusableTrackedLinks } from "@/lib/services/broadcast/trackedLinks";
-import { deleteSavedTrackedLink } from "@/lib/repos/trackedLinkSaved.repo";
+import { deleteSavedTrackedLink } from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { saveTrackedLinksWithinPlan } from "@/lib/services/plans/planLimits";

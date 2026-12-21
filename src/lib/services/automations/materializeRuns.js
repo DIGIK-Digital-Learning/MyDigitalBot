@@ -2,9 +2,9 @@ import {
   getDueAutomationRuns,
   markAutomationRunFailed,
   markAutomationRunMaterialized,
-} from "@/lib/repos/automationRuns.repo";
-import { createScheduledBroadcast } from "@/lib/repos/scheduledBroadcasts.repo";
-import { getUserById } from "@/lib/repos/user.repo";
+} from "@/lib/repos/automations/automationRuns.repo";
+import { createScheduledBroadcast } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
+import { getUserById } from "@/lib/repos/users/user.repo";
 import { getExpiredOrganizationIds } from "@/lib/services/plans/planLimits";
 
 async function materializeOne(run) {

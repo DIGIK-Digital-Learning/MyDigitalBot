@@ -5,7 +5,7 @@ import {
   getUsersInOrg,
   updateUser,
   deleteUser,
-} from "@/lib/repos/user.repo";
+} from "@/lib/repos/users/user.repo";
 import { createUserWithAutomations } from "@/lib/services/automations/createUserWithAutomations";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { lookupAssistantName } from "@/lib/services/audit/auditLookups";

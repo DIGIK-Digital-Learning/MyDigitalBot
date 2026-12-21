@@ -108,7 +108,7 @@ const INCLUDE_MESSAGE_CONTENT = false;
 /**
  * Vai buscar as mensagens da organização, uma linha por mensagem.
  *
- * As colunas seguem o `MESSAGE_SELECT` de `repos/messages.repo.js`, para
+ * As colunas seguem o `MESSAGE_SELECT` de `repos/conversations/messages.repo.js`, para
  * a exportação mostrar os mesmos campos que o resto da aplicação usa.
  */
 export async function getMessageRows(orgId, periodStart) {

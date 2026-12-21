@@ -18,16 +18,16 @@ vi.mock("@/lib/services/broadcast/sendTeamsBroadcast", () => ({
   sendTeamsBroadcast: (...args) => mocks.sendTeamsBroadcast(...args),
 }));
 
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   createMessage: (...args) => mocks.createMessage(...args),
 }));
 
-vi.mock("@/lib/repos/threads.repo", () => ({
+vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   getLatestUserThreadForChannel: (...args) =>
     mocks.getLatestUserThreadForChannel(...args),
 }));
 
-vi.mock("@/lib/repos/messageChain.repo", () => ({
+vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({
   createMessageChainDelivery: (...args) =>
     mocks.createMessageChainDelivery(...args),
   markMessageChainDeliveryFailed: (...args) =>

@@ -1,23 +1,23 @@
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 import crypto from "crypto";
 import { toE164 } from "@/lib/whatsapp/E164";
-import { getUserById } from "@/lib/repos/user.repo";
-import { createMessage, isWindowOpenForUser } from "@/lib/repos/messages.repo";
+import { getUserById } from "@/lib/repos/users/user.repo";
+import { createMessage, isWindowOpenForUser } from "@/lib/repos/conversations/messages.repo";
 import {
   createPendingOutreach,
   deletePendingOutreach,
   getAllPendingOutreachByUser,
   updatePendingOutreachTemplateMessageId,
-} from "@/lib/repos/pendingOutreach.repo";
+} from "@/lib/repos/broadcast/pendingOutreach.repo";
 import {
   attachWhatsappOpeningGateOutreach,
   claimWhatsappOpeningGate,
   failWhatsappOpeningGate,
   getWhatsappOpeningGate,
   markWhatsappOpeningGateSent,
-} from "@/lib/repos/whatsappOpeningGate.repo";
-import { createQuestion, getQuestionById } from "@/lib/repos/questions.repo";
-import { getLatestUserThreadForChannel } from "@/lib/repos/threads.repo";
+} from "@/lib/repos/broadcast/whatsappOpeningGate.repo";
+import { createQuestion, getQuestionById } from "@/lib/repos/questions/questions.repo";
+import { getLatestUserThreadForChannel } from "@/lib/repos/conversations/threads.repo";
 import {
   buildQuizActions,
   hasReplyButtons,
@@ -36,7 +36,7 @@ import {
   sanitizeOpeningBody,
 } from "@/lib/whatsapp/openingTemplate";
 import { botLocale } from "@/lib/bot/botLanguage";
-import { getUserLocale } from "@/lib/repos/userLocale.repo";
+import { getUserLocale } from "@/lib/repos/users/userLocale.repo";
 import {
   findPendingOpeningGate,
   openingGateExpiresAt,

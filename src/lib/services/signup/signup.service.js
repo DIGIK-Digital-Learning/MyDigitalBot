@@ -1,13 +1,13 @@
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { companyDomainOf } from "@/lib/auth/signupDomain";
-import { findAuthUserIdByEmail } from "@/lib/repos/organizationMembers.repo";
-import { getPlanByName } from "@/lib/repos/plans.repo";
+import { findAuthUserIdByEmail } from "@/lib/repos/organizations/organizationMembers.repo";
+import { getPlanByName } from "@/lib/repos/plans/plans.repo";
 import {
   hasOrganizationMembership,
   insertSignupOrganization,
   isSignupDomainTaken,
   sendSignupEmail,
-} from "@/lib/repos/signup.repo";
+} from "@/lib/repos/signup/signup.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { sendEmail } from "@/lib/email/mailjet";
 import { newOrganizationNotice, welcomeEmail } from "@/lib/email/signupEmails";

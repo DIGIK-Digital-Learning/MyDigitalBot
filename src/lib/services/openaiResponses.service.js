@@ -1,7 +1,7 @@
 import { assistantLanguageRule } from "@/lib/bot/botLanguage";
 import { openai } from "@/lib/openai/client";
 import { textModelRequest } from "@/lib/openai/models";
-import { getStoreById } from "../repos/store.repo";
+import { getStoreById } from "../repos/assistants/store.repo";
 import { stripOpenAICitations } from "./removeOAiCitations";
 
 function buildConversationMetadata(metadata = {}) {

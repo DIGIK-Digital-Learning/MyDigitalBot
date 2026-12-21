@@ -2,13 +2,13 @@
 import crypto from "crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest, after } from "next/server";
-import * as events from "@/lib/repos/webhookEvents.repo";
-import * as users from "@/lib/repos/user.repo";
-import * as organizations from "@/lib/repos/organizations.repo";
-import * as threads from "@/lib/repos/threads.repo";
-import * as messages from "@/lib/repos/messages.repo";
-import * as pending from "@/lib/repos/pendingOutreach.repo";
-import * as gates from "@/lib/repos/whatsappOpeningGate.repo";
+import * as events from "@/lib/repos/conversations/webhookEvents.repo";
+import * as users from "@/lib/repos/users/user.repo";
+import * as organizations from "@/lib/repos/organizations/organizations.repo";
+import * as threads from "@/lib/repos/conversations/threads.repo";
+import * as messages from "@/lib/repos/conversations/messages.repo";
+import * as pending from "@/lib/repos/broadcast/pendingOutreach.repo";
+import * as gates from "@/lib/repos/broadcast/whatsappOpeningGate.repo";
 
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal()),
@@ -16,13 +16,13 @@ vi.mock("next/server", async (importOriginal) => ({
 }));
 vi.mock("@supabase/supabase-js", () => ({ createClient: vi.fn(() => ({})) }));
 vi.mock("@/lib/openai/client", () => ({ openai: {} }));
-vi.mock("@/lib/repos/webhookEvents.repo");
-vi.mock("@/lib/repos/user.repo");
-vi.mock("@/lib/repos/organizations.repo");
-vi.mock("@/lib/repos/threads.repo");
-vi.mock("@/lib/repos/messages.repo");
-vi.mock("@/lib/repos/pendingOutreach.repo");
-vi.mock("@/lib/repos/whatsappOpeningGate.repo");
+vi.mock("@/lib/repos/conversations/webhookEvents.repo");
+vi.mock("@/lib/repos/users/user.repo");
+vi.mock("@/lib/repos/organizations/organizations.repo");
+vi.mock("@/lib/repos/conversations/threads.repo");
+vi.mock("@/lib/repos/conversations/messages.repo");
+vi.mock("@/lib/repos/broadcast/pendingOutreach.repo");
+vi.mock("@/lib/repos/broadcast/whatsappOpeningGate.repo");
 
 process.env.MESSAGEBIRD_SIGNING_KEY = "opening-gate-test";
 const { POST } = await import("@/app/api/messagebird/route");

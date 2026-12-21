@@ -1,4 +1,4 @@
-import { isReadChainsEnabled } from "@/lib/repos/organizationMessagingFeature.repo";
+import { isReadChainsEnabled } from "@/lib/repos/organizations/organizationMessagingFeature.repo";
 import {
   completeMessageChainRecipient,
   createMessageChainDelivery,
@@ -8,7 +8,7 @@ import {
   getMessageChainStep,
   getValidatedMessageChainContext,
   markMessageChainDeliveryRead,
-} from "@/lib/repos/messageChain.repo";
+} from "@/lib/repos/broadcast/messageChain.repo";
 import { getOrgLimits } from "@/lib/services/plans/planLimits";
 import { sendReadChainStep } from "./sendReadChainStep";
 

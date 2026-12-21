@@ -5,7 +5,7 @@ import {
   countAssistantsByOrg,
   createAssistant,
   getAssistantsInOrg,
-} from "@/lib/repos/assistants.repo";
+} from "@/lib/repos/assistants/assistants.repo";
 import {
   getOrgLimits,
   hasRoomFor,

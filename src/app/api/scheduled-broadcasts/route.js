@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getOrgScheduledBroadcasts } from "@/lib/repos/scheduledBroadcasts.repo";
+import { getOrgScheduledBroadcasts } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 

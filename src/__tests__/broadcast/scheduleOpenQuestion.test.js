@@ -5,7 +5,7 @@ vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
   whatsappChannelBlock: vi.fn(async () => null),
 }));
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   createScheduledBroadcast: vi.fn(async (row) => ({
     id: "schedule-1",
     ...row,
@@ -13,7 +13,7 @@ vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
   countManualQueuedBroadcasts: vi.fn(async () => 0),
 }));
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   claimAdminDailySend: vi.fn(async () => ({ ok: true, used: 1, limit: 10 })),
   setAdminDailySendSource: vi.fn(async () => {}),
   releaseAdminDailySend: vi.fn(async () => {}),
@@ -40,7 +40,7 @@ vi.mock("@/lib/auth/guards", () => ({
     throw error;
   },
 }));
-import { createScheduledBroadcast } from "@/lib/repos/scheduledBroadcasts.repo";
+import { createScheduledBroadcast } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { POST } from "@/app/api/broadcast/schedule/route";
 
 describe("agendar pergunta aberta", () => {

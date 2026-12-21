@@ -7,10 +7,10 @@ import {
   resolveSwitchChoice,
   switchConfirmationText,
 } from "@/lib/whatsapp/assistantSwitch";
-import { getAssistantsInOrg } from "@/lib/repos/assistants.repo";
-import { createMessage } from "@/lib/repos/messages.repo";
-import { getUserThreadForChannel } from "@/lib/repos/threads.repo";
-import { setUserAssistantMenu, updateUser } from "@/lib/repos/user.repo";
+import { getAssistantsInOrg } from "@/lib/repos/assistants/assistants.repo";
+import { createMessage } from "@/lib/repos/conversations/messages.repo";
+import { getUserThreadForChannel } from "@/lib/repos/conversations/threads.repo";
+import { setUserAssistantMenu, updateUser } from "@/lib/repos/users/user.repo";
 
 const defaultDeps = {
   getAssistantsInOrg,

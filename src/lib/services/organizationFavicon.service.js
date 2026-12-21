@@ -8,7 +8,7 @@ import {
   updateOrganizationSettings,
   uploadOrganizationLogo,
   removeOrganizationLogo,
-} from "@/lib/repos/organizationSettings.repo";
+} from "@/lib/repos/organizations/organizationSettings.repo";
 
 export const FAVICON_SIZE = 64;
 

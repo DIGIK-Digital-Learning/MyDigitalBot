@@ -6,7 +6,7 @@ import { handleApiError, parsePositiveInt, requireOwnedOrg } from "@/lib/auth/gu
 import { ADMIN_ONLY } from "@/lib/auth/permissions";
 import { isStoreEnabled } from "@/lib/billing/storeEnabled";
 import { isSimulatedPaymentAllowed } from "@/lib/billing/paymentProviders";
-import { getPurchase } from "@/lib/repos/billing.repo";
+import { getPurchase } from "@/lib/repos/billing/billing.repo";
 import {
   confirmPlanPurchase,
   failPlanPurchase,

@@ -7,7 +7,7 @@ import {
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { getOrgLimits } from "@/lib/services/plans/planLimits";
-import { getCollaboratorWeeklyUsage } from "@/lib/repos/collaboratorWeeklyMessages.repo";
+import { getCollaboratorWeeklyUsage } from "@/lib/repos/plans/collaboratorWeeklyMessages.repo";
 import {
   weeklyMessagesResetAt,
   weeklyMessagesWeekStart,

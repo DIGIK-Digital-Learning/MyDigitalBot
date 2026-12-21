@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { handleApiError, requireUser } from "@/lib/auth/guards";
 import { getPlatformAdminStatus } from "@/lib/auth/platformAdmin";
-import { getPlanById, getPlanByName } from "@/lib/repos/plans.repo";
+import { getPlanById, getPlanByName } from "@/lib/repos/plans/plans.repo";
 import { INTERNAL_PLAN_NAME } from "@/lib/services/plans/platformAdmin.service";
 
 /*

@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   createMessage: vi.fn(),
   getMessageByProviderId: vi.fn(),
   getRecentQuestionMessagesForUser: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/questions.repo", () => ({
+vi.mock("@/lib/repos/questions/questions.repo", () => ({
   createQuestionAnswer: vi.fn(),
   updateQuestionAnswerEvaluation: vi.fn(),
   getQuestionAnswer: vi.fn(),
@@ -25,11 +25,11 @@ import {
   createMessage,
   getMessageByProviderId,
   getRecentQuestionMessagesForUser,
-} from "@/lib/repos/messages.repo";
+} from "@/lib/repos/conversations/messages.repo";
 import {
   createQuestionAnswer,
   getQuestionById,
-} from "@/lib/repos/questions.repo";
+} from "@/lib/repos/questions/questions.repo";
 import { handleQuestionReply } from "@/lib/services/questions/handleQuestionReply";
 import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 import { buildQuestionReports } from "@/lib/services/questions/questionReports";

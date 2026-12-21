@@ -5,7 +5,7 @@ import {
   countAutomationRulesByOrg,
   createAutomationRule,
   getOrgAutomationRules,
-} from "@/lib/repos/automationRules.repo";
+} from "@/lib/repos/automations/automationRules.repo";
 import {
   getOrgLimits,
   hasRoomFor,

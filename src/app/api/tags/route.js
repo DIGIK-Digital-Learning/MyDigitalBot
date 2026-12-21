@@ -8,7 +8,7 @@ import {
   createTag,
   updateTag,
   deleteTag,
-} from "@/lib/repos/tag.repo.js";
+} from "@/lib/repos/users/tag.repo.js";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {

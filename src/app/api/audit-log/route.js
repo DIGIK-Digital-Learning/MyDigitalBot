@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getOrgAuditLog } from "@/lib/repos/auditLog.repo";
+import { getOrgAuditLog } from "@/lib/repos/audit/auditLog.repo";
 import { parseAuditLogQuery } from "@/lib/audit/auditLogQuery";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";

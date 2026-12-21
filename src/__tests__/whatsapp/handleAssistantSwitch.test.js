@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/assistants.repo", () => ({ getAssistantsInOrg: vi.fn() }));
-vi.mock("@/lib/repos/messages.repo", () => ({ createMessage: vi.fn() }));
-vi.mock("@/lib/repos/threads.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({ getAssistantsInOrg: vi.fn() }));
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({ createMessage: vi.fn() }));
+vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   getUserThreadForChannel: vi.fn(),
 }));
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   setUserAssistantMenu: vi.fn(),
   updateUser: vi.fn(),
 }));
 
-import { getAssistantsInOrg } from "@/lib/repos/assistants.repo";
-import { setUserAssistantMenu, updateUser } from "@/lib/repos/user.repo";
+import { getAssistantsInOrg } from "@/lib/repos/assistants/assistants.repo";
+import { setUserAssistantMenu, updateUser } from "@/lib/repos/users/user.repo";
 import { handleAssistantSwitch } from "@/lib/services/assistants/handleAssistantSwitch";
 
 const ASSISTANTS = [

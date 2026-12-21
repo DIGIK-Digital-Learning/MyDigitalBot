@@ -1,5 +1,5 @@
-import { createTrackedLink } from "@/lib/repos/trackedLinks.repo";
-import { listSavedTrackedLinks } from "@/lib/repos/trackedLinkSaved.repo";
+import { createTrackedLink } from "@/lib/repos/broadcast/trackedLinks.repo";
+import { listSavedTrackedLinks } from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 import crypto from "crypto";
 import { isAllowedDestinationUrl } from "@/lib/security/destinationUrl";
 import { withButtonLinksInText } from "@/lib/whatsapp/linkButton";

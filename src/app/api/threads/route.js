@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getThreadsForUser } from "@/lib/repos/threads.repo";
+import { getThreadsForUser } from "@/lib/repos/conversations/threads.repo";
 import { handleApiError, requireOrgForUser } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 

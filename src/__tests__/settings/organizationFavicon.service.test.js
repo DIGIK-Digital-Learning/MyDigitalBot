@@ -9,7 +9,7 @@ const repo = vi.hoisted(() => ({
   removeOrganizationLogo: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizationSettings.repo", () => repo);
+vi.mock("@/lib/repos/organizations/organizationSettings.repo", () => repo);
 
 import {
   FAVICON_SIZE,

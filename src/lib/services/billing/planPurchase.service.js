@@ -9,14 +9,14 @@ import {
   setPurchaseProviderRef,
   settlePendingPurchase,
   upsertBillingProfile,
-} from "@/lib/repos/billing.repo";
+} from "@/lib/repos/billing/billing.repo";
 import {
   getOrganizationPlan,
   getPlanById,
   getPlanByName,
   setOrganizationPlan,
   setOrganizationPlanStart,
-} from "@/lib/repos/plans.repo";
+} from "@/lib/repos/plans/plans.repo";
 import { planExpiresAt } from "@/lib/services/plans/planLimits";
 import { taxTreatment, validateBillingProfile } from "@/lib/billing/billingProfile";
 import { isEuCountry } from "@/lib/billing/countries";

@@ -5,7 +5,7 @@ import {
   removeOrganizationLogo,
   updateOrganizationLogo,
   uploadOrganizationLogo,
-} from "@/lib/repos/organizationSettings.repo";
+} from "@/lib/repos/organizations/organizationSettings.repo";
 
 export { DEFAULT_LOGO_URL };
 export const MAX_LOGO_SIZE = 2 * 1024 * 1024;

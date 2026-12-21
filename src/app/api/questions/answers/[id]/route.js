@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { updateQuestionAnswerAdminVerdict } from "@/lib/repos/questions.repo";
+import { updateQuestionAnswerAdminVerdict } from "@/lib/repos/questions/questions.repo";
 import { VERDICTS } from "@/lib/questions/verdicts";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";

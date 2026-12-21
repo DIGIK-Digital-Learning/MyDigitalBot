@@ -6,17 +6,17 @@ import {
   setOrganizationPlan,
   setOrganizationPlanStart,
   updatePlan,
-} from "@/lib/repos/plans.repo";
+} from "@/lib/repos/plans/plans.repo";
 import { platformAdminOrgIds } from "@/lib/auth/platformAdmin";
 /* Colaboradores + contas da Equipa: partilham os lugares do plano (#247). */
-import { countSeatsByOrg } from "@/lib/repos/user.repo";
-import { countMembers } from "@/lib/repos/organizationMembers.repo";
-import { countCustomTypes } from "@/lib/repos/userTypes.repo";
-import { countAssistantsByOrg } from "@/lib/repos/assistants.repo";
-import { countAutomationRulesByOrg } from "@/lib/repos/automationRules.repo";
-import { countManualQueuedBroadcasts } from "@/lib/repos/scheduledBroadcasts.repo";
-import { countAdminDailySends } from "@/lib/repos/adminDailySends.repo";
-import { countSavedTrackedLinks } from "@/lib/repos/trackedLinkSaved.repo";
+import { countSeatsByOrg } from "@/lib/repos/users/user.repo";
+import { countMembers } from "@/lib/repos/organizations/organizationMembers.repo";
+import { countCustomTypes } from "@/lib/repos/organizations/userTypes.repo";
+import { countAssistantsByOrg } from "@/lib/repos/assistants/assistants.repo";
+import { countAutomationRulesByOrg } from "@/lib/repos/automations/automationRules.repo";
+import { countManualQueuedBroadcasts } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
+import { countAdminDailySends } from "@/lib/repos/plans/adminDailySends.repo";
+import { countSavedTrackedLinks } from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 import {
   dailySendsDayStart,
   lisbonParts,
@@ -27,7 +27,7 @@ import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
   setOrganizationTeamsEnabled,
   setOrganizationWhatsappChannel,
-} from "@/lib/repos/organizations.repo";
+} from "@/lib/repos/organizations/organizations.repo";
 import { hasTeamsChannel, hasWhatsappChannel } from "@/lib/whatsapp/channel";
 
 import { LIMIT_COLUMNS } from "./planLimits";

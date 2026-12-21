@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { ANY_MEMBER, VIEW_AS_TYPES } from "@/lib/auth/permissions";
-import { listUserTypes } from "@/lib/repos/userTypes.repo";
+import { listUserTypes } from "@/lib/repos/organizations/userTypes.repo";
 
 /*
  * Os tipos do «Ver como»: o Editor, o Leitor e os personalizados da

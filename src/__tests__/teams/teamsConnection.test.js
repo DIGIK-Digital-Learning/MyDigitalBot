@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/teamsInstallations.repo", () => ({
+vi.mock("@/lib/repos/teams/teamsInstallations.repo", () => ({
   getPendingTeamsUserInstallations: vi.fn(),
   getTeamsInstallationByConversation: vi.fn(),
   upsertTeamsInstallation: vi.fn(),
 }));
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   getUserByAadObjectId: vi.fn(),
   getUserByEmail: vi.fn(),
   getUserById: vi.fn(),
   updateUser: vi.fn(),
 }));
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   getFirstAssistantInOrg: vi.fn(),
 }));
 vi.mock("@/lib/services/automations/automationEngine", () => ({

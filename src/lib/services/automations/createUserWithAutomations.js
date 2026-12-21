@@ -1,4 +1,4 @@
-import { createUser } from "@/lib/repos/user.repo";
+import { createUser } from "@/lib/repos/users/user.repo";
 import { emitAutomationEvent } from "./automationEngine";
 import { linkPendingTeamsInstallations } from "@/lib/services/teams/teamsConnection";
 

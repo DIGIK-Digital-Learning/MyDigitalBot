@@ -1,7 +1,7 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
 
-import { updateAssistant, deleteAssistant } from "@/lib/repos/assistants.repo";
+import { updateAssistant, deleteAssistant } from "@/lib/repos/assistants/assistants.repo";
 
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";

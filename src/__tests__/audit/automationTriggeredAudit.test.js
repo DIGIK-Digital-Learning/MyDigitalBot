@@ -11,16 +11,16 @@ const mocks = vi.hoisted(() => ({
   recordSystemAuditEvent: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   getUserById: (...args) => mocks.getUserById(...args),
 }));
 
-vi.mock("@/lib/repos/automationRules.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRules.repo", () => ({
   getActiveAutomationRules: (...args) =>
     mocks.getActiveAutomationRules(...args),
 }));
 
-vi.mock("@/lib/repos/automationRuns.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRuns.repo", () => ({
   createAutomationRunIfMissing: (...args) =>
     mocks.createAutomationRunIfMissing(...args),
 }));
