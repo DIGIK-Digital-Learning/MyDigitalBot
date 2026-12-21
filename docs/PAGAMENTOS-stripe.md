@@ -140,7 +140,7 @@ Definições → Plano e pagamento → escolher plano → faturação → Ativar
 - `supabase/migrations/20261219120000_plan_purchase.sql`: tabelas e `plan.is_purchasable`
 - `src/lib/billing/paymentProviders.js`: os fornecedores (**aqui entra o Stripe**)
 - `src/lib/services/billing/planPurchase.service.js`: `startPlanPurchase`, `confirmPlanPurchase`, `failPlanPurchase`, `endPurchasedPlan`
-- `src/lib/repos/billing.repo.js`: acesso às tabelas
+- `src/lib/repos/billing/billing.repo.js`: acesso às tabelas
 - `src/lib/billing/billingProfile.js`: validação da faturação (NIF PT)
 - `src/app/api/billing/*`: rotas (`checkout`, `test-payment`; falta `webhook`)
 - `src/app/[locale]/(app)/settings/plan/*`: a página e o pagamento de teste

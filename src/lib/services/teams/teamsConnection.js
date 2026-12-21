@@ -2,14 +2,14 @@ import {
   getPendingTeamsUserInstallations,
   getTeamsInstallationByConversation,
   upsertTeamsInstallation,
-} from "@/lib/repos/teamsInstallations.repo";
+} from "@/lib/repos/teams/teamsInstallations.repo";
 import {
   getUserByAadObjectId,
   getUserByEmail,
   getUserById,
   updateUser,
-} from "@/lib/repos/user.repo";
-import { getFirstAssistantInOrg } from "@/lib/repos/assistants.repo";
+} from "@/lib/repos/users/user.repo";
+import { getFirstAssistantInOrg } from "@/lib/repos/assistants/assistants.repo";
 import { emitAutomationEvent } from "@/lib/services/automations/automationEngine";
 import { getTeamsMember, memberEmails } from "@/lib/teams/members";
 

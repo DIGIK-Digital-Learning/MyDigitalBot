@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   requireOrgForTag: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/tag.repo.js", () => ({
+vi.mock("@/lib/repos/users/tag.repo.js", () => ({
   getTagsInOrg: vi.fn(),
   createTag: (...args) => mocks.createTag(...args),
   updateTag: vi.fn(),

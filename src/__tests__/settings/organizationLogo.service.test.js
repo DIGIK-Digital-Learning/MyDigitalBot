@@ -7,7 +7,7 @@ const repo = vi.hoisted(() => ({
   uploadOrganizationLogo: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizationSettings.repo", () => repo);
+vi.mock("@/lib/repos/organizations/organizationSettings.repo", () => repo);
 
 import {
   buildOrganizationLogoPath,
@@ -18,7 +18,7 @@ import {
   saveOrganizationLogo,
   sanitizeLogoFilename,
   validateLogoFile,
-} from "@/lib/services/organizationLogo.service";
+} from "@/lib/services/organizations/organizationLogo.service";
 
 function file(type, size = 10, name = "logo.png") {
   return {

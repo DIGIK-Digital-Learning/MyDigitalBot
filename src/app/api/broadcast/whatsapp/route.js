@@ -10,7 +10,7 @@ import {
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { parseOpeningOptions } from "@/lib/services/broadcast/openingOptions";
-import { parseQuestionOptions } from "@/lib/services/broadcast/questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 import {
   checkMessageContent,
   claimDailySend,

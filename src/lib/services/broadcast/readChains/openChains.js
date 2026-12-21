@@ -8,12 +8,12 @@ import {
   messageChainStepTouched,
   removeMessageChainStep,
   updateMessageChainStepPayload,
-} from "@/lib/repos/messageChain.repo";
+} from "@/lib/repos/broadcast/messageChain.repo";
 import {
   keepChainSends,
   refundChainSend,
   refundChainStepSends,
-} from "@/lib/repos/adminDailySends.repo";
+} from "@/lib/repos/plans/adminDailySends.repo";
 import { dailySendsDayStart } from "@/lib/plans/dailySends";
 import { checkMessageContent } from "@/lib/services/plans/planLimits";
 

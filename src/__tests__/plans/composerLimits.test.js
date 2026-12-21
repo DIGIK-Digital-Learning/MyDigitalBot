@@ -18,7 +18,7 @@ vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
   whatsappChannelBlock: vi.fn(async () => null),
 }));
 
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   claimAdminDailySend: vi.fn(async () => ({ ok: true, used: 1, limit: 10 })),
   setAdminDailySendSource: vi.fn(async () => {}),
   releaseAdminDailySend: vi.fn(async () => {}),
@@ -26,7 +26,7 @@ vi.mock("@/lib/repos/adminDailySends.repo", () => ({
   countAdminDailySends: vi.fn(async () => ({ whatsapp: 0, teams: 0 })),
   refundChainStepSends: vi.fn(async () => {}),
 }));
-vi.mock("@/lib/repos/plans.repo", () => ({
+vi.mock("@/lib/repos/plans/plans.repo", () => ({
   getOrganizationPlan: mocks.getOrganizationPlan,
 }));
 
@@ -51,11 +51,11 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizationMessagingFeature.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizationMessagingFeature.repo", () => ({
   isReadChainsEnabled: vi.fn(async () => true),
 }));
 
-vi.mock("@/lib/repos/messageChain.repo", () => ({
+vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({
   createMessageChain: mocks.createMessageChain,
   createMessageChainRecipients: vi.fn(),
   createMessageChainSteps: vi.fn(),

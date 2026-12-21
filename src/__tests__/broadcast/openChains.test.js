@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from "vitest";
  * cancelar/parar, com a devolução dos envios do dia só no cancelar.
  */
 
-vi.mock("@/lib/repos/messageChain.repo", () => ({}));
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({}));
+vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({}));
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({}));
 
 import {
   closeChain,

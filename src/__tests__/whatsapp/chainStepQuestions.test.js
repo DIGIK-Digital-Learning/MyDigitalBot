@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/questions.repo", () => ({
+vi.mock("@/lib/repos/questions/questions.repo", () => ({
   createQuestion: vi.fn(),
 }));
 

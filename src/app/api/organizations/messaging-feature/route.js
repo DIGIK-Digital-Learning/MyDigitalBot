@@ -1,11 +1,9 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
 import {
-  getOrganizationMessagingFeature,
-  setReadChainsEnabled,
-} from "@/lib/repos/organizationMessagingFeature.repo";
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+  getMessagingFeature,
+  updateReadChainsEnabled,
+} from "@/lib/services/organizations/messagingFeature.service";
 import {
   handleApiError,
   parsePositiveInt,
@@ -78,20 +76,12 @@ export async function GET(req) {
     if (orgAuth.error) return orgAuth.error;
 
     return await withSessionReadAccess(orgAuth, async () => {
-      const feature =
-        await getOrganizationMessagingFeature({
-          organizationId: orgAuth.orgId,
-          channel,
-        });
-
-      return NextResponse.json({
-        ok: true,
-        item: feature ?? {
-          organization_id: orgAuth.orgId,
-          channel,
-          read_chains_enabled: false,
-        },
+      const item = await getMessagingFeature({
+        orgId: orgAuth.orgId,
+        channel,
       });
+
+      return NextResponse.json({ ok: true, item });
     });
   } catch (error) {
     return handleApiError(
@@ -156,20 +146,9 @@ export async function PATCH(req) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: PERMISSIONS.SETTINGS_INTEGRATIONS });
     if (orgAuth.error) return orgAuth.error;
 
-    const feature = await setReadChainsEnabled({
-      organizationId: orgAuth.orgId,
+    const feature = await updateReadChainsEnabled(orgAuth, {
       channel,
       enabled: body.readChainsEnabled,
-    });
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.ORGANIZATION_SETTINGS_UPDATED,
-      entityId: orgAuth.orgId,
-      details: {
-        setting: "read_chains_enabled",
-        channel,
-        enabled: body.readChainsEnabled,
-      },
     });
 
     return NextResponse.json({

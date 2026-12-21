@@ -32,16 +32,16 @@ vi.mock("@supabase/supabase-js", () => ({
   }),
 }));
 
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   getUserById: (...args) => mocks.getUserById(...args),
 }));
 
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   isWindowOpenForUser: (...args) => mocks.isWindowOpenForUser(...args),
   createMessage: (...args) => mocks.createMessage(...args),
 }));
 
-vi.mock("@/lib/repos/pendingOutreach.repo", () => ({
+vi.mock("@/lib/repos/broadcast/pendingOutreach.repo", () => ({
   createPendingOutreach: (...args) => mocks.createPendingOutreach(...args),
   deletePendingOutreach: (...args) => mocks.deletePendingOutreach(...args),
   getAllPendingOutreachByUser: (...args) =>
@@ -50,7 +50,7 @@ vi.mock("@/lib/repos/pendingOutreach.repo", () => ({
     mocks.updatePendingOutreachTemplateMessageId(...args),
 }));
 
-vi.mock("@/lib/repos/whatsappOpeningGate.repo", () => ({
+vi.mock("@/lib/repos/broadcast/whatsappOpeningGate.repo", () => ({
   attachWhatsappOpeningGateOutreach: (...args) =>
     mocks.attachWhatsappOpeningGateOutreach(...args),
   claimWhatsappOpeningGate: (...args) =>
@@ -61,11 +61,11 @@ vi.mock("@/lib/repos/whatsappOpeningGate.repo", () => ({
     mocks.markWhatsappOpeningGateSent(...args),
 }));
 
-vi.mock("@/lib/repos/userLocale.repo", () => ({
+vi.mock("@/lib/repos/users/userLocale.repo", () => ({
   getUserLocale: (...args) => mocks.getUserLocale(...args),
 }));
 
-vi.mock("@/lib/repos/questions.repo", () => ({
+vi.mock("@/lib/repos/questions/questions.repo", () => ({
   createQuestion: (...args) => mocks.createQuestion(...args),
 }));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseQuestionOptions } from "@/lib/services/broadcast/questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 
 describe("opções de pergunta aberta", () => {
   const question = {

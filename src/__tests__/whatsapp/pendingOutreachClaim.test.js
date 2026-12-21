@@ -13,7 +13,7 @@ const { builder } = vi.hoisted(() => ({
 
 vi.mock("@supabase/supabase-js", () => ({ createClient: vi.fn(() => builder) }));
 
-import { claimPendingOutreach } from "@/lib/repos/pendingOutreach.repo";
+import { claimPendingOutreach } from "@/lib/repos/broadcast/pendingOutreach.repo";
 
 beforeEach(() => vi.clearAllMocks());
 

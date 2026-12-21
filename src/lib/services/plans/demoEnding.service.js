@@ -8,7 +8,7 @@ import {
   getOwnerContact,
   listSelfSignupOrganizationsWithPlanDuration,
   releaseDemoEndingNotice,
-} from "@/lib/repos/demoEnding.repo";
+} from "@/lib/repos/plans/demoEnding.repo";
 import { sendEmail } from "@/lib/email/mailjet";
 import { demoEndingEmail } from "@/lib/email/demoEndingEmail";
 import { planExpiresAt } from "@/lib/services/plans/planLimits";

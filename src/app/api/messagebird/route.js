@@ -11,53 +11,53 @@ import {
   markWebhookEventProcessing,
   markWebhookEventDone,
   markWebhookEventFailed,
-} from "@/lib/repos/webhookEvents.repo";
+} from "@/lib/repos/conversations/webhookEvents.repo";
 
 import {
   getUserByNumber,
   getUserByWhatsappBsuid,
   getUserByBirdContactId,
   updateUserWhatsappIdentity,
-} from "@/lib/repos/user.repo";
+} from "@/lib/repos/users/user.repo";
 
 import {
   createThread,
   getLatestUserThreadForChannel,
   getUserThreadForChannel,
   setThreadConversationId,
-} from "@/lib/repos/threads.repo";
+} from "@/lib/repos/conversations/threads.repo";
 
 import {
   getAssistantById,
   getAssistantsInOrg,
-} from "@/lib/repos/assistants.repo";
+} from "@/lib/repos/assistants/assistants.repo";
 
 import {
   createConversation,
   generateAssistantResponse,
-} from "@/lib/services/openaiResponses.service";
+} from "@/lib/services/openai/openaiResponses.service";
 
 import {
   getOrganization,
   getOrganizationByChannelId,
-} from "@/lib/repos/organizations.repo";
+} from "@/lib/repos/organizations/organizations.repo";
 
 import {
   createMessage,
   getMessagesInThread,
   markMessageReadByProviderId,
-} from "@/lib/repos/messages.repo";
+} from "@/lib/repos/conversations/messages.repo";
 
 import {
   getAllPendingOutreachByUser,
   claimPendingOutreach,
   releasePendingOutreach,
   markPendingOutreachReplied,
-} from "@/lib/repos/pendingOutreach.repo";
+} from "@/lib/repos/broadcast/pendingOutreach.repo";
 import {
   acceptWhatsappOpeningGate,
   getWhatsappOpeningGate,
-} from "@/lib/repos/whatsappOpeningGate.repo";
+} from "@/lib/repos/broadcast/whatsappOpeningGate.repo";
 import {
   extractWhatsappQuickReply,
   findPendingOpeningGate,
@@ -68,7 +68,7 @@ import {
   createMessageChainDelivery,
   getValidatedMessageChainContext,
   updateMessageChainRecipientProgress,
-} from "@/lib/repos/messageChain.repo";
+} from "@/lib/repos/broadcast/messageChain.repo";
 
 import { splitE164 } from "@/lib/whatsapp/E164";
 import { followUpBodies } from "@/lib/whatsapp/linkButton";

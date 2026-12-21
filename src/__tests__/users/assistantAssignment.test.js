@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveAssistantAssignment } from "@/lib/services/users/assistantAssignment";
+import { resolveAssistantAssignment } from "@/lib/users/assistantAssignment";
 
 describe("resolveAssistantAssignment", () => {
   it("mantém o ativo quando continua na lista e promove outro quando sai", () => {

@@ -8,7 +8,7 @@ vi.mock("@/lib/auth/guards", async (importOriginal) => ({
   ...(await importOriginal()),
   requireOwnedOrg: mocks.requireOwnedOrg,
 }));
-vi.mock("@/lib/repos/userTypes.repo", () => ({ getUserType: mocks.getUserType }));
+vi.mock("@/lib/repos/organizations/userTypes.repo", () => ({ getUserType: mocks.getUserType }));
 vi.mock("@/utils/supabase/server", () => ({ default: vi.fn() }));
 vi.mock("@/lib/db/admin", () => ({ getSupabaseAdminClient: vi.fn() }));
 

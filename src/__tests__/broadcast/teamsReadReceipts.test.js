@@ -14,21 +14,21 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/teams/auth", () => ({ getBotToken: mocks.getBotToken }));
-vi.mock("@/lib/repos/organizations.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizations.repo", () => ({
   getOrganization: mocks.getOrganization,
 }));
-vi.mock("@/lib/repos/teamsInstallations.repo", () => ({
+vi.mock("@/lib/repos/teams/teamsInstallations.repo", () => ({
   getTeamsUserInstallation: mocks.getTeamsUserInstallation,
 }));
-vi.mock("@/lib/repos/user.repo", () => ({ getUserById: mocks.getUserById }));
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({ getUserById: mocks.getUserById }));
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   createMessage: mocks.createMessage,
 }));
-vi.mock("@/lib/repos/questions.repo", () => ({
+vi.mock("@/lib/repos/questions/questions.repo", () => ({
   createQuestion: mocks.createQuestion,
   getQuestionById: mocks.getQuestionById,
 }));
-vi.mock("@/lib/repos/threads.repo", () => ({
+vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   getUserThreadForChannel: mocks.getUserThreadForChannel,
 }));
 vi.mock("@/lib/services/broadcast/trackedLinks", () => ({

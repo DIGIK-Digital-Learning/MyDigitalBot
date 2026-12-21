@@ -4,8 +4,8 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 import { isSessionOpen } from "@/lib/whatsapp/whatsapp-session";
 import { toE164 } from "@/lib/whatsapp/E164";
-import { getUserByNumber } from "@/lib/repos/user.repo";
-import { getOrganization } from "@/lib/repos/organizations.repo";
+import { getUserByNumber } from "@/lib/repos/users/user.repo";
+import { getOrganization } from "@/lib/repos/organizations/organizations.repo";
 import {
   assertUsersBelongToOrg,
   handleApiError,

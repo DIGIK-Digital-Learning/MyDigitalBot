@@ -8,7 +8,7 @@ import {
   parseGroupIds,
 } from "@/lib/services/broadcast/groupBroadcastOptions";
 import { parseOpeningOptions } from "@/lib/services/broadcast/openingOptions";
-import { parseQuestionOptions } from "@/lib/services/broadcast/questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 
 /**
  * Constrói o payload guardado numa mensagem agendada a partir do que vem do

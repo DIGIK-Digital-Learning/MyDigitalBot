@@ -1,5 +1,5 @@
 import { buildAuditRow, AUDIT_ACTOR_TYPES } from "@/lib/audit/auditEvents";
-import { insertAuditLog } from "@/lib/repos/auditLog.repo";
+import { insertAuditLog } from "@/lib/repos/audit/auditLog.repo";
 
 /**
  * Grava a linha e engole qualquer erro.

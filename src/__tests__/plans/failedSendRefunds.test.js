@@ -21,18 +21,18 @@ const mocks = vi.hoisted(() => ({
   sendReadChainStep: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   refundScheduledSend: mocks.refundScheduledSend,
   refundChainSend: mocks.refundChainSend,
 }));
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   getDueScheduledBroadcasts: mocks.getDueScheduledBroadcasts,
   markScheduledBroadcastProcessing: mocks.markScheduledBroadcastProcessing,
   finishScheduledBroadcast: mocks.finishScheduledBroadcast,
 }));
 
-vi.mock("@/lib/repos/automationRuns.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRuns.repo", () => ({
   getAutomationRunForScheduledBroadcast: vi.fn(),
   markAutomationRunFailed: vi.fn(),
   markAutomationRunProcessing: vi.fn(),
@@ -52,7 +52,7 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordSystemAuditEvent: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/messageChain.repo", () => ({
+vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({
   claimDueScheduledMessageChains: mocks.claimDueScheduledMessageChains,
   getMessageChainDelivery: vi.fn(async () => null),
   getMessageChainRecipientsByChainId: mocks.getMessageChainRecipientsByChainId,

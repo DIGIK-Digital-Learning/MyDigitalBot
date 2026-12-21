@@ -1,4 +1,4 @@
-import { getOrganizationChannels } from "@/lib/repos/organizations.repo";
+import { getOrganizationChannels } from "@/lib/repos/organizations/organizations.repo";
 import { channelNotConnectedBody, hasChannel } from "@/lib/whatsapp/channel";
 
 /*

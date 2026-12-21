@@ -1,22 +1,23 @@
 import {
   getPlanById,
+  getPlanByName,
   listOrganizationsWithPlan,
   listOwnerEmails,
   listPlans,
   setOrganizationPlan,
   setOrganizationPlanStart,
   updatePlan,
-} from "@/lib/repos/plans.repo";
+} from "@/lib/repos/plans/plans.repo";
 import { platformAdminOrgIds } from "@/lib/auth/platformAdmin";
 /* Colaboradores + contas da Equipa: partilham os lugares do plano (#247). */
-import { countSeatsByOrg } from "@/lib/repos/user.repo";
-import { countMembers } from "@/lib/repos/organizationMembers.repo";
-import { countCustomTypes } from "@/lib/repos/userTypes.repo";
-import { countAssistantsByOrg } from "@/lib/repos/assistants.repo";
-import { countAutomationRulesByOrg } from "@/lib/repos/automationRules.repo";
-import { countManualQueuedBroadcasts } from "@/lib/repos/scheduledBroadcasts.repo";
-import { countAdminDailySends } from "@/lib/repos/adminDailySends.repo";
-import { countSavedTrackedLinks } from "@/lib/repos/trackedLinkSaved.repo";
+import { countSeatsByOrg } from "@/lib/repos/users/user.repo";
+import { countMembers } from "@/lib/repos/organizations/organizationMembers.repo";
+import { countCustomTypes } from "@/lib/repos/organizations/userTypes.repo";
+import { countAssistantsByOrg } from "@/lib/repos/assistants/assistants.repo";
+import { countAutomationRulesByOrg } from "@/lib/repos/automations/automationRules.repo";
+import { countManualQueuedBroadcasts } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
+import { countAdminDailySends } from "@/lib/repos/plans/adminDailySends.repo";
+import { countSavedTrackedLinks } from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 import {
   dailySendsDayStart,
   lisbonParts,
@@ -27,7 +28,7 @@ import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
   setOrganizationTeamsEnabled,
   setOrganizationWhatsappChannel,
-} from "@/lib/repos/organizations.repo";
+} from "@/lib/repos/organizations/organizations.repo";
 import { hasTeamsChannel, hasWhatsappChannel } from "@/lib/whatsapp/channel";
 
 import { LIMIT_COLUMNS } from "./planLimits";
@@ -472,4 +473,28 @@ export async function connectOrganizationTeams({
   }
 
   return { teamsEnabled: org.teams_enabled === true };
+}
+
+/*
+ * Plano da organização do administrador da plataforma (#208), para o menu
+ * mostrar "Administração" e para a faixa "Estás a experimentar o plano…".
+ *
+ * "A experimentar" é estar fora do Interno. Sem o plano Interno na base de
+ * dados (a migração ainda não correu), não há para onde voltar: não conta
+ * como estar a experimentar.
+ */
+export async function getAdminPlanStatus(org) {
+  const [plan, internalPlan] = await Promise.all([
+    org.plan_id ? getPlanById(org.plan_id) : null,
+    getPlanByName(INTERNAL_PLAN_NAME),
+  ]);
+
+  return {
+    plan: plan ? { id: plan.id, name: plan.name } : null,
+    internalPlanId: internalPlan?.id ?? null,
+    trying:
+      Boolean(plan) &&
+      Boolean(internalPlan) &&
+      plan.name !== INTERNAL_PLAN_NAME,
+  };
 }

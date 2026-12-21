@@ -7,7 +7,7 @@ import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import styles from "./scheduled.module.css";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
-import { parseQuestionOptions } from "@/lib/services/broadcast/questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 
 import { normalizeUser, uniqueRecipients } from "./helpers/recipient.helpers";
 import {

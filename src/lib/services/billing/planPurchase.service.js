@@ -9,14 +9,14 @@ import {
   setPurchaseProviderRef,
   settlePendingPurchase,
   upsertBillingProfile,
-} from "@/lib/repos/billing.repo";
+} from "@/lib/repos/billing/billing.repo";
 import {
   getOrganizationPlan,
   getPlanById,
   getPlanByName,
   setOrganizationPlan,
   setOrganizationPlanStart,
-} from "@/lib/repos/plans.repo";
+} from "@/lib/repos/plans/plans.repo";
 import { planExpiresAt } from "@/lib/services/plans/planLimits";
 import { taxTreatment, validateBillingProfile } from "@/lib/billing/billingProfile";
 import { isEuCountry } from "@/lib/billing/countries";
@@ -25,6 +25,7 @@ import { getCurrentPlanPrice } from "@/lib/services/plans/planPrices.service";
 import { chargeFor } from "@/lib/billing/vat";
 import { getPaymentProvider } from "@/lib/billing/paymentProviders";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
+import { throwHttpError } from "@/lib/http/httpErrors";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 
 /*
@@ -312,4 +313,26 @@ export async function endPurchasedPlan(orgId, { reason = null, now = new Date(),
   });
 
   return { ok: true };
+}
+
+/*
+ * Pagamento de teste (fornecedor «simulated»): faz de conta que o
+ * fornecedor avisou a app. Só aceita compras desta organização feitas com o
+ * fornecedor simulado. Devolve o mesmo que confirmPlanPurchase /
+ * failPlanPurchase.
+ */
+export async function settleSimulatedPurchase({ orgId, purchaseId, outcome }) {
+  const purchase = await getPurchase(purchaseId);
+
+  if (
+    !purchase ||
+    Number(purchase.organization_id) !== Number(orgId) ||
+    purchase.provider !== "simulated"
+  ) {
+    throwHttpError("Purchase not found", 404);
+  }
+
+  return outcome === "paid"
+    ? confirmPlanPurchase({ purchaseId })
+    : failPlanPurchase({ purchaseId }, { reason: "Pagamento de teste: falhado" });
 }

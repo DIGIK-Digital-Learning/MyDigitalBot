@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { createOrganization } from "@/lib/repos/organizations.repo";
 import { handleApiError, requireUser } from "@/lib/auth/guards";
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { createOrganizationForUser } from "@/lib/services/organizations/organizations.service";
 
 function parseUuid(value) {
   if (typeof value !== "string") return null;
@@ -76,20 +74,11 @@ export async function POST(request) {
       );
     }
 
-    const org = await createOrganization({
+    const org = await createOrganizationForUser({
+      user: auth.user,
       name: normalizedName,
-      ownerUserId: auth.user.id,
       channelId,
     });
-
-    await recordAuditEvent(
-      { orgId: org?.id, user: auth.user },
-      {
-        action: AUDIT_ACTIONS.ORGANIZATION_CREATED,
-        entityId: org?.id,
-        entityLabel: org?.name ?? normalizedName,
-      },
-    );
 
     return NextResponse.json(
       { org },

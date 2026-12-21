@@ -20,7 +20,7 @@ vi.mock("@/lib/auth/guards", () => ({
   },
 }));
 
-vi.mock("@/lib/services/organizationSettings.service", () => ({
+vi.mock("@/lib/services/organizations/organizationSettings.service", () => ({
   loadOrganizationSettings: vi.fn(),
   saveOrganizationSettings: mocks.saveOrganizationSettings,
 }));

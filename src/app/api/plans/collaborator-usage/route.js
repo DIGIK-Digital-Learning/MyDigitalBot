@@ -6,12 +6,7 @@ import {
   requireOwnedOrg,
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { getOrgLimits } from "@/lib/services/plans/planLimits";
-import { getCollaboratorWeeklyUsage } from "@/lib/repos/collaboratorWeeklyMessages.repo";
-import {
-  weeklyMessagesResetAt,
-  weeklyMessagesWeekStart,
-} from "@/lib/plans/weeklyMessages";
+import { getCollaboratorWeeklyReport } from "@/lib/services/plans/collaboratorWeeklyLimit";
 
 /**
  * Quantas mensagens cada colaborador já usou esta semana, por canal, para a
@@ -32,17 +27,9 @@ export async function GET(req) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: PERMISSIONS.USERS_VIEW });
     if (orgAuth.error) return orgAuth.error;
 
-    const now = new Date();
-    const [{ limits }, usage] = await Promise.all([
-      getOrgLimits(orgAuth.orgId, { now }),
-      getCollaboratorWeeklyUsage(orgAuth.orgId, weeklyMessagesWeekStart(now)),
-    ]);
+    const report = await getCollaboratorWeeklyReport(orgAuth.orgId);
 
-    return NextResponse.json({
-      limit: limits.collaboratorWeeklyMessages,
-      resetsAt: weeklyMessagesResetAt(now),
-      usage,
-    });
+    return NextResponse.json(report);
   } catch (err) {
     return handleApiError(err, "Failed to load collaborator weekly usage");
   }

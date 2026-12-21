@@ -1,5 +1,15 @@
-import { createTrackedLink } from "@/lib/repos/trackedLinks.repo";
-import { listSavedTrackedLinks } from "@/lib/repos/trackedLinkSaved.repo";
+import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { throwHttpError, throwHttpResponse } from "@/lib/http/httpErrors";
+import {
+  createTrackedLink,
+  createTrackedLinkEvent,
+  getTrackedLinkByToken,
+} from "@/lib/repos/broadcast/trackedLinks.repo";
+import {
+  deleteSavedTrackedLink,
+  listSavedTrackedLinks,
+} from "@/lib/repos/broadcast/trackedLinkSaved.repo";
+import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import crypto from "crypto";
 import { isAllowedDestinationUrl } from "@/lib/security/destinationUrl";
 import { withButtonLinksInText } from "@/lib/whatsapp/linkButton";
@@ -175,4 +185,69 @@ export async function resolveTrackedLinksForRecipient({
   }
 
   return resolved;
+}
+
+/*
+ * Elimina um link da biblioteca (#189): deixa de aparecer e de contar para os
+ * 100 do plano. Os links já enviados continuam a funcionar e os cliques ficam
+ * nas Métricas. Não se elimina um link que ainda vai sair numa agendada à
+ * espera ou numa corrente a decorrer.
+ */
+export async function deleteSavedTrackedLinkForOrg(orgAuth, id) {
+  const result = await deleteSavedTrackedLink(orgAuth.orgId, id);
+
+  if (!result.ok && result.reason === "not_found") {
+    throwHttpError("Link not found", 404);
+  }
+
+  if (!result.ok) {
+    throwHttpResponse(
+      {
+        error: "Tracked link is still in use",
+        code: "TRACKED_LINK_IN_USE",
+        reason: result.reason,
+      },
+      409,
+    );
+  }
+
+  await recordAuditEvent(orgAuth, {
+    action: AUDIT_ACTIONS.TRACKED_LINK_DELETED,
+    entityType: "tracked_link",
+    entityId: id,
+  });
+}
+
+/* O IP nunca se guarda: só um hash com sal. */
+function hashIp(ip = "") {
+  if (!ip) return null;
+
+  const salt = process.env.TRACKED_LINK_IP_SALT || "tracked-link-salt";
+  return crypto.createHash("sha256").update(`${salt}:${ip}`).digest("hex");
+}
+
+/**
+ * Clique num link rastreado: confirma o link e o destino, regista o clique
+ * e devolve o link. Link desconhecido ou destino não permitido: 400.
+ */
+export async function registerTrackedLinkClick(token, { ip, userAgent, referer }) {
+  const trackedLink = await getTrackedLinkByToken(token);
+
+  if (!trackedLink) {
+    throwHttpError("Tracked link not found", 400);
+  }
+
+  if (!isAllowedDestinationUrl(trackedLink.destination_url)) {
+    throwHttpError("Tracked link destination not allowed", 400);
+  }
+
+  await createTrackedLinkEvent({
+    tracked_link_id: trackedLink.id,
+    event_type: "click",
+    ip_hash: hashIp(ip),
+    user_agent: userAgent,
+    referer,
+  });
+
+  return trackedLink;
 }

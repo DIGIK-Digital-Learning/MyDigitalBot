@@ -20,19 +20,19 @@ vi.mock("@/lib/services/questions/evaluateOpenQuestion", () => ({
 vi.mock("@/lib/services/questions/appendQuestionContext", () => ({
   appendQuestionContext: vi.fn(),
 }));
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   createMessage: vi.fn(),
   getMessageByProviderId: vi.fn(),
   getRecentQuestionMessagesForUser: vi.fn(),
 }));
-vi.mock("@/lib/repos/questions.repo", () => ({
+vi.mock("@/lib/repos/questions/questions.repo", () => ({
   createQuestionAnswer: vi.fn(),
   updateQuestionAnswerEvaluation: vi.fn(),
   getQuestionAnswer: vi.fn(),
   getQuestionById: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/collaboratorWeeklyMessages.repo", () => ({
+vi.mock("@/lib/repos/plans/collaboratorWeeklyMessages.repo", () => ({
   claimCollaboratorMessage: vi.fn(),
   getCollaboratorWeeklyUsage: mocks.getCollaboratorWeeklyUsage,
 }));
@@ -41,7 +41,7 @@ vi.mock("@/lib/services/plans/planLimits", () => ({
   getOrgLimits: mocks.getOrgLimits,
 }));
 
-vi.mock("@/lib/repos/organizations.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizations.repo", () => ({
   updateOrganizationLocale: mocks.updateOrganizationLocale,
 }));
 

@@ -10,7 +10,7 @@ import {
   VIEW_AS_COOKIE,
   parseViewAs,
 } from "@/lib/auth/permissions";
-import { getUserType } from "@/lib/repos/userTypes.repo";
+import { getCustomUserType } from "@/lib/services/organizations/userTypes.service";
 
 /*
  * «Ver como» (#247), como o «Experimentar como» dos planos: um
@@ -45,8 +45,8 @@ export async function POST(request) {
     }
 
     if (choice?.id) {
-      const type = await getUserType(orgAuth.orgId, choice.id);
-      if (!type || type.isSystem) return jsonError("Invalid user type", 400);
+      const type = await getCustomUserType(orgAuth.orgId, choice.id);
+      if (!type) return jsonError("Invalid user type", 400);
     }
 
     const typeKey = choice ? String(choice.key ?? choice.id) : null;

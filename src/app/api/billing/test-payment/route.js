@@ -6,11 +6,7 @@ import { handleApiError, parsePositiveInt, requireOwnedOrg } from "@/lib/auth/gu
 import { ADMIN_ONLY } from "@/lib/auth/permissions";
 import { isStoreEnabled } from "@/lib/billing/storeEnabled";
 import { isSimulatedPaymentAllowed } from "@/lib/billing/paymentProviders";
-import { getPurchase } from "@/lib/repos/billing.repo";
-import {
-  confirmPlanPurchase,
-  failPlanPurchase,
-} from "@/lib/services/billing/planPurchase.service";
+import { settleSimulatedPurchase } from "@/lib/services/billing/planPurchase.service";
 
 /*
  * Pagamento de teste (fornecedor «simulated»): faz de conta que o
@@ -40,19 +36,11 @@ export async function POST(request) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: ADMIN_ONLY });
     if (orgAuth.error) return orgAuth.error;
 
-    const purchase = await getPurchase(purchaseId);
-    if (
-      !purchase ||
-      Number(purchase.organization_id) !== Number(orgAuth.orgId) ||
-      purchase.provider !== "simulated"
-    ) {
-      return NextResponse.json({ error: "Purchase not found" }, { status: 404 });
-    }
-
-    const result =
-      outcome === "paid"
-        ? await confirmPlanPurchase({ purchaseId })
-        : await failPlanPurchase({ purchaseId }, { reason: "Pagamento de teste: falhado" });
+    const result = await settleSimulatedPurchase({
+      orgId: orgAuth.orgId,
+      purchaseId,
+      outcome,
+    });
 
     if (result.error) {
       return NextResponse.json({ error: result.error, code: result.error }, { status: 409 });
