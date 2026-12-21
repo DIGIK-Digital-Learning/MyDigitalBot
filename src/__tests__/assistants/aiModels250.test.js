@@ -61,7 +61,7 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
 }));
 
 import { AI_MODELS, textModelRequest } from "@/lib/openai/models";
-import { generateAssistantResponse } from "@/lib/services/openaiResponses.service";
+import { generateAssistantResponse } from "@/lib/services/openai/openaiResponses.service";
 import { suggestMessageText } from "@/lib/services/broadcast/suggestMessageText";
 import { POST as createAssistantRoute } from "@/app/api/assistants/route";
 import { PATCH as editAssistantRoute } from "@/app/api/assistants/[assistantId]/route";

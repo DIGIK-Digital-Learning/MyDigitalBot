@@ -1,8 +1,8 @@
 import { LANGUAGE_NAMES } from "@/lib/bot/botLanguage";
 import { openai } from "@/lib/openai/client";
 import { textModelRequest } from "@/lib/openai/models";
-import { resolveAssistantVectorStore } from "@/lib/services/openaiResponses.service";
-import { stripOpenAICitations } from "@/lib/services/removeOAiCitations";
+import { resolveAssistantVectorStore } from "@/lib/services/openai/openaiResponses.service";
+import { stripOpenAICitations } from "@/lib/services/openai/removeOAiCitations";
 import { VERDICTS } from "@/lib/questions/verdicts";
 
 /** Chamada independente: a avaliação não gera uma resposta na conversa normal. */

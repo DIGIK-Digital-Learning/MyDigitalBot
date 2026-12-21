@@ -8,7 +8,7 @@ import {
 import * as userTypesRepo from "@/lib/repos/organizations/userTypes.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { getOrgLimits } from "@/lib/services/plans/planLimits";
-import { TeamError } from "@/lib/services/team/team.service";
+import { TeamError } from "@/lib/services/organizations/team.service";
 
 /*
  * Definições → Tipos de utilizador (#247, parte 4/4). Regras de 24/11/2026:

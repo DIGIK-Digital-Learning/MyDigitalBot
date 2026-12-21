@@ -65,7 +65,7 @@ vi.mock("@/lib/repos/assistants/files.repo", () => ({
   deleteFileById: vi.fn(),
 }));
 
-vi.mock("@/lib/services/openaiFiles.service", () => ({
+vi.mock("@/lib/services/openai/openaiFiles.service", () => ({
   uploadOpenAiFilesFromStorage: mocks.uploadOpenAiFilesFromStorage,
   createOpenAiVectorStore: vi.fn(),
   attachOpenAiFileToVectorStore: vi.fn(),

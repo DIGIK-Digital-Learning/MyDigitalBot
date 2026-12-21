@@ -35,7 +35,7 @@ import {
 import {
   createConversation,
   generateAssistantResponse,
-} from "@/lib/services/openaiResponses.service";
+} from "@/lib/services/openai/openaiResponses.service";
 
 import {
   getOrganization,

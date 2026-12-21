@@ -24,7 +24,7 @@ import {
   detachOpenAiFileFromVectorStore,
   updateOpenAiVectorStore,
   uploadOpenAiFilesFromStorage,
-} from "@/lib/services/openaiFiles.service";
+} from "@/lib/services/openai/openaiFiles.service";
 
 import { requireOrgForAssistant, handleApiError } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";

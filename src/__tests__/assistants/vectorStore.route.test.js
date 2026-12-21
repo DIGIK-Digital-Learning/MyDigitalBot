@@ -49,7 +49,7 @@ vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   nullifyVectorStoreToDbAssistant: vi.fn(),
 }));
 
-vi.mock("@/lib/services/openaiFiles.service", () => ({
+vi.mock("@/lib/services/openai/openaiFiles.service", () => ({
   uploadOpenAiFilesFromStorage: mocks.uploadOpenAiFilesFromStorage,
   attachOpenAiFileToVectorStore: mocks.attachOpenAiFileToVectorStore,
   detachOpenAiFileFromVectorStore: mocks.detachOpenAiFileFromVectorStore,

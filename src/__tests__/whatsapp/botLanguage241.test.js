@@ -34,7 +34,7 @@ import {
   buildAssistantSwitchCard,
   isSwitchCommand,
 } from "@/lib/services/teams/teamsAssistantSwitch";
-import { generateAssistantResponse } from "@/lib/services/openaiResponses.service";
+import { generateAssistantResponse } from "@/lib/services/openai/openaiResponses.service";
 import {
   getOpeningTemplateConfig,
   openingTemplateLocale,

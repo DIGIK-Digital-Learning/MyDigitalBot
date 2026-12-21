@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   createOpenAiVectorStore,
   uploadOpenAiFilesFromStorage,
-} from "@/lib/services/openaiFiles.service";
+} from "@/lib/services/openai/openaiFiles.service";
 
 import { associateVectorStoreToDbAssistant } from "@/lib/repos/assistants/assistants.repo";
 

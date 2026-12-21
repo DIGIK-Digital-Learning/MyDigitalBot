@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { requireOrgForAssistant } from "@/lib/auth/guards";
-import { createConversation, getConversation, generateAssistantResponse } from "@/lib/services/openaiResponses.service";
+import { createConversation, getConversation, generateAssistantResponse } from "@/lib/services/openai/openaiResponses.service";
 import { updateAssistant } from "@/lib/repos/assistants/assistants.repo";
 import { POST } from "@/app/api/assistants/[assistantId]/messages/route";
 import { PATCH } from "@/app/api/assistants/[assistantId]/route";
@@ -11,7 +11,7 @@ vi.mock("@/lib/auth/guards", async (importOriginal) => ({
   requireOrgForAssistant: vi.fn(),
   requireOrgForThread: vi.fn(),
 }));
-vi.mock("@/lib/services/openaiResponses.service", () => ({
+vi.mock("@/lib/services/openai/openaiResponses.service", () => ({
   createConversation: vi.fn(),
   getConversation: vi.fn(),
   generateAssistantResponse: vi.fn(),

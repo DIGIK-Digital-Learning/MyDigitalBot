@@ -18,7 +18,7 @@ import {
   saveOrganizationLogo,
   sanitizeLogoFilename,
   validateLogoFile,
-} from "@/lib/services/organizationLogo.service";
+} from "@/lib/services/organizations/organizationLogo.service";
 
 function file(type, size = 10, name = "logo.png") {
   return {

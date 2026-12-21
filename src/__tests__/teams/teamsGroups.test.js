@@ -11,7 +11,7 @@ vi.mock("@/lib/teams/auth", () => ({ getBotToken: async () => "token" }));
 vi.mock("@/lib/openai/client", () => ({
   openai: { conversations: { items: { create: vi.fn() } } },
 }));
-vi.mock("@/lib/services/openaiResponses.service", () => ({
+vi.mock("@/lib/services/openai/openaiResponses.service", () => ({
   createConversation: vi.fn(),
 }));
 vi.mock("@/lib/repos/organizations/organizations.repo", () => ({

@@ -14,7 +14,7 @@ import {
   createThread,
   getGroupThreadForConversation,
 } from "@/lib/repos/conversations/threads.repo";
-import { createConversation } from "@/lib/services/openaiResponses.service";
+import { createConversation } from "@/lib/services/openai/openaiResponses.service";
 import { BroadcastError, normalizeFiles } from "./shared";
 import { buildTeamsFileParts } from "./teamsAttachments";
 import { interpolateBroadcastMessage } from "./interpolateMessage";

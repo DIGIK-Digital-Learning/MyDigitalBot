@@ -17,7 +17,7 @@ import {
   resetOrganizationFavicon,
   loadOrganizationFavicon,
   renderOrganizationFavicon,
-} from "@/lib/services/organizationFavicon.service";
+} from "@/lib/services/organizations/organizationFavicon.service";
 
 async function wideLogo() {
   return sharp({

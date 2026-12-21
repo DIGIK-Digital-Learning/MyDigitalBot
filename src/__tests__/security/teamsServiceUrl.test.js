@@ -20,7 +20,7 @@ vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   createThread: vi.fn(),
 }));
 vi.mock("@/lib/openai/client", () => ({ openai: {} }));
-vi.mock("@/lib/services/openaiResponses.service", () => ({ createConversation: vi.fn() }));
+vi.mock("@/lib/services/openai/openaiResponses.service", () => ({ createConversation: vi.fn() }));
 vi.mock("@/lib/services/broadcast/trackedLinks", () => ({
   replaceTrackedPlaceholders: (text) => text,
   resolveTrackedLinksForRecipient: async () => [],
