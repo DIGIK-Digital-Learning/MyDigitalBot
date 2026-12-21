@@ -94,7 +94,7 @@ describe("sem botões «Atualizar» (#236)", () => {
     "../../app/[locale]/(app)/analytics/hooks/useAnalyticsMetrics.js",
     "../../app/[locale]/(app)/automations/hooks/useAutomations.js",
     "../../app/[locale]/(app)/broadcast/scheduled/page.js",
-    "../../app/[locale]/(app)/settings/components/ActivityLog.jsx",
+    "../../app/[locale]/(app)/settings/hooks/useActivityLog.js",
   ])("%s atualiza sozinho ao voltar", (path) => {
     expect(read(path)).toContain("useRefreshOnReturn(");
   });

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { getOrganizationLogoUrl } from "@/lib/helpers/organizationLogo.helpers";
 import { getSafeTheme } from "@/lib/helpers/theme.helpers";
-import styles from "./settings.module.css";
+import styles from "../settings.module.css";
 
 export default function ThemePreview({ theme, logoUrl, orgName }) {
   const t = useTranslations("Settings.preview");
