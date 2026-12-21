@@ -12,7 +12,7 @@ import {
   savePlanPrice,
 } from "@/lib/admin/admin.api";
 
-import styles from "./admin.module.css";
+import styles from "../admin.module.css";
 
 /*
  * Administração → Preços dos planos (L1, decidido a 18/12). O preço novo
