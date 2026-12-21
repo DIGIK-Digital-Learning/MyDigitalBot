@@ -10,6 +10,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:file": "vitest run",
+    "check:camadas": "node tools/check-camadas.mjs",
     "test:whatsapp-gate:db": "node tools/test-whatsapp-gate-db.mjs",
     "check:ai-model": "node --env-file=.env.local tools/check-ai-model.mjs"
   },

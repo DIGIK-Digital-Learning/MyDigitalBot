@@ -1,5 +1,5 @@
 import { createQuestion } from "@/lib/repos/questions.repo";
-import { parseQuestionOptions } from "@/lib/services/broadcast/questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 import { QUESTION_VALIDITY_DAYS } from "@/lib/whatsapp/question";
 
 /*

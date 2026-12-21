@@ -3,8 +3,7 @@ import { openai } from "@/lib/openai/client";
 import { textModelRequest } from "@/lib/openai/models";
 import { resolveAssistantVectorStore } from "@/lib/services/openaiResponses.service";
 import { stripOpenAICitations } from "@/lib/services/removeOAiCitations";
-
-const VERDICTS = ["completa", "parcial", "incompleta"];
+import { VERDICTS } from "@/lib/questions/verdicts";
 
 /** Chamada independente: a avaliação não gera uma resposta na conversa normal. */
 export async function evaluateOpenQuestion({

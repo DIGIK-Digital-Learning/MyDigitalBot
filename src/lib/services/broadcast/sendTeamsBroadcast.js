@@ -12,7 +12,7 @@ import { createMessage } from "@/lib/repos/messages.repo";
 import { createQuestion, getQuestionById } from "@/lib/repos/questions.repo";
 import { hasReplyButtons, questionExpiryDate } from "@/lib/whatsapp/question";
 import { buildQuestionCard } from "@/lib/teams/questionCard";
-import { parseQuestionOptions } from "./questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 import { getUserThreadForChannel } from "@/lib/repos/threads.repo";
 import { BroadcastError, normalizeFiles } from "./shared";
 import { buildTeamsFileParts } from "./teamsAttachments";

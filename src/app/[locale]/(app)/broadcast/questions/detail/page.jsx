@@ -12,7 +12,7 @@ import PillSelect from "@/app/components/PillSelect/PillSelect";
 import { SkeletonDetail } from "@/app/components/Skeleton/Skeleton";
 import useOrganization from "@/app/hooks/useOrganization";
 import { useGlobalLoader } from "@/app/LoadingScreen/GlobalLoaderContext";
-import { VERDICTS } from "@/lib/services/questions/questionReports";
+import { VERDICTS } from "@/lib/questions/verdicts";
 
 import styles from "../questions.module.css";
 import usePermissions from "@/app/PermissionsContext";

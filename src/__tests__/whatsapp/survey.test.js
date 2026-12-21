@@ -31,7 +31,7 @@ import {
   getQuestionById,
 } from "@/lib/repos/questions.repo";
 import { handleQuestionReply } from "@/lib/services/questions/handleQuestionReply";
-import { parseQuestionOptions } from "@/lib/services/broadcast/questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 import { buildQuestionReports } from "@/lib/services/questions/questionReports";
 import {
   DEFAULT_SURVEY_THANKS,

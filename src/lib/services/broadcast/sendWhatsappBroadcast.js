@@ -48,7 +48,7 @@ import {
   planLinkMessages,
 } from "@/lib/whatsapp/linkButton";
 import { interpolateBroadcastMessage } from "./interpolateMessage";
-import { parseQuestionOptions } from "./questionOptions";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
 import {
   replaceTrackedLinksInText,
   resolveTrackedLinksForRecipient,
