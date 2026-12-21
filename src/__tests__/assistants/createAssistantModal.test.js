@@ -173,7 +173,8 @@ describe("CreateAssistantModal", () => {
     expect(mocks.onCreated).toHaveBeenCalled();
   });
 
-  it("no limite do plano, \"Atualizar plano\" leva à página de preços", async () => {
+  it("no limite do plano, \"Atualizar plano\" leva a Plano e pagamento", async () => {
+    vi.stubEnv("NEXT_PUBLIC_STORE_ENABLED", "true");
     confirmMock.mockResolvedValueOnce(true);
     mocks.fetch.mockImplementation(() =>
       Promise.resolve({
@@ -197,7 +198,8 @@ describe("CreateAssistantModal", () => {
       screen.getByRole("button", { name: "CreateAssistant.create" }),
     );
 
-    await waitFor(() => expect(pushMock).toHaveBeenCalledWith("/pt/pricing"));
+    await waitFor(() => expect(pushMock).toHaveBeenCalledWith("/pt/settings/plan"));
+    vi.unstubAllEnvs();
 
     expect(confirmMock).toHaveBeenCalledWith(
       expect.objectContaining({
