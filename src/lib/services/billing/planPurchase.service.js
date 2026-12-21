@@ -25,7 +25,7 @@ import { getCurrentPlanPrice } from "@/lib/services/plans/planPrices.service";
 import { chargeFor } from "@/lib/billing/vat";
 import { getPaymentProvider } from "@/lib/billing/paymentProviders";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { throwHttpError } from "@/lib/auth/guards";
+import { throwHttpError } from "@/lib/http/httpErrors";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 
 /*

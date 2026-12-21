@@ -5,7 +5,7 @@
  * organização só escolhe o corpo. Os erros são lançados com status HTTP
  * (throwHttpError) e a route traduz com handleApiError.
  */
-import { throwHttpError } from "@/lib/auth/guards";
+import { throwHttpError } from "@/lib/http/httpErrors";
 import {
   getOrganizationOpeningBody,
   updateOrganizationOpeningBody,

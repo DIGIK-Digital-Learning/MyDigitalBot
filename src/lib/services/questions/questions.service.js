@@ -9,7 +9,7 @@
  * Os erros são lançados com status HTTP (throwHttpError); a route
  * traduz com handleApiError.
  */
-import { throwHttpError } from "@/lib/auth/guards";
+import { throwHttpError } from "@/lib/http/httpErrors";
 import { VERDICTS } from "@/lib/questions/verdicts";
 import {
   getAssistantNamesByOrg,
