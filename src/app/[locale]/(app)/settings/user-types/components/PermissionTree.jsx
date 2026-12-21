@@ -20,7 +20,13 @@ import {
 
 import { PERMISSION_TREE } from "@/lib/auth/permissions";
 
-import styles from "./userTypes.module.css";
+import {
+  areaPermissions,
+  togglePermission,
+  permissionTextKey,
+} from "../lib/permissionTree.helpers";
+
+import styles from "../userTypes.module.css";
 
 /*
  * A árvore de caixas dos tipos de utilizador (#247, parte 4/4), como a da
@@ -59,31 +65,6 @@ const GROUPS = [
   { key: "automation", areas: ["automations", "analytics"] },
   { key: "admin", areas: ["settings", "team"] },
 ];
-
-/* As chaves dos textos: «users.view» → «users_view». */
-export const permissionTextKey = (permission) => permission.replace(/\./g, "_");
-
-function areaPermissions(area) {
-  return area.view ? [area.view, ...area.actions] : [...area.actions];
-}
-
-/* Aplica as regras de dependência a uma mudança numa caixa. */
-export function togglePermission(selected, permission, checked) {
-  const next = new Set(selected);
-  const area = PERMISSION_TREE.find((item) =>
-    areaPermissions(item).includes(permission),
-  );
-
-  if (checked) {
-    next.add(permission);
-    if (area?.view && permission !== area.view) next.add(area.view);
-  } else {
-    next.delete(permission);
-    if (area?.view === permission)
-      area.actions.forEach((action) => next.delete(action));
-  }
-  return next;
-}
 
 function AreaCheckbox({ checked, indeterminate, ...props }) {
   const ref = useRef(null);
