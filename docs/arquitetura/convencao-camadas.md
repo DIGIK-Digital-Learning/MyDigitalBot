@@ -70,6 +70,20 @@ que uma exportação precisa chega ao hook por argumento.
 Testes de página: antes de dividir uma página, escreve-se um teste do ecrã
 que passe na versão antiga; o mesmo teste tem de passar na nova.
 
+Ao trocar um `fetch` dentro de um componente por uma função de
+`lib/<x>.api.js`, ver se o componente já tem uma função local com o mesmo
+nome (ex.: `createTag`). Se tiver, a local esconde a importada e chama-se a
+si própria sem fim («Maximum call stack size exceeded»). Importa-se com
+outro nome: `import { createTag as createTagRequest } from "../lib/users.api"`.
+
+Ações que partilham o mesmo `busy` e o mesmo aviso de erro passam por um
+`run(action)` no hook, em vez de repetirem o `try/catch/finally` em cada
+uma (ex.: `platform-admin/hooks/usePlatformAdmin.js`).
+
+Uma área que esteja a ser mexida noutro ramo fica para depois, mesmo que
+precise de arrumação: movê-la cria conflitos no trabalho dos outros (ex.:
+o Chatbox dos assistentes e o Plano da loja online, na Fase 3).
+
 ### O browser não fala com a base de dados nem com o backend
 
 - Os dados de domínio chegam sempre por
