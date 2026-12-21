@@ -83,7 +83,7 @@ describe("sem botões «Atualizar» (#236)", () => {
     "../../app/[locale]/(app)/automations/components/AutomationsToolbar.jsx",
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledFilters.jsx",
     "../../app/[locale]/(app)/settings/components/ActivityFilters.jsx",
-    "../../app/[locale]/(app)/users/ViewUserModal.jsx",
+    "../../app/[locale]/(app)/users/components/ViewUserModal.jsx",
   ])("%s não tem o botão", (path) => {
     const source = read(path);
     expect(source).not.toMatch(/RefreshCw|RefreshCcw/);

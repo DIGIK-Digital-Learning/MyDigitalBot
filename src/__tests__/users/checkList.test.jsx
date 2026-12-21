@@ -6,7 +6,7 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key) => key,
 }));
 
-import CheckList from "@/app/[locale]/(app)/users/CheckList/CheckList";
+import CheckList from "@/app/[locale]/(app)/users/components/CheckList/CheckList";
 
 const ITEMS = Array.from({ length: 10 }, (_, i) => ({
   id: i + 1,

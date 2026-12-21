@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import ExcelJS from "exceljs";
-import readUsersWorkbook from "@/app/[locale]/(app)/users/ImportUsersModal/readUsersWorkbook";
-import mapCsvRow from "@/app/[locale]/(app)/users/ImportUsersModal/helpers";
+import readUsersWorkbook from "@/app/[locale]/(app)/users/lib/readUsersWorkbook";
+import mapCsvRow from "@/app/[locale]/(app)/users/lib/usersImport.helpers";
 
 async function build(fill) {
   const workbook = new ExcelJS.Workbook();

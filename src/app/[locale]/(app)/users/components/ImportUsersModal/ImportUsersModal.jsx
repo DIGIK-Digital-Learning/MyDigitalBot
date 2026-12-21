@@ -5,11 +5,12 @@ import { useTranslations } from "next-intl";
 import Papa from "papaparse";
 import styles from "./import.module.css";
 import PillSelect from "@/app/components/PillSelect/PillSelect";
-import mapCsvRow from "./helpers";
-import readUsersWorkbook from "./readUsersWorkbook";
+import mapCsvRow from "../../lib/usersImport.helpers";
+import readUsersWorkbook from "../../lib/readUsersWorkbook";
 import { Download } from "lucide-react";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
 import FilePickerButton from "@/app/components/FilePickerButton/FilePickerButton";
+import { importUsers } from "../../lib/users.api";
 
 const PREVIEW_LIMIT = 10;
 
@@ -189,18 +190,9 @@ export default function ImportUsersModal({
         assistantId: assistantId || row.assistantId || null,
       }));
 
-      const res = await fetch("/api/users/import", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          organizationId: orgId,
-          users: payload,
-        }),
-      });
+      const { ok, data } = await importUsers(orgId, payload);
 
-      const data = await res.json();
-
-      if (!res.ok) {
+      if (!ok) {
         /* A Demo terminou (#209): aviso com "Ativar plano". */
         if (await promptPlanLimit(data)) return;
 

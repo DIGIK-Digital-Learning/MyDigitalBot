@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import styles from "./manageTagsModal.module.css";
 import { useTranslations } from "next-intl";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
+import {
+  createTag as createTagRequest,
+  deleteTag,
+  renameTag,
+} from "../../lib/users.api";
 
 /* A partir de quantas tags aparece a pesquisa. */
 const SEARCH_THRESHOLD = 8;
@@ -81,16 +86,12 @@ export default function ManageTagsModal({
   async function createTag() {
     const name = newName.trim() || nextGroupName(list);
     setError("");
-    const res = await fetch("/api/tags", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ orgId, name }),
-    });
+    const res = await createTagRequest(orgId, name);
     if (!res.ok) {
       setError(errorFor(res));
       return;
     }
-    const t = await res.json();
+    const t = res.data;
     setTags?.((prev) => [t, ...(prev || [])]);
     setNewName("");
   }
@@ -105,11 +106,7 @@ export default function ManageTagsModal({
     setEditingId(null);
     if (!next || next === tag.name) return;
     setError("");
-    const res = await fetch("/api/tags", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: tag.id, name: next }),
-    });
+    const res = await renameTag(tag.id, next);
     if (!res.ok) {
       setError(errorFor(res));
       return;
@@ -131,7 +128,7 @@ export default function ManageTagsModal({
     });
     if (!ok) return;
 
-    await fetch(`/api/tags?id=${tag.id}`, { method: "DELETE" });
+    await deleteTag(tag.id);
     setTags?.((prev) => (prev || []).filter((t) => t.id !== tag.id));
   }
 

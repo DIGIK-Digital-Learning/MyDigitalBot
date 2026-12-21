@@ -3,11 +3,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import bar from "./quickActions.module.css";
-import u from "../users.module.css"; // reuse your filter popover styles
+import u from "../../users.module.css"; // reuse your filter popover styles
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import { useTranslations } from "next-intl";
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
+import {
+  bulkDeleteUsers,
+  bulkModifyTags as bulkModifyTagsRequest,
+  bulkSetAssistant as bulkSetAssistantRequest,
+} from "../../lib/users.api";
 
 function usePopover(anchorRef, minWidth = 280) {
   const [open, setOpen] = useState(false);
@@ -107,17 +112,13 @@ export default function QuickActionsBar({
   // "add" junta o assistente aos que cada utilizador já tem; sem modo substitui-os.
   async function bulkSetAssistant(mode) {
     if (!assistantId || !canAct) return;
-    const res = await fetch("/api/users/bulk", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ids: selectedIds,
-        assistantId,
-        orgId,
-        ...(mode ? { mode } : {}),
-      }),
+    const res = await bulkSetAssistantRequest({
+      ids: selectedIds,
+      assistantId,
+      orgId,
+      mode,
     });
-    if (!res.ok) console.error(await res.text());
+    if (!res.ok) console.error(res.errorText);
     await onDone?.();
     setAssistantId(null);
     aPop.setOpen(false);
@@ -125,12 +126,8 @@ export default function QuickActionsBar({
 
   async function bulkModifyTags(op) {
     if (!canAct || tagIds.length === 0) return;
-    const res = await fetch("/api/users/bulk-tags", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: selectedIds, tagIds, op, orgId }),
-    });
-    if (!res.ok) console.error(await res.text());
+    const res = await bulkModifyTagsRequest({ ids: selectedIds, tagIds, op, orgId });
+    if (!res.ok) console.error(res.errorText);
     await onDone?.();
     setTagIds([]);
     tagPop.setOpen(false);
@@ -151,13 +148,8 @@ export default function QuickActionsBar({
 
     if (!ok) return;
 
-    const res = await fetch("/api/users/bulk", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: selectedIds, orgId }),
-    });
-
-    const data = await res.json();
+    const res = await bulkDeleteUsers({ ids: selectedIds, orgId });
+    const data = res.data;
 
     if (!res.ok) {
       console.error(data.error || data);

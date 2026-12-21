@@ -1,13 +1,14 @@
 // app/[locale]/(app)/users/EditUserModal.jsx
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import styles from "./users.module.css";
+import styles from "../users.module.css";
 import PillSelect from "@/app/components/PillSelect/PillSelect";
 import AssistantsField from "./AssistantsField";
 import CheckList from "./CheckList/CheckList";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import { useTranslations } from "next-intl";
-import phoneCountryCodes from "../../../../messages/phoneCountryCodes.json";
+import phoneCountryCodes from "../../../../../messages/phoneCountryCodes.json";
+import { fetchTags, updateUser } from "../lib/users.api";
 
 function stripPrefixFromPhone(full, code) {
   if (!full) return "";
@@ -116,9 +117,7 @@ export default function EditUserModal({
     if (!open || !orgId) return;
     (async () => {
       try {
-        const res = await fetch(`/api/tags?orgId=${orgId}`);
-        const data = await res.json();
-        setAllTags(Array.isArray(data) ? data : []);
+        setAllTags(await fetchTags(orgId));
       } catch (e) {
         console.error(e);
         setAllTags([]);
@@ -150,29 +149,24 @@ export default function EditUserModal({
           ? `${phoneCode}${phoneNational.replace(/\D/g, "")}`
           : user.phone || user.phone_number || null;
 
-      const res = await fetch("/api/users", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: user.id,
-          name,
-          email,
-          assistantId,
-          assistantIds,
-          tagIds: selectedTagIds,
-          phoneCountryCode: phoneCode,
-          phoneNational,
-          phoneNumber: fullPhone,
-          teamsAadObjectId,
-          teamsFromId,
-        }),
+      const result = await updateUser({
+        id: user.id,
+        name,
+        email,
+        assistantId,
+        assistantIds,
+        tagIds: selectedTagIds,
+        phoneCountryCode: phoneCode,
+        phoneNational,
+        phoneNumber: fullPhone,
+        teamsAadObjectId,
+        teamsFromId,
       });
-      if (!res.ok) {
-        console.error(await res.text());
+      if (!result.ok) {
+        console.error(result.errorText);
         return;
       }
-      const updated = await res.json();
-      onSaved?.(updated);
+      onSaved?.(result.data);
       onClose?.();
     } finally {
       setIsSaving(false);

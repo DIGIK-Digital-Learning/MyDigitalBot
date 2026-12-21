@@ -1,11 +1,11 @@
 // components/CreateUserModal.jsx
 "use client";
 import { useState, useEffect } from "react";
-import styles from "./users.module.css";
+import styles from "../users.module.css";
 import PillSelect from "@/app/components/PillSelect/PillSelect";
 import AssistantsField from "./AssistantsField";
 import { useTranslations } from "next-intl";
-import phoneCountryCodes from "../../../../messages/phoneCountryCodes.json";
+import phoneCountryCodes from "../../../../../messages/phoneCountryCodes.json";
 import { useAlert } from "@/app/components/Alert/AlertProvider";
 
 const PHONE_CODE_OPTIONS = phoneCountryCodes.map((c) => ({
