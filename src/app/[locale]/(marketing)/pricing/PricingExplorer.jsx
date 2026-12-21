@@ -4,13 +4,8 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import LoaderLink from "../components/TopLoader/LoaderLink";
-import {
-  FEATURED_PLAN_ID,
-  PLANS,
-  formatCount,
-  formatPrice,
-  pricePerUser,
-} from "./plans";
+import { formatCount, formatPrice, pricePerUser } from "./plans";
+import { netFromGross } from "@/lib/billing/vat";
 import styles from "./pricingPage.module.css";
 import site from "../components/Site/site.module.css";
 import planStyles from "./plans.module.css";
@@ -60,6 +55,13 @@ function PlanCard({ plan, featured, t, locale }) {
         </span>
         <span className={planStyles.priceUnit}>{t("perMonth")}</span>
       </p>
+      <p className={planStyles.netPrice}>
+        {t("netPrice", {
+          price: formatPrice(netFromGross(Math.round(plan.price * 100)) / 100, locale, {
+            decimals: 2,
+          }),
+        })}
+      </p>
       <p className={planStyles.perUser}>
         <span className={planStyles.perUserChip}>
           {t.rich("perUser", {
@@ -81,13 +83,14 @@ function PlanCard({ plan, featured, t, locale }) {
   );
 }
 
-export default function PricingExplorer() {
+/* `plans` e `featuredPlanId` vêm da base de dados (sitePlans.js). */
+export default function PricingExplorer({ plans, featuredPlanId }) {
   const t = useTranslations("PricingPage");
   const locale = useLocale();
   const [openFaq, setOpenFaq] = useState(-1);
 
-  const freePlan = PLANS.find((plan) => plan.price === 0);
-  const paidPlans = PLANS.filter((plan) => plan.price > 0);
+  const freePlan = plans.find((plan) => plan.price === 0);
+  const paidPlans = plans.filter((plan) => plan.price > 0);
   const largestPlan = paidPlans[paidPlans.length - 1];
   const paidDailyMessages = paidPlans[0]?.dailyMessages;
 
@@ -104,7 +107,7 @@ export default function PricingExplorer() {
             <PlanCard
               key={plan.id}
               plan={plan}
-              featured={plan.id === FEATURED_PLAN_ID}
+              featured={plan.id === featuredPlanId}
               t={t}
               locale={locale}
             />

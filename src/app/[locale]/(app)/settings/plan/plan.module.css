@@ -1,0 +1,175 @@
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.planCard {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.planCard:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.planCard:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.planSelected {
+  border-color: var(--color-primary);
+  outline: 3px solid rgba(var(--brand-1-rgb), 0.16);
+}
+
+.planName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.badge {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.limits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.limits li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.limits svg {
+  color: var(--color-primary);
+  flex: none;
+}
+
+.enterprise {
+  cursor: default;
+  background: #f8fafc;
+}
+
+.enterprise p {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.enterprise a {
+  justify-self: start;
+  text-decoration: none;
+}
+
+.currentName {
+  color: #0f172a;
+}
+
+.pending {
+  color: #b45309;
+}
+
+.fieldError {
+  color: #dc2626 !important;
+}
+
+.success,
+.warning {
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.warning {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #475569;
+}
+
+.testPayment {
+  max-width: 520px;
+  width: 100%;
+  justify-self: center;
+  align-self: start;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+}
+
+.testPayment h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.testPayment p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.testActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.planPrice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.planPrice strong {
+  font-size: 1.15rem;
+}
+
+.planPrice small {
+  color: var(--ui-muted);
+}
+
+.total {
+  margin: 0 0 12px;
+  font-weight: 600;
+}

@@ -138,11 +138,13 @@ function resolveLocale(locale) {
 }
 
 // Metadados de uma página de marketing a partir de <namespace>.metadata.{title,description}.
+// `values` preenche a descrição (por exemplo, o preço que vem da base de dados).
 export async function getPageMetadata({
   params,
   namespace,
   path,
   absoluteTitle = false,
+  values,
 }) {
   const locale = resolveLocale((await params)?.locale);
   // O generateMetadata pode correr antes do layout: sem isto o next-intl lê a
@@ -154,7 +156,7 @@ export async function getPageMetadata({
     locale,
     path,
     title: t("metadata.title"),
-    description: t("metadata.description"),
+    description: t("metadata.description", values),
     absoluteTitle,
   });
 }

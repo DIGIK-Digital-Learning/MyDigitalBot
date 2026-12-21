@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import usePlatformAdmin from "@/app/hooks/usePlatformAdmin";
+import usePermissions from "@/app/PermissionsContext";
+import { isStoreEnabled } from "@/lib/billing/storeEnabled";
 import styles from "./navbar.module.css";
 import {
   Home,
@@ -29,6 +31,7 @@ import {
   KeyRound,
   Plug,
   History,
+  CreditCard,
 } from "lucide-react";
 import { useState, useCallback, useEffect } from "react";
 import { useMobileNav } from "@/app/components/MobileNav/MobileNavContext";
@@ -52,6 +55,9 @@ export default function Navbar() {
    */
   const platformAdmin = usePlatformAdmin();
   const isAdmin = platformAdmin.isAdmin && !platformAdmin.trying;
+  /* «Plano e pagamento» (loja online): só com o interruptor e para Administradores da organização. */
+  const orgPermissions = usePermissions();
+  const showPlan = isStoreEnabled() && orgPermissions.isAdmin;
 
   const isActive = useCallback(
     (href) => {
@@ -417,6 +423,19 @@ export default function Navbar() {
                       <History aria-hidden className={styles.subnavIcon} />
                       <span>{translation("Settings.tabs.activity")}</span>
                     </Link>
+
+                    {showPlan && (
+                      <Link
+                        href="/settings/plan"
+                        onClick={onNavClick("/settings/plan")}
+                        className={`${styles.subnavItem} ${
+                          isActive("/settings/plan") ? styles.active : ""
+                        }`}
+                      >
+                        <CreditCard aria-hidden className={styles.subnavIcon} />
+                        <span>{translation("Settings.tabs.plan")}</span>
+                      </Link>
+                    )}
                   </div>
                 )}
               </div>
