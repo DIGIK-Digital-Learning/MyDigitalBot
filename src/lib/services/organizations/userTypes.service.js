@@ -1,5 +1,6 @@
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
+  VIEW_AS_TYPES,
   canGrant,
   normalizePermissions,
   permissionsWithin,
@@ -164,5 +165,34 @@ async function createOrMap(run) {
       throw new TeamError(error.code, 409);
     }
     throw error;
+  }
+}
+
+/*
+ * Tipo personalizado desta organização, para o «Ver como» (#247). Os tipos
+ * de sistema (Administrador, Editor, Leitor) escolhem-se pela chave, não
+ * por id, por isso aqui devolvem null.
+ */
+export async function getCustomUserType(orgId, typeId, deps = defaultDeps) {
+  const type = await deps.getUserType(orgId, typeId);
+  return type && !type.isSystem ? type : null;
+}
+
+/*
+ * Os tipos do «Ver como»: o Editor, o Leitor e os personalizados da
+ * organização. `value` é o que se guarda no cookie.
+ */
+export async function getViewAsOptions(orgId, deps = defaultDeps) {
+  const system = VIEW_AS_TYPES.map((key) => ({ value: key, key, name: null }));
+
+  try {
+    const custom = (await deps.listUserTypes(orgId))
+      .filter((type) => !type.isSystem)
+      .map((type) => ({ value: String(type.id), key: null, name: type.name }));
+    return [...system, ...custom];
+  } catch (error) {
+    /* Sem os personalizados, o seletor continua a servir para os outros. */
+    console.error("[Access] user types lookup failed", error);
+    return system;
   }
 }

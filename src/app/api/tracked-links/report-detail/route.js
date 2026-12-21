@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getTrackedLinkReportDetail } from "@/lib/repos/broadcast/trackedLinks.repo";
+import { getTrackedLinkReportDetail } from "@/lib/services/broadcast/trackedLinksOverview";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 

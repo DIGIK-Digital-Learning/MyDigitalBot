@@ -1,10 +1,5 @@
 import { getRepositoryReadClient } from "@/lib/db/readAccess";
 import { getSupabaseAdminClient } from "@/lib/db/admin";
-import {
-  buildQuestionDetail,
-  buildQuestionReports,
-} from "@/lib/services/questions/questionReports";
-import { buildQuestionExport } from "@/lib/services/questions/questionExport";
 
 const QUESTION_SELECT = `
   id,
@@ -190,10 +185,39 @@ export async function createQuestionAnswer({
 }
 
 /**
- * Mensagens de envio de perguntas (uma por destinatário) e utilizadores
- * envolvidos. Auxiliares dos relatórios.
+ * Leituras para os relatórios de perguntas. Só queries: quem junta os
+ * dados e calcula os totais é services/questions/questions.service.js.
  */
-async function getQuestionMessages(questionIds) {
+
+/** Perguntas da organização, das mais recentes para as mais antigas. */
+export async function getQuestionsByOrg(orgId) {
+  const supabase = getRepositoryReadClient();
+  const { data, error } = await supabase
+    .from("question")
+    .select(QUESTION_SELECT)
+    .eq("organization_id", orgId)
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+  return data || [];
+}
+
+/** Uma pergunta, só se for da organização. */
+export async function getQuestionInOrg({ orgId, questionId }) {
+  const supabase = getRepositoryReadClient();
+  const { data, error } = await supabase
+    .from("question")
+    .select(QUESTION_SELECT)
+    .eq("organization_id", orgId)
+    .eq("id", questionId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data ?? null;
+}
+
+/** Mensagens de envio das perguntas (uma por destinatário). */
+export async function getQuestionMessages(questionIds) {
   const supabase = getRepositoryReadClient();
   if (!questionIds.length) return [];
 
@@ -207,7 +231,7 @@ async function getQuestionMessages(questionIds) {
   return data || [];
 }
 
-async function getQuestionAnswers(questionIds) {
+export async function getQuestionAnswers(questionIds) {
   const supabase = getRepositoryReadClient();
   if (!questionIds.length) return [];
 
@@ -220,7 +244,8 @@ async function getQuestionAnswers(questionIds) {
   return data || [];
 }
 
-async function getUsersMap(userIds) {
+/** Utilizadores por id, num Map com a chave em texto. */
+export async function getUsersMap(userIds) {
   const supabase = getRepositoryReadClient();
   const ids = [...new Set(userIds.filter((id) => id != null))];
 
@@ -235,124 +260,30 @@ async function getUsersMap(userIds) {
   return new Map((data || []).map((user) => [String(user.id), user]));
 }
 
-/**
- * Lista de perguntas da organização com os totais de respostas.
- */
-export async function getQuestionReportsByOrg(orgId) {
+/** Utilizadores com as etiquetas (para a exportação). */
+export async function getUsersWithTags(userIds) {
+  if (!userIds.length) return [];
+
   const supabase = getRepositoryReadClient();
-  const { data: questions, error } = await supabase
-    .from("question")
-    .select(QUESTION_SELECT)
-    .eq("organization_id", orgId)
-    .order("created_at", { ascending: false });
+  const { data, error } = await supabase
+    .from("user")
+    .select("id, name, email, phone_number, user_tag ( tag:tags ( name ) )")
+    .in("id", userIds);
 
   if (error) throw error;
-
-  const ids = (questions || []).map((question) => question.id);
-  const [messages, answers] = await Promise.all([
-    getQuestionMessages(ids),
-    getQuestionAnswers(ids),
-  ]);
-
-  return buildQuestionReports({
-    questions: questions || [],
-    messages,
-    answers,
-  });
+  return data || [];
 }
 
-/**
- * Detalhe de uma pergunta: resumo, quem respondeu e quem não respondeu.
- */
-export async function getQuestionReportDetail({ orgId, questionId }) {
+/** Id e nome dos assistentes da organização. */
+export async function getAssistantNamesByOrg(orgId) {
   const supabase = getRepositoryReadClient();
-  const { data: question, error } = await supabase
-    .from("question")
-    .select(QUESTION_SELECT)
-    .eq("organization_id", orgId)
-    .eq("id", questionId)
-    .maybeSingle();
+  const { data, error } = await supabase
+    .from("assistant")
+    .select("id, name")
+    .eq("organization_id", orgId);
 
   if (error) throw error;
-  if (!question) return null;
-
-  const [messages, answers] = await Promise.all([
-    getQuestionMessages([question.id]),
-    getQuestionAnswers([question.id]),
-  ]);
-
-  const users = await getUsersMap([
-    ...messages.map((row) => row.user_id),
-    ...answers.map((row) => row.user_id),
-  ]);
-
-  return buildQuestionDetail({ question, messages, answers, users });
-}
-
-/**
- * Perguntas e respostas da organização para a exportação em Excel, com
- * as etiquetas de cada colaborador e os nomes dos assistentes.
- */
-export async function getQuestionExportByOrg(orgId) {
-  const supabase = getRepositoryReadClient();
-  const { data: questions, error } = await supabase
-    .from("question")
-    .select(QUESTION_SELECT)
-    .eq("organization_id", orgId)
-    .order("created_at", { ascending: false });
-
-  if (error) throw error;
-
-  const ids = (questions || []).map((question) => question.id);
-  const [messages, answers, assistants] = await Promise.all([
-    getQuestionMessages(ids),
-    getQuestionAnswers(ids),
-    supabase.from("assistant").select("id, name").eq("organization_id", orgId),
-  ]);
-
-  if (assistants.error) throw assistants.error;
-
-  const userIds = [
-    ...new Set(
-      [...messages, ...answers]
-        .map((row) => row.user_id)
-        .filter((id) => id != null),
-    ),
-  ];
-
-  let userRows = [];
-  if (userIds.length) {
-    const { data, error: usersError } = await supabase
-      .from("user")
-      .select("id, name, email, phone_number, user_tag ( tag:tags ( name ) )")
-      .in("id", userIds);
-
-    if (usersError) throw usersError;
-    userRows = data || [];
-  }
-
-  const users = new Map(
-    userRows.map((user) => [
-      String(user.id),
-      {
-        ...user,
-        tags: (user.user_tag || [])
-          .map((link) => link.tag?.name)
-          .filter(Boolean)
-          .join(", "),
-      },
-    ]),
-  );
-
-  return buildQuestionExport({
-    questions: questions || [],
-    messages,
-    answers,
-    users,
-    assistantNames: new Map(
-      (assistants.data || []).map((row) => [String(row.id), row.name]),
-    ),
-  });
+  return data || [];
 }
 
 /**

@@ -121,3 +121,10 @@ export async function saveOrganizationSettings(orgId, input) {
     throw error;
   }
 }
+
+/*
+ * Língua da organização, escolhida no topo do site. Serve aos avisos que o
+ * servidor manda aos colaboradores (limite semanal). A route valida o
+ * valor; aqui só se guarda.
+ */
+export { updateOrganizationLocale } from "@/lib/repos/organizations/organizations.repo";

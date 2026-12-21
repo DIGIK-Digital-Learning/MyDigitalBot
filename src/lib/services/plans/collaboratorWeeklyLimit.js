@@ -1,6 +1,12 @@
 import { botLocale } from "@/lib/bot/botLanguage";
-import { claimCollaboratorMessage } from "@/lib/repos/plans/collaboratorWeeklyMessages.repo";
-import { weeklyMessagesWeekStart } from "@/lib/plans/weeklyMessages";
+import {
+  claimCollaboratorMessage,
+  getCollaboratorWeeklyUsage,
+} from "@/lib/repos/plans/collaboratorWeeklyMessages.repo";
+import {
+  weeklyMessagesResetAt,
+  weeklyMessagesWeekStart,
+} from "@/lib/plans/weeklyMessages";
 
 import { getOrgLimits } from "./planLimits";
 
@@ -65,4 +71,21 @@ export async function claimCollaboratorWeeklyMessage(
 
     return { allowed: true, notice: null };
   }
+}
+
+/**
+ * Quantas mensagens cada colaborador já usou esta semana, por canal, para a
+ * página de Utilizadores ("WhatsApp 37 / 100").
+ */
+export async function getCollaboratorWeeklyReport(orgId, { now = new Date() } = {}) {
+  const [{ limits }, usage] = await Promise.all([
+    getOrgLimits(orgId, { now }),
+    getCollaboratorWeeklyUsage(orgId, weeklyMessagesWeekStart(now)),
+  ]);
+
+  return {
+    limit: limits.collaboratorWeeklyMessages,
+    resetsAt: weeklyMessagesResetAt(now),
+    usage,
+  };
 }

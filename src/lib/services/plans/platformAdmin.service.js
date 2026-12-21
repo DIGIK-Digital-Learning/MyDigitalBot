@@ -1,5 +1,6 @@
 import {
   getPlanById,
+  getPlanByName,
   listOrganizationsWithPlan,
   listOwnerEmails,
   listPlans,
@@ -472,4 +473,28 @@ export async function connectOrganizationTeams({
   }
 
   return { teamsEnabled: org.teams_enabled === true };
+}
+
+/*
+ * Plano da organização do administrador da plataforma (#208), para o menu
+ * mostrar "Administração" e para a faixa "Estás a experimentar o plano…".
+ *
+ * "A experimentar" é estar fora do Interno. Sem o plano Interno na base de
+ * dados (a migração ainda não correu), não há para onde voltar: não conta
+ * como estar a experimentar.
+ */
+export async function getAdminPlanStatus(org) {
+  const [plan, internalPlan] = await Promise.all([
+    org.plan_id ? getPlanById(org.plan_id) : null,
+    getPlanByName(INTERNAL_PLAN_NAME),
+  ]);
+
+  return {
+    plan: plan ? { id: plan.id, name: plan.name } : null,
+    internalPlanId: internalPlan?.id ?? null,
+    trying:
+      Boolean(plan) &&
+      Boolean(internalPlan) &&
+      plan.name !== INTERNAL_PLAN_NAME,
+  };
 }

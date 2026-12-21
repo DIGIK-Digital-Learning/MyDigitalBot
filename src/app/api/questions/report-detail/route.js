@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getQuestionReportDetail } from "@/lib/repos/questions/questions.repo";
+import { getQuestionReportDetail } from "@/lib/services/questions/questions.service";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
@@ -25,13 +25,6 @@ export async function GET(req) {
         orgId: orgAuth.orgId,
         questionId,
       });
-
-      if (!result) {
-        return NextResponse.json(
-          { error: "Question not found" },
-          { status: 404 },
-        );
-      }
 
       return NextResponse.json(result);
     });

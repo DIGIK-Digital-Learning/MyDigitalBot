@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { updateOrganizationLocale } from "@/lib/repos/organizations/organizations.repo";
+import { updateOrganizationLocale } from "@/lib/services/organizations/organizationSettings.service";
 
 const LOCALES = new Set(["pt", "en"]);
 

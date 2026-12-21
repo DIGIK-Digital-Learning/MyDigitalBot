@@ -142,8 +142,7 @@ Depois de mover ou dividir ficheiros:
 
 ```txt
 npm run check:camadas                              convenção (ver abaixo)
-npx eslint src                                     inclui camadas/no-backend-in-client
-npx eslint src --rule '{"no-undef":"error"}'       nomes partidos que o build deixa passar
+npx eslint src                                     inclui camadas/no-backend-in-client e no-undef
 npm run test:run
 npm run build
 ```

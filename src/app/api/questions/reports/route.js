@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getQuestionReportsByOrg } from "@/lib/repos/questions/questions.repo";
+import { getQuestionReportsByOrg } from "@/lib/services/questions/questions.service";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 

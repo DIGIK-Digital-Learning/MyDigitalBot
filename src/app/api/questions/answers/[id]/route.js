@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { updateQuestionAnswerAdminVerdict } from "@/lib/repos/questions/questions.repo";
-import { VERDICTS } from "@/lib/questions/verdicts";
+import { correctAnswerVerdict } from "@/lib/services/questions/questions.service";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
@@ -22,24 +21,11 @@ export async function PATCH(req, { params }) {
       return NextResponse.json({ error: "Invalid answer id" }, { status: 400 });
     }
 
-    const adminVerdict = body?.adminVerdict ?? null;
-
-    if (adminVerdict !== null && !VERDICTS.includes(adminVerdict)) {
-      return NextResponse.json(
-        { error: `adminVerdict must be one of ${VERDICTS.join(", ")} or null` },
-        { status: 400 },
-      );
-    }
-
-    const item = await updateQuestionAnswerAdminVerdict({
-      id: answerId,
+    const item = await correctAnswerVerdict({
+      answerId,
       orgId: orgAuth.orgId,
-      adminVerdict,
+      adminVerdict: body?.adminVerdict ?? null,
     });
-
-    if (!item) {
-      return NextResponse.json({ error: "Answer not found" }, { status: 404 });
-    }
 
     return NextResponse.json({ ok: true, item });
   } catch (err) {

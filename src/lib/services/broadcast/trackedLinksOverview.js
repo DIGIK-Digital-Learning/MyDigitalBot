@@ -165,3 +165,12 @@ export async function getTrackedLinksOverview(orgId, { deps = {} } = {}) {
     );
   });
 }
+
+/*
+ * Relatórios por envio (lista e detalhe). Sem regra própria por agora: o
+ * service delega no repo, para a route não o importar.
+ */
+export {
+  getTrackedLinkReportDetail,
+  getTrackedLinkReportsByOrg,
+} from "@/lib/repos/broadcast/trackedLinks.repo";

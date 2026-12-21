@@ -68,6 +68,14 @@ const eslintConfig = [
     plugins: { camadas },
     rules: { "camadas/no-backend-in-client": "error" },
   },
+  {
+    /*
+     * Um nome que deixou de existir (import removido ao mover código) passa
+     * no build e só rebenta em execução. Com no-undef, o lint apanha-o.
+     */
+    files: ["src/**/*.{js,jsx,mjs}"],
+    rules: { "no-undef": "error" },
+  },
 ];
 
 export default eslintConfig;
