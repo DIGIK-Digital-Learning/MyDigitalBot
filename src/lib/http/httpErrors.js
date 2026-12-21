@@ -11,6 +11,17 @@
  * guards.js inteiro não o partem.
  */
 
+const REFUSAL = "HttpRefusal";
+
+/**
+ * Se o erro é uma recusa lançada aqui (throwHttpError / throwHttpResponse).
+ * Serve às routes com catch próprio, que só devem traduzir estas recusas e
+ * não outros erros que tragam status (BroadcastError, respostas da Bird).
+ */
+export function isHttpRefusal(error) {
+  return error?.name === REFUSAL;
+}
+
 /** Status HTTP de um erro (status ou statusCode entre 400 e 599). */
 export function getHttpStatus(error, fallback = 500) {
   const status = Number(error?.status || error?.statusCode);
@@ -24,6 +35,7 @@ export function getHttpStatus(error, fallback = 500) {
 export function throwHttpError(message, status = 400) {
   const error = new Error(message);
 
+  error.name = REFUSAL;
   error.status = status;
 
   throw error;
@@ -41,6 +53,7 @@ export function throwHttpError(message, status = 400) {
 export function throwHttpResponse(body, status) {
   const error = new Error(body?.error || "Request refused");
 
+  error.name = REFUSAL;
   error.status = status;
   error.responseBody = body;
 

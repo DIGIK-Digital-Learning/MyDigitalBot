@@ -1,8 +1,8 @@
 export const runtime = "nodejs";
 
 import { NextResponse } from "next/server";
-import { getMessageById } from "@/lib/repos/conversations/messages.repo";
-import { processReadChainAfterRead } from "@/lib/services/broadcast/readChains/processReadChainAfterRead";
+import { isHttpRefusal } from "@/lib/http/httpErrors";
+import { processReadChainForMessageId } from "@/lib/services/broadcast/readChains/processReadChainAfterRead";
 
 function isAuthorized(req) {
   const secret = process.env.CRON_SECRET;
@@ -31,39 +31,13 @@ export async function POST(req) {
       );
     }
 
-    const message = await getMessageById(messageDbId);
-
-    if (!message) {
-      return NextResponse.json({ error: "Message not found" }, { status: 404 });
-    }
-
-    if (!message.message_chain_id) {
-      return NextResponse.json(
-        { error: "Message is not part of a read chain" },
-        { status: 400 },
-      );
-    }
-
-    if (!message.read_at) {
-      return NextResponse.json(
-        {
-          error:
-            "Message is not marked as read yet. Use sync-read-receipts first or wait for Bird/prod webhook.",
-        },
-        { status: 400 },
-      );
-    }
-
-    const result = await processReadChainAfterRead(message);
-
-    return NextResponse.json({
-      ok: true,
-      messageDbId,
-      chainId: message.message_chain_id,
-      stepIndex: message.message_chain_step_index,
-      result,
-    });
+    return NextResponse.json(await processReadChainForMessageId(messageDbId));
   } catch (error) {
+    /* Mensagem que não existe, não é de corrente ou ainda não foi lida. */
+    if (isHttpRefusal(error)) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+
     console.error("[read-chain/process-read] failed:", error);
 
     return NextResponse.json(

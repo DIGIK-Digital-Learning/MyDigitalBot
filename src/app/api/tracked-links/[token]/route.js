@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getHttpStatus } from "@/lib/http/httpErrors";
+import { isHttpRefusal } from "@/lib/http/httpErrors";
 import { registerTrackedLinkClick } from "@/lib/services/broadcast/trackedLinks";
 
 function getClientIp(req) {
@@ -36,9 +36,8 @@ export async function GET(req, { params }) {
     });
   } catch (err) {
     /* Link desconhecido ou destino não permitido: recusa sem registar erro. */
-    const status = getHttpStatus(err);
-    if (status < 500) {
-      return NextResponse.json({ error: err.message }, { status });
+    if (isHttpRefusal(err)) {
+      return NextResponse.json({ error: err.message }, { status: err.status });
     }
 
     console.error("Tracked link resolve error:", err);

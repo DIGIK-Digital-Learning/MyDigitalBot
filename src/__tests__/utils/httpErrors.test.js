@@ -55,3 +55,26 @@ describe("httpErrors + handleApiError", () => {
     expect(getHttpStatus({})).toBe(500);
   });
 });
+
+describe("isHttpRefusal", () => {
+  it("só reconhece as recusas lançadas por throwHttpError e throwHttpResponse", async () => {
+    const { isHttpRefusal, throwHttpError, throwHttpResponse } = await import(
+      "@/lib/http/httpErrors"
+    );
+    const caught = (fn) => {
+      try {
+        fn();
+      } catch (error) {
+        return error;
+      }
+    };
+
+    expect(isHttpRefusal(caught(() => throwHttpError("Not found", 404)))).toBe(true);
+    expect(isHttpRefusal(caught(() => throwHttpResponse({ error: "x" }, 409)))).toBe(true);
+
+    // Um erro de envio com status (como o BroadcastError) não é uma recusa.
+    const broadcastError = Object.assign(new Error("Bird said no"), { status: 400 });
+    expect(isHttpRefusal(broadcastError)).toBe(false);
+    expect(isHttpRefusal(null)).toBe(false);
+  });
+});

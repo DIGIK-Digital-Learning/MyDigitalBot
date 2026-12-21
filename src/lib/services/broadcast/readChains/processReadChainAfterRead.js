@@ -9,6 +9,8 @@ import {
   getValidatedMessageChainContext,
   markMessageChainDeliveryRead,
 } from "@/lib/repos/broadcast/messageChain.repo";
+import { getMessageById } from "@/lib/repos/conversations/messages.repo";
+import { throwHttpError } from "@/lib/http/httpErrors";
 import { getOrgLimits } from "@/lib/services/plans/planLimits";
 import { sendReadChainStep } from "./sendReadChainStep";
 
@@ -206,5 +208,39 @@ export async function processReadChainAfterRead(message) {
     nextStepSent: sendResult.sent,
     nextStepIndex,
     sendResult,
+  };
+}
+
+/**
+ * Processar à mão a leitura de uma mensagem (api/broadcast/read-chain/
+ * process-read): a mensagem tem de existir, ser de uma corrente e já estar
+ * lida. Devolve o resumo que a route responde.
+ */
+export async function processReadChainForMessageId(messageDbId) {
+  const message = await getMessageById(messageDbId);
+
+  if (!message) {
+    throwHttpError("Message not found", 404);
+  }
+
+  if (!message.message_chain_id) {
+    throwHttpError("Message is not part of a read chain", 400);
+  }
+
+  if (!message.read_at) {
+    throwHttpError(
+      "Message is not marked as read yet. Use sync-read-receipts first or wait for Bird/prod webhook.",
+      400,
+    );
+  }
+
+  const result = await processReadChainAfterRead(message);
+
+  return {
+    ok: true,
+    messageDbId,
+    chainId: message.message_chain_id,
+    stepIndex: message.message_chain_step_index,
+    result,
   };
 }
