@@ -28,7 +28,12 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
     limits: { scheduledMessages: null },
   })),
 }));
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   requireOwnedOrg: vi.fn(async () => ({
     orgId: 1,
     user: { id: "admin" },
@@ -36,9 +41,6 @@ vi.mock("@/lib/auth/guards", () => ({
   })),
   requireAllRecipientsToBeKnownUsers: vi.fn(() => [5700]),
   assertUsersBelongToOrg: vi.fn(),
-  handleApiError: (error) => {
-    throw error;
-  },
 }));
 import { createScheduledBroadcast } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { POST } from "@/app/api/broadcast/schedule/route";

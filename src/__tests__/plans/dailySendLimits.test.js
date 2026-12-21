@@ -41,7 +41,12 @@ vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   countAdminDailySends: vi.fn(async () => ({ whatsapp: 0, teams: 0 })),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   requireOwnedOrg: vi.fn(async () => ({
     orgId: 1,
     admin: {},
@@ -59,9 +64,6 @@ vi.mock("@/lib/auth/guards", () => ({
   assertUsersBelongToOrg: vi.fn(),
   assertTeamsGroupsBelongToOrg: vi.fn(async () => [{ id: 3 }]),
   requireAllRecipientsToBeKnownUsers: vi.fn(() => [5, 6, 7]),
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
-  },
 }));
 
 vi.mock("@/lib/services/broadcast/sendWhatsappBroadcast", () => ({

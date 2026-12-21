@@ -17,14 +17,16 @@ vi.mock("@/lib/services/broadcast/scheduledPayload", () => ({
     recipientCount: 2,
   })),
 }));
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   cleanPatch: (input, allowed) =>
     Object.fromEntries(
       Object.entries(input).filter(([key]) => allowed.includes(key)),
     ),
-  handleApiError: (error) => {
-    throw error;
-  },
   requireOrgForScheduledBroadcast: vi.fn(),
 }));
 

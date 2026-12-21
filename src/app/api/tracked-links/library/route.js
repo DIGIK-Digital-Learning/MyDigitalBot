@@ -9,8 +9,10 @@ import {
   requireOwnedOrg,
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { listReusableTrackedLinks } from "@/lib/services/broadcast/trackedLinks";
-import { deleteSavedTrackedLink } from "@/lib/repos/broadcast/trackedLinkSaved.repo";
+import {
+  deleteSavedTrackedLinkForOrg,
+  listReusableTrackedLinks,
+} from "@/lib/services/broadcast/trackedLinks";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { saveTrackedLinksWithinPlan } from "@/lib/services/plans/planLimits";
@@ -121,12 +123,7 @@ export async function POST(request) {
   }
 }
 
-/*
- * Elimina um link da biblioteca (#189): deixa de aparecer e de contar para os
- * 100 do plano. Os links já enviados continuam a funcionar e os cliques ficam
- * nas Métricas. Não se elimina um link que ainda vai sair numa agendada à
- * espera ou numa corrente a decorrer.
- */
+/* Elimina um link da biblioteca (#189); as regras estão no service. */
 export async function DELETE(request) {
   try {
     const params = request.nextUrl.searchParams;
@@ -140,28 +137,7 @@ export async function DELETE(request) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: PERMISSIONS.LINKS_CREATE });
     if (orgAuth.error) return orgAuth.error;
 
-    const result = await deleteSavedTrackedLink(orgAuth.orgId, id);
-
-    if (!result.ok && result.reason === "not_found") {
-      return NextResponse.json({ error: "Link not found" }, { status: 404 });
-    }
-
-    if (!result.ok) {
-      return NextResponse.json(
-        {
-          error: "Tracked link is still in use",
-          code: "TRACKED_LINK_IN_USE",
-          reason: result.reason,
-        },
-        { status: 409 },
-      );
-    }
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.TRACKED_LINK_DELETED,
-      entityType: "tracked_link",
-      entityId: id,
-    });
+    await deleteSavedTrackedLinkForOrg(orgAuth, id);
 
     return NextResponse.json({ ok: true });
   } catch (error) {

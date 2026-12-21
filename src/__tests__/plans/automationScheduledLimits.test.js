@@ -40,12 +40,14 @@ vi.mock("@/lib/db/admin", () => ({
   }),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   requireOwnedOrg: vi.fn(async () => ({ orgId: 1, user: { id: "admin" }, admin: {} })),
   assertAssistantBelongsToOrg: vi.fn(async () => null),
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
-  },
 }));
 
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */
