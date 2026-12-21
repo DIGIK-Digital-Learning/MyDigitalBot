@@ -1,16 +1,14 @@
-import { withSessionReadAccess, getSessionReadClient } from "@/lib/db/readAccess";
+import { withSessionReadAccess } from "@/lib/db/readAccess";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import {
-  getTagsInOrg,
-  createTag,
-  updateTag,
-  deleteTag,
-} from "@/lib/repos/users/tag.repo.js";
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+  createTagForOrg,
+  deleteTagForOrg,
+  listTagsForOrg,
+  updateTagForOrg,
+} from "@/lib/services/users/tags.service";
 import {
   cleanPatch,
   handleApiError,
@@ -106,14 +104,7 @@ export async function GET(req) {
     if (orgAuth.error) return orgAuth.error;
 
     return await withSessionReadAccess(orgAuth, async () => {
-      const data = await getTagsInOrg(
-        getSessionReadClient(orgAuth),
-        orgAuth.orgId,
-      );
-
-      return NextResponse.json(
-        Array.isArray(data) ? data : [],
-      );
+      return NextResponse.json(await listTagsForOrg(orgAuth));
     });
   } catch (error) {
     return handleApiError(
@@ -179,17 +170,9 @@ export async function POST(req) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: PERMISSIONS.USERS_GROUPS });
     if (orgAuth.error) return orgAuth.error;
 
-    const tag = await createTag(orgAuth.admin, {
-      orgId: orgAuth.orgId,
+    const tag = await createTagForOrg(orgAuth, {
       name: nameResult.value,
       color: colorResult.value,
-    });
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.TAG_CREATED,
-      entityId: tag?.id,
-      entityLabel: tag?.name ?? nameResult.value,
-      details: { color: tag?.color ?? colorResult.value },
     });
 
     return NextResponse.json(
@@ -300,18 +283,7 @@ export async function PATCH(req) {
       );
     }
 
-    const updated = await updateTag(
-      orgAuth.admin,
-      orgAuth.tagId,
-      patch,
-    );
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.TAG_UPDATED,
-      entityId: orgAuth.tagId,
-      entityLabel: updated?.name ?? orgAuth.tag?.name,
-      details: { fields: Object.keys(patch) },
-    });
+    const updated = await updateTagForOrg(orgAuth, patch);
 
     return NextResponse.json(updated);
   } catch (error) {
@@ -337,17 +309,7 @@ export async function DELETE(req) {
     const orgAuth = await requireOrgForTag(rawId, { permission: PERMISSIONS.USERS_GROUPS });
     if (orgAuth.error) return orgAuth.error;
 
-    await deleteTag(
-      orgAuth.admin,
-      orgAuth.tagId,
-    );
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.TAG_DELETED,
-      entityId: orgAuth.tagId,
-      entityLabel: orgAuth.tag?.name,
-      details: { color: orgAuth.tag?.color ?? null },
-    });
+    await deleteTagForOrg(orgAuth);
 
     return NextResponse.json({
       success: true,

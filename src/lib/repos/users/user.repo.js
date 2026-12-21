@@ -2,7 +2,7 @@ import { getRepositoryReadClient } from "@/lib/db/readAccess";
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 // src/lib/repos/user.repo.js
 
-import { resolveAssistantAssignment } from "@/lib/services/users/assistantAssignment";
+import { resolveAssistantAssignment } from "@/lib/users/assistantAssignment";
 
 function cleanMsisdn(n) {
   return String(n).replace(/\D/g, "");
@@ -678,5 +678,102 @@ export async function getUserByAadObjectId(aadObjectId) {
     .maybeSingle();
 
   if (error) throw error;
+  return data;
+}
+
+/* =========================================================
+   ASSISTENTES DE VÁRIOS UTILIZADORES (ações em massa)
+   Recebem o cliente (sb) como o tag.repo: quem chama já tem o
+   cliente admin do guard. Vieram de api/users/bulk e api/users/import.
+   ========================================================= */
+
+/**
+ * Junta o assistente aos que cada utilizador já tem e só o torna ativo em
+ * quem não tinha nenhum (#131, modo "add").
+ */
+export async function addAssistantToUsers(sb, { orgId, userIds, assistantId }) {
+  const { error: addError } = await sb.from("user_assistant").upsert(
+    userIds.map((userId) => ({
+      user_id: userId,
+      assistant_id: assistantId,
+    })),
+    { onConflict: "user_id,assistant_id", ignoreDuplicates: true },
+  );
+
+  if (addError) throw addError;
+
+  const { error: activeError } = await sb
+    .from("user")
+    .update({ assistant_id: assistantId })
+    .in("id", userIds)
+    .eq("organization_id", orgId)
+    .is("assistant_id", null);
+
+  if (activeError) throw activeError;
+}
+
+/**
+ * Os utilizadores ficam só com este assistente (ou com nenhum, se
+ * assistantId for null): passa a ser o ativo e os outros saem.
+ */
+export async function setOnlyAssistantForUsers(sb, { orgId, userIds, assistantId }) {
+  const { error } = await sb
+    .from("user")
+    .update({ assistant_id: assistantId })
+    .in("id", userIds)
+    .eq("organization_id", orgId);
+
+  if (error) throw error;
+
+  let others = sb.from("user_assistant").delete().in("user_id", userIds);
+
+  if (assistantId) {
+    others = others.neq("assistant_id", assistantId);
+  }
+
+  const { error: othersError } = await others;
+
+  if (othersError) throw othersError;
+}
+
+/** Junta assistentes aos que o utilizador já tem (não retira nenhum). */
+export async function addAssistantsToUser(sb, userId, assistantIds) {
+  if (!assistantIds.length) return;
+
+  const { error } = await sb.from("user_assistant").upsert(
+    assistantIds.map((assistantId) => ({
+      user_id: userId,
+      assistant_id: assistantId,
+    })),
+    { onConflict: "user_id,assistant_id", ignoreDuplicates: true },
+  );
+
+  if (error) throw error;
+}
+
+/**
+ * Grava colunas da tabela user tal como vêm (nomes da base de dados), só
+ * dentro da organização. Campos undefined ficam de fora; sem nenhum, não
+ * grava e devolve { id }.
+ */
+export async function updateUserColumnsInOrg(sb, orgId, userId, patch) {
+  const cleanPatch = Object.fromEntries(
+    Object.entries(patch).filter(([, value]) => value !== undefined),
+  );
+
+  if (!Object.keys(cleanPatch).length) {
+    return { id: userId };
+  }
+
+  const { data, error } = await sb
+    .from("user")
+    .update(cleanPatch)
+    .eq("id", userId)
+    .eq("organization_id", orgId)
+    .select()
+    .single();
+
+  if (error) throw error;
+
   return data;
 }
