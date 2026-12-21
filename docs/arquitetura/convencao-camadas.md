@@ -101,6 +101,34 @@ repo    → acesso à base de dados
   sessão do utilizador recebem o cliente como primeiro argumento (`sb`); as
   restantes usam a service role do próprio módulo.
 
+### Erros: o service lança, a route traduz
+
+Os services importam de `lib/http/httpErrors.js` (módulo puro, sem Next nem
+Supabase):
+
+| Função | Resposta que a route dá |
+| --- | --- |
+| `throwHttpError(mensagem, status)` | `{ error: mensagem }` com esse status |
+| `throwHttpResponse(corpo, status)` | o corpo tal como está, para quando o ecrã precisa de mais do que a mensagem (`limitReachedBody`, `planExpiredBody`, `channelBlock`) |
+
+- A route normal termina em `handleApiError(error, "mensagem genérica")`, que
+  traduz os dois casos.
+- Uma route com `catch` próprio (crons, webhooks, rotas públicas) só traduz
+  as recusas do service com `isHttpRefusal(error)`. Outros erros podem
+  trazer `status` (um `BroadcastError`, uma resposta da Bird) e não devem
+  mudar de resposta por isso.
+- Validação da **forma** do pedido (campo em falta, tipo errado) fica na
+  route. Regras (plano, estado, pertença) ficam no service. Quando uma regra
+  tem de responder antes das validações, para manter a ordem das respostas,
+  o service exporta um `assert…` que a route chama nesse ponto (ex.:
+  `assertScheduledBroadcastIsMutable`).
+
+### Crons
+
+A route do cron confirma o `CRON_SECRET`, lê os parâmetros (`limit`, …) e
+responde. O trabalho vive num service `…Job.js` que devolve o resumo da
+execução. Os URLs dos crons não mudam: estão no `vercel.json`.
+
 ### Âmbito das queries
 
 Um repo com service role ignora as políticas RLS, por isso a query tem de
@@ -136,6 +164,10 @@ Ao mover um ficheiro, atualizar também os `vi.mock("...")` que apontam para
 ele. Um mock com caminho antigo **não dá erro**: o teste continua verde sem
 estar a simular nada. O `check:camadas` apanha estes casos.
 
+Quando um teste simula `@/lib/auth/guards`, deve manter o `handleApiError`
+verdadeiro (`handleApiError: (await importOriginal()).handleApiError`). Um
+`handleApiError` falso esconde as recusas que os services lançam.
+
 ## Verificação
 
 Depois de mover ou dividir ficheiros:
@@ -149,8 +181,8 @@ npm run build
 
 O `check:camadas` tem dois tipos de regra:
 
-- **zero** — browser a importar backend; `vi.mock` com caminho inexistente.
-  Têm de dar sempre zero.
+- **zero** — browser a importar backend; `vi.mock` com caminho inexistente;
+  imports para ficheiros que não existem. Têm de dar sempre zero.
 - **ratchet** — frontend a usar o cliente Supabase; `fetch(` fora de
   `*.api.js`; routes a importar repos; repos a importar services. O número
   só pode descer. O máximo está
