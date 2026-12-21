@@ -1,17 +1,10 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
 
-import { updateAssistant, deleteAssistant } from "@/lib/repos/assistants/assistants.repo";
-
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
-import { assistantTextTooLong } from "@/lib/assistants/assistantTextLimits";
 import {
-  getOrgLimits,
-  limitKeepingCurrent,
-  limitReachedBody,
-} from "@/lib/services/plans/planLimits";
-
+  deleteAssistantForOrg,
+  updateAssistantForOrg,
+} from "@/lib/services/assistants/assistants.service";
 import {
   cleanPatch,
   handleApiError,
@@ -76,68 +69,7 @@ export async function PATCH(req, { params }) {
       );
     }
 
-    /*
-     * Título até 80 caracteres e descrição até 200. Um assistente gravado
-     * antes destes limites pode ficar com o tamanho que já tinha.
-     */
-    const textTooLong = assistantTextTooLong(patch, orgAuth.assistant);
-
-    if (textTooLong) {
-      return NextResponse.json(
-        { error: "Assistant text is too long", ...textTooLong },
-        { status: 400 },
-      );
-    }
-
-    /*
-     * Tamanho das instruções (#185), só quando o pedido as muda. Quem já
-     * estava acima do limite pode guardar até ao tamanho que já tinha.
-     */
-    if (patch.instructions !== undefined) {
-      const orgLimits = await getOrgLimits(orgAuth.orgId);
-      const currentLength = String(orgAuth.assistant?.instructions ?? "").length;
-      const instructionsLimit = limitKeepingCurrent(
-        orgLimits.limits.assistantInstructionChars,
-        currentLength,
-      );
-
-      if (
-        instructionsLimit !== null &&
-        String(patch.instructions ?? "").length > instructionsLimit
-      ) {
-        return NextResponse.json(
-          {
-            ...limitReachedBody(
-              "INSTRUCTIONS_TOO_LONG",
-              "assistantInstructionChars",
-              orgLimits,
-            ),
-            limit: instructionsLimit,
-          },
-          { status: 400 },
-        );
-      }
-    }
-
-    /*
-     * =========================================================
-     * DB-ONLY ASSISTANT
-     * =========================================================
-     *
-     * There is no OpenAI Assistant object anymore.
-     *
-     * Updating Supabase is enough because the next
-     * Responses API request reads these values directly
-     * from our DB Assistant configuration.
-     */
-    const updated = await updateAssistant(orgAuth.assistantId, patch);
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.ASSISTANT_UPDATED,
-      entityId: orgAuth.assistantId,
-      entityLabel: updated?.name ?? orgAuth.assistant?.name,
-      details: { fields: Object.keys(patch) },
-    });
+    const updated = await updateAssistantForOrg(orgAuth, patch);
 
     return NextResponse.json(
       {
@@ -164,19 +96,8 @@ export async function DELETE(_req, { params }) {
       return orgAuth.error;
     }
 
-    /*
-     * There is no OpenAI Assistant object to delete.
-     *
-     * Delete only our DB Assistant.
-     */
-    await deleteAssistant(orgAuth.assistantId);
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.ASSISTANT_DELETED,
-      entityId: orgAuth.assistantId,
-      entityLabel: orgAuth.assistant?.name,
-      details: { model: orgAuth.assistant?.model ?? null },
-    });
+    /* Não há objeto Assistant na OpenAI: apaga-se só na base de dados. */
+    await deleteAssistantForOrg(orgAuth);
 
     return new NextResponse(null, {
       status: 204,

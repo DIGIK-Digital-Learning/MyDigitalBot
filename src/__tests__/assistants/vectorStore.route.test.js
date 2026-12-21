@@ -155,6 +155,34 @@ describe("PATCH /api/assistants/[assistantId]/vector-store/[storeId]", () => {
     expect(mocks.deleteFileById).toHaveBeenCalledWith(3);
   });
 
+  it("if it fails halfway, the files already sent to OpenAI are detached and deleted", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    // O ficheiro novo já foi enviado e ligado; a seguir, soltar o antigo falha.
+    mocks.detachOpenAiFileFromVectorStore
+      .mockRejectedValueOnce(new Error("OpenAI is down"))
+      .mockResolvedValue(undefined);
+
+    const response = await PATCH(
+      request({
+        storeName: "Original docs",
+        files: [{ bucket: "assistant-uploads", path: "9/7/new.pdf", name: "new.pdf", size: 20 }],
+        removedFileIds: [3],
+      }),
+      { params: Promise.resolve({ assistantId: "7", storeId: "11" }) },
+    );
+
+    expect(response.status).toBe(500);
+    // Compensação: o ficheiro novo é solto do store e apagado na OpenAI…
+    expect(mocks.detachOpenAiFileFromVectorStore).toHaveBeenLastCalledWith(
+      "vs_existing",
+      "file_new",
+    );
+    expect(mocks.deleteOpenAiFile).toHaveBeenCalledWith("file_new");
+    // …e nada chega à base de dados.
+    expect(mocks.createDBFiles).not.toHaveBeenCalled();
+    expect(mocks.deleteFileById).not.toHaveBeenCalled();
+  });
+
   it("does not allow a file from another vector store to be removed", async () => {
     const response = await PATCH(
       request({ storeName: "Original docs", files: [], removedFileIds: [99] }),

@@ -13,7 +13,12 @@ vi.mock("@/lib/db/readAccess", () => ({
   withSessionReadAccess: (_supabase, fn) => fn(),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   parsePositiveInt(value) {
     const n = Number(value);
     return Number.isInteger(n) && n > 0 ? n : null;
@@ -23,9 +28,6 @@ vi.mock("@/lib/auth/guards", () => ({
   assertAssistantBelongsToOrg: vi.fn(async () => null),
   assertAssistantsBelongToOrg: vi.fn(async () => []),
   assertTagsBelongToOrg: vi.fn(),
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
-  },
 }));
 
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */

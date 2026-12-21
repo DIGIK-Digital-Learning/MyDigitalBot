@@ -2,23 +2,9 @@ import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
 
 import {
-  countAssistantsByOrg,
-  createAssistant,
+  createAssistantForOrg,
   getAssistantsInOrg,
-} from "@/lib/repos/assistants/assistants.repo";
-import {
-  getOrgLimits,
-  hasRoomFor,
-  limitKeepingCurrent,
-  limitReachedBody,
-  planExpiredBody,
-} from "@/lib/services/plans/planLimits";
-
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
-import { assistantTextTooLong } from "@/lib/assistants/assistantTextLimits";
-import { AI_MODELS } from "@/lib/openai/models";
-
+} from "@/lib/services/assistants/assistants.service";
 import {
   handleApiError,
   requireOwnedOrg,
@@ -90,12 +76,6 @@ export async function POST(req) {
 
     const name = typeof body?.name === "string" ? body.name.trim() : "";
 
-    /*
-     * #250: o modelo é o da app, igual para todos; o que vier no pedido não
-     * conta. Fica gravado só como registo do modelo com que foi criado.
-     */
-    const model = AI_MODELS.text;
-
     if (!name) {
       return NextResponse.json(
         {
@@ -107,89 +87,10 @@ export async function POST(req) {
       );
     }
 
-    /* Título até 80 caracteres e descrição até 200. */
-    const textTooLong = assistantTextTooLong({
+    const assistant = await createAssistantForOrg(orgAuth, {
       name,
-      description: body?.description,
-    });
-
-    if (textTooLong) {
-      return NextResponse.json(
-        { error: "Assistant text is too long", ...textTooLong },
-        { status: 400 },
-      );
-    }
-
-    /* Limite de assistentes do plano (Demo = 1). */
-    const orgLimits = await getOrgLimits(orgAuth.orgId);
-
-    /* A Demo terminou (#209): ver continua, criar e enviar não. */
-    const expired = planExpiredBody(orgLimits);
-    if (expired) return NextResponse.json(expired, { status: 403 });
-
-    const assistantCount = await countAssistantsByOrg(orgAuth.orgId);
-
-    if (!hasRoomFor(orgLimits.limits.assistants, assistantCount)) {
-      return NextResponse.json(
-        limitReachedBody("ASSISTANT_LIMIT_REACHED", "assistants", orgLimits),
-        { status: 409 },
-      );
-    }
-
-    /* Tamanho das instruções (#185): um assistente novo tem o limite do plano. */
-    const instructionsLimit = limitKeepingCurrent(
-      orgLimits.limits.assistantInstructionChars,
-    );
-
-    if (
-      instructionsLimit !== null &&
-      String(body.instructions ?? "").length > instructionsLimit
-    ) {
-      return NextResponse.json(
-        {
-          ...limitReachedBody(
-            "INSTRUCTIONS_TOO_LONG",
-            "assistantInstructionChars",
-            orgLimits,
-          ),
-          limit: instructionsLimit,
-        },
-        { status: 400 },
-      );
-    }
-
-    /*
-     * =========================================================
-     * DB-ONLY ASSISTANT
-     * =========================================================
-     *
-     * No OpenAI Assistant object is created.
-     *
-     * This Supabase row is now the Assistant
-     * configuration used by the Responses API.
-     */
-    const assistant = await createAssistant({
-      organizationId: orgAuth.orgId,
-
-      name,
-
-      description: body.description ?? null,
-
-      instructions: body.instructions ?? null,
-
-      model,
-
-      /* O 6 Luna não aceita temperature nem top_p (#250). */
-      top_p: null,
-
-      temperature: null,
-    });
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.ASSISTANT_CREATED,
-      entityId: assistant?.id,
-      entityLabel: assistant?.name ?? name,
-      details: { model },
+      description: body.description,
+      instructions: body.instructions,
     });
 
     return NextResponse.json(assistant, {

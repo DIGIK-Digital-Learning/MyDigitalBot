@@ -21,7 +21,12 @@ vi.mock("@/lib/db/readAccess", () => ({
   withSessionReadAccess: (_auth, fn) => fn(),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   parsePositiveInt(value) {
     const n = Number(value);
     return Number.isInteger(n) && n > 0 ? n : null;
@@ -32,9 +37,6 @@ vi.mock("@/lib/auth/guards", () => ({
     return Object.fromEntries(
       Object.entries(updates).filter(([key]) => allowed.includes(key)),
     );
-  },
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
   },
 }));
 
