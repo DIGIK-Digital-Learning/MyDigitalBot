@@ -80,6 +80,15 @@ Ações que partilham o mesmo `busy` e o mesmo aviso de erro passam por um
 `run(action)` no hook, em vez de repetirem o `try/catch/finally` em cada
 uma (ex.: `platform-admin/hooks/usePlatformAdmin.js`).
 
+Uma página muito grande divide-se por assunto, com um hook por assunto e um
+que os junta e calcula o que depende de vários (ex.: `broadcast/hooks/`:
+destinatários, sequência, conteúdo, anexos, links e agendamento, juntos no
+`useBroadcast`). O hook das ações recebe os outros por argumento.
+
+Alguns testes leem o código-fonte com `readFileSync` (procuram `<RowAction`
+ou `useRefreshOnReturn(` numa página). Ao mover esse código, o teste passa a
+apontar para o ficheiro novo; a asserção não muda.
+
 Uma área que esteja a ser mexida noutro ramo fica para depois, mesmo que
 precise de arrumação: movê-la cria conflitos no trabalho dos outros (ex.:
 o Chatbox dos assistentes e o Plano da loja online, na Fase 3).
