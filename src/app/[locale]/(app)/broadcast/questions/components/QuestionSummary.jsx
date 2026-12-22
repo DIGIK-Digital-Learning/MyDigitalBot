@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import styles from "../questions.module.css";
 import {
   formatDateTime,
@@ -7,13 +8,14 @@ import {
 
 /* Resumo da pergunta: datas, números e a distribuição das respostas. */
 export default function QuestionSummary({ summary, distribution, translation }) {
+  const locale = useLocale();
   const isQuiz = summary.kind === "quiz";
   const isOpen = summary.kind === "open";
 
   const metaParts = [
     translation(`Questions.kind.${summary.kind}`),
-    `${translation("Questions.detail.sentAt")}: ${formatDateTime(summary.sentAt)}`,
-    `${translation("Questions.detail.expiresAt")}: ${formatDateTime(summary.expiresAt)}`,
+    `${translation("Questions.detail.sentAt")}: ${formatDateTime(summary.sentAt, locale)}`,
+    `${translation("Questions.detail.expiresAt")}: ${formatDateTime(summary.expiresAt, locale)}`,
     ...(isOpen
       ? [
           `${translation("Questions.detail.aiEvaluation")}: ${translation(

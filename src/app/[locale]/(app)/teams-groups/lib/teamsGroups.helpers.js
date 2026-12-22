@@ -1,21 +1,23 @@
 /* Ajudas partilhadas pelas páginas de grupos do Teams (#165). */
 
-export function formatDate(value) {
+import { dateLocale } from "@/i18n/dateLocale";
+
+export function formatDate(value, locale) {
   if (!value) return "-";
 
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "-";
 
-  return d.toLocaleDateString();
+  return d.toLocaleDateString(dateLocale(locale));
 }
 
-export function formatDateTime(value) {
+export function formatDateTime(value, locale) {
   if (!value) return "-";
 
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "-";
 
-  return d.toLocaleString([], {
+  return d.toLocaleString(dateLocale(locale), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

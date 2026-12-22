@@ -49,9 +49,7 @@ function CardItem({ item }) {
               </video>
             )}
           </>
-        ) : (
-          "Screenshot"
-        )}
+        ) : null}
       </div>
 
       <div className={styles.cardFooter}>

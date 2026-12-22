@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import { Fragment } from "react";
 import { CalendarClock, CircleStop, Plus } from "lucide-react";
 import styles from "../scheduled.module.css";
@@ -35,6 +36,7 @@ export default function ScheduledTable({
   removingStepKey = null,
   onEditStep = () => {},
 }) {
+  const locale = useLocale();
   /* Mexer nas agendadas pede scheduled.edit (#247); ver não. */
   const { can, lock } = usePermissions();
   const canManage = can(PERMISSIONS.SCHEDULED_EDIT);
@@ -163,7 +165,7 @@ export default function ScheduledTable({
                       <td>{item.recipientsCount}</td>
 
                       <td>
-                        {formatDateTime(item.scheduledFor, item.timezone)}
+                        {formatDateTime(item.scheduledFor, item.timezone, locale)}
                       </td>
 
                       <td>

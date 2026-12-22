@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import { dateLocale } from "@/i18n/dateLocale";
+import { translateServerMessage } from "@/lib/i18n/translateServerMessage";
+
 import { NAME_KEYS } from "../lib/constants";
 import {
   scheduleBroadcast,
@@ -134,12 +137,13 @@ export default function useBroadcastActions({
       action,
       ok: counts.ok,
       failed: counts.failed,
-      note,
+      note: translateServerMessage(note, locale),
       failedRecipients: getFailedRecipients(
         data,
         selectedUsers,
         channel,
         translation,
+        locale,
       ),
       translation,
     });
@@ -311,7 +315,7 @@ export default function useBroadcastActions({
       if (await showContentLimitAlert(data)) return;
       if (!ok) throw new Error(data?.error || translation("Common.error"));
 
-      const summary = groupResultSummary(data, teamsGroups, translation);
+      const summary = groupResultSummary(data, teamsGroups, translation, locale);
 
       await showAlert({
         title: translation(
@@ -337,7 +341,7 @@ export default function useBroadcastActions({
   async function scheduleToGroups(scheduledDate) {
     if (!(await validateGroupBroadcast("schedule"))) return;
 
-    const date = scheduledDate.toLocaleString();
+    const date = scheduledDate.toLocaleString(dateLocale(locale));
 
     const confirmed = await confirm({
       title: translation("Broadcast.groups.confirmSchedule.title"),

@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import {
   TEAMS_NOT_CONNECTED,
   WHATSAPP_NOT_CONNECTED,
@@ -59,7 +60,7 @@ export default function useBroadcastAlerts({
   } = {}) {
     const recipientLabel = getRecipientLabel(selectedCount, translation);
     const channelLabel = getChannelLabel(channel);
-    const formattedDate = scheduledDate.toLocaleString();
+    const formattedDate = scheduledDate.toLocaleString(dateLocale(locale));
 
     if (isChain) {
       return confirm({

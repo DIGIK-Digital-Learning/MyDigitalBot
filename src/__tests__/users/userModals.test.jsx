@@ -224,7 +224,7 @@ describe("ViewUserModal", () => {
   });
 
   it("mostra o erro devolvido pelas conversas", async () => {
-    routes["GET /api/threads?userId=u1"] = () => respond("sem acesso", false);
+    routes["GET /api/threads?userId=u1"] = () => respond({ error: "sem acesso" }, false);
 
     render(<ViewUserModal open user={ALICE} orgId="org_1" assistantsById={assistantsById} />);
 
@@ -233,7 +233,7 @@ describe("ViewUserModal", () => {
 
   it("mostra o erro das mensagens e o vazio quando não há conversas", async () => {
     threadsRoute();
-    routes["GET /api/threads/11/messages"] = () => respond("rebentou", false);
+    routes["GET /api/threads/11/messages"] = () => respond({ error: "rebentou" }, false);
 
     const { rerender } = render(
       <ViewUserModal open user={ALICE} orgId="org_1" assistantsById={assistantsById} />,

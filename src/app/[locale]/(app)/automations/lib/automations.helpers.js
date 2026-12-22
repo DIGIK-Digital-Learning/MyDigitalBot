@@ -1,10 +1,11 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { IN_FLIGHT_QUEUE_STATUSES } from "./automations.constants";
 
-export function formatDateTime(value) {
+export function formatDateTime(value, locale) {
   if (!value) return "-";
 
   try {
-    return new Date(value).toLocaleString();
+    return new Date(value).toLocaleString(dateLocale(locale));
   } catch {
     return value;
   }

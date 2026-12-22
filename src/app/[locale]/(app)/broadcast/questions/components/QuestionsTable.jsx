@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -6,6 +7,7 @@ import { detailHref, formatDate, resultText } from "../lib/questions.helpers";
 
 /* As perguntas enviadas, com os totais; a linha abre o detalhe. */
 export default function QuestionsTable({ items, translation }) {
+  const locale = useLocale();
   const router = useRouter();
 
   /*
@@ -70,7 +72,7 @@ export default function QuestionsTable({ items, translation }) {
                         {translation(`Questions.kind.${item.kind}`)}
                         {" · "}
                         {translation("Questions.sentOn", {
-                          date: formatDate(item.sentAt),
+                          date: formatDate(item.sentAt, locale),
                         })}
                       </span>
                     </div>

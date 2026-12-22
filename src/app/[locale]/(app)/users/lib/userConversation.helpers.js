@@ -1,5 +1,7 @@
 /* Contas das conversas de um utilizador (sem React nem pedidos). */
 
+import { dateLocale } from "@/i18n/dateLocale";
+
 /** Conversa da API → o formato da lista de conversas. */
 export function normalizeThread(t) {
   return {
@@ -66,7 +68,7 @@ export function shortId(id) {
   return `${s.slice(0, 8)}…${s.slice(-4)}`;
 }
 
-export function formatWhen(iso) {
+export function formatWhen(iso, locale) {
   if (!iso) return "—";
 
   try {
@@ -74,7 +76,7 @@ export function formatWhen(iso) {
 
     if (Number.isNaN(d.getTime())) return iso;
 
-    return d.toLocaleString("pt-PT", {
+    return d.toLocaleString(dateLocale(locale), {
       day: "2-digit",
       month: "2-digit",
       year: "2-digit",

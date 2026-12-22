@@ -24,7 +24,7 @@ function normalize(value) {
  * Primeiro "Grupo N" que ainda não existe. A base de dados compara pelo slug
  * (minúsculas, espaços como hífen), por isso a comparação segue a mesma regra.
  */
-function nextGroupName(tags) {
+function nextGroupName(tags, nameFor) {
   const slug = (value) =>
     String(value ?? "")
       .toLowerCase()
@@ -33,8 +33,8 @@ function nextGroupName(tags) {
   const taken = new Set(tags.map((t) => slug(t.name)));
 
   let n = tags.length + 1;
-  while (taken.has(slug(`Grupo ${n}`))) n += 1;
-  return `Grupo ${n}`;
+  while (taken.has(slug(nameFor(n)))) n += 1;
+  return nameFor(n);
 }
 
 export default function ManageTagsModal({
@@ -84,7 +84,9 @@ export default function ManageTagsModal({
   }
 
   async function createTag() {
-    const name = newName.trim() || nextGroupName(list);
+    const name = newName.trim() || nextGroupName(list, (number) =>
+        translation("ManageTagsModal.defaultName", { number }),
+      );
     setError("");
     const res = await createTagRequest(orgId, name);
     if (!res.ok) {

@@ -252,7 +252,7 @@ export default function EditUserModal({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="exemplo@exemplo.com"
+                placeholder={translation("Auth.example")}
               />
             </div>
 
@@ -260,7 +260,7 @@ export default function EditUserModal({
           {/* ───── Teams section ───── */}
           {/* <div className={styles.sectionDivider}>
             <span className={styles.sectionDividerLabel}>
-              Canais de Comunicação
+              {translation("CreateUserModal.communicationChannels")}
             </span>
           </div>
 
@@ -288,7 +288,7 @@ export default function EditUserModal({
           {/* ───── Canais de Comunicação (accordion) ───── */}
           <div className={styles.sectionDivider}>
             <span className={styles.sectionDividerLabel}>
-              Canais de Comunicação
+              {translation("CreateUserModal.communicationChannels")}
             </span>
           </div>
 

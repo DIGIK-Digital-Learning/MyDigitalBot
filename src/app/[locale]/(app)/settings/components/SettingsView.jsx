@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import useServerMessage from "@/app/hooks/useServerMessage";
 import useOrganizationSettings from "../hooks/useOrganizationSettings";
 import styles from "../settings.module.css";
 import ActivityLog from "./ActivityLog";
@@ -20,6 +21,7 @@ export default function SettingsView({ section }) {
   const openingTranslation = useTranslations("OpeningMessage");
   const settings = useOrganizationSettings({ section });
   const { org, orgId } = settings;
+  const serverMessage = useServerMessage();
 
   if (settings.loading) {
     return <SettingsSkeleton section={section} />;
@@ -30,7 +32,7 @@ export default function SettingsView({ section }) {
       <main className={styles.page}>
         <h1 className={styles.pageTitle}>{t("title")}</h1>
         <div className={styles.errorBox} role="alert">
-          <p>{settings.loadError}</p>
+          <p>{serverMessage(settings.loadError)}</p>
           {orgId && (
             <button className={styles.secondaryButton} onClick={settings.loadSettings}>
               {t("retry")}

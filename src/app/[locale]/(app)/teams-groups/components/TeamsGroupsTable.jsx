@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import {
   formatDate,
@@ -13,6 +13,7 @@ import styles from "../teams-groups.module.css";
 
 /* Tabela dos grupos; cada linha abre o detalhe. */
 export default function TeamsGroupsTable({ items }) {
+  const locale = useLocale();
   const router = useRouter();
   const translation = useTranslations();
 
@@ -84,7 +85,7 @@ export default function TeamsGroupsTable({ items }) {
 
                 <td>
                   {item.lastMessageAt ? (
-                    formatDate(item.lastMessageAt)
+                    formatDate(item.lastMessageAt, locale)
                   ) : (
                     <span className={styles.muted}>
                       {translation("TeamsGroups.never")}

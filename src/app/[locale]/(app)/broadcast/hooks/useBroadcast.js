@@ -1,5 +1,6 @@
 "use client";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -187,11 +188,11 @@ export default function useBroadcast() {
 
   const previewTime = useMemo(
     () =>
-      new Date().toLocaleTimeString([], {
+      new Date().toLocaleTimeString(dateLocale(locale), {
         hour: "2-digit",
         minute: "2-digit",
       }),
-    [],
+    [locale],
   );
 
   const chainValid =

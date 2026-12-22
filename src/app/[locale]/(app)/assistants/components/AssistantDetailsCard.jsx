@@ -1,7 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
+import { dateLocale } from "@/i18n/dateLocale";
 import CharCounter from "@/app/components/CharCounter/CharCounter";
 import RowAction from "@/app/components/RowAction/RowAction";
 import usePermissions from "@/app/PermissionsContext";
@@ -13,6 +14,7 @@ import styles from "../assistants.module.css";
 
 /* Cartão azul do assistente: ver, editar, guardar e eliminar. */
 export default function AssistantDetailsCard({ selected, editor, limits }) {
+  const locale = useLocale();
   const translation = useTranslations();
   const { can, lock } = usePermissions();
   const { isEditing, draft, isSaving, handleChange } = editor;
@@ -116,7 +118,7 @@ export default function AssistantDetailsCard({ selected, editor, limits }) {
             <span className={styles.metaLabel}>
               {translation("Assistants.details.createdAt")}
             </span>
-            <span>{new Date(selected.created_at).toLocaleString()}</span>
+            <span>{new Date(selected.created_at).toLocaleString(dateLocale(locale))}</span>
           </div>
         </div>
 

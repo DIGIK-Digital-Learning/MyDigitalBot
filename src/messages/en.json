@@ -964,7 +964,10 @@
     "new": "New",
     "ok": "OK",
     "error": "Error",
-    "areYouSure": "Are you sure?"
+    "areYouSure": "Are you sure?",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "siteTagline": "Microlearning in Microsoft Teams and WhatsApp"
   },
   "Lang": {
     "pt": "PT",
@@ -1167,7 +1170,8 @@
       "assistant": "Assistant",
       "system": "System",
       "user": "User"
-    }
+    },
+    "threadTitle": "Conversation {id}"
   },
   "FilterMenu": {
     "title": "Filters",
@@ -1241,7 +1245,8 @@
     "close": "Close",
     "noResults": "No results.",
     "confirmDeleteTitle": "Delete the group {name}?",
-    "confirmDeleteMessage": "The group will be removed from all users who have it."
+    "confirmDeleteMessage": "The group will be removed from all users who have it.",
+    "defaultName": "Group {number}"
   },
   "Options": {
     "Title": "Settings",
@@ -1988,7 +1993,12 @@
       "urlPlaceholder": "https://example.com/course/123",
       "empty": "No tracked links added yet.",
       "invalid": "Fill in the link name and destination."
-    }
+    },
+    "imageFallback": "Image",
+    "videoFallback": "Video",
+    "fileFallback": "File",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
   },
   "BroadcastScheduled": {
     "Chain": {
@@ -2104,7 +2114,10 @@
       "sent": "Sent",
       "failed": "Failed",
       "cancelled": "Cancelled",
-      "queued": "Queued"
+      "queued": "Queued",
+      "processing": "Sending",
+      "partial": "Partly sent",
+      "unknown": "Unknown"
     },
     "Table": {
       "message": "Message",
@@ -2133,7 +2146,28 @@
       "title": "Message details",
       "createdAt": "Created on",
       "subtitle": "Full scheduled broadcast information",
-      "noRecipients": "No recipient details were saved in this scheduled broadcast."
+      "noRecipients": "No recipient details were saved in this scheduled broadcast.",
+      "schedule": "Schedule",
+      "recipients": "Recipients",
+      "template": "WhatsApp template",
+      "templateName": "Name",
+      "templateProject": "Project ID",
+      "templateLanguage": "Language",
+      "phone": "Phone: {value}",
+      "birdContact": "Bird contact: {value}",
+      "userId": "User ID: {value}",
+      "kind": "Type: {value}",
+      "providerStatus": "Channel code: {value}",
+      "unknownRecipient": "Unknown recipient",
+      "deliverySummary": "Delivery summary",
+      "success": "Successful",
+      "failed": "Failed",
+      "trackedLinks": "Tracked links",
+      "link": "Link {index}",
+      "files": "Files",
+      "file": "File {index}",
+      "image": "Image {index}",
+      "close": "Close"
     },
     "EditModal": {
       "groups": "Teams groups",
@@ -2166,7 +2200,11 @@
         "thanksText": "Thank-you after the choice",
         "expectedAnswer": "Expected answer",
         "aiEvaluation": "Evaluate the answer with AI"
-      }
+      },
+      "subtitle": "Edit the message, recipients, files and schedule.",
+      "recipientsHint": "WhatsApp uses phone numbers first. BSUID and Bird IDs are only fallbacks.",
+      "fileFallback": "File",
+      "unnamedUser": "No name"
     },
     "RecipientPicker": {
       "title": "Manage recipients",
@@ -2180,7 +2218,9 @@
       "add": "Add",
       "emptyRecipient": "There are no users available for this channel",
       "cancel": "Cancel",
-      "apply": "Apply recipients"
+      "apply": "Apply recipients",
+      "noMatch": "No longer in the user list",
+      "shown": "{count} shown"
     },
     "Empty": {
       "title": "You don't have any scheduled messages yet",
@@ -2237,7 +2277,14 @@
         "message": "Couldn't delete the scheduled message."
       }
     },
-    "pagination": "Page {page} of {pages} · {total, plural, one {# message} other {# messages}}"
+    "pagination": "Page {page} of {pages} · {total, plural, one {# message} other {# messages}}",
+    "RecipientKind": {
+      "phone": "Phone",
+      "bsuid": "BSUID (fallback)",
+      "bird": "Bird (fallback)",
+      "teams": "Teams",
+      "other": "Recipient"
+    }
   },
   "TrackedLinks": {
     "title": "Tracked Links",
@@ -2294,7 +2341,9 @@
       "clicks": "Clicks",
       "firstClick": "First Click",
       "lastClick": "Last Click",
-      "sentAt": "Sent"
+      "sentAt": "Sent",
+      "untitled": "Tracked link",
+      "unknownRecipient": "Unknown recipient"
     },
     "alerts": {
       "noOrg": {
@@ -3426,7 +3475,23 @@
         "steps": "Messages in sequence",
         "sent": "Sent",
         "waitingForReply": "Waiting for reply",
-        "error": "Error"
+        "error": "Error",
+        "type": "User type",
+        "existingAccount": "Already had an account",
+        "permissions": "Permissions",
+        "renamedFrom": "Previous name",
+        "from": "From",
+        "to": "To",
+        "via": "Reason",
+        "purchaseId": "Purchase no.",
+        "provider": "Payment through",
+        "plan": "Plan",
+        "days": "Days added",
+        "until": "Until",
+        "destinationUrl": "Destination",
+        "stepIndex": "Message no.",
+        "country": "Country",
+        "wabaId": "WhatsApp Business account"
       },
       "fieldNames": {
         "name": "Name",
@@ -3455,7 +3520,8 @@
         "whatsapp_template_id": "Template",
         "scheduled_for": "Send date",
         "timezone": "Timezone",
-        "status": "Status"
+        "status": "Status",
+        "recipient_count": "Recipients"
       },
       "tagOps": {
         "add": "Groups added",
@@ -3484,6 +3550,15 @@
         "pending": "Pending",
         "approved": "Approved",
         "rejected": "Rejected"
+      },
+      "values": {
+        "purchase": "Purchase",
+        "subscription_ended": "Subscription ended",
+        "simulated": "Test payment",
+        "signup": "Website sign-up",
+        "admin": "Administrator",
+        "editor": "Editor",
+        "viewer": "Viewer"
       }
     },
     "Empty": {

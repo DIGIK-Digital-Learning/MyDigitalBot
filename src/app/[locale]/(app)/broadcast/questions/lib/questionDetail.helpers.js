@@ -1,3 +1,4 @@
+import { dateLocale } from "@/i18n/dateLocale";
 import { VERDICTS } from "@/lib/questions/verdicts";
 
 /* Regras puras do detalhe de uma pergunta. */
@@ -15,13 +16,13 @@ export function matchesContact(item, term) {
   );
 }
 
-export function formatDateTime(value) {
+export function formatDateTime(value, locale) {
   if (!value) return "-";
 
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "-";
 
-  return d.toLocaleString([], {
+  return d.toLocaleString(dateLocale(locale), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

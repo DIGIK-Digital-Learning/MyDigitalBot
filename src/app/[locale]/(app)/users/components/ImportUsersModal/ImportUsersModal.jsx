@@ -8,6 +8,7 @@ import PillSelect from "@/app/components/PillSelect/PillSelect";
 import mapCsvRow from "../../lib/usersImport.helpers";
 import readUsersWorkbook from "../../lib/readUsersWorkbook";
 import { Download } from "lucide-react";
+import useServerMessage from "@/app/hooks/useServerMessage";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
 import FilePickerButton from "@/app/components/FilePickerButton/FilePickerButton";
 import { importUsers } from "../../lib/users.api";
@@ -43,6 +44,7 @@ export default function ImportUsersModal({
   onImported,
 }) {
   const t = useTranslations("ImportUsers");
+  const serverMessage = useServerMessage();
   const promptPlanLimit = usePlanLimitPrompt();
   const [rows, setRows] = useState([]);
   const [assistantId, setAssistantId] = useState("");
@@ -85,7 +87,7 @@ export default function ImportUsersModal({
 
   /* Os motivos conhecidos vêm com um código; os outros (erros da base) ficam como vieram. */
   const rowReason = (item) =>
-    item.code ? t(`reasons.${item.code}`, { tags: item.tags }) : item.reason;
+    item.code ? t(`reasons.${item.code}`, { tags: item.tags }) : serverMessage(item.reason);
 
   async function readExcelFile(file) {
     const ExcelJS = await import("exceljs");
@@ -279,7 +281,7 @@ export default function ImportUsersModal({
             </span>
           </div>
 
-          {error ? <div className={styles.errorBox}>{error}</div> : null}
+          {error ? <div className={styles.errorBox}>{serverMessage(error)}</div> : null}
 
           {!rows.length && !error ? (
             <div className={styles.emptyState}>{t("empty")}</div>

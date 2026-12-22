@@ -20,12 +20,19 @@ export function phonesMatch(a, b) {
   return da === db || da.endsWith(db) || db.endsWith(da);
 }
 
-export function normalizeUser(user = {}) {
+/* Chave da tradução que diz por onde se chega ao destinatário. */
+export function recipientKindKey(kind) {
+  return ["phone", "bsuid", "bird", "teams"].includes(kind)
+    ? `RecipientKind.${kind}`
+    : "RecipientKind.other";
+}
+
+export function normalizeUser(user = {}, unnamedLabel = "Sem nome") {
   return {
     ...user,
 
     id: cleanText(user.id),
-    name: cleanText(user.name || user.user || user.nome) || "Sem nome",
+    name: cleanText(user.name || user.user || user.nome) || unnamedLabel,
     email: cleanText(user.email),
 
     phoneNumber:

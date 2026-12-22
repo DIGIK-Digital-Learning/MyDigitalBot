@@ -1,18 +1,21 @@
 "use client";
 
 import { CalendarClock } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import {
   formatDateTime,
   summarizeQueueDetails,
   triggerLabelKey,
 } from "../lib/automations.helpers";
+import useServerMessage from "@/app/hooks/useServerMessage";
 import styles from "../automations.module.css";
 import RunStatusChip from "./RunStatusChip";
 
 /* Execuções das regras ainda na fila. */
 export default function QueueTable({ runs, ruleMap }) {
+  const locale = useLocale();
+  const serverMessage = useServerMessage();
   const translation = useTranslations("Automations");
 
   return (
@@ -37,6 +40,7 @@ export default function QueueTable({ runs, ruleMap }) {
 
         {runs.map((run, i) => {
           const rule = ruleMap.get(run.rule_id);
+          const details = serverMessage(summarizeQueueDetails(run));
 
           return (
             <div
@@ -49,10 +53,10 @@ export default function QueueTable({ runs, ruleMap }) {
                 </div>
                 <div className={styles.nameBlock}>
                   <div className={styles.name}>
-                    {rule?.name || "Deleted rule"}
+                    {rule?.name || translation("deletedRule")}
                   </div>
                   <div className={styles.subline}>
-                    {run.user_row?.name || `User #${run.user_id}`}
+                    {run.user_row?.name || translation("userFallback", { id: run.user_id })}
                   </div>
                 </div>
               </div>
@@ -64,7 +68,7 @@ export default function QueueTable({ runs, ruleMap }) {
               <div className={styles.cellPhone}>{run.channel}</div>
 
               <div className={styles.cellPhone}>
-                {formatDateTime(run.scheduled_for)}
+                {formatDateTime(run.scheduled_for, locale)}
               </div>
 
               <div className={styles.cellPhone}>
@@ -74,9 +78,9 @@ export default function QueueTable({ runs, ruleMap }) {
               <div className={styles.cellTags}>
                 <div
                   className={styles.messagePreview}
-                  title={summarizeQueueDetails(run)}
+                  title={details}
                 >
-                  {summarizeQueueDetails(run)}
+                  {details}
                 </div>
               </div>
             </div>

@@ -3,6 +3,7 @@
  * e porquê, e o texto do aviso final.
  */
 
+import { translateServerMessage } from "@/lib/i18n/translateServerMessage";
 import { DAILY_SENDS_TIME_ZONE } from "@/lib/plans/dailySends";
 
 export function getRecipientLabel(count, translation) {
@@ -100,7 +101,13 @@ export function getResultReason(result, translation) {
   return translation("Broadcast.feedback.unknownError");
 }
 
-export function getFailedRecipients(data, selectedUsers, channel, translation) {
+export function getFailedRecipients(
+  data,
+  selectedUsers,
+  channel,
+  translation,
+  locale,
+) {
   if (!data || typeof data !== "object") return [];
 
   const results = Array.isArray(data.results) ? data.results : [];
@@ -167,7 +174,7 @@ export function getFailedRecipients(data, selectedUsers, channel, translation) {
       return {
         label,
         contact,
-        reason: getResultReason(r, translation),
+        reason: translateServerMessage(getResultReason(r, translation), locale),
       };
     });
 }
@@ -221,7 +228,7 @@ export function formatBroadcastResultMessage({
 }
 
 /* Resultado de um envio a grupos do Teams (#166). */
-export function groupResultSummary(data, teamsGroups, translation) {
+export function groupResultSummary(data, teamsGroups, translation, locale) {
   const results = Array.isArray(data?.results) ? data.results : [];
   const ok = results.filter((r) => r.ok).length;
 
@@ -231,7 +238,7 @@ export function groupResultSummary(data, teamsGroups, translation) {
       const group = teamsGroups.find((g) => g.id === r.groupId);
       const name = group?.name || translation("Broadcast.groups.unnamed");
 
-      return `- ${name}: ${r.error || translation("Common.error")}`;
+      return `- ${name}: ${translateServerMessage(r.error, locale) || translation("Common.error")}`;
     });
 
   return {

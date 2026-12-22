@@ -1,8 +1,10 @@
+import { useLocale } from "next-intl";
 import styles from "../questions.module.css";
 import { formatDateTime, personLine } from "../lib/questionDetail.helpers";
 
 /* Quem recebeu a pergunta e ainda não respondeu. */
 export default function NotAnsweredSection({ items, total, translation }) {
+  const locale = useLocale();
   return (
     <section className={styles.section}>
       <h2 className={styles.sectionTitle}>
@@ -38,7 +40,7 @@ export default function NotAnsweredSection({ items, total, translation }) {
                     </td>
                     <td>{item.phoneNumber || "-"}</td>
                     <td className={styles.nowrap}>
-                      {formatDateTime(item.sentAt)}
+                      {formatDateTime(item.sentAt, locale)}
                     </td>
                   </tr>
                 ))}

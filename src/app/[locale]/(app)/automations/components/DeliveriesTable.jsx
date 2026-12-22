@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarClock } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import {
   formatDateTime,
@@ -13,6 +13,7 @@ import RunStatusChip from "./RunStatusChip";
 
 /* Execuções que já passaram a envio agendado. */
 export default function DeliveriesTable({ items, ruleMap }) {
+  const locale = useLocale();
   const translation = useTranslations("Automations");
 
   return (
@@ -50,7 +51,7 @@ export default function DeliveriesTable({ items, ruleMap }) {
                 </div>
                 <div className={styles.nameBlock}>
                   <div className={styles.name}>
-                    {rule?.name || "Deleted rule"}
+                    {rule?.name || translation("deletedRule")}
                   </div>
                   <div className={styles.subline}>
                     {translation(triggerLabelKey(item.trigger_type))}
@@ -59,7 +60,7 @@ export default function DeliveriesTable({ items, ruleMap }) {
               </div>
 
               <div className={styles.cellPhone}>
-                {item.user_row?.name || `User #${item.user_id}`}
+                {item.user_row?.name || translation("userFallback", { id: item.user_id })}
               </div>
 
               <div className={styles.cellPhone}>
@@ -69,6 +70,7 @@ export default function DeliveriesTable({ items, ruleMap }) {
               <div className={styles.cellPhone}>
                 {formatDateTime(
                   item.scheduled_broadcast?.scheduled_for || item.scheduled_for,
+                  locale,
                 )}
               </div>
 

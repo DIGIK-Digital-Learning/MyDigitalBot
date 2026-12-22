@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import { Check, CheckCheck, CircleAlert } from "lucide-react";
 
 import {
@@ -73,6 +74,7 @@ function MessageReceipt({ message, translation }) {
 }
 
 export default function UserMessageBubble({ message, translation }) {
+  const locale = useLocale();
   const outgoing = isOutgoingMessage(message);
 
   return (
@@ -92,7 +94,7 @@ export default function UserMessageBubble({ message, translation }) {
           </span>
           <span>·</span>
           <span className={styles.msgWhen}>
-            {formatWhen(message?.createdAt)}
+            {formatWhen(message?.createdAt, locale)}
           </span>
           <MessageReceipt message={message} translation={translation} />
         </div>

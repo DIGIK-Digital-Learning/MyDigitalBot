@@ -143,7 +143,7 @@ export function RuleModal({
             <PillSelect
               options={triggerOptions.map((t) => ({
                 value: t.value,
-                label: t.disabled ? `${t.label} (coming soon)` : t.label,
+                label: t.disabled ? `${t.label} (${translation("comingSoon")})` : t.label,
               }))}
               value={triggerType}
               onChange={(val) => setTriggerType(val)}
@@ -174,9 +174,7 @@ export function RuleModal({
             />
             {triggerType === "user.inactive" && (
               <div style={{ fontSize: 12, color: "#6b7280", marginTop: 6 }}>
-                Assistant-specific inactivity rules win. “Any assistant
-                (fallback)” only applies when the user’s current assistant does
-                not already have a specific inactivity rule on this channel.
+                {translation("assistantFallbackHelp")}
               </div>
             )}
           </div>
