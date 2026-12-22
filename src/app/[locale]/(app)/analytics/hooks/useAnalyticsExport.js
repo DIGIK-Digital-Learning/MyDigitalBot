@@ -64,7 +64,6 @@ export default function useAnalyticsExport({
       const {
         users,
         assistants,
-        templates,
         messages,
         automations,
         scheduledBroadcasts,
@@ -81,7 +80,7 @@ export default function useAnalyticsExport({
       }
       await exportAnalyticsExcel({
         detail,
-        data: { users, assistants, templates, messages, automations, scheduledBroadcasts, trackedLinks, pendingOutreach },
+        data: { users, assistants, messages, automations, scheduledBroadcasts, trackedLinks, pendingOutreach },
         meta: {
           organizationName: orgName ?? "",
           periodLabel,

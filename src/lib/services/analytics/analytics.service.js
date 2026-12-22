@@ -7,7 +7,6 @@ import {
 import {
   getUserMetrics,
   getAssistantMetrics,
-  getTemplateMetrics,
   getMessageMetrics,
   getAutomationMetrics,
   getScheduledBroadcastMetrics,
@@ -68,7 +67,6 @@ export async function getAnalyticsOverview({ orgId, period }) {
   const [
     userMetrics,
     assistantMetrics,
-    templateMetrics,
     messageMetrics,
     automationMetrics,
     scheduledBroadcastMetrics,
@@ -83,15 +81,9 @@ export async function getAnalyticsOverview({ orgId, period }) {
 
     /**
      * Métricas dos assistentes:
-     * total e assistentes sem OpenAI ID configurado.
+     * total.
      */
     getAssistantMetrics(orgId),
-
-    /**
-     * Métricas dos templates WhatsApp:
-     * total, ativos, pendentes e rejeitados.
-     */
-    getTemplateMetrics(orgId),
 
     /**
      * Métricas das mensagens:
@@ -246,11 +238,6 @@ export async function getAnalyticsOverview({ orgId, period }) {
      * Métricas dos assistentes.
      */
     assistants: assistantMetrics,
-
-    /**
-     * Métricas dos templates WhatsApp.
-     */
-    templates: templateMetrics,
 
     /**
      * Métricas das mensagens.
