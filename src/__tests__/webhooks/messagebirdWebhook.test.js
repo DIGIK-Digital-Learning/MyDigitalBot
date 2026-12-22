@@ -268,6 +268,10 @@ describe("receção e assinatura", () => {
     expect(await deliver(inbound())).toMatchSnapshot();
   });
 
+  it("um evento vazio fica marcado como falhado", async () => {
+    expect(await deliver("null")).toMatchSnapshot();
+  });
+
   it("chave de um evento sem id próprio", async () => {
     expect(
       await deliver({ service: "channels", event: "outro" }),
@@ -363,6 +367,10 @@ describe("quem escreveu e de que organização", () => {
     ["plano terminado com aviso", {
       checkCollaboratorPlanActive: { allowed: false, notice: "Terminou" },
     }],
+    ["plano terminado, aviso pelo telemóvel guardado", {
+      getUserByWhatsappBsuid: USER,
+      checkCollaboratorPlanActive: { allowed: false, notice: "Terminou" },
+    }, { sender: {}, meta: { extraInformation: { whatsappbsuid: "bs-7" } } }],
     ["plano terminado sem aviso", {
       checkCollaboratorPlanActive: { allowed: false },
     }],
@@ -572,6 +580,9 @@ describe("conversa com o assistente", () => {
     ["só com BSUID", () => {
       answers.getUserByWhatsappBsuid = USER;
       answers.updateUserWhatsappIdentity = { ...USER, phone_number: null };
+    }, { sender: {}, meta: { extraInformation: { whatsappbsuid: "bs-7" } } }],
+    ["pelo telemóvel guardado", () => {
+      answers.getUserByWhatsappBsuid = USER;
     }, { sender: {}, meta: { extraInformation: { whatsappbsuid: "bs-7" } } }],
   ])("envio %s", async (_name, prepare, payload) => {
     prepare();
