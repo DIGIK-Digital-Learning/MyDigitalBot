@@ -164,6 +164,27 @@ Supabase):
   o service exporta um `assert…` que a route chama nesse ponto (ex.:
   `assertScheduledBroadcastIsMutable`).
 
+### Webhooks
+
+Os dois webhooks do bot (`api/messagebird` e `api/teams/messages`) seguem a
+mesma forma:
+
+- a **route** confirma de quem vem o pedido (assinatura do Bird, token da
+  Microsoft), responde e entrega o evento ao service;
+- a **leitura do evento** é código puro: `lib/whatsapp/birdEvent.js` e
+  `lib/teams/activity.js`;
+- `services/whatsapp/webhook/handleWhatsappEvent.js` e
+  `services/teams/webhook/userMessage.js` têm a ordem dos passos (plano,
+  mensagens em espera, troca de assistente, pergunta, limite semanal,
+  assistente). O primeiro passo que trata a mensagem termina ali. **A ordem é
+  regra de negócio**: não se muda numa arrumação;
+- cada passo com código próprio fica no seu ficheiro da mesma pasta.
+
+Os testes de `src/__tests__/webhooks/` gravam tudo o que cada cenário faz,
+por ordem (base de dados, envios, logs). Se um falhar numa reorganização, o
+erro está no código: não se corre `vitest -u` para o calar. Só se regrava
+quando o comportamento muda de propósito, e lendo as diferenças.
+
 ### Crons
 
 A route do cron confirma o `CRON_SECRET`, lê os parâmetros (`limit`, …) e
