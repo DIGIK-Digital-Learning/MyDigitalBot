@@ -1,0 +1,1632 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`comandos > ajuda 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--help","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--help","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"--help: Lista de Comandos<br>--status: Verificar o estado do MyDigitalBot<br>--whoami: Mostra os teus IDs do Teams<br>--assistentes: Trocar de assistente<br>--reconnect: Voltar a ligar ao banco de dados<br>--register email@example.com: Registo na MyDigitalBot, escrevendo o comando e de seguida o endereço de e-mail"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > desconhecido 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--nada algo","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--nada algo","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Comando desconhecido: nada<br>Tenta --help"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > estado 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"/status","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"/status","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Bot is active"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "updateUser 42,{"teamsFromId":"29:ana"}",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Connected! You can now use the bot normally"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar com assistente de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "resposta 403,"{\\"error\\":\\"Assistant does not belong to the Teams organization\\"}"",
+]
+`;
+
+exports[`comandos > ligar com dados em falta 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"I'm missing required data to connect your account<br>AAD Object ID: -<br>Teams User ID: -<br>Conversation ID: chat-1<br>ServiceUrl: -"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar com utilizador de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "console.warn "[TEAMS] AAD user organization mismatch",{"aadObjectId":"aad-1","expectedOrganizationId":1,"actualOrganizationId":2,"userId":42}",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"You're not linked to a MyDigitalBot user in this organization.<br>Send this to your admin so they can check the account:<br>Tenant ID: tenant-1<br>AAD Object ID: aad-1"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar quando a gravação do utilizador falha 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "updateUser 42,{"teamsFromId":"29:ana"}",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Connected! You can now use the bot normally"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Your organization isn't registered in MyDigitalBot.com. Ask your admin or register it first."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar sem tenant 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null}",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null},"The Tenant Id couldn't be detected. Please try again or contact support."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > ligar sem utilizador 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--connect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"You're not linked to a MyDigitalBot user in this organization.<br>Send this to your admin so they can check the account:<br>Tenant ID: tenant-1<br>AAD Object ID: aad-1"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > quem sou 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"!whoami","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"!whoami","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Tenant ID: tenant-1<br>From Id: 29:ana<br>Aad Object Id: aad-1"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > quem sou sem dados 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--whoami","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null}",
+  "sendReply {"type":"message","id":"act-1","text":"--whoami","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null},"Tenant ID: -<br>From Id: -<br>Aad Object Id: -"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > conta já ligada 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register=a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "updateUser 42,{"teamsFromId":"29:ana"}",
+  "sendReply {"type":"message","id":"act-1","text":"--register=a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Obrigado por se registar na MyDigitalBot.<br>Agora poderás receber comunicações da Empresa e interagir com o teu Assistente Virtual."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > conta ligada noutra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"This Teams account is already linked to a user in another organization. Ask your administrator to correct the link."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > conta não encontrada 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"No pre-provisioned account was found. Ask an administrator to create the account and link this Teams identity before registering."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > email de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"The email belongs to a user in another organization. Ask your administrator to correct the account."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > email de uma conta entretanto ligada 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "getAssistantById 7",
+  "getUserByAadObjectId "aad-1"",
+  "updateUser 42,{"teamsAadObjectId":"aad-1","teamsFromId":"29:ana"}",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Conta encontrada para a@b.pt. Teams ligado e conversa conectada."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > email de uma conta ligada a outra pessoa 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "getAssistantById 7",
+  "getUserByAadObjectId "aad-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"For security, an existing account can only be connected after an administrator has linked this Teams identity to it."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > email de uma conta por ligar 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "getAssistantById 7",
+  "getUserByAadObjectId "aad-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"For security, an existing account can only be connected after an administrator has linked this Teams identity to it."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > email repetido 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Este email: a@b.pt já existe em duplicado na aplicação, por favor pede ao administrador para remover os duplicados."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > procura do email falha 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "console.error "[API]","Error: base"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`comandos > registar > sem conversa 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Missing conversationId/serviceUrl. Try again in a 1:1 chat."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > sem email 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Usage: --register email@example.com"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > sem ids do Teams 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"I don't have access to your Teams IDs right now."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Your organization isn't registered in MyDigitalBot.com. Ask your admin."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > registar > sem tenant 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null}",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null},"Couldn't read the Tenant ID from this message."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > send 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--send","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--send","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Bem-vindo à aplicação MyDigitalBot.<br>Para começares a usar a aplicação, regista-te escrevendo --register e depois o teu email.<br>Exemplo: --register nome@email.pt<br>Para mais opções, escreve --help"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > conta ligada 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "updateUser 42,{"teamsAadObjectId":"aad-1","teamsFromId":"29:ana"}",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Linked Teams to a@b.pt and connected this conversation."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > conta por ligar 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "getUserByAadObjectId "aad-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"For security, an administrator must link this Teams identity to the requested account before reconnecting it."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > email de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"The selected user does not belong to this organization. Ask your administrator to correct the account."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > email desconhecido 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"No user found for a@b.pt in this tenant."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > email repetido 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"That email exists multiple times in this tenant. Ask your admin to fix duplicates."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > gravação falha 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "getUserById 42",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "updateUser 42,{"teamsAadObjectId":"aad-1","teamsFromId":"29:ana"}",
+  "console.error "[API]","Error: x"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > procura do email falha 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByEmail "a@b.pt","tenant-1"",
+  "console.error "[API]","Error: base"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > sem conversa 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{},"channelData":{"tenant":{"id":"tenant-1"}}},"Missing conversationId/serviceUrl. Try again in a 1:1 chat."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > sem email 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Usage: --reconnect email@example.com"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > sem ids do Teams 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"I don't have access to your Teams IDs right now."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Your organization isn't registered in MyDigitalBot.com."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`comandos > voltar a ligar > sem tenant 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null}",
+  "sendReply {"type":"message","id":"act-1","text":"--reconnect a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null},"Couldn't read the Tenant ID from this message."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > assistente apagado 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "resposta 403,"{\\"error\\":\\"Assistant does not belong to the Teams organization\\"}"",
+]
+`;
+
+exports[`conversa pessoal > assistente com org_id 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"org_id":1},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > atividade sem id 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":null,"contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":null}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":null,"externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > envio falhado 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":null,"externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"failed","failedAt":"2026-12-22T10:00:00.000Z"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > envio sem resposta 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":null,"externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"failed","failedAt":"2026-12-22T10:00:00.000Z"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > existente 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > fio antigo migrado 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"teams","scope":"user","externalConversationId":"chat-1","migratedFromDbThreadId":70},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "setThreadConversationId 70,"conv-new"",
+  "console.log "[TEAMS] Migrated legacy thread to Conversation",{"dbThreadId":70,"legacyAiThreadId":"thread_x","conversationId":"conv-new","migratedMessages":2}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > fio antigo que não migra 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"teams","scope":"user","externalConversationId":"chat-1","migratedFromDbThreadId":70},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "console.error "[API]","Error: Could not migrate Teams thread 70 to an OpenAI Conversation"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`conversa pessoal > fio antigo sem histórico 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"teams","scope":"user","externalConversationId":"chat-1","migratedFromDbThreadId":70},[]",
+  "setThreadConversationId 70,"conv-new"",
+  "console.log "[TEAMS] Migrated legacy thread to Conversation",{"dbThreadId":70,"legacyAiThreadId":"thread_x","conversationId":"conv-new","migratedMessages":0}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > fio de outro assistente 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "resposta 403,"{\\"error\\":\\"Thread does not belong to the selected assistant\\"}"",
+]
+`;
+
+exports[`conversa pessoal > fio novo com outro assistente 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"teams","scope":"user","externalConversationId":"chat-1"},[]",
+  "createThread {"userId":42,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"user","externalConversationId":"chat-1"}",
+  "resposta 403,"{\\"error\\":\\"Thread does not belong to the selected assistant\\"}"",
+]
+`;
+
+exports[`conversa pessoal > limite semanal com aviso 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Chega"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > limite semanal sem aviso 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > nova 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"teams","scope":"user","externalConversationId":"chat-1"},[]",
+  "createThread {"userId":42,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"user","externalConversationId":"chat-1"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":90,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":90,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`conversa pessoal > nova sem id da OpenAI 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"teams","scope":"user","externalConversationId":"chat-1"},[]",
+  "console.error "[API]","Error: OpenAI did not return a Conversation ID"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`conversa pessoal > resposta vazia 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "console.error "[API]","Error: OpenAI returned an empty Teams response"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`conversa pessoal > sem assistente 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "console.error "[API]","Error: No assistant is assigned to this Teams conversation"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`grupos e canais > fio antigo de grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1","migratedFromDbThreadId":70},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "setThreadConversationId 70,"conv-new"",
+  "console.log "[TEAMS] Migrated legacy thread to Conversation",{"dbThreadId":80,"legacyAiThreadId":null,"conversationId":"conv-new","migratedMessages":2}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"qual é o horário?","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"group"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"qual é o horário?","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]},"Resposta da IA"",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`grupos e canais > fio novo leva a publicação 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "getChannelPostContext {"conversationId":"group-1","organizationId":1}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1"},[{"type":"message","role":"assistant","content":"Publicação"}]",
+  "createThread {"userId":null,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"group","externalConversationId":"group-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":90,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"qual é o horário?","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"group"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"qual é o horário?","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]},"Resposta da IA"",
+  "createMessage {"threadId":90,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`grupos e canais > fio novo que não é de grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "getChannelPostContext {"conversationId":"group-1","organizationId":1}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1"},[{"type":"message","role":"assistant","content":"Publicação"}]",
+  "createThread {"userId":null,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"group","externalConversationId":"group-1"}",
+  "resposta 409,"{\\"error\\":\\"Teams group conversation resolved to a non-group thread\\"}"",
+]
+`;
+
+exports[`grupos e canais > fio que não é de grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "resposta 409,"{\\"error\\":\\"Teams group conversation resolved to a non-group thread\\"}"",
+]
+`;
+
+exports[`grupos e canais > instalação de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "resposta 403,"{\\"error\\":\\"Teams installation does not belong to this organization\\"}"",
+]
+`;
+
+exports[`grupos e canais > menção num canal 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"qual é o horário?","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"group"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"qual é o horário?","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]},"Resposta da IA"",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`grupos e canais > menção num chat de grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"groupChat"},"channelData":{"tenant":{"id":"tenant-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":null}",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"qual é o horário?","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"group"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"qual é o horário?","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"groupChat"},"channelData":{"tenant":{"id":"tenant-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]},"Resposta da IA"",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`grupos e canais > sem instalação 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getFirstAssistantInOrg 1",
+  "getAssistantById 7",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"qual é o horário?","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"group"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"qual é o horário?","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]},"Resposta da IA"",
+  "createMessage {"threadId":80,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`grupos e canais > sem instalação nem assistentes 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> qual é o horário?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"qual é o horário?"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "getGroupInstallationForConversation {"tenantId":"tenant-1","conversationId":"group-1","teamId":"team-1"}",
+  "getFirstAssistantInOrg 1",
+  "console.error "[API]","Error: No assistant is assigned to this Teams conversation"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`grupos e canais > só a menção 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at>","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > assistente de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "resposta 403,"{\\"error\\":\\"Assistant does not belong to the Teams organization\\"}"",
+]
+`;
+
+exports[`instalação num grupo > canal com o nome da equipa 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"name":"Equipa"},"channel":{"name":"Equipa"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":null,"team_id":null,"channel_id":null,"last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"group-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"name":"Equipa"},"channel":{"name":"Equipa"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > canal novo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1"},[]",
+  "createThread {"userId":null,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"group","externalConversationId":"group-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":90,"openAiConversationId":"conv-new","teamsConversationId":"group-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > chat de grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","conversationType":"groupChat","name":"Vendas"},"channelData":{"tenant":{"id":"tenant-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"g-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Vendas","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"g-1","conversation_type":"groupChat","teams_user_id":null,"team_aad_group_id":null,"team_id":null,"channel_id":null,"last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"g-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"g-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","conversationType":"groupChat","name":"Vendas"},"channelData":{"tenant":{"id":"tenant-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este chat. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > dados em falta 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "console.warn "[TEAMS group install] Missing fields:",{"tenantId":"tenant-1","serviceUrl":null,"conversationId":"group-1","conversationType":"channel"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > fio antigo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1","migratedFromDbThreadId":70},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "setThreadConversationId 70,"conv-new"",
+  "console.log "[TEAMS] Migrated legacy thread to Conversation",{"dbThreadId":80,"legacyAiThreadId":null,"conversationId":"conv-new","migratedMessages":2}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-new","teamsConversationId":"group-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > fio de outro assistente 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "resposta 403,"{\\"error\\":\\"Group thread does not belong to the selected assistant\\"}"",
+]
+`;
+
+exports[`instalação num grupo > fio novo de outro assistente 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1"},[]",
+  "createThread {"userId":null,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"group","externalConversationId":"group-1"}",
+  "resposta 403,"{\\"error\\":\\"Group thread does not belong to the selected assistant\\"}"",
+]
+`;
+
+exports[`instalação num grupo > fio novo pessoal 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":null,"channel":"teams","scope":"group","externalConversationId":"group-1"},[]",
+  "createThread {"userId":null,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"teams","scope":"group","externalConversationId":"group-1"}",
+  "resposta 409,"{\\"error\\":\\"Teams group conversation resolved to a non-group thread\\"}"",
+]
+`;
+
+exports[`instalação num grupo > fio pessoal 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "resposta 409,"{\\"error\\":\\"Teams group conversation resolved to a non-group thread\\"}"",
+]
+`;
+
+exports[`instalação num grupo > instalada antes noutra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"group-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > marcado só como grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","isGroup":true},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"g-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"g-1","conversation_type":"personal","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"g-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"g-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","isGroup":true},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este chat. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > nome pedido à Microsoft 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","conversationType":"channel"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"g-1"}",
+  "getFirstAssistantInOrg 1",
+  "getTeamName {"serviceUrl":"https://smba.test/","teamId":"team-1"}",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa da Microsoft","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"g-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":null,"team_id":"team-1","channel_id":null,"last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"g-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"g-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","conversationType":"channel"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > reinstalada 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getAssistantById 7",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Meu grupo","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"group-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > reinstalada sem assistente nem nome 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":"Equipa · Geral","is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"group-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":"aad-team","team_id":"team-1","channel_id":"canal-1","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"group-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"group-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > sem assistentes 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"group-1"}",
+  "getFirstAssistantInOrg 1",
+  "console.error "[API]","Error: Organization does not have an assistant"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`instalação num grupo > sem nome 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","conversationType":"channel"},"channelData":{"tenant":{"id":"tenant-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getTeamsInstallationByConversation {"tenantId":"tenant-1","conversationId":"g-1"}",
+  "getFirstAssistantInOrg 1",
+  "getTeamName {"serviceUrl":"https://smba.test/","teamId":null}",
+  "upsertTeamsInstallation {"organization_id":1,"assistant_id":7,"name":null,"is_active":true,"scope":"group","user_id":null,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"g-1","conversation_type":"channel","teams_user_id":null,"team_aad_group_id":null,"team_id":null,"channel_id":null,"last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "getGroupThreadForConversation {"assistantId":7,"channel":"teams","externalConversationId":"g-1"}",
+  "console.log "[TEAMS group install] Conversation ready",{"dbThreadId":80,"openAiConversationId":"conv-1","teamsConversationId":"g-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g-1","conversationType":"channel"},"channelData":{"tenant":{"id":"tenant-1"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação num grupo > sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}],"action":"add"},"This tenant isn't registered in MyDigitalBot.com yet. Ask your admin to register it."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > assistente de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "resposta 403,"{\\"error\\":\\"Assistant does not belong to the Teams organization\\"}"",
+]
+`;
+
+exports[`instalação pessoal > com outro id do Teams 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "updateUser 42,{"teamsFromId":"29:ana"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"},"Conversation successfully connected."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > dados em falta 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "console.warn "[TEAMS install] Missing required fields",{"aadObjectId":null,"teamsUserId":null,"conversationId":"chat-1","serviceUrl":"https://smba.test/","tenantId":"tenant-1"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"},"Something went wrong, please contact the developers of MyDigitalBot."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > id do Teams que não grava 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "updateUser 42,{"teamsFromId":"29:ana"}",
+  "console.error "[TEAMS] Failed to sync teamsFromId",{"userId":42,"teamsUserId":"29:ana","installationId":5,"error":"Error: x"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"},"Conversation successfully connected."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > ligada 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"},"Conversation successfully connected."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > ligada pelo email 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"},"Conversation successfully connected."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > por ligar 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "console.log "[TEAMS] Could not link by email",{"reason":"no_email"}",
+  "savePendingTeamsInstallation {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add"},"Ainda não estás registado na MyDigitalBot.<br>Pede ao administrador da tua empresa para te adicionar com o email da tua conta Microsoft. Assim que o fizer, ficas ligado automaticamente."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`instalação pessoal > sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add","locale":"en-GB"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"installationUpdate","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"add","locale":"en-GB"},"This Microsoft Teams tenant isn't registered in MyDigitalBot. Please ask your administrator to register this organization at MyDigitalBot.com.<br>For more help, type --help."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`lidas > com passos de sequência 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"event","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"name":"application/vnd.microsoft.readReceipt","value":{"lastReadMessageId":"sent-9"}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "markTeamsMessagesReadUpTo {"userId":42,"lastReadMessageId":"sent-9"}",
+  "processReadChainAfterRead {"id":2,"message_chain_id":"c"}",
+  "processReadChainAfterRead {"id":3,"message_chain_id":"d"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`lidas > com um passo que falha 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"event","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"name":"application/vnd.microsoft.readReceipt","value":{"lastReadMessageId":"sent-9"}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "markTeamsMessagesReadUpTo {"userId":42,"lastReadMessageId":"sent-9"}",
+  "processReadChainAfterRead {"id":2,"message_chain_id":"c"}",
+  "console.error "[TEAMS] Read chain step failed",{"messageId":2,"error":"passo"}",
+  "processReadChainAfterRead {"id":3,"message_chain_id":"d"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`lidas > num grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"event","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"g","conversationType":"groupChat"},"channelData":{"tenant":{"id":"tenant-1"}},"name":"application/vnd.microsoft.readReceipt","value":{"lastReadMessageId":"sent-9"}}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`lidas > sem mensagem 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"event","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"name":"application/vnd.microsoft.readReceipt","value":null}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "markTeamsMessagesReadUpTo {"userId":42,"lastReadMessageId":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`lidas > sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"event","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"name":"application/vnd.microsoft.readReceipt","value":{"lastReadMessageId":"sent-9"}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`lidas > sem utilizador 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"event","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"name":"application/vnd.microsoft.readReceipt","value":{"lastReadMessageId":"sent-9"}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`perguntas > texto 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"question","sourceId":"act-1"}",
+  "limite {"allowed":true}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Certo!"",
+  "envio {"ok":true,"id":"sent-1","providerMessageId":"sent-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`perguntas > toque com referência 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"action":"mdbQuestionOption","optionIndex":1},"replyToId":"card-1"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":{"action":"mdbQuestionOption","optionIndex":1},"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":true,"tappedIndex":1,"tappedText":"Olá, preciso de ajuda","replyToMessageId":"card-1"},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"question","sourceId":"act-1"}",
+  "limite {"allowed":true}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"action":"mdbQuestionOption","optionIndex":1},"replyToId":"card-1"},"Certo!"",
+  "envio {"ok":true,"id":"sent-1","providerMessageId":"sent-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`perguntas > toque sem perguntas recentes 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"action":"mdbQuestionOption","optionIndex":1}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":{"action":"mdbQuestionOption","optionIndex":1},"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "getRecentQuestionMessagesForUser 42,1,"teams"",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":true,"tappedIndex":1,"tappedText":"Olá, preciso de ajuda","replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"question","sourceId":"act-1"}",
+  "limite {"allowed":true}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"action":"mdbQuestionOption","optionIndex":1}},"Certo!"",
+  "envio {"ok":true,"id":"sent-1","providerMessageId":"sent-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`perguntas > toque sem referência 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"action":"mdbQuestionOption","optionIndex":1}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":{"action":"mdbQuestionOption","optionIndex":1},"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "getRecentQuestionMessagesForUser 42,1,"teams"",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":true,"tappedIndex":1,"tappedText":"Olá, preciso de ajuda","replyToMessageId":"card-9"},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"question","sourceId":"act-1"}",
+  "limite {"allowed":true}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"action":"mdbQuestionOption","optionIndex":1}},"Certo!"",
+  "envio {"ok":true,"id":"sent-1","providerMessageId":"sent-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > de outra organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "console.warn "[TEAMS] AAD user organization mismatch",{"aadObjectId":"aad-1","expectedOrganizationId":1,"actualOrganizationId":2,"userId":42}",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "console.log "[TEAMS] Could not link by email",{"reason":"no_email"}",
+  "savePendingTeamsInstallation {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Ainda não estás registado na MyDigitalBot.<br>Pede ao administrador da tua empresa para te adicionar com o email da tua conta Microsoft. Assim que o fizer, ficas ligado automaticamente."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > ligado pelo email 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > plano terminado com aviso 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Terminou"",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > plano terminado sem aviso 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > por ligar 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "console.log "[TEAMS] Could not link by email",{"reason":"no_email"}",
+  "savePendingTeamsInstallation {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Ainda não estás registado na MyDigitalBot.<br>Pede ao administrador da tua empresa para te adicionar com o email da tua conta Microsoft. Assim que o fizer, ficas ligado automaticamente."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > por ligar, escreve em inglês 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Hello, can you please help me with this?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "console.log "[TEAMS] Could not link by email",{"reason":"no_email"}",
+  "savePendingTeamsInstallation {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"message","id":"act-1","text":"Hello, can you please help me with this?","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"You're not registered in MyDigitalBot yet.<br>Ask your company's administrator to add you with your Microsoft account email. As soon as they do, you'll be connected automatically."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > sem AAD 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Invalid Teams message."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > tenant sem organização 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Parece que o teu tenant não está registado e por causa disso não consegues utilizar este serviço.<br>Por favor vai a MyDigitalBot.com e regista a tua organização."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > tenant sem organização, Teams em inglês 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"locale":"en-US"}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"locale":"en-US"},"It looks like your tenant isn't registered, so you can't use this service.<br>Please go to MyDigitalBot.com and register your organization."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`quem escreveu > toque num cartão não muda a língua 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"x":1}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"Olá, preciso de ajuda","value":{"x":1},"isCommand":false,"locale":"pt","send":"[função]"}",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"teams"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"reply":{"text":"Olá, preciso de ajuda","isTap":false,"tappedIndex":null,"tappedText":null,"replyToMessageId":null},"channel":"teams","inboundMsgId":"act-1","contactId":"29:ana","organization":{"id":1,"name":"Org"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams","kind":"assistant","sourceId":"act-1"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"act-1","externalContactId":"29:ana","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"teams","scope":"user"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "sendReply {"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"value":{"x":1}},"Resposta da IA"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"teams","messageId":"sent-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > JSON inválido é recusado 1`] = `
+[
+  "resposta 400,"{\\"error\\":\\"Invalid JSON body\\"}"",
+]
+`;
+
+exports[`receção > erro inesperado 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "console.error "[API]","Error: sem base"",
+  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
+]
+`;
+
+exports[`receção > instalação removida 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}},"action":"remove"}",
+  "console.log "[TEAMS] Installation removed",{"conversationId":"chat-1","tenantId":"tenant-1"}",
+  "deactivateGroupInstallation {"tenantId":"tenant-1","conversationId":"chat-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > instalação removida sem tenant 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":null,"action":"remove"}",
+  "console.log "[TEAMS] Installation removed",{"conversationId":"chat-1","tenantId":null}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > lista é recusado 1`] = `
+[
+  "resposta 400,"{\\"error\\":\\"Invalid Teams activity\\"}"",
+]
+`;
+
+exports[`receção > mensagem sem texto 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > mensagem vazia 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"   ","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > outro tipo de atividade 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"typing","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > pedido que não vem da Microsoft 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "resposta 401,"{\\"error\\":\\"Unauthorized\\"}"",
+]
+`;
+
+exports[`receção > tenant dentro da conversa 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"installationUpdate","id":"act-1","text":"Olá, preciso de ajuda","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","tenantId":"tenant-2"},"channelData":null,"action":"remove"}",
+  "console.log "[TEAMS] Installation removed",{"conversationId":"chat-1","tenantId":"tenant-2"}",
+  "deactivateGroupInstallation {"tenantId":"tenant-2","conversationId":"chat-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção > texto é recusado 1`] = `
+[
+  "resposta 400,"{\\"error\\":\\"Invalid Teams activity\\"}"",
+]
+`;
+
+exports[`receção > vazio é recusado 1`] = `
+[
+  "resposta 400,"{\\"error\\":\\"Invalid Teams activity\\"}"",
+]
+`;
+
+exports[`troca de assistente > por comando num grupo 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"<at>MyDigitalBot</at> --assistentes","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"--assistentes"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "sendReply {"type":"message","id":"act-1","text":"--assistentes","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel","name":"Conversa"},"channelData":{"tenant":{"id":"tenant-1"},"team":{"id":"team-1","aadGroupId":"aad-team","name":"Equipa"},"channel":{"id":"canal-1","name":"Geral"}},"recipient":{"id":"28:bot","name":"MyDigitalBot"},"entities":[{"type":"mention","text":"<at>MyDigitalBot</at>","mentioned":{"id":"28:bot","name":"MyDigitalBot"}}]},"A troca de assistente só está disponível na conversa privada com o bot."",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`troca de assistente > por comando, só com cartão 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--assistentes","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"--assistentes"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"--assistentes","value":null,"isCommand":true,"locale":"pt","send":"[função]"}",
+  "sendReply {"type":"message","id":"act-1","text":"--assistentes","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"",{"attachments":[{"a":1}]}",
+  "envio {"ok":true,"id":"sent-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`troca de assistente > por palavra 1`] = `
+[
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"assistentes","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"assistentes"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"teams_from_id":"29:ana"},"channel":"teams"}",
+  "handleTeamsAssistantSwitch {"userId":42,"text":"assistentes","value":null,"isCommand":false,"locale":"pt","send":"[função]"}",
+  "sendReply {"type":"message","id":"act-1","text":"assistentes","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Escolhe",{"attachments":[{"a":1}]}",
+  "envio {"ok":true,"id":"sent-1"}",
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
