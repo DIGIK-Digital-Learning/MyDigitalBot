@@ -22,7 +22,7 @@ import {
   canDeleteItem,
   canEditItem,
   normalizeChain,
-} from "@/app/[locale]/(app)/broadcast/scheduled/helpers/scheduled.helpers";
+} from "@/app/[locale]/(app)/broadcast/scheduled/lib/scheduled.helpers";
 
 const t = (key, values) => (values ? `${key}:${JSON.stringify(values)}` : key);
 

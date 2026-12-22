@@ -17,12 +17,12 @@ import {
   formatDateTime,
   getScheduledGroups,
   getPayloadQuestion,
-} from "../helpers/scheduled.helpers";
+} from "../lib/scheduled.helpers";
 import {
   cleanText,
   looksLikeWhatsappBsuid,
   phonesMatch,
-} from "../helpers/recipient.helpers";
+} from "../lib/recipient.helpers";
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
