@@ -13,7 +13,6 @@
 export * from "./analyticsBase.repo";
 export * from "./analyticsUsers.repo";
 export * from "./analyticsAssistants.repo";
-export * from "./analyticsTemplates.repo";
 export * from "./analyticsMessages.repo";
 export * from "./analyticsAutomations.repo";
 export * from "./analyticsPendingOutreach.repo";

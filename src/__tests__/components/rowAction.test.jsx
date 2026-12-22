@@ -122,21 +122,21 @@ describe("textos e páginas (#238)", () => {
   });
 
   it.each([
-    "../../app/[locale]/(app)/users/page.jsx",
+    "../../app/[locale]/(app)/users/components/UsersTableRow.jsx",
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledTable.jsx",
-    "../../app/[locale]/(app)/automations/page.js",
-    "../../app/[locale]/(app)/broadcast/media/page.jsx",
-    "../../app/[locale]/(app)/assistants/page.jsx",
-    "../../app/[locale]/(app)/broadcast/tracked-links/page.jsx",
+    "../../app/[locale]/(app)/automations/components/RulesTable.jsx",
+    "../../app/[locale]/(app)/broadcast/media/components/MediaTable.jsx",
+    "../../app/[locale]/(app)/assistants/components/AssistantDetailsCard.jsx",
+    "../../app/[locale]/(app)/broadcast/tracked-links/components/SentLinksTable.jsx",
     "../../app/[locale]/(app)/broadcast/tracked-links/components/SavedLinksSection.jsx",
   ])("%s usa as ações partilhadas", (path) => {
     expect(read(path)).toMatch(/<RowAction(Link)?\b/);
   });
 
   it.each([
-    "../../app/[locale]/(app)/users/page.jsx",
+    "../../app/[locale]/(app)/users/components/UsersTableRow.jsx",
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledTable.jsx",
-    "../../app/[locale]/(app)/broadcast/tracked-links/page.jsx",
+    "../../app/[locale]/(app)/broadcast/tracked-links/components/SentLinksTable.jsx",
   ])("%s: clicar na linha faz o mesmo que «Ver»", (path) => {
     expect(read(path)).toContain("rowClickHandler(");
   });

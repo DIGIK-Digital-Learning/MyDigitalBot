@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isAllowedDestinationUrl } from "@/lib/security/destinationUrl";
-import { createContact } from "@/lib/repos/contact.repo";
+import { createContact } from "@/lib/repos/signup/contact.repo";
 import { POST } from "@/app/api/contact/route";
 
-vi.mock("@/lib/repos/contact.repo", () => ({
+vi.mock("@/lib/repos/signup/contact.repo", () => ({
   createContact: vi.fn().mockResolvedValue(false),
   hasRecentContactFromEmail: vi.fn().mockResolvedValue(false),
 }));

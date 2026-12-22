@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/planPrices.repo", () => ({
+vi.mock("@/lib/repos/plans/planPrices.repo", () => ({
   listPublicPlansWithPrices: vi.fn(),
   listPricesForPlan: vi.fn(),
   insertPlanPrice: vi.fn(),
   getPlanPrice: vi.fn(),
   deleteScheduledPlanPrice: vi.fn(),
 }));
-vi.mock("@/lib/repos/plans.repo", () => ({ getPlanById: vi.fn() }));
+vi.mock("@/lib/repos/plans/plans.repo", () => ({ getPlanById: vi.fn() }));
 
 import {
   cancelScheduledPlanPrice,

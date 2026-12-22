@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { ConfirmProvider } from "../components/Confirm/ConfirmProvider";
 import NavCursor from "../components/NavCursor/NavCursor";
 import TopLoader from "./(marketing)/components/TopLoader/TopLoader";
@@ -10,9 +14,25 @@ import { AuthProvider } from "../AuthContext";
 import { GlobalLoaderProvider } from "../LoadingScreen/GlobalLoaderContext";
 import { inter } from "../fonts/inter";
 import { routing } from "@/i18n/routing";
+import { SITE_NAME } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+/* Título das páginas que não têm o seu (login, app), na língua do URL. */
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+
+  const t = await getTranslations({ locale, namespace: "Common" });
+
+  return {
+    title: {
+      default: `${SITE_NAME} | ${t("siteTagline")}`,
+      template: `%s | ${SITE_NAME}`,
+    },
+  };
 }
 
 export default async function LocaleLayout({ children, params }) {

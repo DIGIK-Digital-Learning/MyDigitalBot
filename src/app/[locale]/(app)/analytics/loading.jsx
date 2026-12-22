@@ -1,4 +1,4 @@
-import AnalyticsSkeleton from "./AnalyticsSkeleton";
+import AnalyticsSkeleton from "./components/AnalyticsSkeleton";
 import styles from "./analytics.module.css";
 
 export default function Loading() {

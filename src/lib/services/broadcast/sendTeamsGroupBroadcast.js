@@ -2,19 +2,19 @@ import crypto from "crypto";
 import { openai } from "@/lib/openai/client";
 import { getBotToken } from "@/lib/teams/auth";
 import { isTrustedTeamsServiceUrl } from "@/lib/teams/serviceUrl";
-import { getOrganization } from "@/lib/repos/organizations.repo";
+import { getOrganization } from "@/lib/repos/organizations/organizations.repo";
 import {
   TEAMS_NOT_CONNECTED,
   channelNotConnectedBody,
   hasTeamsChannel,
 } from "@/lib/whatsapp/channel";
-import { getGroupInstallationsByIds } from "@/lib/repos/teamsInstallations.repo";
-import { createMessage } from "@/lib/repos/messages.repo";
+import { getGroupInstallationsByIds } from "@/lib/repos/teams/teamsInstallations.repo";
+import { createMessage } from "@/lib/repos/conversations/messages.repo";
 import {
   createThread,
   getGroupThreadForConversation,
-} from "@/lib/repos/threads.repo";
-import { createConversation } from "@/lib/services/openaiResponses.service";
+} from "@/lib/repos/conversations/threads.repo";
+import { createConversation } from "@/lib/services/openai/openaiResponses.service";
 import { BroadcastError, normalizeFiles } from "./shared";
 import { buildTeamsFileParts } from "./teamsAttachments";
 import { interpolateBroadcastMessage } from "./interpolateMessage";

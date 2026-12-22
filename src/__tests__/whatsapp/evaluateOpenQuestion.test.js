@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/openai/client", () => ({ openai: {} }));
-vi.mock("@/lib/services/openaiResponses.service", () => ({
+vi.mock("@/lib/services/openai/openaiResponses.service", () => ({
   resolveAssistantVectorStore: vi.fn(),
 }));
 import { AI_MODELS } from "@/lib/openai/models";

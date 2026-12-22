@@ -5,7 +5,7 @@ vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
   whatsappChannelBlock: vi.fn(async () => null),
 }));
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   createScheduledBroadcast: vi.fn(async (row) => ({
     id: "schedule-1",
     ...row,
@@ -13,7 +13,7 @@ vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
   countManualQueuedBroadcasts: vi.fn(async () => 0),
 }));
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   claimAdminDailySend: vi.fn(async () => ({ ok: true, used: 1, limit: 10 })),
   setAdminDailySendSource: vi.fn(async () => {}),
   releaseAdminDailySend: vi.fn(async () => {}),
@@ -28,7 +28,12 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
     limits: { scheduledMessages: null },
   })),
 }));
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   requireOwnedOrg: vi.fn(async () => ({
     orgId: 1,
     user: { id: "admin" },
@@ -36,11 +41,8 @@ vi.mock("@/lib/auth/guards", () => ({
   })),
   requireAllRecipientsToBeKnownUsers: vi.fn(() => [5700]),
   assertUsersBelongToOrg: vi.fn(),
-  handleApiError: (error) => {
-    throw error;
-  },
 }));
-import { createScheduledBroadcast } from "@/lib/repos/scheduledBroadcasts.repo";
+import { createScheduledBroadcast } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { POST } from "@/app/api/broadcast/schedule/route";
 
 describe("agendar pergunta aberta", () => {

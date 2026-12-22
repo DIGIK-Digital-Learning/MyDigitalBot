@@ -1,18 +1,9 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
 import {
-  getOrganizationOpeningBody,
-  updateOrganizationOpeningBody,
-} from "@/lib/repos/organizations.repo";
-import {
-  DEFAULT_OPENING_BODY,
-  OPENING_BODY_MAX_LENGTH,
-  OPENING_TEMPLATE_BUTTON,
-  OPENING_TEMPLATE_INTRO,
-  OPENING_TEMPLATE_OUTRO,
-  resolveOpeningBody,
-  sanitizeOpeningBody,
-} from "@/lib/whatsapp/openingTemplate";
+  getOpeningMessage,
+  saveOpeningMessage,
+} from "@/lib/services/organizations/openingMessage.service";
 import {
   handleApiError,
   parsePositiveInt,
@@ -22,18 +13,6 @@ import { PERMISSIONS } from "@/lib/auth/permissions";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function buildResponse(storedBody) {
-  return {
-    body: resolveOpeningBody(storedBody),
-    isDefault: !sanitizeOpeningBody(storedBody),
-    defaultBody: DEFAULT_OPENING_BODY,
-    intro: OPENING_TEMPLATE_INTRO,
-    outro: OPENING_TEMPLATE_OUTRO,
-    button: OPENING_TEMPLATE_BUTTON,
-    maxLength: OPENING_BODY_MAX_LENGTH,
-  };
-}
 
 export async function GET(req) {
   try {
@@ -48,9 +27,9 @@ export async function GET(req) {
     if (orgAuth.error) return orgAuth.error;
 
     return await withSessionReadAccess(orgAuth, async () => {
-      const stored = await getOrganizationOpeningBody(orgAuth.orgId);
+      const item = await getOpeningMessage(orgAuth.orgId);
 
-      return NextResponse.json({ item: buildResponse(stored) });
+      return NextResponse.json({ item });
     });
   } catch (err) {
     return handleApiError(err, "Failed to load opening message");
@@ -73,27 +52,8 @@ export async function PUT(req) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: PERMISSIONS.SETTINGS_INTEGRATIONS });
     if (orgAuth.error) return orgAuth.error;
 
-    const clean = sanitizeOpeningBody(body.body);
-
-    if (!clean) {
-      return NextResponse.json(
-        { error: "The opening message body cannot be empty" },
-        { status: 400 },
-      );
-    }
-
-    if (clean.length > OPENING_BODY_MAX_LENGTH) {
-      return NextResponse.json(
-        {
-          error: `The opening message body must have at most ${OPENING_BODY_MAX_LENGTH} characters`,
-        },
-        { status: 400 },
-      );
-    }
-
-    const stored = await updateOrganizationOpeningBody(orgAuth.orgId, clean);
-
-    return NextResponse.json({ ok: true, item: buildResponse(stored) });
+    const item = await saveOpeningMessage(orgAuth.orgId, body.body);
+    return NextResponse.json({ ok: true, item });
   } catch (err) {
     return handleApiError(err, "Failed to save opening message");
   }

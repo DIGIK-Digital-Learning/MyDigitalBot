@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 
-import QuickActionsBar from "@/app/[locale]/(app)/users/QuickActions/QuickActions";
+import QuickActionsBar from "@/app/[locale]/(app)/users/components/QuickActions/QuickActions";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key, vars) =>

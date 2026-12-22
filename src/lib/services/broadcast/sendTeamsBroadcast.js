@@ -1,19 +1,19 @@
 import crypto from "crypto";
 import { getBotToken } from "@/lib/teams/auth";
-import { getOrganization } from "@/lib/repos/organizations.repo";
+import { getOrganization } from "@/lib/repos/organizations/organizations.repo";
 import {
   TEAMS_NOT_CONNECTED,
   channelNotConnectedBody,
   hasTeamsChannel,
 } from "@/lib/whatsapp/channel";
-import { getTeamsUserInstallation } from "@/lib/repos/teamsInstallations.repo";
-import { getUserById } from "@/lib/repos/user.repo";
-import { createMessage } from "@/lib/repos/messages.repo";
-import { createQuestion, getQuestionById } from "@/lib/repos/questions.repo";
+import { getTeamsUserInstallation } from "@/lib/repos/teams/teamsInstallations.repo";
+import { getUserById } from "@/lib/repos/users/user.repo";
+import { createMessage } from "@/lib/repos/conversations/messages.repo";
+import { createQuestion, getQuestionById } from "@/lib/repos/questions/questions.repo";
 import { hasReplyButtons, questionExpiryDate } from "@/lib/whatsapp/question";
 import { buildQuestionCard } from "@/lib/teams/questionCard";
-import { parseQuestionOptions } from "./questionOptions";
-import { getUserThreadForChannel } from "@/lib/repos/threads.repo";
+import { parseQuestionOptions } from "@/lib/questions/questionOptions";
+import { getUserThreadForChannel } from "@/lib/repos/conversations/threads.repo";
 import { BroadcastError, normalizeFiles } from "./shared";
 import { buildTeamsFileParts } from "./teamsAttachments";
 import { interpolateBroadcastMessage } from "./interpolateMessage";

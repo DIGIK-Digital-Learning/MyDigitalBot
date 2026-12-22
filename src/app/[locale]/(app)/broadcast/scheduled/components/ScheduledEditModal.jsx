@@ -14,7 +14,7 @@ import {
   getScheduledGroups,
   toDateInputValue,
   toTimeParts,
-} from "../helpers/scheduled.helpers";
+} from "../lib/scheduled.helpers";
 import {
   buildUnresolvedEntry,
   canonicalizeRecipients,
@@ -24,8 +24,9 @@ import {
   getRecipientKey,
   getRecipientKind,
   getRecipientSecondary,
+  recipientKindKey,
   uniqueRecipients,
-} from "../helpers/recipient.helpers";
+} from "../lib/recipient.helpers";
 
 function normalizeDisplayText(value, fallback = "") {
   if (typeof value === "string") return value;
@@ -54,15 +55,6 @@ function getInitials(value) {
   const second = parts.length > 1 ? parts[1]?.[0] : "";
 
   return `${first}${second}`.toUpperCase();
-}
-
-function kindLabel(kind) {
-  if (kind === "phone") return "Phone";
-  if (kind === "bsuid") return "BSUID fallback";
-  if (kind === "bird") return "Bird fallback";
-  if (kind === "teams") return "Teams";
-
-  return "Recipient";
 }
 
 function buildCandidate(orgUser, channel) {
@@ -289,7 +281,7 @@ export default function ScheduledEditModal({
           <div>
             <h2>{translation("EditModal.title")}</h2>
             <p className={styles.modalSubtitle}>
-              Edit message, recipients, files and schedule.
+              {translation("EditModal.subtitle")}
             </p>
           </div>
 
@@ -360,8 +352,7 @@ export default function ScheduledEditModal({
                 <div>
                   <span>{translation("EditModal.recipients")}</span>
                   <p className={styles.sectionHint}>
-                    WhatsApp uses phone numbers first. BSUID/Bird IDs are only
-                    fallbacks.
+                    {translation("EditModal.recipientsHint")}
                   </p>
                 </div>
 
@@ -402,7 +393,7 @@ export default function ScheduledEditModal({
                                     : ""
                               }`}
                             >
-                              {kindLabel(entry.kind)}
+                              {translation(recipientKindKey(entry.kind))}
                             </span>
                           </div>
 
@@ -439,7 +430,7 @@ export default function ScheduledEditModal({
                     className={styles.fileRow}
                   >
                     <div className={styles.fileInfo}>
-                      <strong>{file.name || "Ficheiro"}</strong>
+                      <strong>{file.name || translation("EditModal.fileFallback")}</strong>
                       <span>{file.contentType || "-"}</span>
                     </div>
 

@@ -1,21 +1,15 @@
 import { NextResponse } from "next/server";
 import {
-  updateScheduledBroadcast,
-  deleteScheduledBroadcast,
-} from "@/lib/repos/scheduledBroadcasts.repo";
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+  assertScheduledBroadcastIsMutable,
+  deleteScheduledBroadcastForOrg,
+  updateScheduledBroadcastForOrg,
+} from "@/lib/services/broadcast/scheduledBroadcasts.service";
 import {
   cleanPatch,
   handleApiError,
   requireOrgForScheduledBroadcast,
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
-import { refundScheduledSend } from "@/lib/repos/adminDailySends.repo";
-import { dailySendsDayStart } from "@/lib/plans/dailySends";
-import { saveTrackedLinksWithinPlan } from "@/lib/services/plans/planLimits";
-
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -26,15 +20,6 @@ const ALLOWED_PATCH_FIELDS = [
 ];
 
 const ALLOWED_MANUAL_STATUSES = new Set([
-  "queued",
-  "cancelled",
-]);
-
-const MUTABLE_STATUSES = new Set([
-  "queued",
-]);
-
-const DELETABLE_STATUSES = new Set([
   "queued",
   "cancelled",
 ]);
@@ -102,19 +87,8 @@ export async function PATCH(req, { params }) {
 
     if (orgAuth.error) return orgAuth.error;
 
-    if (
-      !MUTABLE_STATUSES.has(
-        String(orgAuth.broadcast.status),
-      )
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "Only queued broadcasts can be updated.",
-        },
-        { status: 409 },
-      );
-    }
+    /* Só as agendadas à espera se editam (409 antes das validações). */
+    assertScheduledBroadcastIsMutable(orgAuth);
 
     const patch = cleanPatch(
       body,
@@ -169,81 +143,9 @@ export async function PATCH(req, { params }) {
       );
     }
 
-    /*
-     * O canal fixa o formato do payload (userIds vs recipients, abertura),
-     * por isso não se muda numa agenda existente.
-     */
-    if (
-      body.channel !== undefined &&
-      body.channel !== orgAuth.broadcast.channel
-    ) {
-      return NextResponse.json(
-        { error: "The channel of a scheduled broadcast cannot be changed." },
-        { status: 400 },
-      );
-    }
-
-    /*
-     * O payload nunca é gravado como vem do cliente: passa pelas mesmas
-     * validações do agendamento e o número de destinatários é recalculado.
-     */
-    if (body.payload !== undefined) {
-      const built = await buildScheduledPayload({
-        orgAuth,
-        channel: orgAuth.broadcast.channel,
-        payload: body.payload,
-      });
-
-      if (built.error) {
-        return NextResponse.json({ error: built.error }, { status: 400 });
-      }
-
-      /* Links rastreados do plano (#189): um link novo na edição conta. */
-      const links = await saveTrackedLinksWithinPlan(
-        orgAuth.orgId,
-        built.payload.trackedLinks,
-      );
-      if (links.body) {
-        return NextResponse.json(links.body, { status: 409 });
-      }
-
-      patch.payload = built.payload;
-      patch.recipient_count = built.recipientCount;
-    }
-
-    if (Object.keys(patch).length === 0) {
-      return NextResponse.json(
-        {
-          error:
-            "No valid fields provided to update.",
-        },
-        { status: 400 },
-      );
-    }
-
-    const data = await updateScheduledBroadcast(
-      orgAuth.broadcastId,
-      patch,
-    );
-
-    /*
-     * Limite diário de envios (#188): cancelar uma agendada no dia em que
-     * foi agendada devolve o envio ao canal dela. Noutro dia não muda nada.
-     */
-    if (patch.status === "cancelled") {
-      await refundScheduledSend(orgAuth.broadcastId, dailySendsDayStart());
-    }
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.BROADCAST_SCHEDULE_UPDATED,
-      entityType: "scheduled_broadcast",
-      entityId: orgAuth.broadcastId,
-      details: {
-        fields: Object.keys(patch),
-        status: patch.status ?? null,
-        scheduledFor: patch.scheduled_for ?? null,
-        channel: data?.channel ?? null,
-      },
+    const data = await updateScheduledBroadcastForOrg(orgAuth, patch, {
+      channel: body.channel,
+      payload: body.payload,
     });
 
     return NextResponse.json({
@@ -266,36 +168,7 @@ export async function DELETE(_req, { params }) {
 
     if (orgAuth.error) return orgAuth.error;
 
-    if (
-      !DELETABLE_STATUSES.has(
-        String(orgAuth.broadcast.status),
-      )
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "Only queued or cancelled broadcasts can be deleted.",
-        },
-        { status: 409 },
-      );
-    }
-
-    await deleteScheduledBroadcast(
-      orgAuth.broadcastId,
-    );
-
-    /* Eliminar no mesmo dia também devolve o envio (#188). */
-    await refundScheduledSend(orgAuth.broadcastId, dailySendsDayStart());
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.BROADCAST_SCHEDULE_DELETED,
-      entityType: "scheduled_broadcast",
-      entityId: orgAuth.broadcastId,
-      details: {
-        status: orgAuth.broadcast?.status ?? null,
-        scheduledFor: orgAuth.broadcast?.scheduled_for ?? null,
-      },
-    });
+    await deleteScheduledBroadcastForOrg(orgAuth);
 
     return NextResponse.json({
       success: true,

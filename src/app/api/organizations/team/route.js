@@ -14,8 +14,8 @@ import {
   listTeam,
   removeTeamMember,
   resendTeamInvite,
-} from "@/lib/services/team/team.service";
-import { listUserTypes } from "@/lib/services/team/userTypes.service";
+} from "@/lib/services/organizations/team.service";
+import { listUserTypes } from "@/lib/services/organizations/userTypes.service";
 
 /*
  * Definições → Equipa (#247, parte 3/4): as contas que entram na app.

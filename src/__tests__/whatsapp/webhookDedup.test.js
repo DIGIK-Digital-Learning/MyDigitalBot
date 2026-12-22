@@ -2,13 +2,13 @@
 import crypto from "crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest, after } from "next/server";
-import { recordWebhookEvent } from "@/lib/repos/webhookEvents.repo";
+import { recordWebhookEvent } from "@/lib/repos/conversations/webhookEvents.repo";
 
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal()),
   after: vi.fn(),
 }));
-vi.mock("@/lib/repos/webhookEvents.repo");
+vi.mock("@/lib/repos/conversations/webhookEvents.repo");
 vi.mock("@supabase/supabase-js", () => ({ createClient: vi.fn(() => ({})) }));
 vi.mock("@/lib/openai/client", () => ({ openai: {} }));
 

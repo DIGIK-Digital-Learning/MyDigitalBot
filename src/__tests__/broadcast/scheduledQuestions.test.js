@@ -4,7 +4,7 @@ import {
   canEditItem,
   getPayloadQuestion,
   normalizeBroadcast,
-} from "@/app/[locale]/(app)/broadcast/scheduled/helpers/scheduled.helpers";
+} from "@/app/[locale]/(app)/broadcast/scheduled/lib/scheduled.helpers";
 
 function row(payload, extra = {}) {
   return {

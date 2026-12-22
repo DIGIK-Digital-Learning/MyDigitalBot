@@ -11,7 +11,7 @@ import { PERMISSIONS } from "@/lib/auth/permissions";
 import {
   resetOrganizationLogo,
   saveOrganizationLogo,
-} from "@/lib/services/organizationLogo.service";
+} from "@/lib/services/organizations/organizationLogo.service";
 
 export async function POST(request) {
   try {

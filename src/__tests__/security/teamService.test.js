@@ -9,7 +9,7 @@ import {
   normalizeEmail,
   removeTeamMember,
   resendTeamInvite,
-} from "@/lib/services/team/team.service";
+} from "@/lib/services/organizations/team.service";
 
 /*
  * Definições → Equipa (#247, parte 3/4). Regras de 24/11/2026: máximo de

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useLocale } from "next-intl";
 import {
   AlertCircle,
   CheckCircle2,
@@ -17,26 +18,15 @@ import {
   formatDateTime,
   getScheduledGroups,
   getPayloadQuestion,
-} from "../helpers/scheduled.helpers";
+} from "../lib/scheduled.helpers";
 import {
   cleanText,
   looksLikeWhatsappBsuid,
   phonesMatch,
-} from "../helpers/recipient.helpers";
+} from "../lib/recipient.helpers";
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-
-function safeTranslate(translation, key, fallback) {
-  try {
-    if (typeof translation?.has === "function") {
-      return translation.has(key) ? translation(key) : fallback;
-    }
-
-    return fallback;
-  } catch {
-    return fallback;
-  }
-}
+import useServerMessage from "@/app/hooks/useServerMessage";
 
 function getItemPayload(item) {
   return item?.payload && typeof item.payload === "object" ? item.payload : {};
@@ -246,7 +236,11 @@ function getStatusIcon(status) {
   return <Clock3 aria-hidden />;
 }
 
-function buildRecipientRows(selectedItem, orgUsers, unnamedGroupLabel) {
+function buildRecipientRows(
+  selectedItem,
+  orgUsers,
+  { unnamedGroupLabel, unknownRecipientLabel },
+) {
   /* Mensagem para grupos do Teams (#166): uma linha por grupo. */
   const groups = getScheduledGroups(selectedItem);
 
@@ -306,7 +300,7 @@ function buildRecipientRows(selectedItem, orgUsers, unnamedGroupLabel) {
       cleanText(matchedUser?.whatsappBsuid) ||
       cleanText(recipient.whatsappBsuid) ||
       cleanText(recipient.value) ||
-      "Unknown recipient";
+      unknownRecipientLabel;
 
     const phoneNumber =
       cleanText(matchedUser?.phoneNumber) || cleanText(recipient.phoneNumber);
@@ -347,7 +341,7 @@ function buildRecipientRows(selectedItem, orgUsers, unnamedGroupLabel) {
   });
 }
 
-function getFiles(payload) {
+function getFiles(payload, translation) {
   const files = Array.isArray(payload.files) ? payload.files : [];
   const imageUrls = Array.isArray(payload.imageUrls) ? payload.imageUrls : [];
 
@@ -356,7 +350,7 @@ function getFiles(payload) {
     .filter((url) => !files.some((file) => file?.url === url))
     .map((url, index) => ({
       url,
-      name: `Image ${index + 1}`,
+      name: translation("ViewModal.image", { index: index + 1 }),
       contentType: "image/*",
     }));
 
@@ -375,23 +369,27 @@ export default function ScheduledViewModal({
   handleDelete,
 }) {
   const { can, lock } = usePermissions();
+  const locale = useLocale();
+  const serverMessage = useServerMessage();
   const payload = getItemPayload(selectedItem);
   const result = getItemResult(selectedItem);
 
-  const unnamedGroupLabel = safeTranslate(
-    translation,
-    "EditModal.unnamedGroup",
-    "Unnamed group",
-  );
+  const unnamedGroupLabel = translation("EditModal.unnamedGroup");
+
+  const unknownRecipientLabel = translation("ViewModal.unknownRecipient");
 
   const recipientRows = useMemo(
-    () => buildRecipientRows(selectedItem, orgUsers, unnamedGroupLabel),
-    [selectedItem, orgUsers, unnamedGroupLabel],
+    () =>
+      buildRecipientRows(selectedItem, orgUsers, {
+        unnamedGroupLabel,
+        unknownRecipientLabel,
+      }),
+    [selectedItem, orgUsers, unnamedGroupLabel, unknownRecipientLabel],
   );
 
   const isGroupItem = Boolean(getScheduledGroups(selectedItem));
 
-  const files = useMemo(() => getFiles(payload), [payload]);
+  const files = useMemo(() => getFiles(payload, translation), [payload, translation]);
 
   const trackedLinks = Array.isArray(payload.trackedLinks)
     ? payload.trackedLinks
@@ -436,11 +434,7 @@ export default function ScheduledViewModal({
           <div>
             <h2>{translation("ViewModal.title")}</h2>
             <p className={styles.modalSubtitle}>
-              {safeTranslate(
-                translation,
-                "ViewModal.subtitle",
-                "Full scheduled broadcast information",
-              )}
+              {translation("ViewModal.subtitle")}
             </p>
           </div>
 
@@ -448,7 +442,7 @@ export default function ScheduledViewModal({
             type="button"
             className={styles.closeButton}
             onClick={closeViewModal}
-            aria-label="Close"
+            aria-label={translation("ViewModal.close")}
           >
             <X aria-hidden />
           </button>
@@ -477,7 +471,7 @@ export default function ScheduledViewModal({
           <div className={styles.viewSectionTitle}>
             <Clock3 aria-hidden />
             <span>
-              {safeTranslate(translation, "ViewModal.scheduleInfo", "Schedule")}
+              {translation("ViewModal.schedule")}
             </span>
           </div>
 
@@ -490,6 +484,7 @@ export default function ScheduledViewModal({
                 {formatDateTime(
                   selectedItem.scheduledFor,
                   selectedItem.timezone,
+                  locale,
                 )}
               </p>
             </div>
@@ -505,7 +500,7 @@ export default function ScheduledViewModal({
               <span className={styles.detailLabel}>
                 {translation("ViewModal.createdAt")}
               </span>
-              <p>{formatDateTime(selectedItem.createdAt)}</p>
+              <p>{formatDateTime(selectedItem.createdAt, undefined, locale)}</p>
             </div>
 
             <div>
@@ -538,11 +533,7 @@ export default function ScheduledViewModal({
             <div className={styles.viewSectionTitle}>
               <FileText aria-hidden />
               <span>
-                {safeTranslate(
-                  translation,
-                  `ViewModal.question.${question.kind}`,
-                  "Pergunta",
-                )}
+                {translation(`ViewModal.question.${question.kind}`)}
               </span>
             </div>
 
@@ -558,11 +549,7 @@ export default function ScheduledViewModal({
 
               {question.kind === "open" && question.expectedAnswer ? (
                 <p className={styles.fullMessage}>
-                  {safeTranslate(
-                    translation,
-                    "ViewModal.question.expectedAnswer",
-                    "Resposta esperada",
-                  )}
+                  {translation("ViewModal.question.expectedAnswer")}
                   : {question.expectedAnswer}
                 </p>
               ) : null}
@@ -575,27 +562,29 @@ export default function ScheduledViewModal({
             <div className={styles.viewSectionTitle}>
               <Send aria-hidden />
               <span>
-                {safeTranslate(
-                  translation,
-                  "ViewModal.template",
-                  "WhatsApp template",
-                )}
+                {translation("ViewModal.template")}
               </span>
             </div>
 
             <div className={styles.templateInfoBox}>
               <div>
-                <span className={styles.detailLabel}>Name</span>
+                <span className={styles.detailLabel}>
+                  {translation("ViewModal.templateName")}
+                </span>
                 <p>{template.name || "-"}</p>
               </div>
 
               <div>
-                <span className={styles.detailLabel}>Project ID</span>
+                <span className={styles.detailLabel}>
+                  {translation("ViewModal.templateProject")}
+                </span>
                 <p className={styles.monoText}>{template.projectId || "-"}</p>
               </div>
 
               <div>
-                <span className={styles.detailLabel}>Language</span>
+                <span className={styles.detailLabel}>
+                  {translation("ViewModal.templateLanguage")}
+                </span>
                 <p>{template.languageCode || "-"}</p>
               </div>
             </div>
@@ -608,12 +597,8 @@ export default function ScheduledViewModal({
               <Users aria-hidden />
               <span>
                 {isGroupItem
-                  ? safeTranslate(translation, "ViewModal.groups", "Teams groups")
-                  : safeTranslate(
-                      translation,
-                      "ViewModal.recipients",
-                      "Recipients",
-                    )}
+                  ? translation("ViewModal.groups")
+                  : translation("ViewModal.recipients")}
               </span>
             </div>
 
@@ -632,7 +617,11 @@ export default function ScheduledViewModal({
 
                       <div className={styles.recipientMeta}>
                         {recipient.phoneNumber ? (
-                          <span>Phone: {recipient.phoneNumber}</span>
+                          <span>
+                            {translation("ViewModal.phone", {
+                              value: recipient.phoneNumber,
+                            })}
+                          </span>
                         ) : null}
 
                         {recipient.email ? (
@@ -648,11 +637,19 @@ export default function ScheduledViewModal({
                         ) : null}
 
                         {recipient.birdContactId ? (
-                          <span>Bird contact: {recipient.birdContactId}</span>
+                          <span>
+                            {translation("ViewModal.birdContact", {
+                              value: recipient.birdContactId,
+                            })}
+                          </span>
                         ) : null}
 
                         {recipient.userId ? (
-                          <span>User ID: {recipient.userId}</span>
+                          <span>
+                            {translation("ViewModal.userId", {
+                              value: recipient.userId,
+                            })}
+                          </span>
                         ) : null}
                       </div>
                     </div>
@@ -664,11 +661,9 @@ export default function ScheduledViewModal({
                     >
                       {getStatusIcon(recipient.status)}
                       <span>
-                        {safeTranslate(
-                          translation,
-                          `Statuses.${recipient.status}`,
-                          recipient.status,
-                        )}
+                        {translation.has(`Statuses.${recipient.status}`)
+                          ? translation(`Statuses.${recipient.status}`)
+                          : recipient.status}
                       </span>
                     </span>
                   </div>
@@ -676,12 +671,18 @@ export default function ScheduledViewModal({
                   {recipient.kind || recipient.resultStatusCode ? (
                     <div className={styles.recipientTechnicalRow}>
                       {recipient.kind ? (
-                        <span>Type: {recipient.kind}</span>
+                        <span>
+                          {translation("ViewModal.kind", {
+                            value: recipient.kind,
+                          })}
+                        </span>
                       ) : null}
 
                       {recipient.resultStatusCode ? (
                         <span>
-                          Provider status: {recipient.resultStatusCode}
+                          {translation("ViewModal.providerStatus", {
+                            value: recipient.resultStatusCode,
+                          })}
                         </span>
                       ) : null}
                     </div>
@@ -689,7 +690,7 @@ export default function ScheduledViewModal({
 
                   {recipient.reason ? (
                     <div className={styles.recipientReason}>
-                      {recipient.reason}
+                      {serverMessage(recipient.reason)}
                     </div>
                   ) : null}
                 </div>
@@ -697,11 +698,7 @@ export default function ScheduledViewModal({
             </div>
           ) : (
             <div className={styles.emptyDetailBox}>
-              {safeTranslate(
-                translation,
-                "ViewModal.noRecipients",
-                "No recipient details were saved in this scheduled broadcast.",
-              )}
+              {translation("ViewModal.noRecipients")}
             </div>
           )}
         </div>
@@ -711,32 +708,28 @@ export default function ScheduledViewModal({
             <div className={styles.viewSectionTitle}>
               <CheckCircle2 aria-hidden />
               <span>
-                {safeTranslate(
-                  translation,
-                  "ViewModal.deliverySummary",
-                  "Delivery summary",
-                )}
+                {translation("ViewModal.deliverySummary")}
               </span>
             </div>
 
             <div className={styles.deliverySummary}>
               <div>
                 <span>
-                  {safeTranslate(translation, "Common.success", "Success")}
+                  {translation("ViewModal.success")}
                 </span>
                 <strong>{okCount}</strong>
               </div>
 
               <div>
                 <span>
-                  {safeTranslate(translation, "Common.failed", "Failed")}
+                  {translation("ViewModal.failed")}
                 </span>
                 <strong>{failedCount}</strong>
               </div>
 
               <div>
                 <span>
-                  {safeTranslate(translation, "Table.status", "Status")}
+                  {translation("Table.status")}
                 </span>
                 <strong>
                   {translation(`Statuses.${selectedItem.status}`)}
@@ -746,7 +739,7 @@ export default function ScheduledViewModal({
 
             {selectedItem.lastError || result.error ? (
               <div className={styles.deliveryErrorBox}>
-                {selectedItem.lastError || result.error}
+                {serverMessage(selectedItem.lastError || result.error)}
               </div>
             ) : null}
           </div>
@@ -757,11 +750,7 @@ export default function ScheduledViewModal({
             <div className={styles.viewSectionTitle}>
               <Link2 aria-hidden />
               <span>
-                {safeTranslate(
-                  translation,
-                  "ViewModal.trackedLinks",
-                  "Tracked links",
-                )}
+                {translation("ViewModal.trackedLinks")}
               </span>
             </div>
 
@@ -769,7 +758,7 @@ export default function ScheduledViewModal({
               {trackedLinks.map((link, index) => (
                 <div key={`${link.key || index}`} className={styles.linkCard}>
                   <strong>
-                    {link.label || link.key || `Link ${index + 1}`}
+                    {link.label || link.key || translation("ViewModal.link", { index: index + 1 })}
                   </strong>
                   <span className={styles.monoText}>
                     {"{{link."}
@@ -788,7 +777,7 @@ export default function ScheduledViewModal({
             <div className={styles.viewSectionTitle}>
               <FileText aria-hidden />
               <span>
-                {safeTranslate(translation, "ViewModal.files", "Files")}
+                {translation("ViewModal.files")}
               </span>
             </div>
 
@@ -802,7 +791,7 @@ export default function ScheduledViewModal({
                   className={styles.fileCard}
                 >
                   <FileText aria-hidden />
-                  <span>{file.name || file.url || `File ${index + 1}`}</span>
+                  <span>{file.name || file.url || translation("ViewModal.file", { index: index + 1 })}</span>
                 </a>
               ))}
             </div>

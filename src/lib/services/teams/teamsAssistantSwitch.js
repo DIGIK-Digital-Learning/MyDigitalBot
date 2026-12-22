@@ -4,8 +4,8 @@ import {
   isSwitchKeyword,
   switchConfirmationText,
 } from "@/lib/whatsapp/assistantSwitch";
-import { getAssistantsInOrg } from "@/lib/repos/assistants.repo";
-import { getUserById, updateUser } from "@/lib/repos/user.repo";
+import { getAssistantsInOrg } from "@/lib/repos/assistants/assistants.repo";
+import { getUserById, updateUser } from "@/lib/repos/users/user.repo";
 
 /*
  * Troca de assistente no Teams (#155), como no WhatsApp (#132).

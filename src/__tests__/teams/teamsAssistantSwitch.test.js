@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/assistants.repo", () => ({ getAssistantsInOrg: vi.fn() }));
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({ getAssistantsInOrg: vi.fn() }));
+vi.mock("@/lib/repos/users/user.repo", () => ({
   getUserById: vi.fn(),
   updateUser: vi.fn(),
 }));

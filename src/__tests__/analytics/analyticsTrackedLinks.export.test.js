@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ rows: vi.fn() }));
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({}) }));
 vi.mock("@/lib/repos/analytics/analyticsBase.repo", () => ({ fetchExportRows: mocks.rows }));
-import { getTrackedLinkReportsByOrg } from "@/lib/repos/trackedLinks.repo";
+import { getTrackedLinkReportsByOrg } from "@/lib/repos/broadcast/trackedLinks.repo";
 
 beforeEach(() => vi.resetAllMocks());
 

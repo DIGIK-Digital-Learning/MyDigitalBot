@@ -1,6 +1,6 @@
 import { openai } from "@/lib/openai/client";
 import { textModelRequest } from "@/lib/openai/models";
-import { stripOpenAICitations } from "@/lib/services/removeOAiCitations";
+import { stripOpenAICitations } from "@/lib/services/openai/removeOAiCitations";
 
 export const SUGGESTION_KINDS = ["message", "quiz", "survey", "open"];
 export const SUGGESTION_PROMPT_MAX_LENGTH = 600;

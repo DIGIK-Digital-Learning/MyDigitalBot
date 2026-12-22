@@ -6,7 +6,7 @@ import {
   getScopedReadClient,
   withSessionReadAccess,
 } from "@/lib/db/readAccess";
-import { createMessage, getMessagesInThread } from "@/lib/repos/messages.repo";
+import { createMessage, getMessagesInThread } from "@/lib/repos/conversations/messages.repo";
 import { countRows } from "@/lib/repos/analytics/analyticsBase.repo";
 import { requireOrgForThread } from "@/lib/auth/guards";
 import { GET } from "@/app/api/threads/[threadId]/messages/route";

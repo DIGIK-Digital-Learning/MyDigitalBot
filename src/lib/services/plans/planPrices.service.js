@@ -4,8 +4,8 @@ import {
   insertPlanPrice,
   listPricesForPlan,
   listPublicPlansWithPrices,
-} from "@/lib/repos/planPrices.repo";
-import { getPlanById } from "@/lib/repos/plans.repo";
+} from "@/lib/repos/plans/planPrices.repo";
+import { getPlanById } from "@/lib/repos/plans/plans.repo";
 
 /*
  * Preços dos planos (L1, decidido a 18/12): vivem na base de dados, editam-se

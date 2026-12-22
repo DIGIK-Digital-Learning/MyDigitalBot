@@ -8,8 +8,8 @@ import ScheduledEditModal, {
 } from "@/app/[locale]/(app)/broadcast/scheduled/components/ScheduledEditModal";
 import {
   normalizeUser,
-} from "@/app/[locale]/(app)/broadcast/scheduled/helpers/recipient.helpers";
-import { normalizeBroadcast } from "@/app/[locale]/(app)/broadcast/scheduled/helpers/scheduled.helpers";
+} from "@/app/[locale]/(app)/broadcast/scheduled/lib/recipient.helpers";
+import { normalizeBroadcast } from "@/app/[locale]/(app)/broadcast/scheduled/lib/scheduled.helpers";
 
 const translation = (key) => key;
 

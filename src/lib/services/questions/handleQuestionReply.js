@@ -11,13 +11,13 @@ import {
   createMessage,
   getMessageByProviderId,
   getRecentQuestionMessagesForUser,
-} from "@/lib/repos/messages.repo";
+} from "@/lib/repos/conversations/messages.repo";
 import {
   createQuestionAnswer,
   getQuestionAnswer,
   getQuestionById,
   updateQuestionAnswerEvaluation,
-} from "@/lib/repos/questions.repo";
+} from "@/lib/repos/questions/questions.repo";
 import { interpolateBroadcastMessage } from "@/lib/services/broadcast/interpolateMessage";
 import { evaluateOpenQuestion } from "./evaluateOpenQuestion";
 import { appendQuestionContext } from "./appendQuestionContext";

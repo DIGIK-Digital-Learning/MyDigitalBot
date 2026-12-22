@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   requireOwnedOrg: vi.fn(),
 }));
 
-vi.mock("@/lib/services/organizationFavicon.service", () => ({
+vi.mock("@/lib/services/organizations/organizationFavicon.service", () => ({
   loadOrganizationFavicon: mocks.loadOrganizationFavicon,
   saveOrganizationFavicon: mocks.saveOrganizationFavicon,
   resetOrganizationFavicon: mocks.resetOrganizationFavicon,

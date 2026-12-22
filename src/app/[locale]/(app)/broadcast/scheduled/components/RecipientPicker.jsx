@@ -19,7 +19,8 @@ import {
   getRecipientKey,
   getRecipientKind,
   mapRecipientsToEntries,
-} from "../helpers/recipient.helpers";
+  recipientKindKey,
+} from "../lib/recipient.helpers";
 
 function safeArray(value) {
   return Array.isArray(value) ? value : [];
@@ -57,15 +58,6 @@ function getEntryKind(entry, channel) {
   return entry?.kind || getRecipientKind(entry?.payloadRecipient, channel);
 }
 
-function getKindLabel(kind) {
-  if (kind === "phone") return "Phone";
-  if (kind === "bsuid") return "BSUID fallback";
-  if (kind === "bird") return "Bird fallback";
-  if (kind === "teams") return "Teams";
-
-  return "Recipient";
-}
-
 function KindIcon({ kind }) {
   if (kind === "phone") return <Phone aria-hidden />;
   if (kind === "bsuid") return <Smartphone aria-hidden />;
@@ -82,9 +74,10 @@ function RecipientCard({
   actionLabel,
   actionIcon,
   onAction,
+  translation,
 }) {
   const kind = getEntryKind(entry, channel);
-  const name = entry?.name || entry?.key || "Unknown recipient";
+  const name = entry?.name || entry?.key || translation("ViewModal.unknownRecipient");
   const secondary = entry?.secondary || "-";
   const initials = entry?.initials || getInitials(name);
 
@@ -120,12 +113,12 @@ function RecipientCard({
             }`}
           >
             <KindIcon kind={kind} />
-            {getKindLabel(kind)}
+            {translation(recipientKindKey(kind))}
           </span>
 
           {entry?.unresolved ? (
             <span className={styles.pickerUnresolvedBadge}>
-              No app user match
+              {translation("RecipientPicker.noMatch")}
             </span>
           ) : null}
         </div>
@@ -273,8 +266,7 @@ export default function RecipientPicker({
           <div>
             <h2>{translation("RecipientPicker.title")}</h2>
             <p>
-              Phone numbers are preferred for WhatsApp. BSUID/Bird IDs are only
-              fallback recipients.
+              {translation("EditModal.recipientsHint")}
             </p>
           </div>
 
@@ -309,7 +301,11 @@ export default function RecipientPicker({
             <div className={styles.pickerColumnHeaderNice}>
               <div>
                 <h3>{translation("RecipientPicker.selected")}</h3>
-                <span>{filteredSelectedEntries.length} shown</span>
+                <span>
+                  {translation("RecipientPicker.shown", {
+                    count: filteredSelectedEntries.length,
+                  })}
+                </span>
               </div>
             </div>
 
@@ -320,6 +316,7 @@ export default function RecipientPicker({
                     key={`selected-${entry.key}`}
                     entry={entry}
                     channel={channel}
+                    translation={translation}
                     selected
                     actionLabel={translation("RecipientPicker.remove")}
                     actionIcon={<UserMinus aria-hidden />}
@@ -339,7 +336,11 @@ export default function RecipientPicker({
             <div className={styles.pickerColumnHeaderNice}>
               <div>
                 <h3>{translation("RecipientPicker.available")}</h3>
-                <span>{filteredAvailableEntries.length} shown</span>
+                <span>
+                  {translation("RecipientPicker.shown", {
+                    count: filteredAvailableEntries.length,
+                  })}
+                </span>
               </div>
             </div>
 
@@ -355,6 +356,7 @@ export default function RecipientPicker({
                     key={`available-${entry.key}`}
                     entry={entry}
                     channel={channel}
+                    translation={translation}
                     actionLabel={translation("RecipientPicker.add")}
                     actionIcon={<UserPlus aria-hidden />}
                     onAction={() => toggleDraftKey(entry.key)}

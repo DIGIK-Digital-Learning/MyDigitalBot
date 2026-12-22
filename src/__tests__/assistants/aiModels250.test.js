@@ -46,7 +46,7 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
   getOrgLimits: mocks.getOrgLimits,
 }));
 
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   countAssistantsByOrg: vi.fn(async () => 0),
   createAssistant: mocks.createAssistant,
   updateAssistant: mocks.updateAssistant,
@@ -54,14 +54,14 @@ vi.mock("@/lib/repos/assistants.repo", () => ({
   deleteAssistant: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/store.repo", () => ({ getStoreById: vi.fn() }));
+vi.mock("@/lib/repos/assistants/store.repo", () => ({ getStoreById: vi.fn() }));
 
 vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),
 }));
 
 import { AI_MODELS, textModelRequest } from "@/lib/openai/models";
-import { generateAssistantResponse } from "@/lib/services/openaiResponses.service";
+import { generateAssistantResponse } from "@/lib/services/openai/openaiResponses.service";
 import { suggestMessageText } from "@/lib/services/broadcast/suggestMessageText";
 import { POST as createAssistantRoute } from "@/app/api/assistants/route";
 import { PATCH as editAssistantRoute } from "@/app/api/assistants/[assistantId]/route";

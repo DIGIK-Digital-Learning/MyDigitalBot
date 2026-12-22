@@ -9,6 +9,7 @@ import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
 import { isAllowedDestinationUrl } from "@/lib/security/destinationUrl";
 
 import styles from "./createLinkModal.module.css";
+import { createTrackedLink } from "../lib/trackedLinks.api";
 
 /* Os mesmos máximos do servidor (POST /api/tracked-links/library). */
 export const LABEL_MAX = 100;
@@ -74,18 +75,13 @@ export default function CreateLinkModal({ orgId, open, onClose, onCreated }) {
     setSaving(true);
 
     try {
-      const res = await fetch("/api/tracked-links/library", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orgId,
-          label: trimmedLabel,
-          destinationUrl: trimmedUrl,
-        }),
+      const { ok, data } = await createTrackedLink({
+        orgId,
+        label: trimmedLabel,
+        destinationUrl: trimmedUrl,
       });
-      const data = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
+      if (!ok) {
         setSaving(false);
 
         /* Demo terminada: o aviso com "Ativar plano". */

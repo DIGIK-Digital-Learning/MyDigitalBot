@@ -79,11 +79,11 @@ describe("sem botões «Atualizar» (#236)", () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
   it.each([
-    "../../app/[locale]/(app)/analytics/page.js",
-    "../../app/[locale]/(app)/automations/page.js",
+    "../../app/[locale]/(app)/analytics/components/HeaderActions.jsx",
+    "../../app/[locale]/(app)/automations/components/AutomationsToolbar.jsx",
     "../../app/[locale]/(app)/broadcast/scheduled/components/ScheduledFilters.jsx",
     "../../app/[locale]/(app)/settings/components/ActivityFilters.jsx",
-    "../../app/[locale]/(app)/users/ViewUserModal.jsx",
+    "../../app/[locale]/(app)/users/components/ViewUserModal.jsx",
   ])("%s não tem o botão", (path) => {
     const source = read(path);
     expect(source).not.toMatch(/RefreshCw|RefreshCcw/);
@@ -91,10 +91,10 @@ describe("sem botões «Atualizar» (#236)", () => {
   });
 
   it.each([
-    "../../app/[locale]/(app)/analytics/page.js",
-    "../../app/[locale]/(app)/automations/page.js",
-    "../../app/[locale]/(app)/broadcast/scheduled/page.js",
-    "../../app/[locale]/(app)/settings/components/ActivityLog.jsx",
+    "../../app/[locale]/(app)/analytics/hooks/useAnalyticsMetrics.js",
+    "../../app/[locale]/(app)/automations/hooks/useAutomations.js",
+    "../../app/[locale]/(app)/broadcast/scheduled/hooks/useScheduledItems.js",
+    "../../app/[locale]/(app)/settings/hooks/useActivityLog.js",
   ])("%s atualiza sozinho ao voltar", (path) => {
     expect(read(path)).toContain("useRefreshOnReturn(");
   });

@@ -1,4 +1,7 @@
 import { useId } from "react";
+import { enGB } from "date-fns/locale/en-GB";
+import { pt } from "date-fns/locale/pt";
+import { useLocale } from "next-intl";
 import DatePicker from "react-datepicker";
 
 import styles from "../../broadcast.module.css";
@@ -24,6 +27,7 @@ export default function SchedulePanel({
   limitWarning = null,
 }) {
   const timeSelectId = useId();
+  const locale = useLocale();
 
   /*
    * #235: a hora escolhe-se numa lista de 15 em 15 minutos, das 08:00 às
@@ -86,6 +90,14 @@ export default function SchedulePanel({
             }}
             inline
             dateFormat="dd/MM/yyyy"
+            locale={locale === "en" ? enGB : pt}
+            previousMonthAriaLabel={translation("Broadcast.previousMonth")}
+            nextMonthAriaLabel={translation("Broadcast.nextMonth")}
+            previousMonthButtonLabel={translation("Broadcast.previousMonth")}
+            nextMonthButtonLabel={translation("Broadcast.nextMonth")}
+            monthAriaLabelPrefix=""
+            chooseDayAriaLabelPrefix=""
+            disabledDayAriaLabelPrefix=""
             minDate={firstAvailable}
           />
         </div>

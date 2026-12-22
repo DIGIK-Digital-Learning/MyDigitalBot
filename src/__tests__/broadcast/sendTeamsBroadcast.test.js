@@ -9,11 +9,11 @@ vi.mock("@/lib/teams/auth", () => ({
   getBotToken: async () => "token-1",
 }));
 
-vi.mock("@/lib/repos/organizations.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizations.repo", () => ({
   getOrganization: async () => ({ id: 1, name: "DIGIK" }),
 }));
 
-vi.mock("@/lib/repos/teamsInstallations.repo", () => ({
+vi.mock("@/lib/repos/teams/teamsInstallations.repo", () => ({
   getTeamsUserInstallation: async () => ({
     tenant_id: "tenant-1",
     service_url: "https://smba.trafficmanager.net/emea/",
@@ -21,15 +21,15 @@ vi.mock("@/lib/repos/teamsInstallations.repo", () => ({
   }),
 }));
 
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   getUserById: async () => ({ id: 42, name: "Pedro" }),
 }));
 
-vi.mock("@/lib/repos/trackedLinks.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinks.repo", () => ({
   createTrackedLink: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/trackedLinkSaved.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinkSaved.repo", () => ({
   listSavedTrackedLinks: vi.fn(),
 }));
 
@@ -37,16 +37,16 @@ vi.mock("@/lib/repos/trackedLinkSaved.repo", () => ({
  * No staging, o envio do Teams também regista a mensagem e as perguntas.
  * Simular já estes repositórios deixa o teste a passar dos dois lados.
  */
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   createMessage: vi.fn(async () => ({ id: 1 })),
 }));
 
-vi.mock("@/lib/repos/questions.repo", () => ({
+vi.mock("@/lib/repos/questions/questions.repo", () => ({
   createQuestion: vi.fn(),
   getQuestionById: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/threads.repo", () => ({
+vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   getUserThreadForChannel: vi.fn(async () => null),
 }));
 

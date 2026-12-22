@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   SETTINGS_SECTIONS,
   hrefFromLegacyTab,
-} from "@/app/[locale]/(app)/settings/helpers/settingsSections";
+} from "@/app/[locale]/(app)/settings/lib/settingsSections";
 
 /*
  * As Definições dividem-se em três páginas, com submenu na barra lateral
@@ -45,7 +45,7 @@ describe("páginas das Definições", () => {
   });
 
   it("o Histórico não pede as definições da organização (quem só vê o histórico, como o Editor, não recebe «Forbidden»)", () => {
-    const view = read(`${SETTINGS}/SettingsView.jsx`);
+    const view = read(`${SETTINGS}/hooks/useOrganizationSettings.js`);
     expect(view).toContain('const needsSettings = section !== "activity";');
     expect(view).toMatch(/if \(!needsSettings\) \{\s*setLoading\(false\);\s*return;\s*\}\s*loadSettings\(\);/);
   });
@@ -61,13 +61,13 @@ describe("páginas das Definições", () => {
   });
 
   it("já não há separadores na página", () => {
-    const view = read(`${SETTINGS}/SettingsView.jsx`);
+    const view = read(`${SETTINGS}/components/SettingsView.jsx`);
     expect(view).not.toContain("PageTabs");
     expect(view).not.toContain("searchParams");
   });
 
   it("a mensagem de abertura fica nas Integrações", () => {
-    const view = read(`${SETTINGS}/SettingsView.jsx`);
+    const view = read(`${SETTINGS}/components/SettingsView.jsx`);
     const integrations = view.slice(view.indexOf('section === "integrations"'));
     expect(integrations.indexOf("<OpeningMessageSettings")).toBeLessThan(
       integrations.indexOf('section === "activity"'),

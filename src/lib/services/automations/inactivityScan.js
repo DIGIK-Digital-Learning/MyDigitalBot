@@ -1,6 +1,6 @@
-import { getActiveAutomationRules } from "@/lib/repos/automationRules.repo";
-import { getUsersInOrg } from "@/lib/repos/user.repo";
-import { getLastInboundForUserAssistant } from "@/lib/repos/messages.repo";
+import { getActiveAutomationRules } from "@/lib/repos/automations/automationRules.repo";
+import { getUsersInOrg } from "@/lib/repos/users/user.repo";
+import { getLastInboundForUserAssistant } from "@/lib/repos/conversations/messages.repo";
 import { queueAutomationRunForRule } from "@/lib/services/automations/automationEngine";
 import { getExpiredOrganizationIds } from "@/lib/services/plans/planLimits";
 

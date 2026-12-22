@@ -7,7 +7,7 @@ vi.mock("@/lib/auth/guards", () => ({
     throw Object.assign(new Error(message), { status });
   },
 }));
-vi.mock("@/lib/repos/broadcastMedia.repo", () => ({
+vi.mock("@/lib/repos/broadcast/broadcastMedia.repo", () => ({
   getPendingMessageRefs: mocks.payloads,
   removeStorageObject: mocks.remove,
   getStoragePublicUrl: vi.fn(),

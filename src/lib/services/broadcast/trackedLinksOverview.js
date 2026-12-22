@@ -1,7 +1,7 @@
 import {
   getTrackedLinkSendRows,
   listAllSavedTrackedLinks,
-} from "@/lib/repos/trackedLinkSaved.repo";
+} from "@/lib/repos/broadcast/trackedLinkSaved.repo";
 
 /*
  * A página "Links Rastreados" numa só lista: cada link (nome + destino) com
@@ -165,3 +165,12 @@ export async function getTrackedLinksOverview(orgId, { deps = {} } = {}) {
     );
   });
 }
+
+/*
+ * Relatórios por envio (lista e detalhe). Sem regra própria por agora: o
+ * service delega no repo, para a route não o importar.
+ */
+export {
+  getTrackedLinkReportDetail,
+  getTrackedLinkReportsByOrg,
+} from "@/lib/repos/broadcast/trackedLinks.repo";

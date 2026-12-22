@@ -8,7 +8,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
  */
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key) => key,
+  useLocale: () => "pt",
+  useTranslations: () => Object.assign((key) => key, { has: () => true }),
 }));
 
 vi.mock("@/i18n/navigation", () => ({
@@ -22,7 +23,7 @@ import {
   canDeleteItem,
   canEditItem,
   normalizeChain,
-} from "@/app/[locale]/(app)/broadcast/scheduled/helpers/scheduled.helpers";
+} from "@/app/[locale]/(app)/broadcast/scheduled/lib/scheduled.helpers";
 
 const t = (key, values) => (values ? `${key}:${JSON.stringify(values)}` : key);
 

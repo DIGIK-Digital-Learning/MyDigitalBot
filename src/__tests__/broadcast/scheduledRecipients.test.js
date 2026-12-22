@@ -8,7 +8,7 @@ import {
   mapRecipientsToEntries,
   normalizeUser,
   uniqueRecipients,
-} from "@/app/[locale]/(app)/broadcast/scheduled/helpers/recipient.helpers";
+} from "@/app/[locale]/(app)/broadcast/scheduled/lib/recipient.helpers";
 
 /* Utilizador da organização como o ecrã o prepara (normalizeUser). */
 function candidate(raw) {

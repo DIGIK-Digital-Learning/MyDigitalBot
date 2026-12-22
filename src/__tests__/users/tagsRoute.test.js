@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   updateTag: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/tag.repo.js", () => ({
+vi.mock("@/lib/repos/users/tag.repo.js", () => ({
   getTagsInOrg: vi.fn(),
   createTag: mocks.createTag,
   updateTag: mocks.updateTag,

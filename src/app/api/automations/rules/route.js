@@ -1,26 +1,11 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import {
-  assertNoActiveInactivityRuleConflict,
-  countAutomationRulesByOrg,
-  createAutomationRule,
-  getOrgAutomationRules,
-} from "@/lib/repos/automationRules.repo";
-import {
-  getOrgLimits,
-  hasRoomFor,
-  limitReachedBody,
-  planExpiredBody,
-} from "@/lib/services/plans/planLimits";
-import {
-  assertAssistantBelongsToOrg,
-  requireOwnedOrg,
-} from "@/lib/auth/guards";
+import { requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { sanitizeAutomationPayload } from "@/lib/services/automations/automationEngine";
-import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
-import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
-import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import {
+  createAutomationRuleForOrg,
+  getOrgAutomationRules,
+} from "@/lib/services/automations/automationRules.service";
 
 function normalizeAssistantId(value) {
   if (value === "" || value === undefined || value === null) return null;
@@ -75,66 +60,23 @@ export async function POST(req) {
     const orgAuth = await requireOwnedOrg(organizationId, { permission: PERMISSIONS.AUTOMATIONS_EDIT });
     if (orgAuth.error) return orgAuth.error;
 
-    /* Canal à espera de ligação (#301): a automação não pode ficar ativa. */
-    if (isActive) {
-      const notConnected = await channelBlock(orgAuth.orgId, channel);
-      if (notConnected) {
-        return NextResponse.json(notConnected, { status: 409 });
-      }
-    }
-
-    /* Limite de automações do plano (#186): contam todas, ativas e inativas. */
-    const orgLimits = await getOrgLimits(orgAuth.orgId);
-
-    /* A Demo terminou (#209): ver continua, criar e enviar não. */
-    const expired = planExpiredBody(orgLimits);
-    if (expired) return NextResponse.json(expired, { status: 403 });
-
-    const automationCount = await countAutomationRulesByOrg(orgAuth.orgId);
-
-    if (!hasRoomFor(orgLimits.limits.automations, automationCount)) {
-      return NextResponse.json(
-        limitReachedBody("AUTOMATION_LIMIT_REACHED", "automations", orgLimits),
-        { status: 409 },
-      );
-    }
-
-    const safeAssistantId = await assertAssistantBelongsToOrg(
-      orgAuth.admin,
-      orgAuth.orgId,
-      assistantId,
-    );
-
-    if (triggerType === "user.inactive" && isActive) {
-      await assertNoActiveInactivityRuleConflict({
-        organizationId: orgAuth.orgId,
-        channel,
-        assistantId: safeAssistantId,
-      });
-    }
-
-    const row = await createAutomationRule({
-      organization_id: orgAuth.orgId,
+    const row = await createAutomationRuleForOrg(orgAuth, {
       name: body.name,
-      trigger_type: triggerType,
-      assistant_id: safeAssistantId,
+      triggerType,
       channel,
-      delay_minutes: Math.max(0, Number(body.delay_minutes || 0)),
-      payload: sanitizeAutomationPayload(body.payload),
-      is_active: isActive,
-      whatsapp_template_id: null,
-    });
-
-    await recordAuditEvent(orgAuth, {
-      action: AUDIT_ACTIONS.AUTOMATION_CREATED,
-      entityType: "automation_rule",
-      entityId: row?.id,
-      entityLabel: row?.name ?? body.name,
-      details: { triggerType, channel, isActive },
+      assistantId,
+      isActive,
+      delayMinutes: body.delay_minutes,
+      payload: body.payload,
     });
 
     return NextResponse.json(row, { status: 201 });
   } catch (error) {
+    /* Recusa com corpo próprio (limite do plano, Demo, canal), do service. */
+    if (error?.responseBody) {
+      return NextResponse.json(error.responseBody, { status: error.status });
+    }
+
     const status =
       error?.status || (error?.code === "INACTIVITY_RULE_CONFLICT" ? 409 : 500);
 

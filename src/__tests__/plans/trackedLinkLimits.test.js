@@ -23,18 +23,18 @@ vi.mock("@/lib/services/broadcast/whatsappChannel", () => ({
   whatsappChannelBlock: vi.fn(async () => null),
 }));
 
-vi.mock("@/lib/repos/plans.repo", () => ({
+vi.mock("@/lib/repos/plans/plans.repo", () => ({
   getOrganizationPlan: mocks.getOrganizationPlan,
 }));
 
-vi.mock("@/lib/repos/trackedLinkSaved.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinkSaved.repo", () => ({
   saveTrackedLinks: mocks.saveTrackedLinks,
   deleteSavedTrackedLink: mocks.deleteSavedTrackedLink,
   listSavedTrackedLinks: vi.fn(async () => []),
   countSavedTrackedLinks: vi.fn(async () => 0),
 }));
 
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   claimAdminDailySend: mocks.claimAdminDailySend,
   releaseAdminDailySend: vi.fn(),
   setAdminDailySendSource: vi.fn(),
@@ -43,7 +43,12 @@ vi.mock("@/lib/repos/adminDailySends.repo", () => ({
   refundChainStepSends: vi.fn(async () => {}),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   requireOwnedOrg: vi.fn(async () => ({
     orgId: 1,
     admin: {},
@@ -55,9 +60,6 @@ vi.mock("@/lib/auth/guards", () => ({
   },
   assertUsersBelongToOrg: vi.fn(),
   requireAllRecipientsToBeKnownUsers: vi.fn(() => [5]),
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
-  },
 }));
 
 vi.mock("@/lib/services/broadcast/sendWhatsappBroadcast", () => ({
@@ -68,11 +70,11 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: mocks.recordAuditEvent,
 }));
 
-vi.mock("@/lib/repos/organizationMessagingFeature.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizationMessagingFeature.repo", () => ({
   isReadChainsEnabled: vi.fn(async () => true),
 }));
 
-vi.mock("@/lib/repos/messageChain.repo", () => ({
+vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({
   createMessageChain: mocks.createMessageChain,
   createMessageChainRecipients: vi.fn(async () => []),
   createMessageChainSteps: vi.fn(async () => []),
