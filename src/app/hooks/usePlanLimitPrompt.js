@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
+import { activatePlanTarget } from "@/lib/billing/activatePlan";
 
 /* O código que o servidor devolve e o texto de cada limite. */
 const LIMIT_KINDS = {
@@ -12,8 +13,8 @@ const LIMIT_KINDS = {
 };
 
 /**
- * Aviso de limite do plano, com o botão "Atualizar plano" que leva à página
- * de preços. Recebe a resposta de erro do servidor ({ code, plan, limit }).
+ * Aviso de limite do plano, com o botão "Atualizar plano" que leva a
+ * Definições → Plano e pagamento (ou a um email para a DIGIK, sem a loja). Recebe a resposta de erro do servidor ({ code, plan, limit }).
  * Também trata a Demo terminada (PLAN_EXPIRED), com "Ativar plano".
  * Devolve true se era um erro de limite (e o aviso foi mostrado), false se
  * era outro erro, para quem chama mostrar o aviso normal.
@@ -29,7 +30,14 @@ export default function usePlanLimitPrompt() {
    * Com a língua no caminho; o proxy do next-intl tira o prefixo da língua
    * por omissão (pt), como nos outros links da aplicação.
    */
-  const goToPricing = () => router.push(`/${locale}/pricing`);
+  const goToPlan = () => {
+    const target = activatePlanTarget();
+    if (target.external) {
+      window.location.href = target.href;
+      return;
+    }
+    router.push(`/${locale}${target.href}`);
+  };
 
   return async function promptPlanLimit(error) {
     /* A Demo terminou (#209): criar e enviar só depois de ativar um plano. */
@@ -41,7 +49,7 @@ export default function usePlanLimitPrompt() {
         cancelText: translation("later"),
       });
 
-      if (activate) goToPricing();
+      if (activate) goToPlan();
       return true;
     }
 
@@ -61,7 +69,7 @@ export default function usePlanLimitPrompt() {
       cancelText: translation("later"),
     });
 
-    if (upgrade) goToPricing();
+    if (upgrade) goToPlan();
     return true;
   };
 }

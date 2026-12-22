@@ -7,6 +7,7 @@ import useOrganization from "@/app/hooks/useOrganization";
 import usePlanLimits from "@/app/hooks/usePlanLimits";
 import { Link } from "@/i18n/navigation";
 import { demoStatus } from "@/lib/plans/demoStatus";
+import { activatePlanTarget } from "@/lib/billing/activatePlan";
 
 import styles from "./DemoPlanBanner.module.css";
 
@@ -25,6 +26,7 @@ export default function DemoPlanBanner() {
   if (!status) return null;
 
   const planName = plan?.name ?? "Demo";
+  const target = activatePlanTarget();
 
   const text =
     status.stage === "ended"
@@ -39,9 +41,15 @@ export default function DemoPlanBanner() {
       role={status.stage === "active" ? "status" : "alert"}
     >
       <span>{text}</span>
-      <Link href="/pricing" className={styles.button}>
-        {translation("activate")}
-      </Link>
+      {target.external ? (
+        <a href={target.href} className={styles.button}>
+          {translation("activate")}
+        </a>
+      ) : (
+        <Link href={target.href} className={styles.button}>
+          {translation("activate")}
+        </Link>
+      )}
     </div>
   );
 }

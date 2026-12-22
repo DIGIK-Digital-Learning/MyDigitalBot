@@ -60,3 +60,23 @@ const NO_POSTAL_CODE = new Set([
 export function postalCodeRequired(code) {
   return !NO_POSTAL_CODE.has(code);
 }
+
+/*
+ * Países para a lista da faturação: pelo nome na língua da página, com
+ * Portugal primeiro. «pt» sozinho dá os nomes do Brasil («Polônia», «Irã»),
+ * por isso pede-se «pt-PT».
+ */
+export function countryOptions(locale) {
+  const nameLocale = locale === "en" ? "en-GB" : "pt-PT";
+  let names = null;
+  try {
+    names = new Intl.DisplayNames([nameLocale], { type: "region" });
+  } catch {
+    names = null;
+  }
+  const list = COUNTRY_CODES.map((code) => ({ code, name: names?.of(code) ?? code }));
+  const collator = new Intl.Collator(nameLocale);
+  return list.sort((a, b) =>
+    a.code === "PT" ? -1 : b.code === "PT" ? 1 : collator.compare(a.name, b.name),
+  );
+}

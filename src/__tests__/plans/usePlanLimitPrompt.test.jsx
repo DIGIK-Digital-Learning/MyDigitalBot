@@ -38,12 +38,38 @@ describe("usePlanLimitPrompt", () => {
     });
   });
 
-  it("Atualizar plano leva à página de preços", async () => {
+  it("com a loja ligada, Atualizar plano leva a Plano e pagamento", async () => {
+    vi.stubEnv("NEXT_PUBLIC_STORE_ENABLED", "true");
     confirmMock.mockResolvedValue(true);
 
     await prompt()({ code: "USER_LIMIT_REACHED", plan: "Demo", limit: 3 });
 
-    expect(pushMock).toHaveBeenCalledWith("/pt/pricing");
+    expect(pushMock).toHaveBeenCalledWith("/pt/settings/plan");
+    vi.unstubAllEnvs();
+  });
+
+  it("com a loja ligada, Ativar plano da Demo terminada leva a Plano e pagamento", async () => {
+    vi.stubEnv("NEXT_PUBLIC_STORE_ENABLED", "true");
+    confirmMock.mockResolvedValue(true);
+
+    await prompt()({ code: "PLAN_EXPIRED" });
+
+    expect(pushMock).toHaveBeenCalledWith("/pt/settings/plan");
+    vi.unstubAllEnvs();
+  });
+
+  it("sem a loja, não vai para a página de preços (pode estar na «Em construção»)", async () => {
+    vi.stubEnv("NEXT_PUBLIC_STORE_ENABLED", "");
+    confirmMock.mockResolvedValue(true);
+    const original = window.location;
+    Object.defineProperty(window, "location", { configurable: true, value: { href: "" } });
+
+    await prompt()({ code: "PLAN_EXPIRED" });
+
+    expect(pushMock).not.toHaveBeenCalled();
+    expect(window.location.href).toMatch(/^mailto:geral@digik\.pt\?subject=/);
+    Object.defineProperty(window, "location", { configurable: true, value: original });
+    vi.unstubAllEnvs();
   });
 
   it("Agora não fica na página", async () => {
