@@ -6,7 +6,6 @@ import {
   getScheduledBroadcastRows,
   getMessageRows,
   getUserRows,
-  getTemplateRows,
   getAssistantNames,
 } from "@/lib/repos/analytics/analyticsExport.repo";
 
@@ -44,7 +43,6 @@ export async function getAnalyticsExportDataset({ orgId, period }) {
     linkReports,
     messageRows,
     userRows,
-    templateRows,
     assistantNames,
   ] =
     await Promise.all([
@@ -54,7 +52,6 @@ export async function getAnalyticsExportDataset({ orgId, period }) {
       getTrackedLinkReportsByOrg(orgId, rankingStart, { paginate: true }),
       getMessageRows(orgId, periodStart),
       getUserRows(orgId),
-      getTemplateRows(orgId),
       getAssistantNames(orgId),
     ]);
 
@@ -154,18 +151,6 @@ export async function getAnalyticsExportDataset({ orgId, period }) {
       .join(", "),
   }));
 
-  const templates = templateRows.map((row) => ({
-    id: row.id,
-    name: row.name,
-    language: row.language,
-    status: row.status,
-    // `org_id` nulo significa template global, partilhado por todas as
-    // organizações. Traduzimos isso em vez de mostrar uma célula vazia.
-    scope: row.org_id === null ? "global" : "org",
-    createdAt: row.created_at,
-    providerTemplateId: row.provider_template_id,
-  }));
-
   const scheduledBroadcasts = scheduledRows.map((row) => ({
     id: row.id,
     status: row.status,
@@ -195,7 +180,6 @@ export async function getAnalyticsExportDataset({ orgId, period }) {
     counts: {
       messages: messages.length,
       users: users.length,
-      templates: templates.length,
       automationRuns: automationRuns.length,
       scheduledBroadcasts: scheduledBroadcasts.length,
       trackedLinkGroups: linkReports.length,
@@ -203,7 +187,6 @@ export async function getAnalyticsExportDataset({ orgId, period }) {
 
     messages,
     users,
-    templates,
     automationRuns,
     scheduledBroadcasts,
     trackedLinks: linkReports,

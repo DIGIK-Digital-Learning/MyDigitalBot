@@ -3229,11 +3229,7 @@
       "summarySheet": "Summary",
       "detail": {
         "messagesSheet": "Messages",
-        "templatesSheet": "Templates",
         "dailySheet": "Daily trend",
-        "language": "Language",
-        "scope": "Scope",
-        "providerTemplateId": "Provider ID",
         "date": "Date",
         "failures": "Failures",
         "usersSheet": "Users",
@@ -3278,8 +3274,7 @@
       "dashboardSheet": "Dashboard",
       "panels": {
         "messages": "MESSAGES",
-        "operations": "OPERATIONS",
-        "templates": "TEMPLATES"
+        "operations": "OPERATIONS"
       },
       "organization": "Organization",
       "period": "Period",
@@ -3294,7 +3289,6 @@
         "messages": "Messages",
         "automations": "Automations",
         "scheduled": "Scheduled messages",
-        "templates": "Templates",
         "trackedLinks": "Tracked links",
         "pendingOutreach": "Pending outreach"
       },
@@ -3306,7 +3300,6 @@
         "withPhone": "With phone",
         "withTeams": "With Teams",
         "withWhatsapp": "With WhatsApp",
-        "withoutOpenAiId": "Without OpenAI ID",
         "whatsapp": "WhatsApp",
         "teams": "Teams",
         "fromUser": "From user",
@@ -3324,8 +3317,6 @@
         "completed": "Completed",
         "recipients": "Recipients",
         "active": "Active",
-        "pending": "Pending",
-        "rejected": "Rejected",
         "linksTotal": "Links",
         "clicksTotal": "Clicks"
       }

@@ -500,7 +500,6 @@ function addDashboardSheet(workbook, data, meta) {
     messages = {},
     automations = {},
     scheduledBroadcasts = {},
-    templates = {},
     trackedLinks = {},
   } = data;
 
@@ -642,13 +641,11 @@ function addDashboardSheet(workbook, data, meta) {
         },
       ],
     });
-
-    return current + 1;
   }
 
   const PANEL_TOP = CARD_TOP + 5;
 
-  const leftEnd = addBarPanel({
+  addBarPanel({
     row: PANEL_TOP,
     left: 1,
     right: 11,
@@ -663,7 +660,7 @@ function addDashboardSheet(workbook, data, meta) {
     ],
   });
 
-  const rightEnd = addBarPanel({
+  addBarPanel({
     row: PANEL_TOP,
     left: 13,
     right: 23,
@@ -675,19 +672,6 @@ function addDashboardSheet(workbook, data, meta) {
       { label: labels.metrics.completed, value: scheduledBroadcasts.completed },
       { label: labels.metrics.queued, value: scheduledBroadcasts.queued },
       { label: labels.metrics.recipients, value: scheduledBroadcasts.recipientCount },
-    ],
-  });
-
-  addBarPanel({
-    row: Math.max(leftEnd, rightEnd) + 1,
-    left: 1,
-    right: 11,
-    title: labels.panels.templates,
-    color: theme.bar,
-    rows: [
-      { label: labels.metrics.active, value: templates.active },
-      { label: labels.metrics.pending, value: templates.pending },
-      { label: labels.metrics.rejected, value: templates.rejected },
     ],
   });
 
@@ -921,7 +905,6 @@ function addSummarySheet(workbook, data, meta) {
   const {
     users = {},
     assistants = {},
-    templates = {},
     messages = {},
     automations = {},
     scheduledBroadcasts = {},
@@ -945,7 +928,6 @@ function addSummarySheet(workbook, data, meta) {
 
   // Assistentes
   addMetric({ group: groups.assistants, label: metrics.total, value: assistants.total });
-  addMetric({ group: groups.assistants, label: metrics.withoutOpenAiId, value: assistants.withoutOpenAiId, isWarning: true });
 
   // Mensagens
   addMetric({ group: groups.messages, label: metrics.total, value: messages.total, key: "messages.total" });
@@ -980,12 +962,6 @@ function addSummarySheet(workbook, data, meta) {
   addMetric({ group: groups.scheduled, label: metrics.recipients, value: scheduledBroadcasts.recipientCount });
 
   addRate({ atKey: "scheduled.completed", partKey: "scheduled.completed", totalKey: "scheduled.total" });
-
-  // Templates
-  addMetric({ group: groups.templates, label: metrics.total, value: templates.total });
-  addMetric({ group: groups.templates, label: metrics.active, value: templates.active });
-  addMetric({ group: groups.templates, label: metrics.pending, value: templates.pending });
-  addMetric({ group: groups.templates, label: metrics.rejected, value: templates.rejected, isWarning: true });
 
   // Links rastreados
   addMetric({ group: groups.trackedLinks, label: metrics.linksTotal, value: trackedLinks.totalLinks, key: "links.total" });
@@ -1170,19 +1146,6 @@ function addDetailSheets(workbook, detail, meta) {
         { key: "createdAt", header: columns.createdAt, width: 20, type: "date" },
         // Alvo do `scheduledBroadcastId` das Mensagens.
         { key: "id", header: columns.id, width: 38 },
-      ],
-    },
-    {
-      name: columns.templatesSheet,
-      rows: detail.templates ?? [],
-      columns: [
-        { key: "name", header: columns.name, width: 34 },
-        { key: "status", header: columns.status, width: 14 },
-        { key: "language", header: columns.language, width: 12 },
-        { key: "scope", header: columns.scope, width: 12 },
-        { key: "createdAt", header: columns.createdAt, width: 20, type: "date" },
-        { key: "id", header: columns.id, width: 12, type: "number" },
-        { key: "providerTemplateId", header: columns.providerTemplateId, width: 38 },
       ],
     },
     {
