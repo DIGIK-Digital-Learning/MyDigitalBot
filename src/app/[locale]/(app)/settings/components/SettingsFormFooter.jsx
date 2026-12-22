@@ -1,7 +1,11 @@
+import useServerMessage from "@/app/hooks/useServerMessage";
+
 import styles from "../settings.module.css";
 
 /* Mensagem do último gravar e o botão «Guardar». */
 export default function SettingsFormFooter({ t, feedback, saving }) {
+  const serverMessage = useServerMessage();
+
   return (
     <div className={styles.formFooter}>
       {feedback && (
@@ -13,7 +17,7 @@ export default function SettingsFormFooter({ t, feedback, saving }) {
           }
           role="status"
         >
-          {feedback.message}
+          {serverMessage(feedback.message)}
         </p>
       )}
       <button className={styles.primaryButton} disabled={saving}>

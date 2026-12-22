@@ -108,7 +108,9 @@ export default function useScheduledItems({
 
         if (all === null) return;
 
-        setOrgUsers(all.map(normalizeUser));
+        setOrgUsers(
+          all.map((user) => normalizeUser(user, t("EditModal.unnamedUser"))),
+        );
       } catch (err) {
         console.warn("[Scheduled] load users error:", err);
 

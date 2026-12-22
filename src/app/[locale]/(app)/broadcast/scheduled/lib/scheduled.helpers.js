@@ -1,4 +1,6 @@
 // scheduled.helpers.js
+import { dateLocale } from "@/i18n/dateLocale";
+
 export const FIELD_MAP = {
   id: "id",
   organizationId: "organization_id",
@@ -30,17 +32,17 @@ export function previewText(text = "", max = 110) {
   return text.length > max ? `${text.slice(0, max).trim()}...` : text;
 }
 
-export function formatDateTime(value, timezone) {
+export function formatDateTime(value, timezone, locale) {
   if (!value) return "-";
 
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat(dateLocale(locale), {
       dateStyle: "medium",
       timeStyle: "short",
       ...(timezone ? { timeZone: timezone } : {}),
     }).format(new Date(value));
   } catch {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat(dateLocale(locale), {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date(value));

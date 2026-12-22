@@ -122,7 +122,7 @@ describe("SettingsView — organização", () => {
     expect(mocks.fetch).toHaveBeenCalledWith(SETTINGS_URL, { cache: "no-store" });
     expect(hexInput("#112233")).toBeInTheDocument();
     expect(screen.getByRole("combobox")).toHaveValue("+00");
-    expect(mocks.stopLoading).toHaveBeenCalled();
+    await waitFor(() => expect(mocks.stopLoading).toHaveBeenCalled());
   });
 
   it("grava tudo, avisa, atualiza o tema e pede ao Next para reler", async () => {

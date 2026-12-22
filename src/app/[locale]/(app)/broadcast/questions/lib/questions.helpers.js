@@ -1,14 +1,16 @@
 /* Regras puras da lista das perguntas: datas, filtros e textos. */
 
+import { dateLocale } from "@/i18n/dateLocale";
+
 export const KIND_FILTER_ALL = "all";
 
-export function formatDate(value) {
+export function formatDate(value, locale) {
   if (!value) return "-";
 
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "-";
 
-  return d.toLocaleDateString();
+  return d.toLocaleDateString(dateLocale(locale));
 }
 
 /* Dia local no formato do input de data (AAAA-MM-DD), para comparar. */

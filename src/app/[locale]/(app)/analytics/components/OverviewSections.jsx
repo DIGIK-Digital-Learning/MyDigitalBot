@@ -21,7 +21,6 @@ export default function OverviewSections({
   const {
     users,
     assistants,
-    templates,
     messages,
     automations,
     scheduledBroadcasts,
@@ -38,7 +37,7 @@ export default function OverviewSections({
         linkLabel={t("actions.viewUsers")}
         {...sectionProps("overview")}
       >
-        <div className={`${styles.stats} ${styles.statsFour}`}>
+        <div className={`${styles.stats} ${styles.statsThree}`}>
           <Stat
             label={t("cards.users")}
             value={format(users.total)}
@@ -61,22 +60,7 @@ export default function OverviewSections({
           <Stat
             label={t("cards.assistants")}
             value={format(assistants.total)}
-            meta={t("cards.assistantsHelper", {
-              withoutOpenAiId: format(assistants.withoutOpenAiId),
-            })}
-            attention={safeNumber(assistants.withoutOpenAiId) > 0}
             href="/assistants"
-          />
-          <Stat
-            label={t("cards.templates")}
-            value={format(templates.total)}
-            meta={t("cards.templatesHelper", {
-              active: format(templates.active),
-              pending: format(templates.pending),
-              rejected: format(templates.rejected),
-            })}
-            attention={safeNumber(templates.rejected) > 0}
-            href="/templates"
           />
         </div>
       </Section>

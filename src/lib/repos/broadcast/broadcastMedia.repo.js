@@ -49,10 +49,38 @@ export async function removeStorageObject(admin, bucket, path) {
   if (error) throw error;
 }
 
+/*
+ * Mensagens à espera que o contacto toque no template de abertura. Há uma linha
+ * por contacto, por isso lê-se por páginas até ao fim. Depois de expirar, a
+ * mensagem já não sai e o ficheiro fica livre.
+ */
+async function getWaitingOutreach(admin, orgId) {
+  const rows = [];
+  const now = new Date().toISOString();
+
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await admin
+      .from("pending_outreach")
+      .select("id, payload")
+      .eq("org_id", orgId)
+      .eq("status", "pending")
+      .gt("expires_at", now)
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+
+    if (error) throw error;
+
+    const page = data || [];
+    rows.push(...page);
+
+    if (page.length < PAGE_SIZE) return rows;
+  }
+}
+
 /**
- * Mensagens agendadas por enviar (da mais próxima para a mais distante) e
- * passos das cadeias ainda ativas da organização, com o payload onde ficam
- * os URLs dos ficheiros.
+ * Mensagens agendadas por enviar (da mais próxima para a mais distante),
+ * passos das cadeias ainda ativas e mensagens à espera do toque no template,
+ * com o payload onde ficam os URLs dos ficheiros.
  */
 export async function getPendingMessageRefs(admin, orgId) {
   const { data: broadcasts, error: broadcastsError } = await admin
@@ -86,6 +114,8 @@ export async function getPendingMessageRefs(admin, orgId) {
     steps = data || [];
   }
 
+  const waiting = await getWaitingOutreach(admin, orgId);
+
   return [
     ...(broadcasts || []).map((row) => ({
       kind: "scheduled",
@@ -95,6 +125,11 @@ export async function getPendingMessageRefs(admin, orgId) {
     ...steps.map((row) => ({
       kind: "chain",
       id: row.chain_id,
+      payload: row.payload,
+    })),
+    ...waiting.map((row) => ({
+      kind: "waiting",
+      id: row.id,
       payload: row.payload,
     })),
   ];

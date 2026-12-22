@@ -964,7 +964,10 @@
     "new": "Novo",
     "ok": "OK",
     "error": "Erro",
-    "areYouSure": "Tem a certeza?"
+    "areYouSure": "Tem a certeza?",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "siteTagline": "Microlearning no Microsoft Teams e no WhatsApp"
   },
   "Lang": {
     "pt": "PT",
@@ -1167,7 +1170,8 @@
       "assistant": "Assistente",
       "system": "Sistema",
       "user": "Utilizador"
-    }
+    },
+    "threadTitle": "Conversa {id}"
   },
   "FilterMenu": {
     "title": "Filtros",
@@ -1241,7 +1245,8 @@
     "close": "Fechar",
     "noResults": "Sem resultados.",
     "confirmDeleteTitle": "Eliminar o grupo {name}?",
-    "confirmDeleteMessage": "O grupo sai de todos os utilizadores que o têm."
+    "confirmDeleteMessage": "O grupo sai de todos os utilizadores que o têm.",
+    "defaultName": "Grupo {number}"
   },
   "Options": {
     "Title": "Definições",
@@ -1769,8 +1774,8 @@
           "message": "Escreve a pergunta, preenche 2 a 3 opções diferentes com até 20 caracteres e marca a certa."
         }
       },
-      "recipient": "recipiente",
-      "smallRecipients": "recipientes",
+      "recipient": "destinatário",
+      "smallRecipients": "destinatários",
       "broadcastChain": {
         "title": "Sequência de Mensagens",
         "chainHelp": "Cria uma sequência de mensagens: quando o destinatário vê uma mensagem, recebe a seguinte logo ou algum tempo depois.",
@@ -1888,8 +1893,8 @@
         "message": "Escreve a pergunta, preenche 2 a 3 opções diferentes com até 20 caracteres e marca a certa."
       }
     },
-    "recipient": "recipiente",
-    "smallRecipients": "recipientes",
+    "recipient": "destinatário",
+    "smallRecipients": "destinatários",
     "broadcastChain": {
       "title": "Sequência de Mensagens",
       "chainHelp": "Cria uma sequência de mensagens: quando o destinatário vê uma mensagem, recebe a seguinte logo ou algum tempo depois.",
@@ -1988,7 +1993,12 @@
       "urlPlaceholder": "https://exemplo.pt/curso/123",
       "empty": "Ainda não adicionaste links rastreados.",
       "invalid": "Completa o nome e o destino do link."
-    }
+    },
+    "imageFallback": "Imagem",
+    "videoFallback": "Vídeo",
+    "fileFallback": "Ficheiro",
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Mês seguinte"
   },
   "BroadcastScheduled": {
     "Chain": {
@@ -2104,7 +2114,10 @@
       "sent": "Enviada",
       "failed": "Falhada",
       "cancelled": "Cancelada",
-      "queued": "Em fila"
+      "queued": "Em fila",
+      "processing": "A enviar",
+      "partial": "Enviada em parte",
+      "unknown": "Desconhecido"
     },
     "Table": {
       "message": "Mensagem",
@@ -2133,7 +2146,28 @@
       "title": "Detalhes da mensagem",
       "createdAt": "Criada em",
       "subtitle": "Toda a informação do envio agendado",
-      "noRecipients": "Este envio agendado não guardou os destinatários."
+      "noRecipients": "Este envio agendado não guardou os destinatários.",
+      "schedule": "Agendamento",
+      "recipients": "Destinatários",
+      "template": "Template do WhatsApp",
+      "templateName": "Nome",
+      "templateProject": "ID do projeto",
+      "templateLanguage": "Língua",
+      "phone": "Telemóvel: {value}",
+      "birdContact": "Contacto no Bird: {value}",
+      "userId": "ID do utilizador: {value}",
+      "kind": "Tipo: {value}",
+      "providerStatus": "Código do canal: {value}",
+      "unknownRecipient": "Destinatário desconhecido",
+      "deliverySummary": "Resumo da entrega",
+      "success": "Com sucesso",
+      "failed": "Falharam",
+      "trackedLinks": "Links rastreados",
+      "link": "Link {index}",
+      "files": "Ficheiros",
+      "file": "Ficheiro {index}",
+      "image": "Imagem {index}",
+      "close": "Fechar"
     },
     "EditModal": {
       "groups": "Grupos Teams",
@@ -2166,7 +2200,11 @@
         "thanksText": "Agradecimento depois da escolha",
         "expectedAnswer": "Resposta esperada",
         "aiEvaluation": "Avaliar a resposta com IA"
-      }
+      },
+      "subtitle": "Edita a mensagem, os destinatários, os ficheiros e o agendamento.",
+      "recipientsHint": "O WhatsApp usa primeiro o número de telemóvel. Os IDs BSUID e Bird só servem de alternativa.",
+      "fileFallback": "Ficheiro",
+      "unnamedUser": "Sem nome"
     },
     "RecipientPicker": {
       "title": "Gerir destinatários",
@@ -2180,7 +2218,9 @@
       "add": "Adicionar",
       "emptyRecipient": "Não existem utilizadores disponíveis para este canal",
       "cancel": "Cancelar",
-      "apply": "Aplicar destinatários"
+      "apply": "Aplicar destinatários",
+      "noMatch": "Já não está na lista de utilizadores",
+      "shown": "{count, plural, one {# visível} other {# visíveis}}"
     },
     "Empty": {
       "title": "Ainda não tens mensagens agendadas",
@@ -2237,7 +2277,14 @@
         "message": "Não foi possível eliminar a mensagem agendada."
       }
     },
-    "pagination": "Página {page} de {pages} · {total, plural, one {# mensagem} other {# mensagens}}"
+    "pagination": "Página {page} de {pages} · {total, plural, one {# mensagem} other {# mensagens}}",
+    "RecipientKind": {
+      "phone": "Telemóvel",
+      "bsuid": "BSUID (alternativa)",
+      "bird": "Bird (alternativa)",
+      "teams": "Teams",
+      "other": "Destinatário"
+    }
   },
   "TrackedLinks": {
     "title": "Links Rastreados",
@@ -2251,7 +2298,7 @@
       "key": "Nome curto",
       "channel": "Canal",
       "destination": "Destino (URL)",
-      "recipients": "Recipientes",
+      "recipients": "Destinatários",
       "clicked": "Clicado",
       "totalClicks": "Total de cliques",
       "clickRate": "Percentagem de cliques",
@@ -2280,7 +2327,7 @@
       "trackedLink": "Link Rastreado",
       "key": "nome curto",
       "destinationUrl": "Destino (URL)",
-      "recipients": "Recipientes",
+      "recipients": "Destinatários",
       "clicked": "Clicado",
       "notClicked": "Não clicado",
       "totalClicks": "Total de cliques",
@@ -2288,13 +2335,15 @@
       "created": "Criado",
       "noClickedUsers": "Ninguém clicou no link ainda...",
       "allClickedUsers": "Toda a gente clicou neste link.",
-      "recipient": "Recipiente",
+      "recipient": "Destinatário",
       "email": "E-mail",
       "phone": "Nº. Telemóvel",
       "clicks": "Cliques",
       "firstClick": "Primeiro Clique",
       "lastClick": "Último Clique",
-      "sentAt": "Enviado"
+      "sentAt": "Enviado",
+      "untitled": "Link rastreado",
+      "unknownRecipient": "Destinatário desconhecido"
     },
     "alerts": {
       "noOrg": {
@@ -2505,7 +2554,7 @@
     "loading": "A carregar ficheiros...",
     "noFiles": "Ainda não foram carregados ficheiros nas mensagens.",
     "noMatches": "Nenhum ficheiro corresponde à pesquisa.",
-    "inUseHint": "Este ficheiro vai ser enviado numa mensagem agendada ou numa sequência de mensagens ativa. Se fosse eliminado agora, a mensagem sairia sem ele. Pode ser eliminado depois de a mensagem ser enviada ou cancelada.",
+    "inUseHint": "Este ficheiro vai ser enviado numa mensagem agendada, numa sequência de mensagens ativa ou numa mensagem à espera da resposta do contacto no WhatsApp. Se fosse eliminado agora, a mensagem sairia sem ele. Pode ser eliminado depois de a mensagem ser enviada ou cancelada.",
     "openScheduled": "Ver a mensagem agendada que usa este ficheiro",
     "download": "Transferir {name}",
     "table": {
@@ -3019,13 +3068,10 @@
       "users": "Utilizadores",
       "usersHelper": "{withAssistant} com assistente, {withoutAssistant} sem assistente.",
       "assistants": "Assistentes",
-      "assistantsHelper": "{withoutOpenAiId} sem OpenAI ID configurado.",
       "messages": "Mensagens",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
       "delivery": "Entrega",
       "deliveryHelper": "{read} lidas, {failed} falhadas.",
-      "templates": "Templates WhatsApp",
-      "templatesHelper": "{active} ativos, {pending} pendentes, {rejected} rejeitados.",
       "automations": "Automações",
       "automationsHelper": "{active} ativas, {paused} pausadas.",
       "automationRuns": "Execuções de automação",
@@ -3061,7 +3107,7 @@
       "attention": {
         "title": "Pontos de atenção",
         "value": "{total} problemas ativos",
-        "text": "{automationFailures} falhas em automações, {scheduledFailures} mensagens agendadas falhadas e {rejectedTemplates} templates rejeitados."
+        "text": "{automationFailures} falhas em automações e {scheduledFailures} mensagens agendadas falhadas."
       },
       "next": {
         "title": "Próxima melhoria",
@@ -3075,22 +3121,16 @@
       "phone": "Telefone",
       "teams": "Teams",
       "whatsapp": "WhatsApp",
-      "active": "Ativos",
-      "pending": "Pendentes",
-      "rejected": "Rejeitados",
       "assistants": "Assistentes",
-      "templates": "Templates",
       "messages": "Mensagens",
       "automations": "Automações",
       "scheduled": "Agendadas",
       "messagesTitle": "Mensagens por canal",
       "messagesDescription": "Comparação entre mensagens de WhatsApp e Teams.",
-      "templatesTitle": "Estado dos templates",
-      "templatesDescription": "Distribuição dos templates por estado.",
       "problemsTitle": "Problemas encontrados",
       "problemsDescription": "Resumo dos pontos que precisam de atenção.",
       "sectionTitle": "Distribuição atual",
-      "sectionDescription": "Repartição das mensagens por canal e dos templates por estado.",
+      "sectionDescription": "Repartição das mensagens por canal.",
       "empty": "Sem dados para mostrar."
     },
     "periods": {
@@ -3426,7 +3466,23 @@
         "steps": "Mensagens na sequência",
         "sent": "Enviadas",
         "waitingForReply": "À espera de resposta",
-        "error": "Erro"
+        "error": "Erro",
+        "type": "Tipo de utilizador",
+        "existingAccount": "Já tinha conta",
+        "permissions": "Permissões",
+        "renamedFrom": "Nome anterior",
+        "from": "De",
+        "to": "Para",
+        "via": "Motivo",
+        "purchaseId": "N.º da compra",
+        "provider": "Pagamento por",
+        "plan": "Plano",
+        "days": "Dias acrescentados",
+        "until": "Até",
+        "destinationUrl": "Destino",
+        "stepIndex": "N.º da mensagem",
+        "country": "País",
+        "wabaId": "Conta do WhatsApp Business"
       },
       "fieldNames": {
         "name": "Nome",
@@ -3455,7 +3511,8 @@
         "whatsapp_template_id": "Template",
         "scheduled_for": "Data de envio",
         "timezone": "Fuso horário",
-        "status": "Estado"
+        "status": "Estado",
+        "recipient_count": "Destinatários"
       },
       "tagOps": {
         "add": "Grupos adicionados",
@@ -3484,6 +3541,15 @@
         "pending": "Pendente",
         "approved": "Aprovado",
         "rejected": "Rejeitado"
+      },
+      "values": {
+        "purchase": "Compra",
+        "subscription_ended": "Fim da subscrição",
+        "simulated": "Pagamento de teste",
+        "signup": "Registo no site",
+        "admin": "Administrador",
+        "editor": "Editor",
+        "viewer": "Leitor"
       }
     },
     "Empty": {

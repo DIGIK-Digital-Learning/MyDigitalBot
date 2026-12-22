@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Pencil, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
+import useServerMessage from "@/app/hooks/useServerMessage";
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
@@ -24,6 +25,8 @@ export default function ViewUserModal({
   onEdit,
   assistantsById,
 }) {
+  const locale = useLocale();
+  const serverMessage = useServerMessage();
   const translation = useTranslations("ViewUserModal");
   const conversationErrorText = useCallback(
     (kind) => translation(kind === "threads" ? "threadsFailed" : "messagesFailed"),
@@ -139,7 +142,7 @@ export default function ViewUserModal({
                   )}
 
                   {!threadsLoading && threadsError && (
-                    <div className={styles.errorNote}>{threadsError}</div>
+                    <div className={styles.errorNote}>{serverMessage(threadsError)}</div>
                   )}
 
                   {!threadsLoading && !threadsError && !threads.length && (
@@ -163,7 +166,7 @@ export default function ViewUserModal({
                           title={
                             t.conversationId ||
                             t.legacyThreadId ||
-                            `DB Thread ${t.id}`
+                            translation("threadTitle", { id: t.id })
                           }
                         >
                           <div className={styles.threadTitleRow}>
@@ -180,7 +183,7 @@ export default function ViewUserModal({
                           </div>
 
                           <div className={styles.threadMeta}>
-                            {formatWhen(t.createdAt)}
+                            {formatWhen(t.createdAt, locale)}
                           </div>
 
                           <div className={styles.threadIdMono}>
@@ -205,7 +208,7 @@ export default function ViewUserModal({
                   )}
 
                   {!messagesLoading && messagesError && (
-                    <div className={styles.errorNote}>{messagesError}</div>
+                    <div className={styles.errorNote}>{serverMessage(messagesError)}</div>
                   )}
 
                   {!messagesLoading && !messagesError && !messages.length && (

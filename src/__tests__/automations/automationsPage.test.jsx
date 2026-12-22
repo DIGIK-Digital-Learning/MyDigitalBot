@@ -24,6 +24,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("next-intl", () => {
   const translate = (key) => key;
+  translate.has = () => true;
   return { useLocale: () => "pt", useTranslations: () => translate };
 });
 vi.mock("@/app/AuthContext", () => ({
@@ -184,14 +185,14 @@ describe("ecrã das automações", () => {
     expect(mocks.reloadUsage).toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: "queue (1)" }));
-    expect(screen.getByText("Queued")).toBeInTheDocument();
+    expect(screen.getByText("queued")).toBeInTheDocument();
     expect(screen.getByText("Rita")).toBeInTheDocument();
     expect(screen.getByText("Na fila")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "deliveries (1)" }));
-    expect(screen.getByText("Deleted rule")).toBeInTheDocument();
-    expect(screen.getByText("User #8")).toBeInTheDocument();
-    expect(screen.getByText("Sent")).toBeInTheDocument();
+    expect(screen.getByText("deletedRule")).toBeInTheDocument();
+    expect(screen.getByText("userFallback")).toBeInTheDocument();
+    expect(screen.getByText("sent")).toBeInTheDocument();
     expect(screen.getByText("Já foi")).toBeInTheDocument();
   });
 

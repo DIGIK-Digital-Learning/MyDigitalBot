@@ -5,7 +5,6 @@ import styles from "../users.module.css";
 import PillSelect from "@/app/components/PillSelect/PillSelect";
 import AssistantsField from "./AssistantsField";
 import CheckList from "./CheckList/CheckList";
-import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import { useTranslations } from "next-intl";
 import phoneCountryCodes from "../../../../../messages/phoneCountryCodes.json";
 import { fetchTags, updateUser } from "../lib/users.api";
@@ -32,7 +31,6 @@ export default function EditUserModal({
   defaultPhoneCode = "+351",
 }) {
   const translation = useTranslations();
-  const confirm = useConfirm();
 
   const [name, setName] = useState("");
   const [phoneCode, setPhoneCode] = useState(defaultPhoneCode);
@@ -175,20 +173,12 @@ export default function EditUserModal({
 
   async function handleDelete() {
     if (!onDelete) return;
-    const ok = await confirm({
-      title: translation("Users.confirmDeleteTitle", { name: user.name }),
-      message: translation("Users.confirmDeleteMessage"),
-      confirmText: translation("Common.delete"),
-      cancelText: translation("Common.cancel"),
-      tone: "danger",
-    });
-    if (!ok) return;
 
+    /* Quem apaga também pede a confirmação e atualiza a lista. */
     setIsDeleting(true);
     try {
-      await onDelete(user.id);
-      onSaved?.();
-      onClose?.();
+      const deleted = await onDelete(user);
+      if (deleted) onClose?.();
     } finally {
       setIsDeleting(false);
     }
@@ -252,7 +242,7 @@ export default function EditUserModal({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="exemplo@exemplo.com"
+                placeholder={translation("Auth.example")}
               />
             </div>
 
@@ -260,7 +250,7 @@ export default function EditUserModal({
           {/* ───── Teams section ───── */}
           {/* <div className={styles.sectionDivider}>
             <span className={styles.sectionDividerLabel}>
-              Canais de Comunicação
+              {translation("CreateUserModal.communicationChannels")}
             </span>
           </div>
 
@@ -288,7 +278,7 @@ export default function EditUserModal({
           {/* ───── Canais de Comunicação (accordion) ───── */}
           <div className={styles.sectionDivider}>
             <span className={styles.sectionDividerLabel}>
-              Canais de Comunicação
+              {translation("CreateUserModal.communicationChannels")}
             </span>
           </div>
 

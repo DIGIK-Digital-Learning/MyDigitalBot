@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import { Fragment } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
@@ -23,6 +24,7 @@ export default function SentLinksTable({
   isNew,
   translation,
 }) {
+  const locale = useLocale();
   return (
     <div className={styles.tableWrap}>
       <table className={styles.table}>
@@ -106,7 +108,7 @@ export default function SentLinksTable({
                   <td className={getRateClass(link.totals.clickRate)}>
                     {link.totals.clickRate}%
                   </td>
-                  <td>{formatDate(link.sends[0].createdAt)}</td>
+                  <td>{formatDate(link.sends[0].createdAt, locale)}</td>
                 </tr>
 
                 {open
@@ -123,7 +125,7 @@ export default function SentLinksTable({
                             {send.channel || "-"}
                           </span>
                           <span className={styles.sendDate}>
-                            {formatDate(send.createdAt)}
+                            {formatDate(send.createdAt, locale)}
                           </span>
                         </td>
                         <td>

@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import Link from "next/link";
 import { Download } from "lucide-react";
 
@@ -21,6 +22,7 @@ export default function MediaTable({
   onDelete,
   translation,
 }) {
+  const locale = useLocale();
   const { can, lock } = usePermissions();
 
   return (
@@ -89,7 +91,7 @@ export default function MediaTable({
                     {formatBytes(item.size)}
                   </td>
 
-                  <td>{formatDate(item.createdAt)}</td>
+                  <td>{formatDate(item.createdAt, locale)}</td>
 
                   <td>
                     {item.inUse ? (

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import RowAction, { RowActions } from "@/app/components/RowAction/RowAction";
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
+import { isTriggerAvailable } from "@/lib/automations/triggers";
 
 import { safeJsonParse, triggerLabelKey } from "../lib/automations.helpers";
 import styles from "../automations.module.css";
@@ -71,6 +72,9 @@ export default function RulesTable({
 
               <div className={styles.cellPhone}>
                 {translation(triggerLabelKey(rule.trigger_type))}
+                {isTriggerAvailable(rule.trigger_type)
+                  ? null
+                  : ` (${translation("modal.comingSoon")})`}
               </div>
 
               <div className={styles.cellPhone}>{rule.channel}</div>

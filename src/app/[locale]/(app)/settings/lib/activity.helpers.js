@@ -1,4 +1,5 @@
 import { AUDIT_AREAS } from "@/lib/audit/auditEvents";
+import { translateServerMessage } from "@/lib/i18n/translateServerMessage";
 
 /**
  * Funções puras da página do histórico de atividade.
@@ -157,7 +158,27 @@ const HIDDEN_DETAIL_KEYS = new Set([
   "totalReceived",
   "skipped",
   "projectId",
+  "reason",
 ]);
+
+/* Chaves mostradas tal como estão guardadas, com etiqueta traduzida. */
+const PLAIN_DETAIL_KEYS = [
+  "type",
+  "permissions",
+  "renamedFrom",
+  "plan",
+  "from",
+  "to",
+  "days",
+  "purchaseId",
+  "destinationUrl",
+  "country",
+  "wabaId",
+  "stepIndex",
+];
+
+/* Chaves cujo valor é um código da app, também ele traduzido. */
+const CODE_DETAIL_KEYS = ["via", "provider", "source"];
 
 function fieldName(field, translation) {
   return translateOr(translation, `Details.fieldNames.${field}`, field);
@@ -417,8 +438,49 @@ export function detailEntries(item, translation, locale = "pt") {
   }
 
   if (has(details, "error")) {
-    push("error", String(details.error).slice(0, 200));
+    push(
+      "error",
+      translateServerMessage(String(details.error), locale).slice(0, 200),
+    );
     consume("error");
+  }
+
+  /* Tipos predefinidos: traduzidos. Um personalizado mostra o nome dado. */
+  if (has(details, "typeKey")) {
+    push(
+      "type",
+      translateOr(
+        translation,
+        `Details.values.${details.typeKey}`,
+        details.type ?? details.typeKey,
+      ),
+    );
+    consume("typeKey", "type");
+  }
+
+  for (const key of PLAIN_DETAIL_KEYS) {
+    if (consumed.has(key) || typeof details[key] === "object") continue;
+    push(key, details[key]);
+    consume(key);
+  }
+
+  for (const key of CODE_DETAIL_KEYS) {
+    if (!has(details, key)) continue;
+    push(
+      key,
+      translateOr(translation, `Details.values.${details[key]}`, details[key]),
+    );
+    consume(key);
+  }
+
+  if (has(details, "existingAccount")) {
+    push("existingAccount", yesNo(details.existingAccount, translation));
+    consume("existingAccount");
+  }
+
+  if (has(details, "until")) {
+    push("until", formatDateTime(details.until, locale));
+    consume("until");
   }
 
   /*

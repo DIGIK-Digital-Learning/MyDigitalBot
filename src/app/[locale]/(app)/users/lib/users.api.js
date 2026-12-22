@@ -194,18 +194,16 @@ export async function bulkDeleteUsers({ ids, orgId }) {
 
 /* ---------- Conversas de um utilizador ---------- */
 
-async function safeText(res) {
-  try {
-    return await res.text();
-  } catch {
-    return "Erro";
-  }
+/* O motivo que a API devolve, ou nada (o ecrã tem um texto para isso). */
+async function errorText(res) {
+  const data = await res.json().catch(() => null);
+  return data?.error || "";
 }
 
 /** As conversas (threads) de um utilizador, tal como vêm da API. */
 export async function fetchUserThreads(userId) {
   const res = await fetch(`/api/threads?userId=${userId}`);
-  if (!res.ok) throw new Error(await safeText(res));
+  if (!res.ok) throw new Error(await errorText(res));
 
   const data = await res.json();
   return Array.isArray(data?.threads) ? data.threads : [];
@@ -216,7 +214,7 @@ export async function fetchThreadMessages(threadId) {
   const res = await fetch(`/api/threads/${threadId}/messages`);
 
   if (!res.ok) {
-    throw new Error(await safeText(res));
+    throw new Error(await errorText(res));
   }
 
   const data = await res.json();

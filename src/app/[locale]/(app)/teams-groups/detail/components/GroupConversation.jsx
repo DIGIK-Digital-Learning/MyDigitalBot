@@ -1,12 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { formatDateTime } from "../../lib/teamsGroups.helpers";
 import styles from "../../teams-groups.module.css";
 
 /* Últimas mensagens trocadas com o bot no grupo. */
 export default function GroupConversation({ messages }) {
+  const locale = useLocale();
   const translation = useTranslations();
 
   function authorLabel(message) {
@@ -50,7 +51,7 @@ export default function GroupConversation({ messages }) {
                   {authorLabel(message)}
                 </span>
                 <span className={styles.meta}>
-                  {formatDateTime(message.createdAt)}
+                  {formatDateTime(message.createdAt, locale)}
                 </span>
               </div>
               <div className={styles.messageBody}>{message.content}</div>

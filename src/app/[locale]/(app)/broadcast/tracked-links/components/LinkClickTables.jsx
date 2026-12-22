@@ -1,8 +1,10 @@
+import { useLocale } from "next-intl";
 import styles from "../detail/detail.module.css";
 import { formatDateTime, personLine } from "../lib/trackedLinks.helpers";
 
 /* Quem clicou no link e quem ainda não clicou. */
 export default function LinkClickTables({ clicked, notClicked, translation }) {
+  const locale = useLocale();
   return (
     <>
       <div className={styles.section}>
@@ -29,13 +31,13 @@ export default function LinkClickTables({ clicked, notClicked, translation }) {
                 {clicked.map((item) => (
                   <tr key={item.trackedLinkId}>
                     <td className={styles.strongCell}>
-                      {personLine(item)}
+                      {personLine(item, translation("unknownRecipient"))}
                     </td>
                     <td>{item.email || "-"}</td>
                     <td>{item.phoneNumber || "-"}</td>
                     <td>{item.clickCount}</td>
-                    <td>{formatDateTime(item.firstClickAt)}</td>
-                    <td>{formatDateTime(item.lastClickAt)}</td>
+                    <td>{formatDateTime(item.firstClickAt, locale)}</td>
+                    <td>{formatDateTime(item.lastClickAt, locale)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -68,11 +70,11 @@ export default function LinkClickTables({ clicked, notClicked, translation }) {
                 {notClicked.map((item) => (
                   <tr key={item.trackedLinkId}>
                     <td className={styles.strongCell}>
-                      {personLine(item)}
+                      {personLine(item, translation("unknownRecipient"))}
                     </td>
                     <td>{item.email || "-"}</td>
                     <td>{item.phoneNumber || "-"}</td>
-                    <td>{formatDateTime(item.createdAt)}</td>
+                    <td>{formatDateTime(item.createdAt, locale)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import useServerMessage from "@/app/hooks/useServerMessage";
 import { useAlert } from "@/app/components/Alert/AlertProvider";
 import {
   DEFAULT_LOGO_URL,
@@ -19,6 +20,7 @@ export default function LogoUploader({
   onLogoChange,
   variant = "logo",
 }) {
+  const serverMessage = useServerMessage();
   const isFavicon = variant === "favicon";
   const t = useTranslations(isFavicon ? "Settings.favicon" : "Settings.logo");
   const previewUrl = isFavicon
@@ -89,7 +91,7 @@ export default function LogoUploader({
             }
             role="status"
           >
-            {feedback.message}
+            {serverMessage(feedback.message)}
           </p>
         )}
       </div>

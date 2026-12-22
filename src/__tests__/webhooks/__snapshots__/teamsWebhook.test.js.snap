@@ -3,7 +3,7 @@
 exports[`comandos > ajuda 1`] = `
 [
   "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--help","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
-  "sendReply {"type":"message","id":"act-1","text":"--help","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"--help: Lista de Comandos<br>--status: Verificar o estado do MyDigitalBot<br>--whoami: Mostra os teus IDs do Teams<br>--assistentes: Trocar de assistente<br>--reconnect: Voltar a ligar ao banco de dados<br>--register email@example.com: Registo na MyDigitalBot, escrevendo o comando e de seguida o endereço de e-mail"",
+  "sendReply {"type":"message","id":"act-1","text":"--help","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"--help: Lista de Comandos<br>--status: Verificar o estado do MyDigitalBot<br>--whoami: Mostra os teus IDs do Teams<br>--assistentes: Trocar de assistente<br>--reconnect: Voltar a ligar ao banco de dados<br>--register: Ligar a tua conta do Teams à MyDigitalBot"",
   "resposta 200,"{\\"ok\\":true}"",
 ]
 `;
@@ -151,87 +151,45 @@ exports[`comandos > registar > conta não encontrada 1`] = `
   "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
   "getOrganizationByTeamsTenantId "tenant-1"",
   "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"No pre-provisioned account was found. Ask an administrator to create the account and link this Teams identity before registering."",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "console.log "[TEAMS] Could not link by email",{"reason":"no_email"}",
+  "savePendingTeamsInstallation {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Ainda não estás registado na MyDigitalBot.<br>Pede ao administrador da tua empresa para te adicionar com o email da tua conta Microsoft. Assim que o fizer, ficas ligado automaticamente."",
   "resposta 200,"{\\"ok\\":true}"",
 ]
 `;
 
-exports[`comandos > registar > email de outra organização 1`] = `
+exports[`comandos > registar > email da Microsoft encontrado 1`] = `
 [
-  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
   "getOrganizationByTeamsTenantId "tenant-1"",
   "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "getUserById 42",
-  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"The email belongs to a user in another organization. Ask your administrator to correct the account."",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"A tua conta está ligada à MyDigitalBot.<br>Já podes receber comunicações da tua empresa e falar com o teu assistente."",
   "resposta 200,"{\\"ok\\":true}"",
 ]
 `;
 
-exports[`comandos > registar > email de uma conta entretanto ligada 1`] = `
+exports[`comandos > registar > num grupo 1`] = `
 [
-  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
+  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel"},"channelData":{"tenant":{"id":"tenant-1"}}}",
   "getOrganizationByTeamsTenantId "tenant-1"",
   "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "getUserById 42",
-  "getAssistantById 7",
-  "getUserByAadObjectId "aad-1"",
-  "updateUser 42,{"teamsAadObjectId":"aad-1","teamsFromId":"29:ana"}",
-  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
-  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Conta encontrada para a@b.pt. Teams ligado e conversa conectada."",
+  "sendReply {"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"group-1","conversationType":"channel"},"channelData":{"tenant":{"id":"tenant-1"}}},"O registo só está disponível na conversa privada com o bot."",
   "resposta 200,"{\\"ok\\":true}"",
 ]
 `;
 
-exports[`comandos > registar > email de uma conta ligada a outra pessoa 1`] = `
+exports[`comandos > registar > o email escrito no comando não conta 1`] = `
 [
   "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
   "getOrganizationByTeamsTenantId "tenant-1"",
   "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "getUserById 42",
-  "getAssistantById 7",
-  "getUserByAadObjectId "aad-1"",
-  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"For security, an existing account can only be connected after an administrator has linked this Teams identity to it."",
+  "linkTeamsUserByEmail {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "console.log "[TEAMS] Could not link by email",{"reason":"no_email"}",
+  "savePendingTeamsInstallation {"organization":{"id":1,"name":"Org"},"tenantId":"tenant-1","aadObjectId":"aad-1","teamsUserId":"29:ana","serviceUrl":"https://smba.test/","conversationId":"chat-1","conversationType":"personal"}",
+  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Ainda não estás registado na MyDigitalBot.<br>Pede ao administrador da tua empresa para te adicionar com o email da tua conta Microsoft. Assim que o fizer, ficas ligado automaticamente."",
   "resposta 200,"{\\"ok\\":true}"",
-]
-`;
-
-exports[`comandos > registar > email de uma conta por ligar 1`] = `
-[
-  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
-  "getOrganizationByTeamsTenantId "tenant-1"",
-  "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "getUserById 42",
-  "getAssistantById 7",
-  "getUserByAadObjectId "aad-1"",
-  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"For security, an existing account can only be connected after an administrator has linked this Teams identity to it."",
-  "resposta 200,"{\\"ok\\":true}"",
-]
-`;
-
-exports[`comandos > registar > email repetido 1`] = `
-[
-  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
-  "getOrganizationByTeamsTenantId "tenant-1"",
-  "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "sendReply {"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Este email: a@b.pt já existe em duplicado na aplicação, por favor pede ao administrador para remover os duplicados."",
-  "resposta 200,"{\\"ok\\":true}"",
-]
-`;
-
-exports[`comandos > registar > procura do email falha 1`] = `
-[
-  "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register a@b.pt","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
-  "getOrganizationByTeamsTenantId "tenant-1"",
-  "getUserByAadObjectId "aad-1"",
-  "getUserByEmail "a@b.pt","tenant-1"",
-  "console.error "[API]","Error: base"",
-  "resposta 500,"{\\"error\\":\\"Failed to process Teams message\\"}"",
 ]
 `;
 
@@ -246,7 +204,12 @@ exports[`comandos > registar > sem conversa 1`] = `
 exports[`comandos > registar > sem email 1`] = `
 [
   "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
-  "sendReply {"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Usage: --register email@example.com"",
+  "getOrganizationByTeamsTenantId "tenant-1"",
+  "getUserByAadObjectId "aad-1"",
+  "getAssistantById 7",
+  "upsertPersonalInstallation {"organization_id":1,"assistant_id":7,"scope":"user","user_id":42,"tenant_id":"tenant-1","service_url":"https://smba.test/","conversation_id":"chat-1","conversation_type":"personal","teams_user_id":"29:ana","last_seen_at":"2026-12-22T10:00:00.000Z"}",
+  "updateUser 42,{"teamsFromId":"29:ana"}",
+  "sendReply {"type":"message","id":"act-1","text":"--register","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Obrigado por se registar na MyDigitalBot.<br>Agora poderás receber comunicações da Empresa e interagir com o teu Assistente Virtual."",
   "resposta 200,"{\\"ok\\":true}"",
 ]
 `;
@@ -279,7 +242,7 @@ exports[`comandos > registar > sem tenant 1`] = `
 exports[`comandos > send 1`] = `
 [
   "requireValidTeamsRequest {},{"type":"message","id":"act-1","text":"--send","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}}",
-  "sendReply {"type":"message","id":"act-1","text":"--send","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Bem-vindo à aplicação MyDigitalBot.<br>Para começares a usar a aplicação, regista-te escrevendo --register e depois o teu email.<br>Exemplo: --register nome@email.pt<br>Para mais opções, escreve --help"",
+  "sendReply {"type":"message","id":"act-1","text":"--send","serviceUrl":"https://smba.test/","from":{"id":"29:ana","aadObjectId":"aad-1"},"conversation":{"id":"chat-1","conversationType":"personal"},"channelData":{"tenant":{"id":"tenant-1"}}},"Bem-vindo à aplicação MyDigitalBot.<br>Para começares a usar a aplicação, escreve --register.<br>Para mais opções, escreve --help"",
   "resposta 200,"{\\"ok\\":true}"",
 ]
 `;

@@ -1,12 +1,15 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+
+import useServerMessage from "@/app/hooks/useServerMessage";
 import styles from "./alert.module.css";
 
 const AlertCtx = createContext(null);
 
 export function AlertProvider({ children }) {
   const translation = useTranslations("Alert");
+  const serverMessage = useServerMessage();
   const [state, setState] = useState({
     open: false,
     title: "",
@@ -27,7 +30,8 @@ export function AlertProvider({ children }) {
       setState({
         open: true,
         title: opts.title ?? translation("noContact.title"),
-        message: opts.message ?? "",
+        /* Muitos avisos mostram o erro tal como veio do servidor. */
+        message: serverMessage(opts.message ?? ""),
         buttonText: opts.buttonText ?? translation("noContact.ok"),
 
         tone: opts.tone ?? "default",

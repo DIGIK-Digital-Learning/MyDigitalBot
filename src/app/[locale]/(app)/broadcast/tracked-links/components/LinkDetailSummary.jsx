@@ -1,13 +1,15 @@
+import { useLocale } from "next-intl";
 import styles from "../detail/detail.module.css";
 import { formatDateTime } from "../lib/trackedLinks.helpers";
 
 /* O link, o destino e os números do envio. */
 export default function LinkDetailSummary({ summary, translation }) {
+  const locale = useLocale();
   return (
     <div className={styles.headerCard}>
       <div className={styles.headerInfo}>
         <h1 className={styles.title}>
-          {summary.linkLabel || "Tracked Link"}
+          {summary.linkLabel || translation("untitled")}
         </h1>
 
         <div className={styles.metaRow}>
@@ -66,7 +68,7 @@ export default function LinkDetailSummary({ summary, translation }) {
         <div className={styles.kpiCard}>
           <div className={styles.kpiLabel}>{translation("created")}</div>
           <div className={styles.kpiValue}>
-            {formatDateTime(summary.createdAt)}
+            {formatDateTime(summary.createdAt, locale)}
           </div>
         </div>
       </div>

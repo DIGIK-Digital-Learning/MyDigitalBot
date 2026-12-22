@@ -9,6 +9,10 @@
  */
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import { assertAssistantBelongsToOrg } from "@/lib/auth/guards";
+import {
+  isTriggerAvailable,
+  TRIGGER_NOT_AVAILABLE,
+} from "@/lib/automations/triggers";
 import { throwHttpResponse } from "@/lib/http/httpErrors";
 import {
   assertNoActiveInactivityRuleConflict,
@@ -37,12 +41,24 @@ async function assertChannelConnected(orgId, channel) {
   if (notConnected) throwHttpResponse(notConnected, 409);
 }
 
+/* Um gatilho que ainda não dispara não pode ficar ativo (ver triggers.js). */
+function assertTriggerAvailable(triggerType) {
+  if (isTriggerAvailable(triggerType)) return;
+
+  throwHttpResponse(
+    { error: "This trigger is not available yet", code: TRIGGER_NOT_AVAILABLE },
+    409,
+  );
+}
+
 /**
  * Cria uma regra. `input` já vem validado pela route (nome, gatilho e
  * canal presentes; assistantId normalizado).
  */
 export async function createAutomationRuleForOrg(orgAuth, input) {
   const { name, triggerType, channel, assistantId, isActive, delayMinutes, payload } = input;
+
+  assertTriggerAvailable(triggerType);
 
   if (isActive) {
     await assertChannelConnected(orgAuth.orgId, channel);
@@ -167,6 +183,14 @@ export async function updateAutomationRuleForOrg(orgAuth, body) {
     channel: patch.channel ?? existing.channel,
     organization_id: orgAuth.orgId,
   };
+
+  /* Pausar e mudar o texto de uma regra antiga continua; ativá-la não. */
+  if (
+    finalRule.is_active &&
+    (!existing.is_active || existing.trigger_type !== finalRule.trigger_type)
+  ) {
+    assertTriggerAvailable(finalRule.trigger_type);
+  }
 
   /*
    * Canal à espera de ligação (#301): sem o canal, não se ativa uma

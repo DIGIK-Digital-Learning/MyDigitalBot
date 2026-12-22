@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { VERDICTS } from "@/lib/questions/verdicts";
@@ -18,6 +19,7 @@ export default function AnsweredSection({
   verdictLabel,
   translation,
 }) {
+  const locale = useLocale();
   const { can, lock } = usePermissions();
   const isQuiz = kind === "quiz";
   const isOpen = kind === "open";
@@ -143,7 +145,7 @@ export default function AnsweredSection({
                       </td>
                     ) : null}
                     <td className={styles.nowrap}>
-                      {formatDateTime(item.answeredAt)}
+                      {formatDateTime(item.answeredAt, locale)}
                     </td>
                   </tr>
                 ))}

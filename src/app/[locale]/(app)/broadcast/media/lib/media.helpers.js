@@ -1,12 +1,14 @@
 /* Textos e tipos dos ficheiros da multimédia. */
 
-export function formatDate(value) {
+import { dateLocale } from "@/i18n/dateLocale";
+
+export function formatDate(value, locale) {
   if (!value) return "-";
 
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "-";
 
-  return d.toLocaleDateString();
+  return d.toLocaleDateString(dateLocale(locale));
 }
 
 export function formatBytes(bytes) {

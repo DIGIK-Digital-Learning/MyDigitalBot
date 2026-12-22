@@ -8,7 +8,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
  */
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key) => key,
+  useLocale: () => "pt",
+  useTranslations: () => Object.assign((key) => key, { has: () => true }),
 }));
 
 vi.mock("@/i18n/navigation", () => ({
