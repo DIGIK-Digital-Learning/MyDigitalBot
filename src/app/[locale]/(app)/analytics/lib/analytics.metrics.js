@@ -128,7 +128,7 @@ export function metricGroups(metrics) {
 /**
  * Percentagens e contas calculadas para as células.
  */
-export function metricRates({ users, messages, trackedLinks, automations, scheduledBroadcasts, templates }) {
+export function metricRates({ users, messages, trackedLinks, automations, scheduledBroadcasts }) {
   return {
     assistantCoverageRate: safePercent(users.withAssistant, users.total),
     readRate: safePercent(messages.read, messages.total),
@@ -139,8 +139,7 @@ export function metricRates({ users, messages, trackedLinks, automations, schedu
         : 0,
     activeIssues:
       safeNumber(automations.runsFailed) +
-      safeNumber(scheduledBroadcasts.failed) +
-      safeNumber(templates.rejected),
+      safeNumber(scheduledBroadcasts.failed),
   };
 }
 

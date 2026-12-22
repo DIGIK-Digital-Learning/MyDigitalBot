@@ -6,8 +6,11 @@ import {
   getUserById,
   updateUser,
 } from "@/lib/repos/users/user.repo";
+import { botText } from "@/lib/bot/botTexts";
+import { botLocale } from "@/lib/bot/botLanguage";
 import {
   getAadObjectId,
+  getConversationType,
   getFromId,
   getTenantId,
 } from "@/lib/teams/activity";
@@ -15,6 +18,7 @@ import {
   assertAssistantMatchesOrganization,
   connectPersonalChat,
   getTeamsUserForOrganization,
+  resolveUnknownTeamsUser,
   userBelongsToOrganization,
 } from "@/lib/services/teams/webhook/teamsUser";
 
@@ -95,7 +99,12 @@ async function cmdConnect(activity) {
   return "Connected! You can now use the bot normally";
 }
 
-async function cmdCreateUser(args, activity) {
+/**
+ * Liga a conta do Teams de quem escreve. O email que conta é o que a Microsoft
+ * confirma, nunca o escrito no comando: assim ninguém fica com a conta de
+ * outra pessoa só por saber o email dela.
+ */
+async function cmdRegister(activity) {
   const tenantId = getTenantId(activity);
 
   const aadObjectId = getAadObjectId(activity);
@@ -106,16 +115,8 @@ async function cmdCreateUser(args, activity) {
 
   const serviceUrl = activity?.serviceUrl ?? null;
 
-  const email = Array.isArray(args)
-    ? (args[0] || "").trim()
-    : String(args || "").trim();
-
   if (!tenantId) {
     return "Couldn't read the Tenant ID from this message.";
-  }
-
-  if (!email) {
-    return "Usage: --register email@example.com";
   }
 
   if (!aadObjectId || !fromId) {
@@ -168,83 +169,15 @@ async function cmdCreateUser(args, activity) {
     );
   }
 
-  /*
-   * Existing DB account.
-   */
-  let userRefByEmail = null;
+  const locale = botLocale({ organization: org });
 
-  try {
-    userRefByEmail = await getUserByEmail(email, tenantId);
-  } catch (error) {
-    if (error.code === "AMBIGUOUS_EMAIL_TENANT") {
-      return (
-        `Este email: ${email} já existe em duplicado ` +
-        "na aplicação, por favor pede ao administrador " +
-        "para remover os duplicados."
-      );
-    }
-
-    throw error;
+  if (getConversationType(activity) !== "personal") {
+    return botText(locale, "teamsRegisterPersonalOnly");
   }
 
-  const userIdByEmail =
-    typeof userRefByEmail === "object" ? userRefByEmail?.id : userRefByEmail;
+  const user = await resolveUnknownTeamsUser(activity, org);
 
-  if (userIdByEmail) {
-    const fullUser = await getUserById(userIdByEmail);
-
-    if (!userBelongsToOrganization(fullUser, org.id)) {
-      return (
-        "The email belongs to a user in another organization. " +
-        "Ask your administrator to correct the account."
-      );
-    }
-
-    const assistant = await getAssistantById(fullUser.assistant_id);
-
-    await assertAssistantMatchesOrganization(assistant, org.id);
-
-    /*
-     * Security:
-     *
-     * Don't allow somebody to claim another
-     * existing account just by knowing its email.
-     */
-    const alreadyLinked = await getUserByAadObjectId(aadObjectId);
-
-    if (!alreadyLinked || Number(alreadyLinked.id) !== Number(userIdByEmail)) {
-      return (
-        "For security, an existing account can only be connected after " +
-        "an administrator has linked this Teams identity to it."
-      );
-    }
-
-    await updateUser(userIdByEmail, {
-      teamsAadObjectId: aadObjectId,
-
-      teamsFromId: fromId,
-    });
-
-    await connectPersonalChat({
-      activity,
-      org,
-      assistant,
-      userId: userIdByEmail,
-    });
-
-    return (
-      `Conta encontrada para ${email}. ` + "Teams ligado e conversa conectada."
-    );
-  }
-
-  /*
-   * Do NOT create arbitrary users through
-   * the public Teams bot.
-   */
-  return (
-    "No pre-provisioned account was found. Ask an administrator to " +
-    "create the account and link this Teams identity before registering."
-  );
+  return botText(locale, user ? "teamsRegistered" : "teamsNotRegistered");
 }
 
 async function cmdReconnect(args, activity) {
@@ -344,7 +277,7 @@ async function cmdReconnect(args, activity) {
 export async function runCommand(cmd, activity) {
   switch (cmd.command) {
     case "help":
-      return `--help: Lista de Comandos<br>--status: Verificar o estado do MyDigitalBot<br>--whoami: Mostra os teus IDs do Teams<br>--assistentes: Trocar de assistente<br>--reconnect: Voltar a ligar ao banco de dados<br>--register email@example.com: Registo na MyDigitalBot, escrevendo o comando e de seguida o endereço de e-mail`;
+      return `--help: Lista de Comandos<br>--status: Verificar o estado do MyDigitalBot<br>--whoami: Mostra os teus IDs do Teams<br>--assistentes: Trocar de assistente<br>--reconnect: Voltar a ligar ao banco de dados<br>--register: Ligar a tua conta do Teams à MyDigitalBot`;
 
     case "status":
       return "Bot is active";
@@ -356,13 +289,13 @@ export async function runCommand(cmd, activity) {
       return await cmdConnect(activity);
 
     case "register":
-      return await cmdCreateUser(cmd.args, activity);
+      return await cmdRegister(activity);
 
     case "reconnect":
       return await cmdReconnect(cmd.args, activity);
 
     case "send":
-      return `Bem-vindo à aplicação MyDigitalBot.<br>Para começares a usar a aplicação, regista-te escrevendo --register e depois o teu email.<br>Exemplo: --register nome@email.pt<br>Para mais opções, escreve --help`;
+      return `Bem-vindo à aplicação MyDigitalBot.<br>Para começares a usar a aplicação, escreve --register.<br>Para mais opções, escreve --help`;
 
     default:
       return `Comando desconhecido: ${cmd.command}<br>Tenta --help`;

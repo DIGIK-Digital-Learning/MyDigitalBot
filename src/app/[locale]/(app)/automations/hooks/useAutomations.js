@@ -7,6 +7,7 @@ import { useAlert } from "@/app/components/Alert/AlertProvider";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
 import useRefreshOnReturn from "@/app/hooks/useRefreshOnReturn";
+import { TRIGGER_NOT_AVAILABLE } from "@/lib/automations/triggers";
 import { TEAMS_NOT_CONNECTED, WHATSAPP_NOT_CONNECTED } from "@/lib/whatsapp/channel";
 
 import {
@@ -249,6 +250,15 @@ export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
 
       /* A Demo terminou (#209): não se ativa, aviso com "Ativar plano". */
       if (await promptPlanLimit(data)) return;
+
+      if (data?.code === TRIGGER_NOT_AVAILABLE) {
+        await showAlert({
+          title: translation("modal.alerts.disabledTrigger.title"),
+          message: translation("modal.alerts.disabledTrigger.message"),
+          tone: "warning",
+        });
+        return;
+      }
 
       if (!ok) {
         throw new Error(data?.error || "Failed to update automation rule");

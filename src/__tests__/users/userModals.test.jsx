@@ -10,6 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 
 import EditUserModal from "@/app/[locale]/(app)/users/components/EditUserModal";
+import useUserActions from "@/app/[locale]/(app)/users/hooks/useUserActions";
 import ViewUserModal from "@/app/[locale]/(app)/users/components/ViewUserModal";
 import ImportUsersModal from "@/app/[locale]/(app)/users/components/ImportUsersModal/ImportUsersModal";
 
@@ -163,6 +164,64 @@ describe("EditUserModal", () => {
     expect(onSaved).not.toHaveBeenCalled();
     expect(onClose).not.toHaveBeenCalled();
     errorSpy.mockRestore();
+  });
+});
+
+describe("eliminar na janela Editar", () => {
+  /* A janela com as ações verdadeiras da página, até ao pedido à API. */
+  function EditWithActions({ onClose, refreshUsers }) {
+    const { deleteUser } = useUserActions({
+      orgId: "org_1",
+      translation: (key) => key,
+      showAlert: vi.fn(),
+      confirm: mocks.confirm,
+      refreshUsers,
+    });
+    return (
+      <EditUserModal open user={ALICE} orgId="org_1" assistants={[]} onClose={onClose} onDelete={deleteUser} />
+    );
+  }
+
+  async function clickDelete({ confirmed, ok = true }) {
+    const onClose = vi.fn();
+    const refreshUsers = vi.fn();
+    mocks.confirm.mockResolvedValue(confirmed);
+    mocks.fetch.mockImplementation((_url, init) =>
+      init?.method === "DELETE" ? respond({}, ok) : respond([]),
+    );
+    render(<EditWithActions onClose={onClose} refreshUsers={refreshUsers} />);
+    const button = screen.getByRole("button", { name: /delete/i });
+    fireEvent.click(button);
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    await waitFor(() => expect(button).toBeEnabled());
+    const calls = mocks.fetch.mock.calls.filter(([, init]) => init?.method === "DELETE");
+    return { onClose, refreshUsers, calls };
+  }
+
+  it("confirma uma vez, apaga a pessoa certa e fecha", async () => {
+    const { onClose, refreshUsers, calls } = await clickDelete({ confirmed: true });
+
+    expect(mocks.confirm).toHaveBeenCalledTimes(1);
+    expect(calls).toHaveLength(1);
+    expect(calls[0][0]).toContain("u1");
+    expect(refreshUsers).toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it("cancelar não apaga e deixa a janela aberta", async () => {
+    const { onClose, calls } = await clickDelete({ confirmed: false });
+
+    expect(calls).toHaveLength(0);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("se falhar, a janela fica aberta", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { onClose, calls } = await clickDelete({ confirmed: true, ok: false });
+
+    expect(calls).toHaveLength(1);
+    expect(onClose).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });
 

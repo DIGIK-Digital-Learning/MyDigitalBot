@@ -91,6 +91,7 @@ export default function useUserActions({
     }
   }
 
+  /* Devolve se o utilizador foi mesmo apagado. */
   async function deleteOne(u) {
     const ok = await confirm({
       title: translation("Users.confirmDeleteTitle", { name: u.name }),
@@ -100,7 +101,7 @@ export default function useUserActions({
       tone: "danger",
     });
 
-    if (!ok) return;
+    if (!ok) return false;
 
     try {
       await deleteUser(u.id);
@@ -113,6 +114,8 @@ export default function useUserActions({
         }),
         tone: "success",
       });
+
+      return true;
     } catch (err) {
       console.warn("[Users] delete user error:", err);
 
@@ -121,6 +124,8 @@ export default function useUserActions({
         message: translation("Users.alerts.deleteUserFailed.message"),
         tone: "danger",
       });
+
+      return false;
     }
   }
 

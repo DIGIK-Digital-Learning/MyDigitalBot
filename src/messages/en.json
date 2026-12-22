@@ -2554,7 +2554,7 @@
     "loading": "Loading files...",
     "noFiles": "No files have been uploaded in messages yet.",
     "noMatches": "No file matches the search.",
-    "inUseHint": "This file is going to be sent in a scheduled message or an active message sequence. If it were deleted now, the message would go out without it. It can be deleted after the message is sent or canceled.",
+    "inUseHint": "This file is going to be sent in a scheduled message, an active message sequence or a message waiting for the contact's reply on WhatsApp. If it were deleted now, the message would go out without it. It can be deleted after the message is sent or canceled.",
     "openScheduled": "View the scheduled message that uses this file",
     "download": "Download {name}",
     "table": {
@@ -3068,13 +3068,10 @@
       "users": "Users",
       "usersHelper": "{withAssistant} with an assistant, {withoutAssistant} without an assistant.",
       "assistants": "Assistants",
-      "assistantsHelper": "{withoutOpenAiId} without an OpenAI ID configured.",
       "messages": "Messages",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
       "delivery": "Delivery",
       "deliveryHelper": "{read} read, {failed} failed.",
-      "templates": "WhatsApp templates",
-      "templatesHelper": "{active} active, {pending} pending, {rejected} rejected.",
       "automations": "Automations",
       "automationsHelper": "{active} active, {paused} paused.",
       "automationRuns": "Automation runs",
@@ -3110,7 +3107,7 @@
       "attention": {
         "title": "Points of attention",
         "value": "{total} active problems",
-        "text": "{automationFailures} automation failures, {scheduledFailures} failed scheduled messages and {rejectedTemplates} rejected templates."
+        "text": "{automationFailures} automation failures and {scheduledFailures} failed scheduled messages."
       },
       "next": {
         "title": "Next improvement",
@@ -3124,22 +3121,16 @@
       "phone": "Phone",
       "teams": "Teams",
       "whatsapp": "WhatsApp",
-      "active": "Active",
-      "pending": "Pending",
-      "rejected": "Rejected",
       "assistants": "Assistants",
-      "templates": "Templates",
       "messages": "Messages",
       "automations": "Automations",
       "scheduled": "Scheduled",
       "messagesTitle": "Messages by channel",
       "messagesDescription": "Comparison between WhatsApp and Teams messages.",
-      "templatesTitle": "Template status",
-      "templatesDescription": "Templates by status.",
       "problemsTitle": "Problems found",
       "problemsDescription": "Summary of the items that need attention.",
       "sectionTitle": "Current distribution",
-      "sectionDescription": "Messages by channel and templates by status.",
+      "sectionDescription": "Messages by channel.",
       "empty": "No data to show."
     },
     "periods": {

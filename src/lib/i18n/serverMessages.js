@@ -706,6 +706,11 @@ export const SERVER_MESSAGES = [
     en: "There is already an active inactivity rule for this assistant and channel.",
   },
   {
+    from: ["This trigger is not available yet"],
+    pt: "Este evento ainda não está disponível para automações.",
+    en: "This trigger isn't available for automations yet.",
+  },
+  {
     from: ["Automation rule not found"],
     pt: "Esta regra já não existe.",
     en: "This rule no longer exists.",

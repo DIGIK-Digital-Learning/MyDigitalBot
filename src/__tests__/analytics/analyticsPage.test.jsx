@@ -109,10 +109,19 @@ describe("ecrã das métricas", () => {
     expect(cell("cards.failureRate")).toHaveTextContent("5%");
     expect(cell("cards.clickDensity")).toHaveTextContent("2,5");
     expect(
-      screen.getByText('sections.attention.value {"total":"4"}'),
+      screen.getByText('sections.attention.value {"total":"3"}'),
     ).toBeInTheDocument();
     expect(mocks.stopLoading).toHaveBeenCalled();
     expect(mocks.refreshOnReturn).toHaveBeenCalled();
+  });
+
+  it("não mostra templates nem avisa de assistentes sem OpenAI ID", async () => {
+    await ready();
+
+    const assistants = screen.getByText("cards.assistants").closest("a");
+    expect(assistants).toHaveTextContent(/^cards\.assistants3$/);
+    expect(document.querySelector('a[href="/templates"]')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/templates|OpenAi/i);
   });
 
   it("trocar de período volta a pedir os números", async () => {

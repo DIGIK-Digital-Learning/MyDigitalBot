@@ -240,12 +240,6 @@ describe("comandos", () => {
   ]);
 
   const none = { getUserByAadObjectId: null };
-  /* Responde primeiro sem ligação e depois com o utilizador. */
-  const linkedLater = (user) => {
-    let calls = 0;
-    return () => (calls++ ? user : null);
-  };
-
   describe("registar", () => {
     run([
       ["sem email", { text: "--register" }],
@@ -258,33 +252,16 @@ describe("comandos", () => {
         getUserByAadObjectId: { ...USER, organization_id: 2 },
       }],
       ["conta não encontrada", { text: "--register a@b.pt" }, none],
-      ["email repetido", { text: "--register a@b.pt" }, {
-        ...none, getUserByEmail: Object.assign(new Error("dup"), { code: "AMBIGUOUS_EMAIL_TENANT" }),
+      ["email da Microsoft encontrado", { text: "--register" }, {
+        ...none, linkTeamsUserByEmail: { linked: true, user: USER },
       }],
-      ["procura do email falha", { text: "--register a@b.pt" }, {
-        ...none, getUserByEmail: new Error("base"),
-      }],
-      ["email de outra organização", { text: "--register a@b.pt" }, {
-        ...none, getUserByEmail: 42, getUserById: { ...USER, organization_id: 2 },
-      }],
-      ["email de uma conta por ligar", { text: "--register a@b.pt" }, {
+      ["num grupo", {
+        text: "--register", conversation: { id: "group-1", conversationType: "channel" },
+      }, none],
+      ["o email escrito no comando não conta", { text: "--register a@b.pt" }, {
         ...none, getUserByEmail: { id: 42 },
       }],
     ]);
-
-    it("email de uma conta entretanto ligada", async () => {
-      Object.assign(answers, {
-        getUserByAadObjectId: linkedLater(USER), getUserByEmail: { id: 42 },
-      });
-      expect(await deliver(activity({ text: "--register a@b.pt" }))).toMatchSnapshot();
-    });
-
-    it("email de uma conta ligada a outra pessoa", async () => {
-      Object.assign(answers, {
-        getUserByAadObjectId: linkedLater({ ...USER, id: 43 }), getUserByEmail: 42,
-      });
-      expect(await deliver(activity({ text: "--register a@b.pt" }))).toMatchSnapshot();
-    });
   });
 
   describe("voltar a ligar", () => {

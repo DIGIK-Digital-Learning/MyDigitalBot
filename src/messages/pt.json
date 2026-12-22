@@ -2554,7 +2554,7 @@
     "loading": "A carregar ficheiros...",
     "noFiles": "Ainda não foram carregados ficheiros nas mensagens.",
     "noMatches": "Nenhum ficheiro corresponde à pesquisa.",
-    "inUseHint": "Este ficheiro vai ser enviado numa mensagem agendada ou numa sequência de mensagens ativa. Se fosse eliminado agora, a mensagem sairia sem ele. Pode ser eliminado depois de a mensagem ser enviada ou cancelada.",
+    "inUseHint": "Este ficheiro vai ser enviado numa mensagem agendada, numa sequência de mensagens ativa ou numa mensagem à espera da resposta do contacto no WhatsApp. Se fosse eliminado agora, a mensagem sairia sem ele. Pode ser eliminado depois de a mensagem ser enviada ou cancelada.",
     "openScheduled": "Ver a mensagem agendada que usa este ficheiro",
     "download": "Transferir {name}",
     "table": {
@@ -3068,13 +3068,10 @@
       "users": "Utilizadores",
       "usersHelper": "{withAssistant} com assistente, {withoutAssistant} sem assistente.",
       "assistants": "Assistentes",
-      "assistantsHelper": "{withoutOpenAiId} sem OpenAI ID configurado.",
       "messages": "Mensagens",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
       "delivery": "Entrega",
       "deliveryHelper": "{read} lidas, {failed} falhadas.",
-      "templates": "Templates WhatsApp",
-      "templatesHelper": "{active} ativos, {pending} pendentes, {rejected} rejeitados.",
       "automations": "Automações",
       "automationsHelper": "{active} ativas, {paused} pausadas.",
       "automationRuns": "Execuções de automação",
@@ -3110,7 +3107,7 @@
       "attention": {
         "title": "Pontos de atenção",
         "value": "{total} problemas ativos",
-        "text": "{automationFailures} falhas em automações, {scheduledFailures} mensagens agendadas falhadas e {rejectedTemplates} templates rejeitados."
+        "text": "{automationFailures} falhas em automações e {scheduledFailures} mensagens agendadas falhadas."
       },
       "next": {
         "title": "Próxima melhoria",
@@ -3124,22 +3121,16 @@
       "phone": "Telefone",
       "teams": "Teams",
       "whatsapp": "WhatsApp",
-      "active": "Ativos",
-      "pending": "Pendentes",
-      "rejected": "Rejeitados",
       "assistants": "Assistentes",
-      "templates": "Templates",
       "messages": "Mensagens",
       "automations": "Automações",
       "scheduled": "Agendadas",
       "messagesTitle": "Mensagens por canal",
       "messagesDescription": "Comparação entre mensagens de WhatsApp e Teams.",
-      "templatesTitle": "Estado dos templates",
-      "templatesDescription": "Distribuição dos templates por estado.",
       "problemsTitle": "Problemas encontrados",
       "problemsDescription": "Resumo dos pontos que precisam de atenção.",
       "sectionTitle": "Distribuição atual",
-      "sectionDescription": "Repartição das mensagens por canal e dos templates por estado.",
+      "sectionDescription": "Repartição das mensagens por canal.",
       "empty": "Sem dados para mostrar."
     },
     "periods": {

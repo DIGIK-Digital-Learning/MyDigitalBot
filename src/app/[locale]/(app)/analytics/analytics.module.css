@@ -368,6 +368,11 @@ a.stat:hover .statLabel {
   background: var(--an-border);
 }
 
+/* Um gráfico sozinho ocupa a linha toda. */
+.breakdowns > :only-child {
+  grid-column: 1 / -1;
+}
+
 .breakdown {
   min-width: 0;
   display: flex;

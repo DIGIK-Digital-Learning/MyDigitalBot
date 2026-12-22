@@ -22,7 +22,7 @@ export default function DetailSections({
   onExpandTrend,
 }) {
   const t = useTranslations("Analytics");
-  const { users, templates, messages, automations, scheduledBroadcasts, rankings } = groups;
+  const { users, messages, automations, scheduledBroadcasts, rankings } = groups;
   const topTrackedLinks = rankings.topTrackedLinks ?? [];
   const { activeIssues } = rates;
 
@@ -42,16 +42,6 @@ export default function DetailSections({
               items={[
                 { key: "whatsapp", label: t("charts.whatsapp"), value: messages.whatsapp, tone: "ink" },
                 { key: "teams", label: t("charts.teams"), value: messages.teams, tone: "brand" },
-              ]}
-            />
-            <Breakdown
-              title={t("charts.templatesTitle")}
-              format={format}
-              emptyMessage={t("charts.empty")}
-              items={[
-                { key: "active", label: t("charts.active"), value: templates.active, tone: "brand" },
-                { key: "pending", label: t("charts.pending"), value: templates.pending, tone: "muted" },
-                { key: "rejected", label: t("charts.rejected"), value: templates.rejected, tone: "danger" },
               ]}
             />
           </div>
@@ -156,7 +146,6 @@ export default function DetailSections({
                 ? t("sections.attention.text", {
                     automationFailures: format(automations.runsFailed),
                     scheduledFailures: format(scheduledBroadcasts.failed),
-                    rejectedTemplates: format(templates.rejected),
                   })
                 : t("health.noErrors")}
             </p>
