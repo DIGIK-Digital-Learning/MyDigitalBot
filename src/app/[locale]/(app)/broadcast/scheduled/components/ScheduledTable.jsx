@@ -7,7 +7,7 @@ import {
   formatDateTime,
   isChain,
   previewText,
-} from "../helpers/scheduled.helpers";
+} from "../lib/scheduled.helpers";
 import NewBadge from "@/app/components/NewBadge/NewBadge";
 import RowAction, { RowActions } from "@/app/components/RowAction/RowAction";
 import { rowClickHandler } from "@/app/components/RowAction/rowClick";

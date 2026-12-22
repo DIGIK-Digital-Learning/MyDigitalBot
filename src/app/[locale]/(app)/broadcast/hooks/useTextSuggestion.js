@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { requestTextSuggestion } from "../lib/broadcast.api";
+
 /**
  * Estado da sugestão de texto com IA, vivido dentro do telemóvel: o pedido
  * escreve-se na barra inferior e a proposta aparece no balão. Só entra no
@@ -43,22 +45,14 @@ export default function useTextSuggestion({
     setFailed(false);
 
     try {
-      const res = await fetch("/api/broadcast/suggest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orgId,
-          kind,
-          prompt: cleanPrompt,
-          currentText,
-        }),
+      const text = await requestTextSuggestion({
+        orgId,
+        kind,
+        prompt: cleanPrompt,
+        currentText,
       });
 
-      const result = await res.json().catch(() => ({}));
-
-      if (!res.ok || !result?.text) throw new Error("Suggestion failed");
-
-      setSuggestion(result.text);
+      setSuggestion(text);
     } catch {
       setFailed(true);
     } finally {

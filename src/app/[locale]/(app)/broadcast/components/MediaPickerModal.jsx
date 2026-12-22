@@ -6,6 +6,7 @@ import { Check, Search, X } from "lucide-react";
 import { Skeleton, SkeletonStatus } from "@/app/components/Skeleton/Skeleton";
 import { mediaForPicker, toComposerFile } from "../lib/mediaPicker";
 import styles from "./mediaPicker.module.css";
+import { fetchMedia } from "../media/lib/media.api";
 
 function formatBytes(bytes) {
   const n = Number(bytes) || 0;
@@ -46,15 +47,10 @@ export default function MediaPickerModal({
 
     (async () => {
       try {
-        const res = await fetch(`/api/media?orgId=${orgId}`, {
-          cache: "no-store",
-        });
-        const data = await res.json().catch(() => ({}));
-
-        if (!res.ok) throw new Error(data?.error || "Failed to load media.");
+        const list = await fetchMedia(orgId);
         if (!alive) return;
 
-        setItems(Array.isArray(data?.items) ? data.items : []);
+        setItems(list);
       } catch {
         if (alive) setError(true);
       } finally {

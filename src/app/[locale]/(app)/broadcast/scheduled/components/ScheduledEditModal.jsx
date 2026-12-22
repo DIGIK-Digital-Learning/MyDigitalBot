@@ -14,7 +14,7 @@ import {
   getScheduledGroups,
   toDateInputValue,
   toTimeParts,
-} from "../helpers/scheduled.helpers";
+} from "../lib/scheduled.helpers";
 import {
   buildUnresolvedEntry,
   canonicalizeRecipients,
@@ -25,7 +25,7 @@ import {
   getRecipientKind,
   getRecipientSecondary,
   uniqueRecipients,
-} from "../helpers/recipient.helpers";
+} from "../lib/recipient.helpers";
 
 function normalizeDisplayText(value, fallback = "") {
   if (typeof value === "string") return value;
