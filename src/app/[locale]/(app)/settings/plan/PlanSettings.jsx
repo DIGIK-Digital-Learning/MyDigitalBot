@@ -10,7 +10,7 @@ import useOrganization from "@/app/hooks/useOrganization";
 import usePermissions from "@/app/PermissionsContext";
 import { Link } from "@/i18n/navigation";
 import { fetchBilling, startCheckout } from "@/lib/billing/billing.api";
-import { COUNTRY_CODES, isEuCountry, postalCodeRequired } from "@/lib/billing/countries";
+import { countryOptions, isEuCountry, postalCodeRequired } from "@/lib/billing/countries";
 import { chargeFor, netFromGross, taxTreatmentForCountry } from "@/lib/billing/vat";
 
 import settingsStyles from "../settings.module.css";
@@ -62,20 +62,7 @@ export default function PlanSettings() {
   const [submitError, setSubmitError] = useState(null);
 
   /* Todos os países, pelo nome na língua da página; Portugal primeiro. */
-  const countries = useMemo(() => {
-    let names = null;
-    try {
-      names = new Intl.DisplayNames([locale], { type: "region" });
-    } catch {
-      names = null;
-    }
-    const list = COUNTRY_CODES.map((code) => ({ code, name: names?.of(code) ?? code }));
-    const collator = new Intl.Collator(locale);
-    list.sort((a, b) =>
-      a.code === "PT" ? -1 : b.code === "PT" ? 1 : collator.compare(a.name, b.name),
-    );
-    return list;
-  }, [locale]);
+  const countries = useMemo(() => countryOptions(locale), [locale]);
 
   const load = useCallback(async () => {
     if (!orgId) return;
