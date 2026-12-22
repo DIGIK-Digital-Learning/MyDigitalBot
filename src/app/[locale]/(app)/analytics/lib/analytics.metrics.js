@@ -114,7 +114,6 @@ export function metricGroups(metrics) {
   return {
     users: metrics?.users ?? {},
     assistants: metrics?.assistants ?? {},
-    templates: metrics?.templates ?? {},
     messages: metrics?.messages ?? {},
     automations: metrics?.automations ?? {},
     scheduledBroadcasts: metrics?.scheduledBroadcasts ?? {},

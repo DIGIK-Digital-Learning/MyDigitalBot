@@ -26,7 +26,6 @@ const META = {
     panels: {
       messages: "MENSAGENS",
       operations: "OPERAÇÃO",
-      templates: "TEMPLATES",
     },
     detail: {
       messagesSheet: "Mensagens",
@@ -67,11 +66,9 @@ const META = {
       clickRate: "Taxa",
       linkLabel: "Link",
       destinationUrl: "Destino",
-      templatesSheet: "Templates",
       dailySheet: "Evolucao diaria",
       language: "Idioma",
       scope: "Ambito",
-      providerTemplateId: "ID no fornecedor",
       date: "Data",
       failures: "Falhas",
     },
@@ -88,7 +85,6 @@ const META = {
       messages: "Mensagens",
       automations: "Automações",
       scheduled: "Mensagens agendadas",
-      templates: "Templates",
       trackedLinks: "Links rastreados",
       pendingOutreach: "Outreach pendente",
     },
@@ -100,7 +96,6 @@ const META = {
       withPhone: "Com telefone",
       withTeams: "Com Teams",
       withWhatsapp: "Com WhatsApp",
-      withoutOpenAiId: "Sem OpenAI ID",
       whatsapp: "WhatsApp",
       teams: "Teams",
       fromUser: "Do utilizador",
@@ -136,8 +131,7 @@ const DATA = {
     withTeams: 12,
     withWhatsapp: 48,
   },
-  assistants: { total: 3, withoutOpenAiId: 1 },
-  templates: { total: 9, active: 6, pending: 2, rejected: 1 },
+  assistants: { total: 3 },
   messages: {
     total: 825,
     whatsapp: 700,
@@ -563,7 +557,7 @@ describe("folha de painel", () => {
       .filter((rule) => rule.type === "dataBar")
       .map((rule) => rule.color.argb);
 
-    expect(cores).toHaveLength(3);
+    expect(cores).toHaveLength(2);
     expect(new Set(cores).size).toBe(1);
     expect(cores[0]).toBe("FF7CC2FF");
   });
@@ -573,8 +567,8 @@ describe("folha de painel", () => {
       formatting.rules.some((rule) => rule.type === "dataBar"),
     );
 
-    // Três painéis: mensagens, operação e templates.
-    expect(bars).toHaveLength(3);
+    // Dois painéis, lado a lado: mensagens e operação.
+    expect(bars).toHaveLength(2);
   });
 
   it("faz as barras arrancarem do zero", () => {
@@ -643,10 +637,6 @@ describe("folhas de detalhe", () => {
     trackedLinks: [
       { sendGroupId: "ghi", linkLabel: "Curso", totalClicks: 5, clickRate: 41.7 },
     ],
-    templates: [
-      { id: 1, name: "boas_vindas", status: "ACTIVE", language: "pt_PT", scope: "org" },
-      { id: 2, name: "global_ping", status: "ACTIVE", language: "en", scope: "global" },
-    ],
     daily: {
       messages: [
         { date: "2026-09-02", messages: 10 },
@@ -675,7 +665,6 @@ describe("folhas de detalhe", () => {
       "Utilizadores",
       "Execucoes",
       "Agendamentos",
-      "Templates",
       "Evolucao diaria",
       "Links",
     ]);
@@ -733,11 +722,28 @@ describe("folhas de detalhe", () => {
     expect(sheet.getRow(3).getCell(5).value).toBe(1);
   });
 
-  it("distingue templates globais dos da organização", () => {
-    const sheet = detailed.getWorksheet("Templates");
+  it("não leva templates nem assistentes sem OpenAI ID", () => {
+    // A tabela dos templates já não é preenchida, e os assistentes novos
+    // nunca têm esse ID: eram números que pareciam problemas.
+    const book = new ExcelJS.Workbook();
+    buildAnalyticsWorkbook(
+      book,
+      {
+        ...DATA,
+        assistants: { total: 3, withoutOpenAiId: 1 },
+        templates: { total: 9, active: 6, pending: 2, rejected: 1 },
+      },
+      META,
+      { ...DETAIL, templates: [{ id: 1, name: "template_antigo" }] },
+    );
 
-    expect(sheet.getCell("D2").value).toBe("org");
-    expect(sheet.getCell("D3").value).toBe("global");
+    const texts = [];
+    book.eachSheet((sheet) => {
+      texts.push(sheet.name);
+      sheet.eachRow((row) => row.eachCell((cell) => texts.push(String(cell.value ?? ""))));
+    });
+
+    expect(texts.filter((text) => /template|openai|undefined/i.test(text))).toEqual([]);
   });
 
   it("continua a produzir o livro curto sem dataset de detalhe", () => {

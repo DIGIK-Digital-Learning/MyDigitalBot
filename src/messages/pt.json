@@ -3229,11 +3229,7 @@
       "summarySheet": "Resumo",
       "detail": {
         "messagesSheet": "Mensagens",
-        "templatesSheet": "Templates",
         "dailySheet": "Evolucao diaria",
-        "language": "Idioma",
-        "scope": "Ambito",
-        "providerTemplateId": "ID no fornecedor",
         "date": "Data",
         "failures": "Falhas",
         "usersSheet": "Utilizadores",
@@ -3278,8 +3274,7 @@
       "dashboardSheet": "Painel",
       "panels": {
         "messages": "MENSAGENS",
-        "operations": "OPERAÇÃO",
-        "templates": "TEMPLATES"
+        "operations": "OPERAÇÃO"
       },
       "organization": "Organização",
       "period": "Período",
@@ -3294,7 +3289,6 @@
         "messages": "Mensagens",
         "automations": "Automações",
         "scheduled": "Mensagens agendadas",
-        "templates": "Templates",
         "trackedLinks": "Links rastreados",
         "pendingOutreach": "Outreach pendente"
       },
@@ -3306,7 +3300,6 @@
         "withPhone": "Com telefone",
         "withTeams": "Com Teams",
         "withWhatsapp": "Com WhatsApp",
-        "withoutOpenAiId": "Sem OpenAI ID",
         "whatsapp": "WhatsApp",
         "teams": "Teams",
         "fromUser": "Do utilizador",
@@ -3324,8 +3317,6 @@
         "completed": "Concluídas",
         "recipients": "Destinatários",
         "active": "Ativos",
-        "pending": "Pendentes",
-        "rejected": "Rejeitados",
         "linksTotal": "Links",
         "clicksTotal": "Cliques"
       }

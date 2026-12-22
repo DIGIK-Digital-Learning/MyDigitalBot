@@ -8,7 +8,6 @@ export function buildExcelLabels(translation) {
     "withPhone",
     "withTeams",
     "withWhatsapp",
-    "withoutOpenAiId",
     "whatsapp",
     "teams",
     "fromUser",
@@ -26,8 +25,6 @@ export function buildExcelLabels(translation) {
     "completed",
     "recipients",
     "active",
-    "pending",
-    "rejected",
     "linksTotal",
     "clicksTotal",
   ];
@@ -38,7 +35,6 @@ export function buildExcelLabels(translation) {
     "messages",
     "automations",
     "scheduled",
-    "templates",
     "trackedLinks",
     "pendingOutreach",
   ];
@@ -46,7 +42,7 @@ export function buildExcelLabels(translation) {
   const fromKeys = (keys, prefix) =>
     Object.fromEntries(keys.map((key) => [key, translation(`${prefix}.${key}`)]));
 
-  const panelKeys = ["messages", "operations", "templates"];
+  const panelKeys = ["messages", "operations"];
 
   const detailKeys = [
     "messagesSheet",
@@ -88,11 +84,7 @@ export function buildExcelLabels(translation) {
     "destinationUrl",
     "assistant",
     "rule",
-    "templatesSheet",
     "dailySheet",
-    "language",
-    "scope",
-    "providerTemplateId",
     "date",
     "failures",
   ];
