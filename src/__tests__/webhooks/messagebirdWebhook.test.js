@@ -214,7 +214,7 @@ beforeEach(() => {
     generateAssistantResponse: { aiResponse: " Resposta da IA " },
   };
 
-  for (const module of MODULES) trace.follow(module, answers);
+  for (const mocked of MODULES) trace.follow(mocked, answers);
 
   bird = vi.fn(async () => birdAnswer());
   vi.stubGlobal("fetch", async (url, init) => {

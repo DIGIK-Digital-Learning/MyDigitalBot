@@ -162,7 +162,7 @@ beforeEach(() => {
     getTeamName: "Equipa da Microsoft",
   };
 
-  for (const module of MODULES) trace.follow(module, answers);
+  for (const mocked of MODULES) trace.follow(mocked, answers);
 });
 
 afterEach(() => {
