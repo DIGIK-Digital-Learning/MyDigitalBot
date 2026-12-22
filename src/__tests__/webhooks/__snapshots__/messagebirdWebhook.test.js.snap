@@ -1,0 +1,1915 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`conversa com o assistente > assistente de outra organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "console.error "MessageBird webhook failed",{"message":"403","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"403"",
+]
+`;
+
+exports[`conversa com o assistente > conversa existente 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > conversa nova 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user"}",
+  "createThread {"userId":42,"assistantId":7,"aiThreadId":null,"openAiConversationId":"conv-new","channel":"whatsapp","scope":"user","externalConversationId":null}",
+  "console.log "Created new WhatsApp OpenAI Conversation",{"userId":42,"assistantId":7,"dbThreadId":71,"conversationId":"conv-new"}",
+  "createMessage {"threadId":71,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":71,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > conversa nova sem id da OpenAI 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user"}",
+  "console.error "MessageBird webhook failed",{"message":"OpenAI did not return a conversation ID","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"OpenAI did not return a conversation ID"",
+]
+`;
+
+exports[`conversa com o assistente > envio com o id noutro sítio 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"r-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > envio recusado 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "console.error "Failed to send assistant message:",{"error":"x"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":null,"externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"failed","failedAt":"2026-12-22T10:00:00.000Z"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > envio sem BIRD_API_KEY 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "console.error "Failed to send assistant message:",{"error":"Missing BIRD_API_KEY env variable"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":null,"externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"failed","failedAt":"2026-12-22T10:00:00.000Z"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > envio sem WORKSPACE_ID 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "console.error "Failed to send assistant message:",{"error":"Missing WORKSPACE_ID env variable"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":null,"externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"failed","failedAt":"2026-12-22T10:00:00.000Z"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > envio sem rede 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "console.error "Failed to send assistant message:",{"error":"Failed to call Bird API","message":"rede"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":null,"externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"failed","failedAt":"2026-12-22T10:00:00.000Z"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > envio só com BSUID 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}},"meta":{"extraInformation":{"whatsappbsuid":"bs-7"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByWhatsappBsuid "bs-7",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":null,"whatsappBsuid":"bs-7","whatsappUsername":null,"birdContactId":null}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":null,"whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":null,"whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":null,"whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}},"meta":{"extraInformation":{"whatsappbsuid":"bs-7"}}},"inboundMsgId":"in-1","contactId":null,"send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":null,"whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}},"meta":{"extraInformation":{"whatsappbsuid":"bs-7"}}},"inboundMsgId":"in-1","contactId":null,"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":null,"whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":null,"content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"identifierKey":"whatsappbsuid","identifierValue":"bs-7"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":null,"content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > fio antigo migrado 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user","migratedFromDbThreadId":70},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "setThreadConversationId 70,"conv-new"",
+  "console.log "Migrated legacy WhatsApp thread to OpenAI Conversation",{"userId":42,"assistantId":7,"dbThreadId":70,"legacyAiThreadId":null,"conversationId":"conv-new","migratedMessages":2}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > fio antigo que não migra 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user","migratedFromDbThreadId":70},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "console.error "MessageBird webhook failed",{"message":"Could not migrate DB thread 70 to an OpenAI Conversation","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"Could not migrate DB thread 70 to an OpenAI Conversation"",
+]
+`;
+
+exports[`conversa com o assistente > fio antigo sem histórico 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user","migratedFromDbThreadId":70},[]",
+  "setThreadConversationId 70,"conv-new"",
+  "console.log "Migrated legacy WhatsApp thread to OpenAI Conversation",{"userId":42,"assistantId":7,"dbThreadId":70,"legacyAiThreadId":null,"conversationId":"conv-new","migratedMessages":0}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > limite semanal com aviso 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Chega"}}}}",
+  "console.log "Weekly message limit reached",{"userId":42,"inboundMsgId":"in-1","notified":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > limite semanal sem aviso 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "console.log "Weekly message limit reached",{"userId":42,"inboundMsgId":"in-1","notified":false}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > organização diferente do canal 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "console.error "MessageBird webhook failed",{"message":"User organization does not match webhook channel organization","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"User organization does not match webhook channel organization"",
+]
+`;
+
+exports[`conversa com o assistente > resposta vazia 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "console.error "MessageBird webhook failed",{"message":"OpenAI returned an empty assistant response","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"OpenAI returned an empty assistant response"",
+]
+`;
+
+exports[`conversa com o assistente > sem assistentes 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getAssistantsInOrg 1",
+  "console.warn "No assistants found for organization",1",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > sem organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "console.warn "Organization not found for user",42",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > texto simples e canal da organização em falta 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"raw:8c8ca479808f529b390ecf46c3fc1ede52b2300251016920790f17847439ac91","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":"Olá"},"messageId":"m-2"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":null},"payload":{"channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":"Olá"},"messageId":"m-2"},"inboundMsgId":"m-2","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":"Olá"},"messageId":"m-2"},"inboundMsgId":"m-2","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":null},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":null},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"m-2"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"m-2","externalContactId":"contact-1","content":"Olá","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`conversa com o assistente > utilizador sem assistente 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":null,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"assistant","sourceId":"in-1"}",
+  "getAssistantsInOrg 1",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "recordSystemAuditEvent 1,{"action":"message.received","entityType":"user","entityId":42,"entityLabel":"Ana","details":{"channel":"whatsapp"}}",
+  "generateAssistantResponse {"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1","message":"Olá, preciso de ajuda","locale":"pt"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Resposta da IA"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Resposta da IA","role":"assistant","deliveryStatus":"accepted","failedAt":null}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > canal sem organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "console.warn "Read interaction channel has no organization",{"channelId":"channel-1","messageId":"out-9"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > mensagem de outra organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "markMessageReadByProviderId "out-9","2026-12-22T09:59:00Z",1",
+  "console.error "MessageBird webhook failed",{"message":"Read receipt message does not belong to channel organization","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"Read receipt message does not belong to channel organization"",
+]
+`;
+
+exports[`lidas > mensagem desconhecida 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "markMessageReadByProviderId "out-9","2026-12-22T09:59:00Z",1",
+  "console.warn "Read interaction message not found locally",{"messageId":"out-9","channelId":"channel-1","organizationId":1,"readAt":"2026-12-22T09:59:00Z"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > mensagem fora de sequência 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "markMessageReadByProviderId "out-9","2026-12-22T09:59:00Z",1",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > organização falha 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "console.error "Could not resolve read interaction organization",{"channelId":"channel-1","messageId":"out-9","message":"x"}",
+  "console.error "MessageBird webhook failed",{"message":"Could not resolve read receipt organization","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"Could not resolve read receipt organization"",
+]
+`;
+
+exports[`lidas > passo de sequência 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "markMessageReadByProviderId "out-9","2026-12-22T09:59:00Z",1",
+  "processReadChainAfterRead {"id":1,"organization_id":1,"message_chain_id":"c","message_chain_step_index":2}",
+  "console.log "Read chain processed after read interaction",{"messageId":"out-9","messageDbId":1,"chainId":"c","stepIndex":2,"result":{"sent":true}}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > passo de sequência que falha 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "markMessageReadByProviderId "out-9","2026-12-22T09:59:00Z",1",
+  "processReadChainAfterRead {"id":1,"organization_id":1,"message_chain_id":"c","message_chain_step_index":2}",
+  "console.error "Failed to process read chain after read interaction",{"messageId":"out-9","messageDbId":1,"chainId":"c","stepIndex":2,"error":"x"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > sem canal 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":null,"createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "console.warn "Read interaction missing channelId",{"messageId":"out-9"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > sem hora do Bird 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"read:out-9","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"out-9","channelId":"channel-1","createdAt":null}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "markMessageReadByProviderId "out-9","2026-12-22T10:00:00.000Z",1",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`lidas > sem mensagem 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"raw:810449bd49910fe612b6f1b53a3102bf14a11c78d6553f3d39116d0bcfc8df84","eventType":"whatsapp.interaction","payload":{"service":"channels","event":"whatsapp.interaction","payload":{"type":"read","messageId":"","channelId":"channel-1","createdAt":"2026-12-22T09:59:00Z"}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "console.warn "Read interaction missing messageId",{"channelId":"channel-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > apanhada por outro processo 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > imagem, texto, botões e links à parte 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"image","image":{"images":[{"mediaUrl":"https://x/a.png"},{"mediaUrl":"https://x/b.png"}],"text":"Quiz","actions":[{"type":"reply","reply":{"text":"4"}}]}}}}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Link 1","actions":[{"type":"link","link":{"url":"https://x/1","text":"Abrir"}}]}}}}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Link 2","actions":[{"type":"link","link":{"url":"https://x/2","text":"Abrir"}}]}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Quiz","role":"assistant","deliveryStatus":"accepted","questionId":11,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > organização sem canal 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"a","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > passo de sequência 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "getValidatedMessageChainContext {"chainId":"c1","chainStepId":"s1","chainRecipientId":"r1","stepIndex":2,"userId":42,"organizationId":1}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"a","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":"c1","messageChainStepId":"s1","messageChainRecipientId":"r1","messageChainStepIndex":2}",
+  "createMessageChainDelivery {"chainId":"c1","chainStepId":"s1","chainRecipientId":"r1","userId":42,"stepIndex":2,"providerMessageId":"outbound-1","status":"sent","sentAt":"2026-12-22T10:00:00.000Z"}",
+  "updateMessageChainRecipientProgress {"chainId":"c1","chainRecipientId":"r1","userId":42,"currentStepIndex":2,"status":"active"}",
+  "console.log "Pending outreach chain step sent",{"pendingOutreachId":1,"chainId":"c1","chainStepId":"s1","chainRecipientId":"r1","stepIndex":2,"providerMessageId":"outbound-1"}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > passo de sequência inválido 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "getValidatedMessageChainContext {"chainId":"c1","chainStepId":"s1","chainRecipientId":"r1","stepIndex":2,"userId":42,"organizationId":1}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"a","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > passo de sequência que não grava 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "getValidatedMessageChainContext {"chainId":"c1","chainStepId":"s1","chainRecipientId":"r1","stepIndex":2,"userId":42,"organizationId":1}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"a","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":"c1","messageChainStepId":"s1","messageChainRecipientId":"r1","messageChainStepIndex":2}",
+  "createMessageChainDelivery {"chainId":"c1","chainStepId":"s1","chainRecipientId":"r1","userId":42,"stepIndex":2,"providerMessageId":"outbound-1","status":"sent","sentAt":"2026-12-22T10:00:00.000Z"}",
+  "console.error "Failed to update chain state for pending outreach",{"pendingOutreachId":1,"chainId":"c1","stepIndex":2,"error":"x"}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > sem conversa anterior 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":null,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "createMessage {"threadId":null,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"a","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > sem organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "console.warn "Organization not found while sending pending outreach"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > só imagem 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"image","image":{"images":[{"mediaUrl":"https://x/a.png"}]}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > só texto com botões 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Oi","actions":[{"type":"reply"}]}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Oi","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > um envio falhado devolve a mensagem à fila e para 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "console.error "Failed to send pending outreach:",{"pendingOutreachId":1,"status":503,"data":{"error":"x"}}",
+  "releasePendingOutreach 1",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > um link à parte que falha não impede o seguinte 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"a"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"a","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`mensagens em espera > vazias e ilegíveis 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "console.warn "Skipping empty pending outreach",{"pendingOutreachId":1,"userId":42}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "console.warn "Skipping empty pending outreach",{"pendingOutreachId":2,"userId":42}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "claimPendingOutreach 3,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Boa"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Boa","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 3,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > canal dentro de receiver 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}},"receiver":{"channel":{"id":"channel-9"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-9"",
+  "console.warn "Inbound WhatsApp channel has no organization",{"sentChannelId":"channel-9"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > canal sem organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "console.warn "Inbound WhatsApp channel has no organization",{"sentChannelId":"channel-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > encontrado pelo BSUID e nome 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"identifiers":[{"identifierKey":"whatsapp_123","identifierValue":"bs-1"},{"identifierKey":"WhatsappUsername","identifierValue":" AnaSilva "}]}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByWhatsappBsuid "bs-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":null,"whatsappBsuid":"bs-1","whatsappUsername":"anasilva","birdContactId":null}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "console.log "Organization plan has expired",{"userId":42,"inboundMsgId":"in-1","notified":false}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > encontrado pelo telemóvel dos extras 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}},"meta":{"extraInformation":{"phone_number":"+351910000000"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "getUserByNumber "351910000000",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "console.log "Organization plan has expired",{"userId":42,"inboundMsgId":"in-1","notified":false}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > imagem é ignorada 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"image"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > não registado 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "getUserByNumber "351910000000",1",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Este número não se encontra registado, por favor fale com os administradores."}}}}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > não registado e o envio falha 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "getUserByNumber "351910000000",1",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Este número não se encontra registado, por favor fale com os administradores."}}}}",
+  "console.error "Failed to send unregistered message:","erro em texto"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > não registado, escreve em inglês 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"body":"Hello, can you please help me with this?"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "getUserByNumber "351910000000",1",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"This number isn't registered. Please contact your administrators."}}}}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > número demasiado curto, sem contacto 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"identifierKey":"phonenumber","identifierValue":"123","contact":{}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "console.warn "Inbound WhatsApp event missing usable identity",{"identity":{"phoneNumber":null,"whatsappBsuid":null,"whatsappUsername":null,"birdContactId":null},"sentChannelId":"channel-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > plano terminado com aviso 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Terminou"}}}}",
+  "console.log "Organization plan has expired",{"userId":42,"inboundMsgId":"in-1","notified":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > plano terminado sem aviso 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "console.log "Organization plan has expired",{"userId":42,"inboundMsgId":"in-1","notified":false}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > sem canal 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "console.warn "Inbound WhatsApp event missing channelId",{"inboundMsgId":"in-1","identity":{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > sem identidade 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "console.warn "Inbound WhatsApp event missing usable identity",{"identity":{"phoneNumber":null,"whatsappBsuid":null,"whatsappUsername":null,"birdContactId":null},"sentChannelId":"channel-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > só com BSUID nos extras e por registar 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}},"meta":{"extraInformation":{"whatsappBsuid":"bs-2"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByWhatsappBsuid "bs-2",1",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"identifierKey":"whatsappbsuid","identifierValue":"bs-2"}]},"body":{"type":"text","text":{"text":"Este número não se encontra registado, por favor fale com os administradores."}}}}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`quem escreveu e de que organização > utilizador de outra organização 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "console.error "MessageBird webhook failed",{"message":"Webhook user does not belong to channel organization","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"Webhook user does not belong to channel organization"",
+]
+`;
+
+exports[`quem escreveu e de que organização > áudio é ignorado 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"audio"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`receção e assinatura > JSON inválido é aceite e ignorado 1`] = `
+[
+  "resposta 200,"{\\"ok\\":true}"",
+]
+`;
+
+exports[`receção e assinatura > assinatura do tamanho certo mas errada 1`] = `
+[
+  "console.warn "Invalid signature"",
+  "resposta 401,"invalid signature"",
+]
+`;
+
+exports[`receção e assinatura > assinatura errada 1`] = `
+[
+  "console.warn "Invalid signature"",
+  "resposta 401,"invalid signature"",
+]
+`;
+
+exports[`receção e assinatura > assinatura vazia 1`] = `
+[
+  "console.warn "Invalid signature"",
+  "resposta 401,"invalid signature"",
+]
+`;
+
+exports[`receção e assinatura > chave de um evento sem id próprio 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"raw:e931ee4f8697d753f7ffc5e72d50f829a13f57be63bbfe4d418d1b3fbd4c9885","eventType":"outro","payload":{"service":"channels","event":"outro"}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`receção e assinatura > endereço com parâmetros 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "console.warn "Inbound WhatsApp channel has no organization",{"sentChannelId":"channel-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`receção e assinatura > evento gravação falhou 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "console.error "Falha ao gravar evento do webhook do Bird","Error: sem base"",
+  "resposta 503,"{\\"error\\":\\"temporarily unavailable\\"}"",
+]
+`;
+
+exports[`receção e assinatura > evento repetido 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "console.log "Evento repetido do Bird ignorado","inbound:in-1"",
+  "resposta 200,"{\\"ok\\":true,\\"duplicate\\":true}"",
+]
+`;
+
+exports[`receção e assinatura > falhas a marcar o estado não param o processamento 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"raw:e931ee4f8697d753f7ffc5e72d50f829a13f57be63bbfe4d418d1b3fbd4c9885","eventType":"outro","payload":{"service":"channels","event":"outro"}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "console.error "Falha ao marcar evento do Bird em processamento","Error: p"",
+  "markWebhookEventDone 5",
+  "console.error "Falha ao marcar evento do Bird como concluído","Error: d"",
+]
+`;
+
+exports[`receção e assinatura > hora antiga 1`] = `
+[
+  "console.warn "Expired or invalid MessageBird timestamp"",
+  "resposta 401,"invalid timestamp"",
+]
+`;
+
+exports[`receção e assinatura > hora em milissegundos 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "console.warn "Inbound WhatsApp channel has no organization",{"sentChannelId":"channel-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`receção e assinatura > hora que não é número 1`] = `
+[
+  "console.warn "Expired or invalid MessageBird timestamp"",
+  "resposta 401,"invalid timestamp"",
+]
+`;
+
+exports[`receção e assinatura > o processamento falha e a marca de falha também 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "console.error "Could not resolve organization by channel_id",{"sentChannelId":"channel-1","message":"sem base"}",
+  "console.error "MessageBird webhook failed",{"message":"Could not resolve webhook organization","status":"[undefined]","type":"[undefined]","request_id":"[undefined]"}",
+  "markWebhookEventFailed 5,"Could not resolve webhook organization"",
+  "console.error "Falha ao marcar evento do Bird como falhado","Error: f"",
+]
+`;
+
+exports[`receção e assinatura > sem host 1`] = `
+[
+  "console.warn "MessageBird webhook missing host"",
+  "resposta 401,"invalid webhook URL"",
+]
+`;
+
+exports[`template de abertura > fila antiga que se esvaziou 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getAllPendingOutreachByUser 42",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > fila antiga, toque certo 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getAllPendingOutreachByUser 42",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Primeira"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Primeira","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Segunda"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Segunda","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > fila antiga, toque noutro template 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"outro"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "console.log "WhatsApp opening gate is waiting for its Quick Reply",{"userId":42,"templateMessageId":"opening-1","inboundMsgId":"in-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > fila antiga, toque sem referência 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "console.log "WhatsApp opening gate is waiting for its Quick Reply",{"userId":42,"templateMessageId":"opening-1","inboundMsgId":"in-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > registo aceite entrega tudo 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Primeira"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Primeira","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Segunda"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Segunda","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > registo expirado entrega tudo 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Primeira"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Primeira","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Segunda"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Segunda","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > registo sem linha na fila 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "acceptWhatsappOpeningGate {"orgId":1,"userId":42,"templateMessageId":"opening-1","replyMessageId":"in-1"}",
+  "getAllPendingOutreachByUser 42",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Primeira"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Primeira","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Segunda"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Segunda","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > registo sem template ainda 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "acceptWhatsappOpeningGate {"orgId":1,"userId":42,"templateMessageId":"opening-1","replyMessageId":"in-1"}",
+  "getAllPendingOutreachByUser 42",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Primeira"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Primeira","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Segunda"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Segunda","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > texto livre fica à espera 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "console.log "WhatsApp opening gate is waiting for its Quick Reply",{"userId":42,"templateMessageId":"opening-1","inboundMsgId":"in-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > texto livre sem conversa 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":null,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Olá, preciso de ajuda","role":"user"}",
+  "console.log "WhatsApp opening gate is waiting for its Quick Reply",{"userId":42,"templateMessageId":"opening-1","inboundMsgId":"in-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > toque certo entrega a fila 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "acceptWhatsappOpeningGate {"orgId":1,"userId":42,"templateMessageId":"opening-1","replyMessageId":"in-1"}",
+  "getAllPendingOutreachByUser 42",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "getOrganization 1",
+  "claimPendingOutreach 1,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Primeira"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Primeira","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 1,"in-1"",
+  "claimPendingOutreach 2,"in-1"",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Segunda"}}}}",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"outbound-1","externalContactId":"contact-1","content":"Segunda","role":"assistant","deliveryStatus":"accepted","questionId":null,"messageChainId":null,"messageChainStepId":null,"messageChainRecipientId":null,"messageChainStepIndex":null}",
+  "markPendingOutreachReplied 2,"in-1"",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > toque certo sem nada na fila 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "acceptWhatsappOpeningGate {"orgId":1,"userId":42,"templateMessageId":"opening-1","replyMessageId":"in-1"}",
+  "getAllPendingOutreachByUser 42",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`template de abertura > toque já tratado por outro 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Sim","actions":[{"type":"postback","postback":{"text":"Sim, quero"}}]}},"replyTo":{"id":"opening-1"}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},""",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getLatestUserThreadForChannel 42,"whatsapp"",
+  "createMessage {"threadId":70,"userId":42,"organizationId":1,"assistantId":7,"channel":"whatsapp","messageId":"in-1","externalContactId":"contact-1","content":"Sim, quero","role":"user"}",
+  "acceptWhatsappOpeningGate {"orgId":1,"userId":42,"templateMessageId":"opening-1","replyMessageId":"in-1"}",
+  "console.log "WhatsApp opening Quick Reply was already handled",{"userId":42,"templateMessageId":"opening-1","inboundMsgId":"in-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > aberta com conversa 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > aberta com erro no assistente 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "conversa da pergunta null",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > aberta com fio antigo 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "getMessagesInThread 70",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user"},[{"type":"message","role":"user","content":"antiga"},{"type":"message","role":"assistant","content":"resposta antiga"}]",
+  "setThreadConversationId 70,"conv-new"",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > aberta e a OpenAI falha 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user"},[]",
+  "console.warn "Falha ao preparar a conversa da pergunta",{"userId":42,"error":"ia"}",
+  "conversa da pergunta {"threadId":null,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":null}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > aberta sem assistentes 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getAssistantsInOrg 1",
+  "conversa da pergunta null",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > aberta sem conversa 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "createConversation {"assistantId":7,"organizationId":1,"userId":42,"channel":"whatsapp","scope":"user"},[]",
+  "createThread {"userId":42,"assistantId":7,"openAiConversationId":"conv-new","channel":"whatsapp","scope":"user"}",
+  "conversa da pergunta {"threadId":71,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-new"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > enviada com outro assistente do contacto 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user","assistant_ids":["7","9"]},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user","assistant_ids":["7","9"]},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user","assistant_ids":["7","9"]},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user","assistant_ids":["7","9"]},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,9",
+  "getAssistantById 9",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user","assistant_ids":["7","9"]},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > quiz com conversa 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "conversa da pergunta {"threadId":70,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":"conv-1"}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > quiz sem conversa 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "handleQuestionReply {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","organization":{"id":1,"name":"Org","channel_id":"channel-1"},"claimWeeklyMessage":"[função]","sendText":"[função]","resolveThread":"[função]"}",
+  "assertAssistantBelongsToOrg "admin",1,7",
+  "getAssistantById 7",
+  "getUserThreadForChannel {"userId":42,"assistantId":7,"channel":"whatsapp"}",
+  "conversa da pergunta {"threadId":null,"assistantId":7,"assistant":{"id":7,"organization_id":1,"name":"Assistente"},"conversationId":null}",
+  "claimCollaboratorWeeklyMessage {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp","kind":"question","sourceId":"in-1"}",
+  "limite {"allowed":true}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Certo!"}}}}",
+  "envio {"ok":true,"status":202,"data":{"id":"outbound-1"},"providerMessageId":"outbound-1"}",
+  "console.log "Question reply handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"correct":true}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > troca com botões 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Escolhe","actions":[{"type":"reply"}]}}}}",
+  "console.log "Assistant switch handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"sent":"outbound-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > troca com lista 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"list","list":{"text":"Escolhe","items":[{"title":"A"}],"metadata":{"button":{"label":"Ver"}}}}}}",
+  "console.log "Assistant switch handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"sent":"outbound-1"}",
+  "markWebhookEventDone 5",
+]
+`;
+
+exports[`troca de assistente e perguntas > troca com texto 1`] = `
+[
+  "recordWebhookEvent {"eventKey":"inbound:in-1","eventType":"whatsapp.inbound","payload":{"service":"channels","event":"whatsapp.inbound","payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}}}}",
+  "resposta 200,"{\\"ok\\":true}"",
+  "markWebhookEventProcessing 5",
+  "getOrganizationByChannelId "channel-1"",
+  "getUserByBirdContactId "contact-1",1",
+  "updateUserWhatsappIdentity 42,{"phoneNumber":"+351910000000","whatsappBsuid":null,"whatsappUsername":null,"birdContactId":"contact-1"}",
+  "withConversationLanguage {"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"Olá, preciso de ajuda"",
+  "checkCollaboratorPlanActive {"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"channel":"whatsapp"}",
+  "getAllPendingOutreachByUser 42",
+  "getWhatsappOpeningGate {"orgId":1,"userId":42}",
+  "getOrganization 1",
+  "handleAssistantSwitch {"user":{"id":42,"name":"Ana","organization_id":1,"assistant_id":7,"phone_number":"+351910000000","whatsapp_bsuid":"bsuid-user"},"organization":{"id":1,"name":"Org","channel_id":"channel-1"},"payload":{"id":"in-1","channelId":"channel-1","sender":{"contact":{"id":"contact-1","identifierKey":"phonenumber","identifierValue":"+351910000000"}},"body":{"type":"text","text":{"text":"Olá, preciso de ajuda"}}},"inboundMsgId":"in-1","contactId":"contact-1","send":"[função]"}",
+  "fetch "https://api.bird.com/workspaces/workspace/channels/channel-1/messages",{"method":"POST","headers":{"Authorization":"AccessKey bird-key","Content-Type":"application/json"},"body":{"receiver":{"contacts":[{"id":"contact-1"}]},"body":{"type":"text","text":{"text":"Já está"}}}}",
+  "console.log "Assistant switch handled",{"userId":42,"inboundMsgId":"in-1","handled":true,"sent":"outbound-1"}",
+  "markWebhookEventDone 5",
+]
+`;
