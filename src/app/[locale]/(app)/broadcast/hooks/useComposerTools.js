@@ -3,7 +3,7 @@
 import { useCallback, useMemo } from "react";
 
 import { COMPANY_KEYS, NAME_KEYS } from "../lib/constants";
-import useTextSuggestion from "../lib/useTextSuggestion";
+import useTextSuggestion from "./useTextSuggestion";
 import useImageSuggestion from "./useImageSuggestion";
 
 /*

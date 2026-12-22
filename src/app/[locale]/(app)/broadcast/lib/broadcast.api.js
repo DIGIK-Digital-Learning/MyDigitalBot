@@ -49,6 +49,25 @@ export async function requestBroadcastImage({ orgId, prompt }) {
   return { image: data.image, contentType: data.contentType || "image/jpeg" };
 }
 
+/* Pede um texto à IA (ou uma alteração ao texto que já lá está). */
+export async function requestTextSuggestion({
+  orgId,
+  kind,
+  prompt,
+  currentText,
+}) {
+  const res = await fetch("/api/broadcast/suggest", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orgId, kind, prompt, currentText }),
+  });
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok || !data?.text) throw new Error("Suggestion failed");
+
+  return data.text;
+}
+
 /* =========================================================
    Página «Enviar mensagem»
    ========================================================= */
