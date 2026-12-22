@@ -14,7 +14,7 @@ vi.mock("@/lib/auth/guards", async () => {
   };
 });
 
-vi.mock("@/lib/repos/organizations.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizations.repo", () => ({
   getOrganizationOpeningBody: (...args) => mocks.getBody(...args),
   updateOrganizationOpeningBody: (...args) => mocks.updateBody(...args),
 }));

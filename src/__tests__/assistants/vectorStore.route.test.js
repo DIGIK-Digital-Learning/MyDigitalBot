@@ -34,22 +34,22 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
   })),
 }));
 
-vi.mock("@/lib/repos/store.repo", () => ({
+vi.mock("@/lib/repos/assistants/store.repo", () => ({
   getStoreById: mocks.getStoreById,
   updateStoreName: mocks.updateStoreName,
   deleteStoreById: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/files.repo", () => ({
+vi.mock("@/lib/repos/assistants/files.repo", () => ({
   createDBFiles: mocks.createDBFiles,
   deleteFileById: mocks.deleteFileById,
 }));
 
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   nullifyVectorStoreToDbAssistant: vi.fn(),
 }));
 
-vi.mock("@/lib/services/openaiFiles.service", () => ({
+vi.mock("@/lib/services/openai/openaiFiles.service", () => ({
   uploadOpenAiFilesFromStorage: mocks.uploadOpenAiFilesFromStorage,
   attachOpenAiFileToVectorStore: mocks.attachOpenAiFileToVectorStore,
   detachOpenAiFileFromVectorStore: mocks.detachOpenAiFileFromVectorStore,
@@ -153,6 +153,34 @@ describe("PATCH /api/assistants/[assistantId]/vector-store/[storeId]", () => {
       11,
     );
     expect(mocks.deleteFileById).toHaveBeenCalledWith(3);
+  });
+
+  it("if it fails halfway, the files already sent to OpenAI are detached and deleted", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    // O ficheiro novo já foi enviado e ligado; a seguir, soltar o antigo falha.
+    mocks.detachOpenAiFileFromVectorStore
+      .mockRejectedValueOnce(new Error("OpenAI is down"))
+      .mockResolvedValue(undefined);
+
+    const response = await PATCH(
+      request({
+        storeName: "Original docs",
+        files: [{ bucket: "assistant-uploads", path: "9/7/new.pdf", name: "new.pdf", size: 20 }],
+        removedFileIds: [3],
+      }),
+      { params: Promise.resolve({ assistantId: "7", storeId: "11" }) },
+    );
+
+    expect(response.status).toBe(500);
+    // Compensação: o ficheiro novo é solto do store e apagado na OpenAI…
+    expect(mocks.detachOpenAiFileFromVectorStore).toHaveBeenLastCalledWith(
+      "vs_existing",
+      "file_new",
+    );
+    expect(mocks.deleteOpenAiFile).toHaveBeenCalledWith("file_new");
+    // …e nada chega à base de dados.
+    expect(mocks.createDBFiles).not.toHaveBeenCalled();
+    expect(mocks.deleteFileById).not.toHaveBeenCalled();
   });
 
   it("does not allow a file from another vector store to be removed", async () => {

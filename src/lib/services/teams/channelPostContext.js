@@ -1,4 +1,4 @@
-import { getMessageByProviderId } from "@/lib/repos/messages.repo";
+import { getMessageByProviderId } from "@/lib/repos/conversations/messages.repo";
 
 /* "19:canal@thread.tacv2;messageid=123" -> "123"; fora de um fio, null. */
 export function channelPostRootId(conversationId) {

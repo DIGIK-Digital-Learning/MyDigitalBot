@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   insertAuditLog: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/auditLog.repo", () => ({
+vi.mock("@/lib/repos/audit/auditLog.repo", () => ({
   insertAuditLog: (...args) => mocks.insertAuditLog(...args),
 }));
 

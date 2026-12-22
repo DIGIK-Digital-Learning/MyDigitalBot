@@ -13,7 +13,12 @@ vi.mock("@/lib/db/readAccess", () => ({
   withSessionReadAccess: (_supabase, fn) => fn(),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   parsePositiveInt(value) {
     const n = Number(value);
     return Number.isInteger(n) && n > 0 ? n : null;
@@ -23,20 +28,17 @@ vi.mock("@/lib/auth/guards", () => ({
   assertAssistantBelongsToOrg: vi.fn(async () => null),
   assertAssistantsBelongToOrg: vi.fn(async () => []),
   assertTagsBelongToOrg: vi.fn(),
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
-  },
 }));
 
 /* Limite diário de envios (#188): tem testes próprios; aqui há sempre espaço. */
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   claimAdminDailySend: vi.fn(async () => ({ ok: true, used: 1, limit: 10 })),
   setAdminDailySendSource: vi.fn(async () => {}),
   releaseAdminDailySend: vi.fn(async () => {}),
   refundScheduledSend: vi.fn(async () => {}),
   countAdminDailySends: vi.fn(async () => ({ whatsapp: 0, teams: 0 })),
 }));
-vi.mock("@/lib/repos/trackedLinkSaved.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinkSaved.repo", () => ({
   countSavedTrackedLinks: vi.fn(async () => 37),
   saveTrackedLinks: vi.fn(async () => ({ ok: true, used: 37, limit: 100, added: 0 })),
 }));
@@ -47,25 +49,25 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
 }));
 
 /* O gasto (#186) vem das mesmas contagens que as rotas usam para recusar. */
-vi.mock("@/lib/repos/automationRules.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRules.repo", () => ({
   countAutomationRulesByOrg: vi.fn(async () => 6),
 }));
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   countManualQueuedBroadcasts: vi.fn(async () => 2),
 }));
 
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   countAssistantsByOrg: mocks.countAssistantsByOrg,
   createAssistant: mocks.createAssistant,
   getAssistantsInOrg: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizationMembers.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizationMembers.repo", () => ({
   countMembers: vi.fn(async () => 1),
 }));
 
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   countUsersByOrg: vi.fn(async () => 3),
   countSeatsByOrg: vi.fn(async () => 3),
   createUser: vi.fn(),

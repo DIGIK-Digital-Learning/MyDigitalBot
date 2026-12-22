@@ -8,7 +8,7 @@ import {
   detailEntries,
   entityLabel,
   formatDateTime,
-} from "../helpers/activity.helpers";
+} from "../lib/activity.helpers";
 
 export default function ActivityTable({
   translation,

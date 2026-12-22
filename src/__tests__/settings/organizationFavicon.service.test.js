@@ -9,7 +9,7 @@ const repo = vi.hoisted(() => ({
   removeOrganizationLogo: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizationSettings.repo", () => repo);
+vi.mock("@/lib/repos/organizations/organizationSettings.repo", () => repo);
 
 import {
   FAVICON_SIZE,
@@ -17,7 +17,7 @@ import {
   resetOrganizationFavicon,
   loadOrganizationFavicon,
   renderOrganizationFavicon,
-} from "@/lib/services/organizationFavicon.service";
+} from "@/lib/services/organizations/organizationFavicon.service";
 
 async function wideLogo() {
   return sharp({

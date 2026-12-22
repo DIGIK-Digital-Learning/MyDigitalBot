@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
 
-import CreateUserModal from "@/app/[locale]/(app)/users/CreateUser";
+import CreateUserModal from "@/app/[locale]/(app)/users/components/CreateUserModal";
 
 vi.mock("../../messages/phoneCountryCodes.json", () => ({
   default: [

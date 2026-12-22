@@ -5,13 +5,13 @@ const repo = vi.hoisted(() => ({
   updateOrganizationSettings: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizationSettings.repo", () => repo);
+vi.mock("@/lib/repos/organizations/organizationSettings.repo", () => repo);
 
 import { isValidHexColor } from "@/lib/helpers/theme.helpers";
 import {
   normalizeOrganizationSettingsPatch,
   saveOrganizationSettings,
-} from "@/lib/services/organizationSettings.service";
+} from "@/lib/services/organizations/organizationSettings.service";
 
 describe("organization settings validation", () => {
   beforeEach(() => vi.clearAllMocks());

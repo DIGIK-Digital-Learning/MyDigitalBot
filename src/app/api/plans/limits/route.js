@@ -6,19 +6,7 @@ import {
   requireOwnedOrg,
 } from "@/lib/auth/guards";
 import { ANY_MEMBER } from "@/lib/auth/permissions";
-import { getOrgLimits } from "@/lib/services/plans/planLimits";
-import { countAssistantsByOrg } from "@/lib/repos/assistants.repo";
-/* Colaboradores + contas da Equipa: partilham os lugares do plano (#247). */
-import { countSeatsByOrg } from "@/lib/repos/user.repo";
-import { countMembers } from "@/lib/repos/organizationMembers.repo";
-import { countAutomationRulesByOrg } from "@/lib/repos/automationRules.repo";
-import { countManualQueuedBroadcasts } from "@/lib/repos/scheduledBroadcasts.repo";
-import { countAdminDailySends } from "@/lib/repos/adminDailySends.repo";
-import { countSavedTrackedLinks } from "@/lib/repos/trackedLinkSaved.repo";
-import {
-  dailySendsDayStart,
-  dailySendsResetAt,
-} from "@/lib/plans/dailySends";
+import { getPlanLimitsOverview } from "@/lib/services/plans/planUsage.service";
 
 /**
  * O plano, os limites e quanto já está gasto, para os ecrãs mostrarem
@@ -37,48 +25,9 @@ export async function GET(req) {
     const orgAuth = await requireOwnedOrg(orgId, { permission: ANY_MEMBER });
     if (orgAuth.error) return orgAuth.error;
 
-    /*
-     * O "gasto" usa as mesmas contagens que as rotas usam para recusar: o
-     * número que se vê no ecrã ("6 / 20") é o que o servidor compara.
-     */
-    const now = new Date();
-    const [
-      { plan, limits, expiresAt, expired },
-      users,
-      teamMembers,
-      assistants,
-      automations,
-      scheduledMessages,
-      dailySends,
-      trackedLinks,
-    ] = await Promise.all([
-      getOrgLimits(orgAuth.orgId),
-      countSeatsByOrg(orgAuth.orgId),
-      countMembers(orgAuth.orgId),
-      countAssistantsByOrg(orgAuth.orgId),
-      countAutomationRulesByOrg(orgAuth.orgId),
-      countManualQueuedBroadcasts(orgAuth.orgId),
-      countAdminDailySends(orgAuth.orgId, dailySendsDayStart(now)),
-      countSavedTrackedLinks(orgAuth.orgId),
-    ]);
+    const overview = await getPlanLimitsOverview(orgAuth.orgId);
 
-    return NextResponse.json({
-      plan,
-      limits,
-      usage: {
-        users,
-        teamMembers,
-        assistants,
-        automations,
-        scheduledMessages,
-        dailySends,
-        trackedLinks,
-      },
-      /* Quando os envios de hoje voltam a 0 (00:01 de Lisboa, #188). */
-      dailySendsResetAt: dailySendsResetAt(now),
-      expiresAt,
-      expired,
-    });
+    return NextResponse.json(overview);
   } catch (err) {
     return handleApiError(err, "Failed to load plan limits");
   }

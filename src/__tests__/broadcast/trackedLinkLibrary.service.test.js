@@ -4,12 +4,12 @@ const mocks = vi.hoisted(() => ({
   getTrackedLinkLibraryByOrg: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/trackedLinks.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinks.repo", () => ({
   createTrackedLink: vi.fn(async (row) => row),
 }));
 
 /* A biblioteca passou a ser a tabela dos links guardados (#189). */
-vi.mock("@/lib/repos/trackedLinkSaved.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinkSaved.repo", () => ({
   listSavedTrackedLinks: (...args) => mocks.getTrackedLinkLibraryByOrg(...args),
 }));
 

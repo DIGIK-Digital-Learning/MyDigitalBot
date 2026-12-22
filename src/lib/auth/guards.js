@@ -11,6 +11,15 @@ import {
   parseViewAs,
   resolveAccess,
 } from "@/lib/auth/permissions";
+import {
+  getHttpStatus,
+  throwHttpError,
+  throwHttpResponse,
+} from "@/lib/http/httpErrors";
+
+/* Os erros com status vivem em lib/http/httpErrors; ficam também aqui
+ * para quem já os importava de guards. */
+export { getHttpStatus, throwHttpError, throwHttpResponse };
 
 /* O tipo escolhido em «Ver como» (`{ key }` ou `{ id }`), ou null. */
 async function readViewAsCookie() {
@@ -91,16 +100,14 @@ export function cleanPatch(input = {}, allowed = []) {
   );
 }
 
-export function getHttpStatus(error, fallback = 500) {
-  const status = Number(error?.status || error?.statusCode);
-
-  return Number.isInteger(status) && status >= 400 && status <= 599
-    ? status
-    : fallback;
-}
 
 export function handleApiError(error, fallbackMessage = "Request failed") {
   const status = getHttpStatus(error);
+
+  /* Recusa com corpo completo, lançada por um service (throwHttpResponse). */
+  if (error?.responseBody && status < 500) {
+    return NextResponse.json(error.responseBody, { status });
+  }
 
   const message =
     status >= 500 ? fallbackMessage : error?.message || fallbackMessage;
@@ -112,13 +119,6 @@ export function handleApiError(error, fallbackMessage = "Request failed") {
   return jsonError(message, status);
 }
 
-export function throwHttpError(message, status = 400) {
-  const error = new Error(message);
-
-  error.status = status;
-
-  throw error;
-}
 
 /* =========================================================
    AUTHENTICATED USER

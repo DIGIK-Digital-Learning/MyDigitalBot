@@ -14,7 +14,7 @@ const INTEGRATION_FIELDS = ["teams_tenant_id", "waba_id", "waba_namespace"];
 import {
   loadOrganizationSettings,
   saveOrganizationSettings,
-} from "@/lib/services/organizationSettings.service";
+} from "@/lib/services/organizations/organizationSettings.service";
 
 export async function GET(request) {
   try {

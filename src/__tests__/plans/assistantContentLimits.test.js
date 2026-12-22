@@ -21,7 +21,12 @@ vi.mock("@/lib/db/readAccess", () => ({
   withSessionReadAccess: (_auth, fn) => fn(),
 }));
 
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   parsePositiveInt(value) {
     const n = Number(value);
     return Number.isInteger(n) && n > 0 ? n : null;
@@ -33,9 +38,6 @@ vi.mock("@/lib/auth/guards", () => ({
       Object.entries(updates).filter(([key]) => allowed.includes(key)),
     );
   },
-  handleApiError(error, fallback) {
-    return Response.json({ error: error.message || fallback }, { status: 500 });
-  },
 }));
 
 vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
@@ -43,7 +45,7 @@ vi.mock("@/lib/services/plans/planLimits", async (importOriginal) => ({
   getOrgLimits: mocks.getOrgLimits,
 }));
 
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   countAssistantsByOrg: mocks.countAssistantsByOrg,
   createAssistant: mocks.createAssistant,
   updateAssistant: mocks.updateAssistant,
@@ -53,19 +55,19 @@ vi.mock("@/lib/repos/assistants.repo", () => ({
   nullifyVectorStoreToDbAssistant: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/store.repo", () => ({
+vi.mock("@/lib/repos/assistants/store.repo", () => ({
   getStoreById: mocks.getStoreById,
   updateStoreName: vi.fn(),
   deleteStoreById: vi.fn(),
   createDBStore: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/files.repo", () => ({
+vi.mock("@/lib/repos/assistants/files.repo", () => ({
   createDBFiles: vi.fn(),
   deleteFileById: vi.fn(),
 }));
 
-vi.mock("@/lib/services/openaiFiles.service", () => ({
+vi.mock("@/lib/services/openai/openaiFiles.service", () => ({
   uploadOpenAiFilesFromStorage: mocks.uploadOpenAiFilesFromStorage,
   createOpenAiVectorStore: vi.fn(),
   attachOpenAiFileToVectorStore: vi.fn(),

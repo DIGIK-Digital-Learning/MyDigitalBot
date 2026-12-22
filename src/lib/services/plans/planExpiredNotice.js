@@ -1,5 +1,5 @@
 import { botLocale } from "@/lib/bot/botLanguage";
-import { claimLimitNotice } from "@/lib/repos/collaboratorWeeklyMessages.repo";
+import { claimLimitNotice } from "@/lib/repos/plans/collaboratorWeeklyMessages.repo";
 
 import { getOrgLimits } from "./planLimits";
 

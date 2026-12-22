@@ -26,7 +26,7 @@ vi.mock("@/lib/auth/guards", async (importOriginal) => ({
   assertAssistantBelongsToOrg: vi.fn(async (_admin, _orgId, id) => id),
 }));
 
-vi.mock("@/lib/repos/automationRules.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRules.repo", () => ({
   assertNoActiveInactivityRuleConflict: vi.fn(),
   deleteAutomationRule: vi.fn(),
   updateAutomationRule: mocks.updateAutomationRule,
@@ -37,13 +37,13 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordSystemAuditEvent: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   getDueScheduledBroadcasts: mocks.getDueScheduledBroadcasts,
   markScheduledBroadcastProcessing: vi.fn(),
   finishScheduledBroadcast: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/automationRuns.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRuns.repo", () => ({
   getAutomationRunForScheduledBroadcast: vi.fn(),
   markAutomationRunFailed: vi.fn(),
   markAutomationRunProcessing: vi.fn(),

@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { handleApiError, parsePositiveInt, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { loadOrganizationFavicon, saveOrganizationFavicon, resetOrganizationFavicon } from "@/lib/services/organizationFavicon.service";
+import { loadOrganizationFavicon, saveOrganizationFavicon, resetOrganizationFavicon } from "@/lib/services/organizations/organizationFavicon.service";
 
 // Logo paths carry a UUID, so a rendered favicon never changes for a given path.
 const CACHE_CONTROL = "public, max-age=31536000, immutable";

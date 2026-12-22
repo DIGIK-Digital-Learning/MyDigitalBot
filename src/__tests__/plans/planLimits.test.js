@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/plans.repo", () => ({ getOrganizationPlan: vi.fn() }));
+vi.mock("@/lib/repos/plans/plans.repo", () => ({ getOrganizationPlan: vi.fn() }));
 
 import { getOrgLimits, hasRoomFor } from "@/lib/services/plans/planLimits";
 

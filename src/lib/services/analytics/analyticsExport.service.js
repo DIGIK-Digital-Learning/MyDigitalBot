@@ -10,7 +10,7 @@ import {
   getAssistantNames,
 } from "@/lib/repos/analytics/analyticsExport.repo";
 
-import { getTrackedLinkReportsByOrg } from "@/lib/repos/trackedLinks.repo";
+import { getTrackedLinkReportsByOrg } from "@/lib/repos/broadcast/trackedLinks.repo";
 
 /**
  * Dataset de detalhe da exportação.

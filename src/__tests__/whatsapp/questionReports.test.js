@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { effectiveVerdict } from "@/lib/questions/verdicts";
 import {
   buildQuestionDetail,
   buildQuestionReports,
-  effectiveVerdict,
 } from "@/lib/services/questions/questionReports";
 
 const QUIZ = {

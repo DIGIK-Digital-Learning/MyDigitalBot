@@ -36,8 +36,8 @@ describe.skipIf(process.env.MDB_WA_GATE_DB_TEST !== "1")(
         process.env.MDB_WA_GATE_AUTH_KEY,
         options,
       );
-      gateRepo = await import("@/lib/repos/whatsappOpeningGate.repo");
-      queueRepo = await import("@/lib/repos/pendingOutreach.repo");
+      gateRepo = await import("@/lib/repos/broadcast/whatsappOpeningGate.repo");
+      queueRepo = await import("@/lib/repos/broadcast/pendingOutreach.repo");
     });
     beforeEach(() => {
       key = { orgId: 900, userId: ++userId };

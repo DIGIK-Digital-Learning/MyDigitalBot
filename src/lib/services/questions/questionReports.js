@@ -5,18 +5,11 @@
  * que a página mostra. Assim testam-se sem Supabase.
  */
 
-export const VERDICTS = ["completa", "parcial", "incompleta"];
+import { VERDICTS, effectiveVerdict } from "@/lib/questions/verdicts";
 
 function percent(part, total) {
   if (!total) return 0;
   return Number(((part / total) * 100).toFixed(1));
-}
-
-/**
- * Veredicto que conta: o do administrador, quando corrigiu, senão o da IA.
- */
-export function effectiveVerdict(answer) {
-  return answer?.admin_verdict || answer?.verdict || null;
 }
 
 function emptyVerdicts() {

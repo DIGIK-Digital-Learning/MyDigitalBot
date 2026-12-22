@@ -40,7 +40,7 @@ vi.mock("@/lib/auth/guards", () => ({
   },
 }));
 
-vi.mock("@/lib/repos/plans.repo", () => ({
+vi.mock("@/lib/repos/plans/plans.repo", () => ({
   getPlanById: mocks.getPlanById,
   listOrganizationsWithPlan: mocks.listOrganizationsWithPlan,
   listPlans: mocks.listPlans,
@@ -57,31 +57,31 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/user.repo", () => ({
+vi.mock("@/lib/repos/users/user.repo", () => ({
   countUsersByOrg: vi.fn(async () => 5),
   countSeatsByOrg: vi.fn(async () => 5),
 }));
-vi.mock("@/lib/repos/organizationMembers.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizationMembers.repo", () => ({
   countMembers: vi.fn(async () => 1),
 }));
-vi.mock("@/lib/repos/userTypes.repo", () => ({
+vi.mock("@/lib/repos/organizations/userTypes.repo", () => ({
   countCustomTypes: vi.fn(async () => 0),
 }));
-vi.mock("@/lib/repos/assistants.repo", () => ({
+vi.mock("@/lib/repos/assistants/assistants.repo", () => ({
   countAssistantsByOrg: vi.fn(async () => 1),
 }));
-vi.mock("@/lib/repos/automationRules.repo", () => ({
+vi.mock("@/lib/repos/automations/automationRules.repo", () => ({
   countAutomationRulesByOrg: vi.fn(async () => 0),
 }));
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   countManualQueuedBroadcasts: vi.fn(async () => 2),
 }));
-vi.mock("@/lib/repos/adminDailySends.repo", () => ({
+vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({
   countAdminDailySends: vi.fn(async () => ({ whatsapp: 3, teams: 1 })),
   claimAdminDailySend: vi.fn(),
   releaseAdminDailySend: vi.fn(),
 }));
-vi.mock("@/lib/repos/trackedLinkSaved.repo", () => ({
+vi.mock("@/lib/repos/broadcast/trackedLinkSaved.repo", () => ({
   countSavedTrackedLinks: vi.fn(async () => 7),
   saveTrackedLinks: vi.fn(),
 }));

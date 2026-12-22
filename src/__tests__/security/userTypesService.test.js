@@ -14,7 +14,7 @@ import {
   deleteUserType,
   listUserTypes,
   updateUserType,
-} from "@/lib/services/team/userTypes.service";
+} from "@/lib/services/organizations/userTypes.service";
 
 /*
  * Definições → Tipos de utilizador (#247, parte 4/4). Regras de 24/11/2026:

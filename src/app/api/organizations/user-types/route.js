@@ -6,14 +6,14 @@ import {
   requireOwnedOrg,
 } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { TeamError } from "@/lib/services/team/team.service";
+import { TeamError } from "@/lib/services/organizations/team.service";
 import {
   createUserType,
   deleteUserType,
   getCustomTypeLimit,
   listUserTypes,
   updateUserType,
-} from "@/lib/services/team/userTypes.service";
+} from "@/lib/services/organizations/userTypes.service";
 
 /*
  * Definições → Tipos de utilizador (#247, parte 4/4). Tudo pede

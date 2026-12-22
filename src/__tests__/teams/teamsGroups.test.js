@@ -11,19 +11,19 @@ vi.mock("@/lib/teams/auth", () => ({ getBotToken: async () => "token" }));
 vi.mock("@/lib/openai/client", () => ({
   openai: { conversations: { items: { create: vi.fn() } } },
 }));
-vi.mock("@/lib/services/openaiResponses.service", () => ({
+vi.mock("@/lib/services/openai/openaiResponses.service", () => ({
   createConversation: vi.fn(),
 }));
-vi.mock("@/lib/repos/organizations.repo", () => ({
+vi.mock("@/lib/repos/organizations/organizations.repo", () => ({
   getOrganization: async () => ({ id: 7, name: "DIGIK" }),
 }));
-vi.mock("@/lib/repos/teamsInstallations.repo", () => ({
+vi.mock("@/lib/repos/teams/teamsInstallations.repo", () => ({
   getGroupInstallationsByIds: mocks.groups,
 }));
-vi.mock("@/lib/repos/messages.repo", () => ({
+vi.mock("@/lib/repos/conversations/messages.repo", () => ({
   createMessage: mocks.createMessage,
 }));
-vi.mock("@/lib/repos/threads.repo", () => ({
+vi.mock("@/lib/repos/conversations/threads.repo", () => ({
   getGroupThreadForConversation: async () => ({
     id: 40,
     openai_conversation_id: "conv_1",

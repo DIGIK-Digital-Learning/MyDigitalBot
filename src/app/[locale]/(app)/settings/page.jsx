@@ -1,8 +1,8 @@
 import { redirect } from "@/i18n/navigation";
-import SettingsView from "./SettingsView";
+import SettingsView from "./components/SettingsView";
 import PermissionGate from "@/app/components/PermissionGate/PermissionGate";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { hrefFromLegacyTab } from "./helpers/settingsSections";
+import { hrefFromLegacyTab } from "./lib/settingsSections";
 
 /* Definições → Organização. Os links antigos com ?tab=… seguem para a página nova. */
 export default async function SettingsOrganizationPage({

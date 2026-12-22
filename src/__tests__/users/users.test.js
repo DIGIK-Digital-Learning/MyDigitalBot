@@ -52,7 +52,7 @@ vi.mock("@/app/components/Confirm/ConfirmProvider", () => ({
   useConfirm: () => mocks.confirm,
 }));
 
-vi.mock("@/app/[locale]/(app)/users/CreateUser", () => ({
+vi.mock("@/app/[locale]/(app)/users/components/CreateUserModal", () => ({
   default: (props) =>
     props?.isOpen
       ? React.createElement(
@@ -63,7 +63,7 @@ vi.mock("@/app/[locale]/(app)/users/CreateUser", () => ({
       : null,
 }));
 
-vi.mock("@/app/[locale]/(app)/users/ManageTagsModal/ManageTagsModal", () => ({
+vi.mock("@/app/[locale]/(app)/users/components/ManageTagsModal/ManageTagsModal", () => ({
   default: (props) =>
     props?.isOpen
       ? React.createElement(
@@ -74,7 +74,7 @@ vi.mock("@/app/[locale]/(app)/users/ManageTagsModal/ManageTagsModal", () => ({
       : null,
 }));
 
-vi.mock("@/app/[locale]/(app)/users/EditUserModal", () => ({
+vi.mock("@/app/[locale]/(app)/users/components/EditUserModal", () => ({
   default: (props) =>
     props?.open
       ? React.createElement(
@@ -85,7 +85,7 @@ vi.mock("@/app/[locale]/(app)/users/EditUserModal", () => ({
       : null,
 }));
 
-vi.mock("@/app/[locale]/(app)/users/ViewUserModal", () => ({
+vi.mock("@/app/[locale]/(app)/users/components/ViewUserModal", () => ({
   default: (props) =>
     props?.open
       ? React.createElement(
@@ -96,7 +96,7 @@ vi.mock("@/app/[locale]/(app)/users/ViewUserModal", () => ({
       : null,
 }));
 
-vi.mock("@/app/[locale]/(app)/users/FilterMenu", () => ({
+vi.mock("@/app/[locale]/(app)/users/components/FilterMenu", () => ({
   default: (props) =>
     props?.open
       ? React.createElement(
@@ -107,7 +107,7 @@ vi.mock("@/app/[locale]/(app)/users/FilterMenu", () => ({
       : null,
 }));
 
-vi.mock("@/app/[locale]/(app)/users/QuickActions/QuickActions", () => ({
+vi.mock("@/app/[locale]/(app)/users/components/QuickActions/QuickActions", () => ({
   default: (props) =>
     props?.count > 0
       ? React.createElement(

@@ -12,7 +12,7 @@ import {
   createConversation,
   getConversation,
   generateAssistantResponse,
-} from "@/lib/services/openaiResponses.service";
+} from "@/lib/services/openai/openaiResponses.service";
 
 export async function POST(req, { params }) {
   try {

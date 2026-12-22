@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/repos/scheduledBroadcasts.repo", () => ({
+vi.mock("@/lib/repos/broadcast/scheduledBroadcasts.repo", () => ({
   updateScheduledBroadcast: vi.fn(async (id, patch) => ({
     id,
     channel: "whatsapp",
@@ -17,18 +17,20 @@ vi.mock("@/lib/services/broadcast/scheduledPayload", () => ({
     recipientCount: 2,
   })),
 }));
-vi.mock("@/lib/auth/guards", () => ({
+vi.mock("@/lib/auth/guards", async (importOriginal) => ({
+  /*
+   * O handleApiError verdadeiro: é ele que transforma as recusas lançadas
+   * pelos services (throwHttpResponse) no corpo que o ecrã recebe.
+   */
+  handleApiError: (await importOriginal()).handleApiError,
   cleanPatch: (input, allowed) =>
     Object.fromEntries(
       Object.entries(input).filter(([key]) => allowed.includes(key)),
     ),
-  handleApiError: (error) => {
-    throw error;
-  },
   requireOrgForScheduledBroadcast: vi.fn(),
 }));
 
-import { updateScheduledBroadcast } from "@/lib/repos/scheduledBroadcasts.repo";
+import { updateScheduledBroadcast } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { requireOrgForScheduledBroadcast } from "@/lib/auth/guards";
 import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
 import { PATCH } from "@/app/api/scheduled-broadcasts/[id]/route";

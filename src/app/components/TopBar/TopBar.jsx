@@ -1,6 +1,7 @@
 // src/app/components/TopBar/TopBar.jsx
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import { getOrganizationLogoUrl } from "@/lib/helpers/organizationLogo.helpers";
@@ -14,6 +15,7 @@ import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
 export default function TopBar() {
+  const translation = useTranslations("Common");
   const { can } = usePermissions();
   const { user } = useAuth();
   const { org } = useOrganization(user);
@@ -27,7 +29,7 @@ export default function TopBar() {
       <div className={styles.inner}>
         <button
           className={styles.hamburger}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-label={translation(open ? "closeMenu" : "openMenu")}
           aria-controls="primary-nav"
           aria-expanded={open ? "true" : "false"}
           onClick={toggle}

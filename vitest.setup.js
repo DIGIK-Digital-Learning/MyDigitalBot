@@ -18,12 +18,17 @@ const translate = (key, vars) => {
     return `${key}:${vars.name}`;
   }
 
+  if (key === "ManageTagsModal.defaultName") return `Grupo ${vars.number}`;
+
   if (Object.prototype.hasOwnProperty.call(vars, "default")) {
     return vars.default;
   }
 
   return key;
 };
+
+/* `t.has(chave)`, como no next-intl real. */
+translate.has = () => true;
 
 vi.mock("next-intl", () => ({
   useLocale: () => "pt",

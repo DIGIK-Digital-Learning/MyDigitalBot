@@ -41,6 +41,10 @@ export const BOT_TEXTS = {
       "Este número não se encontra registado, por favor fale com os administradores.",
     teamsNotRegistered:
       "Ainda não estás registado na MyDigitalBot.<br>Pede ao administrador da tua empresa para te adicionar com o email da tua conta Microsoft. Assim que o fizer, ficas ligado automaticamente.",
+    teamsRegistered:
+      "A tua conta está ligada à MyDigitalBot.<br>Já podes receber comunicações da tua empresa e falar com o teu assistente.",
+    teamsRegisterPersonalOnly:
+      "O registo só está disponível na conversa privada com o bot.",
     teamsTenantNotRegistered:
       "Parece que o teu tenant não está registado e por causa disso não consegues utilizar este serviço.<br>Por favor vai a MyDigitalBot.com e regista a tua organização.",
     teamsTenantNotRegisteredInstall:
@@ -71,6 +75,10 @@ export const BOT_TEXTS = {
       "This number isn't registered. Please contact your administrators.",
     teamsNotRegistered:
       "You're not registered in MyDigitalBot yet.<br>Ask your company's administrator to add you with your Microsoft account email. As soon as they do, you'll be connected automatically.",
+    teamsRegistered:
+      "Your account is connected to MyDigitalBot.<br>You can now get messages from your company and talk to your assistant.",
+    teamsRegisterPersonalOnly:
+      "Registration is only available in your private chat with the bot.",
     teamsTenantNotRegistered:
       "It looks like your tenant isn't registered, so you can't use this service.<br>Please go to MyDigitalBot.com and register your organization.",
     teamsTenantNotRegisteredInstall:

@@ -37,6 +37,7 @@ export default function MarketingNavbar({ trailing = null }) {
   // language switcher itself is now always rendered here (see LanguageMenu)
   // so every marketing page gets it for free and consistently.
   const translation = useTranslations("LandingPage.Hero.Nav");
+  const commonTranslation = useTranslations("Common");
   const [isOpen, setIsOpen] = useState(false);
   const [isAuthed, setIsAuthed] = useState(null);
   const supabase = useMemo(() => createClient(), []);
@@ -106,7 +107,7 @@ export default function MarketingNavbar({ trailing = null }) {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-expanded={isOpen}
             aria-controls="marketing-navigation"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={commonTranslation(isOpen ? "closeMenu" : "openMenu")}
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>

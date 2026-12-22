@@ -203,11 +203,13 @@ describe("hora proposta ao agendar", () => {
   });
 
   it("a página usa-a quando a hora já passou ao carregar em «Agendar»", () => {
-    const page = readSource("page.jsx");
+    const page = readSource("hooks/useBroadcastSchedule.js");
     expect(page).toMatch(
       /function chooseDeliveryMode[\s\S]*?scheduledFor\.getTime\(\) <= Date\.now\(\)[\s\S]*?buildInitialScheduledDate\(\)/,
     );
-    expect(page).not.toContain("setDeliveryMode={setDeliveryMode}");
+    expect(readSource("components/BroadcastComposer.jsx")).not.toContain(
+      "setDeliveryMode={setDeliveryMode}",
+    );
   });
 });
 
@@ -437,7 +439,7 @@ describe("opções da sequência juntas, por cima do telemóvel", () => {
   });
 
   it("a página passa o tempo de espera à sequência", () => {
-    const page = readSource("page.jsx");
+    const page = readSource("components/BroadcastComposer.jsx");
     expect(page).toContain("delayContent={chainDelayTools}");
     expect(page).not.toContain("leftToolsContent");
   });

@@ -1,4 +1,5 @@
-import { buildQuestionReports, effectiveVerdict } from "./questionReports";
+import { effectiveVerdict } from "@/lib/questions/verdicts";
+import { buildQuestionReports } from "./questionReports";
 
 /**
  * Linhas da exportação para Excel da página das Perguntas (#105).

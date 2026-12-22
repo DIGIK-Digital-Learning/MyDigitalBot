@@ -19,7 +19,7 @@ export function BubbleImages({ imageFiles = [], onRemoveFile, translation }) {
         <div key={f.url} className={styles.bubbleImageWrap}>
           <img
             src={f.url}
-            alt={f.name || "upload"}
+            alt={f.name || translation("Broadcast.imageFallback")}
             className={styles.bubbleImage}
           />
           <button
@@ -54,7 +54,7 @@ export function FileBubbles({
         <WhatsAppBubble key={f.url} className={styles.fileBubble}>
           <div className={styles.fileBubbleName}>
             <FileVideo size={16} />
-            <span>{f.name || "video"}</span>
+            <span>{f.name || translation("Broadcast.videoFallback")}</span>
           </div>
           <div className={styles.fileBubbleActions}>
             <button type="button" onClick={() => onPickThumbnail(f.url)}>
@@ -77,7 +77,7 @@ export function FileBubbles({
           <div className={styles.fileBubbleName}>
             <FileText size={16} />
             <a href={f.url} target="_blank" rel="noreferrer">
-              {f.name || "file"}
+              {f.name || translation("Broadcast.fileFallback")}
             </a>
           </div>
           <div className={styles.fileBubbleActions}>
