@@ -188,6 +188,7 @@ export async function startPlanPurchase({
     planId: plan.id,
     provider: provider.name,
     requestedBy: userId,
+    customerEmail,
     billing: profile,
     taxTreatment: tax,
     currency: CURRENCY,

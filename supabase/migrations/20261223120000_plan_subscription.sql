@@ -17,6 +17,9 @@
 -- 4. plan_payment: cada pagamento de uma subscrição (o primeiro e as
 --    renovações mensais), um por fatura do fornecedor. É daqui que parte a
 --    fatura fiscal (Gestix).
+-- 5. plan_purchase.customer_email: o email com que se pagou no Stripe. A
+--    Gestix procura os dados de faturação por esse email
+--    (GET /api/billing/gestix/buyer).
 --
 -- Aditiva: não muda nada para as organizações que já existem. O único
 -- UPDATE marca como aplicadas as compras já pagas (até hoje, só as do
@@ -25,7 +28,15 @@
 alter table public.plan_purchase
   add column if not exists provider_subscription_id text,
   add column if not exists plan_applied_at timestamptz,
-  add column if not exists ended_at timestamptz;
+  add column if not exists ended_at timestamptz,
+  add column if not exists customer_email text;
+
+comment on column public.plan_purchase.customer_email is
+  'Email com que se pagou no fornecedor. A Gestix procura a faturação por ele.';
+
+create index if not exists plan_purchase_customer_email_idx
+  on public.plan_purchase (lower(customer_email))
+  where customer_email is not null;
 
 comment on column public.plan_purchase.provider_subscription_id is
   'Id da subscrição no fornecedor (ex.: sub_… do Stripe).';

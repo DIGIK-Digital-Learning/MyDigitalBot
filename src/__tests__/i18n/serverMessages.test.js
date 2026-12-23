@@ -13,6 +13,7 @@ import { errorPhrases, sourceFiles } from "../utils/textScan";
 const NEVER_ON_SCREEN = [
   /* Webhook do Stripe: respostas ao Stripe, erros internos e motivos gravados na compra. */
   "src/app/api/billing/webhook/",
+  "src/app/api/billing/gestix/",
   "src/lib/billing/stripeEvent.js",
   "src/lib/billing/stripeProvider.js",
   "src/lib/services/billing/stripeWebhook.service.js",

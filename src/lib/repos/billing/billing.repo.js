@@ -69,7 +69,7 @@ export async function upsertBillingProfile(orgId, profile, { now = new Date() } 
 const PURCHASE_COLUMNS =
   "id, organization_id, plan_id, status, provider, provider_ref, tax_treatment, currency, amount_cents, failure_reason, created_at, paid_at";
 
-export async function insertPurchase({ orgId, planId, provider, requestedBy, billing, taxTreatment, currency, amountCents }) {
+export async function insertPurchase({ orgId, planId, provider, requestedBy, customerEmail, billing, taxTreatment, currency, amountCents }) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("plan_purchase")
@@ -78,6 +78,7 @@ export async function insertPurchase({ orgId, planId, provider, requestedBy, bil
       plan_id: planId,
       provider,
       requested_by: requestedBy ?? null,
+      customer_email: customerEmail ? String(customerEmail).trim().toLowerCase() : null,
       billing: billing ?? {},
       tax_treatment: taxTreatment,
       currency: currency ?? "EUR",
@@ -126,6 +127,26 @@ export async function findPurchaseByProviderRef(provider, providerRef) {
     .select(PURCHASE_SETTLE_COLUMNS)
     .eq("provider", provider)
     .eq("provider_ref", providerRef)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/*
+ * A compra paga mais recente feita com este email (para a Gestix). O email
+ * grava-se em minúsculas; a procura também. Âmbito: todas as organizações,
+ * porque quem pergunta é a Gestix, não um membro.
+ */
+export async function findLatestPaidPurchaseByEmail(email) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("plan_purchase")
+    .select(PURCHASE_SETTLE_COLUMNS)
+    .eq("customer_email", String(email).trim().toLowerCase())
+    .eq("status", "paid")
+    .order("paid_at", { ascending: false })
+    .limit(1)
     .maybeSingle();
 
   if (error) throw error;

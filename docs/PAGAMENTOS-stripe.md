@@ -19,8 +19,8 @@ chaves de teste e o Stripe CLI):
   da subscrição e renovações.
 - `supabase/migrations/20261223120000_plan_subscription.sql`: **por correr; é
   a Ana que a corre na produção, antes do merge para a staging.** Até lá, a
-  página e o começo da compra funcionam, mas confirmar ou falhar uma compra
-  (incluindo o pagamento simulado) dá erro, antes de gravar o que quer que seja.
+  página abre, mas «Ativar plano» dá erro (a compra grava `customer_email`), e
+  confirmar ou falhar uma compra também. Nada fica gravado a meio.
 
 | Evento do Stripe | O que a loja faz |
 |---|---|
@@ -59,9 +59,44 @@ A configurar no painel do Stripe (modo de teste primeiro):
   `customer.subscription.deleted`);
 - os métodos de pagamento aceites.
 
-**Fatura: Gestix** (decidido pelo Diogo a 23/12), não a Ifthenpay. Parte de
-`plan_payment` (um pagamento = uma fatura); os dados fiscais estão em
-`plan_purchase.billing`. A ligação à Gestix está por fazer.
+### Fatura: Gestix
+
+Decidido pelo Diogo a 23/12: a fatura sai pela **Gestix**, a mesma conta da
+DIGIK Academy, e não pela Ifthenpay. A Gestix emite uma fatura-recibo por
+cada pagamento do Stripe e pergunta à app os dados de faturação do comprador,
+pelo email do pagamento:
+
+```
+GET /api/billing/gestix/buyer?email=<email do pagamento>
+Authorization: Bearer <token>
+```
+
+O contrato é o mesmo do serviço da Academy (`GESTIX_API.md`, 04/12/2026):
+`200` com `encontrado`, `nif`, `nif_valido_pt`, `nome`, `morada`,
+`codigo_postal`, `localidade`, `pais`; `404 {"encontrado": false}`; `401`;
+`400`; `500`. Acrescenta `regime_iva` (`pt_vat`, `eu_reverse_charge`,
+`outside_eu`), `iva_taxa` (23 ou 0) e `nome_vies`. A app procura a compra
+paga mais recente desse email (`plan_purchase.customer_email`) e devolve a
+faturação **atual** da organização.
+
+- O token não fica na app: na Vercel fica só o hash, em `GESTIX_TOKEN_HASH`
+  (sha256 em hex). O token vai para as Preferences da Gestix, nunca por email
+  nem chat. Sem `GESTIX_TOKEN_HASH`, a rota responde sempre `401`.
+- Para a Gestix, um `404` faz a fatura sair como «Consumidor final». Qualquer
+  outro erro deixa a fatura por emitir até se fazer «Retry».
+
+**Por confirmar com a Gestix** (antes de abrir a loja):
+
+1. A Gestix aceita **dois serviços** de dados de faturação na mesma conta (o
+   da Academy e este), ou só um? Se só um: ou o serviço da Academy passa a
+   perguntar a este quando não encontra o email, ou a Gestix separa por conta
+   Stripe.
+2. O MyDigitalBot vende pela **mesma conta Stripe** da Academy?
+3. Faturas **sem IVA**: em `eu_reverse_charge` e `outside_eu` o Stripe cobra
+   o valor sem IVA. A Gestix lê `regime_iva` e põe o motivo de isenção certo?
+   (O código de isenção decide-o a contabilidade.)
+4. **Renovações**: a Gestix fatura cada `invoice.paid` da subscrição, ou só o
+   primeiro pagamento?
 
 Para testar no computador:
 
@@ -183,6 +218,7 @@ O `proxy.js` não toca em `/api`, por isso a rota recebe o pedido do Stripe sem 
 
 | Variável | Valor |
 |---|---|
+| `GESTIX_TOKEN_HASH` | hash sha256 (hex) do token da Gestix; ver «Fatura: Gestix» |
 | `PAYMENT_PROVIDER` | `stripe` (sem ela, a app usa o simulado; na produção recusa) |
 | `STRIPE_SECRET_KEY` | chave secreta (Secret) |
 | `STRIPE_WEBHOOK_SECRET` | segredo do webhook (Secret) |
