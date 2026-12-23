@@ -137,78 +137,91 @@ export default function PlanPricesSection() {
             </tr>
           </thead>
           <tbody>
-            {(items ?? []).map((item) => (
-              <tr key={item.planId}>
-                <th scope="row">
-                  {item.name}
-                  <span className={styles.muted}>{item.slug}</span>
-                </th>
-                <td>
-                  {item.current ? (
-                    <>
-                      {money(item.current.amountCents)}
-                      <span className={styles.muted}>
-                        {t("net", { price: money(netFromGross(item.current.amountCents)) })}
-                      </span>
-                      <span className={styles.muted}>
-                        {t("since", { date: day(item.current.validFrom) })}
-                      </span>
-                    </>
-                  ) : (
-                    <span className={styles.muted}>{t("none")}</span>
-                  )}
-                </td>
-                <td>
-                  {item.scheduled.length === 0 ? (
-                    <span className={styles.muted}>—</span>
-                  ) : (
-                    item.scheduled.map((price) => (
-                      <div key={price.id}>
-                        {money(price.amountCents)}{" "}
-                        <span className={styles.muted}>{t("on", { date: day(price.validFrom) })}</span>{" "}
-                        <button
-                          type="button"
-                          className={styles.linkButton}
-                          disabled={busy}
-                          onClick={() => cancel(price, item)}
-                        >
-                          {t("cancelScheduled")}
-                        </button>
-                      </div>
-                    ))
-                  )}
-                </td>
-                <td>
-                  <input
-                    className={styles.input}
-                    inputMode="decimal"
-                    placeholder="0,00"
-                    value={drafts[item.planId]?.amount ?? ""}
-                    aria-label={`${item.name}: ${t("newPrice")}`}
-                    onChange={(event) => setDraft(item.planId, "amount", event.target.value)}
-                  />
-                </td>
-                <td>
-                  <input
-                    className={styles.input}
-                    type="date"
-                    value={drafts[item.planId]?.from ?? ""}
-                    aria-label={`${item.name}: ${t("from")}`}
-                    onChange={(event) => setDraft(item.planId, "from", event.target.value)}
-                  />
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    className={styles.button}
-                    disabled={busy || !drafts[item.planId]?.amount}
-                    onClick={() => save(item)}
-                  >
-                    {t("save")}
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {(items ?? []).map((item) =>
+              item.quoteOnly ? (
+                <tr key={item.planId}>
+                  <th scope="row">
+                    {item.name}
+                    <span className={styles.muted}>{item.slug}</span>
+                  </th>
+                  <td colSpan={5}>
+                    {t("quoteOnly")}
+                    <span className={styles.muted}>{t("quoteOnlyHint")}</span>
+                  </td>
+                </tr>
+              ) : (
+                <tr key={item.planId}>
+                  <th scope="row">
+                    {item.name}
+                    <span className={styles.muted}>{item.slug}</span>
+                  </th>
+                  <td>
+                    {item.current ? (
+                      <>
+                        {money(item.current.amountCents)}
+                        <span className={styles.muted}>
+                          {t("net", { price: money(netFromGross(item.current.amountCents)) })}
+                        </span>
+                        <span className={styles.muted}>
+                          {t("since", { date: day(item.current.validFrom) })}
+                        </span>
+                      </>
+                    ) : (
+                      <span className={styles.muted}>{t("none")}</span>
+                    )}
+                  </td>
+                  <td>
+                    {item.scheduled.length === 0 ? (
+                      <span className={styles.muted}>—</span>
+                    ) : (
+                      item.scheduled.map((price) => (
+                        <div key={price.id}>
+                          {money(price.amountCents)}{" "}
+                          <span className={styles.muted}>{t("on", { date: day(price.validFrom) })}</span>{" "}
+                          <button
+                            type="button"
+                            className={styles.linkButton}
+                            disabled={busy}
+                            onClick={() => cancel(price, item)}
+                          >
+                            {t("cancelScheduled")}
+                          </button>
+                        </div>
+                      ))
+                    )}
+                  </td>
+                  <td>
+                    <input
+                      className={styles.input}
+                      inputMode="decimal"
+                      placeholder="0,00"
+                      value={drafts[item.planId]?.amount ?? ""}
+                      aria-label={`${item.name}: ${t("newPrice")}`}
+                      onChange={(event) => setDraft(item.planId, "amount", event.target.value)}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      className={styles.input}
+                      type="date"
+                      value={drafts[item.planId]?.from ?? ""}
+                      aria-label={`${item.name}: ${t("from")}`}
+                      onChange={(event) => setDraft(item.planId, "from", event.target.value)}
+                    />
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className={styles.button}
+                      disabled={busy || !drafts[item.planId]?.amount}
+                      onClick={() => save(item)}
+                    >
+                      {t("save")}
+                    </button>
+                  </td>
+                </tr>
+              ),
+            )}
           </tbody>
         </table>
       </div>

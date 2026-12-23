@@ -256,6 +256,9 @@
         "planUsers": "up to {users} employees",
         "planPrice": "{price}/month incl. VAT",
         "planFree": "free",
+        "planUsersAbove": "more than {users} employees",
+        "planQuote": "price on request",
+        "planMessageQuote": "I'm interested in the {plan} plan. I'd like to receive a proposal.",
         "planRemove": "Remove plan",
         "planMessage": "I'm interested in the {plan} plan (up to {users} employees)."
       },
@@ -469,6 +472,12 @@
     "featuredBadge": "Good place to start",
     "usersUpTo": "Up to <strong>{users}</strong> employees",
     "usersPlain": "Up to {users} employees",
+    "usersAbove": "More than <strong>{users}</strong> employees",
+    "quote": {
+      "price": "Price on request",
+      "text": "The price depends on the number of people, the messages and what your organization needs.",
+      "cta": "Talk to us"
+    },
     "perMonth": "/month",
     "netPrice": "{price} excl. VAT",
     "perUser": "Works out at <strong>{price}</strong> per employee",
@@ -479,8 +488,8 @@
       "cta": "Try it free"
     },
     "customBand": {
-      "title": "More than {users} employees?",
-      "text": "We'll put together a proposal for your organization.",
+      "title": "Need something different?",
+      "text": "More messages, fewer people or another mix: we'll put together a tailored proposal.",
       "cta": "Talk to the team"
     },
     "metadata": {
@@ -3989,6 +3998,8 @@
       "since": "since {date}",
       "on": "on {date}",
       "none": "No price",
+      "quoteOnly": "Price on request",
+      "quoteOnlyHint": "The quote is agreed with each customer. The website shows «Talk to us».",
       "cancelScheduled": "Cancel",
       "confirmTitle": "Change the {plan} price?",
       "confirmNow": "The price changes now to €{amount}/month incl. VAT. The website updates within seconds. Existing customers keep the price they paid.",

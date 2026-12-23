@@ -6,6 +6,7 @@ import {
   listPublicPlansWithPrices,
 } from "@/lib/repos/plans/planPrices.repo";
 import { getPlanById } from "@/lib/repos/plans/plans.repo";
+import { isQuotePlan } from "@/lib/plans/quotePlans";
 
 /*
  * Preços dos planos (L1, decidido a 18/12): vivem na base de dados, editam-se
@@ -64,7 +65,8 @@ const defaultDeps = {
 
 /*
  * Os planos para o site: { slug, users, dailyMessages, priceCents, featured },
- * pelo preço em vigor. Só os públicos com slug.
+ * pelo preço em vigor. Só os públicos com slug. Um plano sob consulta sai
+ * sempre sem preço, mesmo que haja um antigo no histórico.
  */
 export async function getPublicPlanPrices({ now = new Date(), deps = {} } = {}) {
   const d = { ...defaultDeps, ...deps };
@@ -72,7 +74,7 @@ export async function getPublicPlanPrices({ now = new Date(), deps = {} } = {}) 
   return plans
     .filter((plan) => plan.is_public)
     .map((plan) => {
-      const price = currentPrice(plan.prices, now);
+      const price = isQuotePlan(plan.slug) ? null : currentPrice(plan.prices, now);
       return {
         slug: plan.slug,
         users: plan.max_users ?? null,
@@ -100,6 +102,7 @@ export async function getAdminPlanPrices({ now = new Date(), deps = {} } = {}) {
       planId: plan.id,
       name: plan.name,
       slug: plan.slug,
+      quoteOnly: isQuotePlan(plan.slug),
       current: priceView(current),
       scheduled: prices
         .filter((price) => new Date(price.valid_from) > now)
@@ -145,7 +148,7 @@ export async function setPlanPrice({
 
   const plan = await d.getPlanById(planId);
   if (!plan) return { error: "PLAN_NOT_FOUND" };
-  if (!plan.slug) return { error: "PLAN_NOT_PRICED" };
+  if (!plan.slug || isQuotePlan(plan.slug)) return { error: "PLAN_NOT_PRICED" };
 
   const amountCents = parseAmountToCents(amount);
   if (amountCents == null || amountCents > MAX_AMOUNT_CENTS) return { error: "INVALID_AMOUNT" };

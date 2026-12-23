@@ -4,7 +4,13 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import LoaderLink from "../components/TopLoader/LoaderLink";
-import { formatCount, formatPrice, pricePerUser } from "./plans";
+import {
+  formatCount,
+  formatPrice,
+  isOnQuote,
+  largestPricedPlan,
+  pricePerUser,
+} from "./plans";
 import { netFromGross } from "@/lib/billing/vat";
 import styles from "./pricingPage.module.css";
 import site from "../components/Site/site.module.css";
@@ -22,9 +28,11 @@ function contactHref(planId) {
   return { pathname: "/contact", query: { plano: planId } };
 }
 
-function PlanCard({ plan, featured, t, locale }) {
+/* `usersAbove`: num plano sob consulta, o tamanho a partir do qual ele serve. */
+function PlanCard({ plan, featured, usersAbove, t, locale }) {
   const name = t(`plans.${plan.id}.name`);
   const dark = DARK_TIERS.includes(plan.id);
+  const onQuote = isOnQuote(plan);
 
   return (
     <article
@@ -43,40 +51,53 @@ function PlanCard({ plan, featured, t, locale }) {
       </div>
 
       <p className={planStyles.users}>
-        {t.rich("usersUpTo", {
-          users: formatCount(plan.users, locale),
+        {t.rich(onQuote ? "usersAbove" : "usersUpTo", {
+          users: formatCount(onQuote ? usersAbove : plan.users, locale),
           strong: (chunks) => <strong>{chunks}</strong>,
         })}
       </p>
 
-      <p className={planStyles.price}>
-        <span className={planStyles.priceValue}>
-          {formatPrice(plan.price, locale)}
-        </span>
-        <span className={planStyles.priceUnit}>{t("perMonth")}</span>
-      </p>
-      <p className={planStyles.netPrice}>
-        {t("netPrice", {
-          price: formatPrice(netFromGross(Math.round(plan.price * 100)) / 100, locale, {
-            decimals: 2,
-          }),
-        })}
-      </p>
-      <p className={planStyles.perUser}>
-        <span className={planStyles.perUserChip}>
-          {t.rich("perUser", {
-            price: formatPrice(pricePerUser(plan), locale, { decimals: 2 }),
-            strong: (chunks) => <strong>{chunks}</strong>,
-          })}
-        </span>
-        <span className={planStyles.flatNote}>{t("flatNote")}</span>
-      </p>
+      {onQuote ? (
+        <>
+          <p className={planStyles.price}>
+            <span className={`${planStyles.priceValue} ${planStyles.quoteValue}`}>
+              {t("quote.price")}
+            </span>
+          </p>
+          <p className={planStyles.quoteText}>{t("quote.text")}</p>
+        </>
+      ) : (
+        <>
+          <p className={planStyles.price}>
+            <span className={planStyles.priceValue}>
+              {formatPrice(plan.price, locale)}
+            </span>
+            <span className={planStyles.priceUnit}>{t("perMonth")}</span>
+          </p>
+          <p className={planStyles.netPrice}>
+            {t("netPrice", {
+              price: formatPrice(netFromGross(Math.round(plan.price * 100)) / 100, locale, {
+                decimals: 2,
+              }),
+            })}
+          </p>
+          <p className={planStyles.perUser}>
+            <span className={planStyles.perUserChip}>
+              {t.rich("perUser", {
+                price: formatPrice(pricePerUser(plan), locale, { decimals: 2 }),
+                strong: (chunks) => <strong>{chunks}</strong>,
+              })}
+            </span>
+            <span className={planStyles.flatNote}>{t("flatNote")}</span>
+          </p>
+        </>
+      )}
 
       <LoaderLink
         href={contactHref(plan.id)}
         className={`${site.primary} ${planStyles.tierCta}`}
       >
-        <span>{t("choose", { plan: name })}</span>
+        <span>{onQuote ? t("quote.cta") : t("choose", { plan: name })}</span>
         <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
       </LoaderLink>
     </article>
@@ -90,8 +111,8 @@ export default function PricingExplorer({ plans, featuredPlanId }) {
   const [openFaq, setOpenFaq] = useState(-1);
 
   const freePlan = plans.find((plan) => plan.price === 0);
-  const paidPlans = plans.filter((plan) => plan.price > 0);
-  const largestPlan = paidPlans[paidPlans.length - 1];
+  const paidPlans = plans.filter((plan) => plan.price !== 0);
+  const largestPlan = largestPricedPlan(plans);
   const paidDailyMessages = paidPlans[0]?.dailyMessages;
 
   return (
@@ -108,6 +129,7 @@ export default function PricingExplorer({ plans, featuredPlanId }) {
               key={plan.id}
               plan={plan}
               featured={plan.id === featuredPlanId}
+              usersAbove={largestPlan.users}
               t={t}
               locale={locale}
             />
@@ -162,9 +184,7 @@ export default function PricingExplorer({ plans, featuredPlanId }) {
           <article className={planStyles.band}>
             <div>
               <h3 className={planStyles.bandTitle}>
-                {t("customBand.title", {
-                  users: formatCount(largestPlan.users, locale),
-                })}
+                {t("customBand.title")}
               </h3>
               <p className={planStyles.bandText}>{t("customBand.text")}</p>
             </div>

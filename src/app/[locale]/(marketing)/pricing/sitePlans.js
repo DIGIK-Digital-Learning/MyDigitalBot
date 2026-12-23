@@ -5,6 +5,7 @@ import {
   PUBLIC_PLANS_TAG,
   getPublicPlanPrices,
 } from "@/lib/services/plans/planPrices.service";
+import { isQuotePlan } from "@/lib/plans/quotePlans";
 import { FEATURED_PLAN_ID, PLANS } from "./plans";
 
 /*
@@ -18,7 +19,7 @@ import { FEATURED_PLAN_ID, PLANS } from "./plans";
  */
 const loadPublicPlanPrices = unstable_cache(
   () => getPublicPlanPrices(),
-  ["public-plan-prices-v1"],
+  ["public-plan-prices-v2"],
   { tags: [PUBLIC_PLANS_TAG], revalidate: 3600 },
 );
 
@@ -36,7 +37,8 @@ export async function getSitePlans() {
     if (!row) return plan;
     return {
       ...plan,
-      price: row.priceCents == null ? plan.price : row.priceCents / 100,
+      price:
+        isQuotePlan(plan.id) || row.priceCents == null ? plan.price : row.priceCents / 100,
       users: row.users ?? plan.users,
       dailyMessages: row.dailyMessages ?? plan.dailyMessages,
     };
