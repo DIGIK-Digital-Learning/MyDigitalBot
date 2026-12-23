@@ -187,6 +187,20 @@
   font-size: 15px;
 }
 
+/* Plano sob consulta: texto em vez de um número, por isso mais pequeno. */
+.priceValue.quoteValue {
+  font-size: clamp(1.4rem, 1.8vw, 1.65rem);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.quoteText {
+  margin: 10px 0 24px;
+  color: rgba(8, 20, 38, 0.62);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* O mesmo preço sem IVA, para empresas fora de Portugal (18/12). */
 .netPrice {
   margin: 6px 0 0;
@@ -431,6 +445,7 @@
 .card[data-tone="dark"] .users,
 .card[data-tone="dark"] .priceUnit,
 .card[data-tone="dark"] .netPrice,
+.card[data-tone="dark"] .quoteText,
 .card[data-tone="dark"] .flatNote {
   color: rgba(247, 251, 255, 0.7);
 }
