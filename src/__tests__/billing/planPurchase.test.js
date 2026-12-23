@@ -247,13 +247,35 @@ describe("começar a compra", () => {
 });
 
 function settleDeps({ status = "pending" } = {}) {
-  let current = { id: 41, organization_id: 9, plan_id: 3, status, provider: "stripe" };
+  let current = {
+    id: 41,
+    organization_id: 9,
+    plan_id: 3,
+    status,
+    provider: "stripe",
+    provider_subscription_id: null,
+    plan_applied_at: null,
+    ended_at: null,
+  };
   return {
     getPurchase: vi.fn(async () => current),
     findPurchaseByProviderRef: vi.fn(async () => current),
-    settlePendingPurchase: vi.fn(async (_id, { status: next }) => {
+    settlePendingPurchase: vi.fn(async (_id, { status: next, subscriptionId = null }) => {
       if (current.status !== "pending") return null;
-      current = { ...current, status: next };
+      current = {
+        ...current,
+        status: next,
+        ...(next === "paid" && subscriptionId ? { provider_subscription_id: subscriptionId } : {}),
+      };
+      return current;
+    }),
+    markPurchasePlanApplied: vi.fn(async (_id, { subscriptionId = null, now = new Date() } = {}) => {
+      if (current.plan_applied_at) return null;
+      current = {
+        ...current,
+        plan_applied_at: now.toISOString(),
+        ...(subscriptionId ? { provider_subscription_id: subscriptionId } : {}),
+      };
       return current;
     }),
     getOrganizationPlan: vi.fn(async () => ({ plan: { name: "Demo" } })),
@@ -281,6 +303,44 @@ describe("confirmar e falhar a compra", () => {
       9,
       expect.objectContaining({ details: expect.objectContaining({ from: "Demo", to: "Starter", via: "purchase" }) }),
     );
+  });
+
+  it("guarda a subscrição do fornecedor e regista que o plano mudou", async () => {
+    const deps = settleDeps();
+    const result = await confirmPlanPurchase(
+      { provider: "stripe", providerRef: "cs_123" },
+      { subscriptionId: "sub_1", deps },
+    );
+    expect(result.purchase).toMatchObject({
+      status: "paid",
+      provider_subscription_id: "sub_1",
+      plan_applied_at: expect.any(String),
+    });
+  });
+
+  it("se a app falhar entre marcar a compra como paga e mudar o plano, o aviso repetido muda o plano", async () => {
+    const deps = settleDeps();
+    const ref = { provider: "stripe", providerRef: "cs_123" };
+
+    /* 1.º aviso: a compra fica «paid», mas a mudança de plano falha. */
+    deps.setOrganizationPlan.mockRejectedValueOnce(new Error("base de dados em baixo"));
+    await expect(confirmPlanPurchase(ref, { deps })).rejects.toThrow("base de dados em baixo");
+    await expect(deps.getPurchase()).resolves.toMatchObject({ status: "paid", plan_applied_at: null });
+    expect(deps.recordSystemAuditEvent).not.toHaveBeenCalled();
+
+    /* 2.º aviso (o Stripe repete): acaba o trabalho em vez de o dar por feito. */
+    const second = await confirmPlanPurchase(ref, { deps });
+    expect(second).toMatchObject({ ok: true, resumed: true });
+    expect(second.alreadySettled).toBeUndefined();
+    expect(deps.setOrganizationPlan).toHaveBeenLastCalledWith(9, 3, expect.any(Object));
+    await expect(deps.getPurchase()).resolves.toMatchObject({ plan_applied_at: expect.any(String) });
+    expect(deps.recordSystemAuditEvent).toHaveBeenCalledTimes(1);
+
+    /* 3.º aviso: agora sim, já está feito; o plano não volta a mudar. */
+    const third = await confirmPlanPurchase(ref, { deps });
+    expect(third).toMatchObject({ ok: true, alreadySettled: true });
+    expect(deps.setOrganizationPlan).toHaveBeenCalledTimes(2);
+    expect(deps.recordSystemAuditEvent).toHaveBeenCalledTimes(1);
   });
 
   it("falhar não muda o plano, e uma compra falhada já não pode ser confirmada", async () => {

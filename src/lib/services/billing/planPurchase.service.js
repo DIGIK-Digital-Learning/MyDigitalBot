@@ -6,6 +6,7 @@ import {
   getPurchase,
   insertPurchase,
   listPurchasablePlans,
+  markPurchasePlanApplied,
   setPurchaseProviderRef,
   settlePendingPurchase,
   upsertBillingProfile,
@@ -57,6 +58,7 @@ const defaultDeps = {
   getPurchase,
   insertPurchase,
   listPurchasablePlans,
+  markPurchasePlanApplied,
   setPurchaseProviderRef,
   settlePendingPurchase,
   upsertBillingProfile,
@@ -231,25 +233,55 @@ async function resolvePurchase(ref, d) {
 /**
  * Pagamento confirmado: a compra fica «paid» e a organização passa para o
  * plano comprado. `ref` = { purchaseId } ou { provider, providerRef }.
- * Devolve { ok, alreadySettled?, purchase } ou { error }.
+ * `subscriptionId`: o id da subscrição no fornecedor, se houver.
+ * Devolve { ok, alreadySettled?, resumed?, purchase } ou { error }.
+ *
+ * Três passos, por esta ordem: marcar a compra como paga, mudar o plano e
+ * registar que o plano mudou (plan_applied_at). Se a app falhar depois do
+ * primeiro, o aviso repetido do fornecedor encontra a compra paga mas sem
+ * plan_applied_at, e acaba o trabalho (`resumed`).
  */
-export async function confirmPlanPurchase(ref, { now = new Date(), deps = {} } = {}) {
+export async function confirmPlanPurchase(
+  ref,
+  { subscriptionId = null, now = new Date(), deps = {} } = {},
+) {
   const d = { ...defaultDeps, ...deps };
   const purchase = await resolvePurchase(ref, d);
   if (!purchase) return { error: "PURCHASE_NOT_FOUND" };
 
-  const settled = await d.settlePendingPurchase(purchase.id, { status: "paid", now });
+  let settled = await d.settlePendingPurchase(purchase.id, {
+    status: "paid",
+    subscriptionId,
+    now,
+  });
+  let resumed = false;
   if (!settled) {
     const current = await d.getPurchase(purchase.id);
-    if (current?.status === "paid") {
+    if (current?.status !== "paid") {
+      return { error: "PURCHASE_NOT_PENDING", status: current?.status ?? null };
+    }
+    if (current.plan_applied_at) {
       return { ok: true, alreadySettled: true, purchase: current };
     }
-    return { error: "PURCHASE_NOT_PENDING", status: current?.status ?? null };
+    /*
+     * Paga, mas o plano não chegou a mudar: uma chamada anterior falhou a
+     * meio. Este aviso repetido acaba o trabalho, em vez de o dar por feito.
+     */
+    settled = current;
+    resumed = true;
   }
 
   const previous = await d.getOrganizationPlan(settled.organization_id);
   const plan = await d.getPlanById(settled.plan_id);
   await d.setOrganizationPlan(settled.organization_id, settled.plan_id, { now });
+
+  /* Só a partir daqui a compra conta como feita. */
+  const applied = await d.markPurchasePlanApplied(settled.id, { subscriptionId, now });
+  if (!applied) {
+    /* Outro pedido acabou primeiro: o plano já mudou e já ficou no histórico. */
+    return { ok: true, alreadySettled: true, purchase: await d.getPurchase(settled.id) };
+  }
+  settled = applied;
 
   await d.recordSystemAuditEvent(settled.organization_id, {
     action: AUDIT_ACTIONS.ORGANIZATION_PLAN_CHANGED,
@@ -264,7 +296,7 @@ export async function confirmPlanPurchase(ref, { now = new Date(), deps = {} } =
     },
   });
 
-  return { ok: true, purchase: settled };
+  return resumed ? { ok: true, resumed: true, purchase: settled } : { ok: true, purchase: settled };
 }
 
 /** Pagamento falhado ou cancelado: a compra fica «failed»; o plano não muda. */

@@ -5,6 +5,75 @@ a página **Definições → Plano e pagamento**, os dados de faturação, o reg
 das compras e a mudança de plano. Hoje o pagamento é **simulado**. Ligar o
 Stripe é trocar só essa peça.
 
+## Estado a 23/12 (branch `feature/stripe`)
+
+Feito no código, com testes; **ainda não testado contra o Stripe** (faltam as
+chaves de teste e o Stripe CLI):
+
+- `src/lib/billing/stripeProvider.js`: o fornecedor `stripe` (Checkout em
+  `mode: "subscription"`, `price_data` com o `amountCents` da loja).
+- `src/app/api/billing/webhook/route.js`: valida a assinatura com o corpo em
+  bruto e entrega o evento a `stripeWebhook.service.js`. A leitura dos eventos
+  é código puro, em `src/lib/billing/stripeEvent.js`.
+- `src/lib/services/billing/planSubscription.service.js`: troca de plano, fim
+  da subscrição e renovações.
+- `supabase/migrations/20261223120000_plan_subscription.sql`: **por correr; é
+  a Ana que a corre na produção, antes do merge para a staging.** Até lá, a
+  página e o começo da compra funcionam, mas confirmar ou falhar uma compra
+  (incluindo o pagamento simulado) dá erro, antes de gravar o que quer que seja.
+
+| Evento do Stripe | O que a loja faz |
+|---|---|
+| `checkout.session.completed` | confirma a compra **só se** `payment_status` for `paid`; senão espera |
+| `checkout.session.async_payment_succeeded` | confirma a compra |
+| `checkout.session.async_payment_failed`, `checkout.session.expired` | falha a compra |
+| `invoice.paid` | grava o pagamento em `plan_payment` (o primeiro e cada renovação) |
+| `invoice.payment_failed` | nada (o Stripe volta a tentar); fica no registo |
+| `customer.subscription.deleted` | termina o plano, **se** a subscrição for a da compra em vigor |
+
+Decisões tomadas nesta branch:
+
+1. **Trocar de plano.** Cada compra abre uma subscrição nova. Depois de a
+   compra nova ser confirmada, a loja cancela no Stripe a subscrição anterior
+   (`endSupersededPurchases`). **Sem acerto do mês já pago** (por confirmar com
+   a gestão). Se o cancelamento falhar, o webhook responde 500 e o aviso
+   repetido tenta outra vez.
+2. **Fim da subscrição.** A compra em vigor de uma organização é a de
+   `plan_applied_at` mais recente sem `ended_at`. O fim de uma subscrição
+   antiga (cancelada numa troca) não desliga o plano novo
+   (`endPlanForSubscription`).
+3. **Pagamento com confirmação posterior.** Ver a tabela. Recomenda-se abrir
+   só com cartão.
+4. **Renovações.** Uma linha em `plan_payment` por fatura do Stripe. Cobra-se
+   sempre o valor da compra; se o valor pago for diferente, fica um aviso no
+   registo.
+5. **Falha a meio da confirmação.** `confirmPlanPurchase` marca a compra como
+   paga, muda o plano e só então grava `plan_applied_at`. Um aviso repetido
+   que encontre a compra paga sem `plan_applied_at` acaba o trabalho.
+
+A configurar no painel do Stripe (modo de teste primeiro):
+
+- o endpoint do webhook, com os seis eventos da tabela;
+- em «Subscrições → gerir pagamentos falhados», **cancelar a subscrição**
+  quando as tentativas acabarem (é isso que faz chegar o
+  `customer.subscription.deleted`);
+- os métodos de pagamento aceites.
+
+**Fatura: Gestix** (decidido pelo Diogo a 23/12), não a Ifthenpay. Parte de
+`plan_payment` (um pagamento = uma fatura); os dados fiscais estão em
+`plan_purchase.billing`. A ligação à Gestix está por fazer.
+
+Para testar no computador:
+
+```
+stripe listen --forward-to localhost:3000/api/billing/webhook
+```
+
+com `PAYMENT_PROVIDER=stripe`, `STRIPE_SECRET_KEY` (chave **de teste**) e
+`STRIPE_WEBHOOK_SECRET` (o segredo que o `stripe listen` mostra) no
+`.env.local`. O `.env.local` aponta para a base de dados da produção: usar só
+uma organização de teste.
+
 ## Como funciona hoje
 
 1. O dono ou um Administrador abre `/settings/plan`, escolhe um plano

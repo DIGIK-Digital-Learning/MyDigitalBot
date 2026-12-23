@@ -11,6 +11,11 @@ import { errorPhrases, sourceFiles } from "../utils/textScan";
 
 /* O que daqui sai nunca chega a um ecrã da app: registos, crons, bot e emails. */
 const NEVER_ON_SCREEN = [
+  /* Webhook do Stripe: respostas ao Stripe, erros internos e motivos gravados na compra. */
+  "src/app/api/billing/webhook/",
+  "src/lib/billing/stripeEvent.js",
+  "src/lib/billing/stripeProvider.js",
+  "src/lib/services/billing/stripeWebhook.service.js",
   "src/app/api/cron/",
   "src/app/api/messagebird/",
   "src/app/api/teams/messages/",

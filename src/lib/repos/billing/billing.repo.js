@@ -100,11 +100,18 @@ export async function setPurchaseProviderRef(purchaseId, providerRef, { now = ne
   if (error) throw error;
 }
 
+/*
+ * Colunas da subscrição (migração 20261223120000_plan_subscription.sql).
+ * Só as funções que confirmam, terminam ou renovam uma compra as leem: a
+ * página «Plano e pagamento» e o começo da compra usam PURCHASE_COLUMNS.
+ */
+const PURCHASE_SETTLE_COLUMNS = `${PURCHASE_COLUMNS}, provider_subscription_id, plan_applied_at, ended_at`;
+
 export async function getPurchase(purchaseId) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("plan_purchase")
-    .select(PURCHASE_COLUMNS)
+    .select(PURCHASE_SETTLE_COLUMNS)
     .eq("id", purchaseId)
     .maybeSingle();
 
@@ -116,9 +123,130 @@ export async function findPurchaseByProviderRef(provider, providerRef) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("plan_purchase")
-    .select(PURCHASE_COLUMNS)
+    .select(PURCHASE_SETTLE_COLUMNS)
     .eq("provider", provider)
     .eq("provider_ref", providerRef)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/* A compra de uma subscrição do fornecedor (ex.: sub_… do Stripe). */
+export async function findPurchaseBySubscription(provider, subscriptionId) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("plan_purchase")
+    .select(PURCHASE_SETTLE_COLUMNS)
+    .eq("provider", provider)
+    .eq("provider_subscription_id", subscriptionId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/*
+ * As compras de uma organização que mudaram o plano e ainda não terminaram,
+ * da mais recente para a mais antiga. A primeira é a compra em vigor; as
+ * outras foram substituídas e falta terminá-las.
+ */
+export async function listOpenPurchases(orgId) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("plan_purchase")
+    .select(PURCHASE_SETTLE_COLUMNS)
+    .eq("organization_id", orgId)
+    .eq("status", "paid")
+    .not("plan_applied_at", "is", null)
+    .is("ended_at", null)
+    .order("plan_applied_at", { ascending: false })
+    .order("id", { ascending: false });
+
+  if (error) throw error;
+  return data || [];
+}
+
+/*
+ * Regista que o plano da organização já mudou por causa desta compra, só se
+ * ainda não estava registado. Devolve a linha mudada, ou null se outro
+ * pedido já o fez.
+ */
+export async function markPurchasePlanApplied(
+  purchaseId,
+  { subscriptionId = null, now = new Date() } = {},
+) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("plan_purchase")
+    .update({
+      plan_applied_at: now.toISOString(),
+      updated_at: now.toISOString(),
+      ...(subscriptionId ? { provider_subscription_id: subscriptionId } : {}),
+    })
+    .eq("id", purchaseId)
+    .is("plan_applied_at", null)
+    .select(PURCHASE_SETTLE_COLUMNS)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/* A compra deixou de estar em vigor (subscrição terminada ou troca de plano). */
+export async function markPurchaseEnded(purchaseId, { now = new Date() } = {}) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("plan_purchase")
+    .update({ ended_at: now.toISOString(), updated_at: now.toISOString() })
+    .eq("id", purchaseId)
+    .is("ended_at", null)
+    .select(PURCHASE_SETTLE_COLUMNS)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+const PAYMENT_COLUMNS =
+  "id, purchase_id, organization_id, provider, provider_invoice_id, billing_reason, currency, amount_cents, period_start, period_end, paid_at";
+
+/*
+ * Grava um pagamento de uma subscrição (o primeiro ou uma renovação). Uma
+ * fatura do fornecedor só entra uma vez: devolve a linha nova, ou null se
+ * já existia (o Stripe repete os avisos).
+ */
+export async function insertPlanPayment({
+  purchaseId,
+  orgId,
+  provider,
+  providerInvoiceId,
+  billingReason = null,
+  currency = "EUR",
+  amountCents,
+  periodStart = null,
+  periodEnd = null,
+  paidAt = new Date(),
+}) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("plan_payment")
+    .upsert(
+      {
+        purchase_id: purchaseId,
+        organization_id: orgId,
+        provider,
+        provider_invoice_id: providerInvoiceId,
+        billing_reason: billingReason,
+        currency,
+        amount_cents: amountCents,
+        period_start: periodStart ? periodStart.toISOString() : null,
+        period_end: periodEnd ? periodEnd.toISOString() : null,
+        paid_at: paidAt.toISOString(),
+      },
+      { onConflict: "provider,provider_invoice_id", ignoreDuplicates: true },
+    )
+    .select(PAYMENT_COLUMNS)
     .maybeSingle();
 
   if (error) throw error;
@@ -132,13 +260,14 @@ export async function findPurchaseByProviderRef(provider, providerRef) {
  */
 export async function settlePendingPurchase(
   purchaseId,
-  { status, failureReason = null, now = new Date() },
+  { status, failureReason = null, subscriptionId = null, now = new Date() },
 ) {
   const sb = getSupabaseAdminClient();
   const patch = {
     status,
     updated_at: now.toISOString(),
     ...(status === "paid" ? { paid_at: now.toISOString() } : {}),
+    ...(status === "paid" && subscriptionId ? { provider_subscription_id: subscriptionId } : {}),
     ...(failureReason ? { failure_reason: String(failureReason).slice(0, 500) } : {}),
   };
 
@@ -147,7 +276,7 @@ export async function settlePendingPurchase(
     .update(patch)
     .eq("id", purchaseId)
     .eq("status", "pending")
-    .select(PURCHASE_COLUMNS)
+    .select(PURCHASE_SETTLE_COLUMNS)
     .maybeSingle();
 
   if (error) throw error;
