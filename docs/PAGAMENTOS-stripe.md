@@ -18,7 +18,7 @@ chaves de teste e o Stripe CLI):
 - `src/lib/services/billing/planSubscription.service.js`: troca de plano, fim
   da subscrição e renovações.
 - `supabase/migrations/20261223120000_plan_subscription.sql`: **por correr; é
-  a Ana que a corre na produção, antes do merge para a staging.** Até lá, a
+  o Leonardo que a corre na produção, antes do merge para a staging.** Até lá, a
   página abre, mas «Ativar plano» dá erro (a compra grava `customer_email`), e
   confirmar ou falhar uma compra também. Nada fica gravado a meio.
 

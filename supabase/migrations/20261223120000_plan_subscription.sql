@@ -1,6 +1,6 @@
 -- Loja online: subscrições do Stripe (mudança de plano, fim e renovações).
 --
--- NÃO CORRER SEM A ANA: é ela que corre esta migração na produção, antes do
+-- NÃO CORRER SEM O LEONARDO: é ele que corre esta migração na produção, antes do
 -- merge da feature/stripe para a staging.
 --
 -- 1. plan_purchase.provider_subscription_id: o id da subscrição no
