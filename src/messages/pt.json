@@ -256,6 +256,9 @@
         "planUsers": "até {users} colaboradores",
         "planPrice": "{price}/mês com IVA",
         "planFree": "grátis",
+        "planUsersAbove": "mais de {users} colaboradores",
+        "planQuote": "sob consulta",
+        "planMessageQuote": "Tenho interesse no plano {plan}. Gostava de receber uma proposta.",
         "planRemove": "Tirar plano",
         "planMessage": "Tenho interesse no plano {plan} (até {users} colaboradores)."
       },
@@ -469,6 +472,12 @@
     "featuredBadge": "Bom ponto de partida",
     "usersUpTo": "Até <strong>{users}</strong> colaboradores",
     "usersPlain": "Até {users} colaboradores",
+    "usersAbove": "Mais de <strong>{users}</strong> colaboradores",
+    "quote": {
+      "price": "Preço sob consulta",
+      "text": "O valor depende do número de pessoas, das mensagens e do que a sua organização precisar.",
+      "cta": "Falar connosco"
+    },
     "perMonth": "/mês",
     "netPrice": "{price} sem IVA",
     "perUser": "Equivale a <strong>{price}</strong> por colaborador",
@@ -479,8 +488,8 @@
       "cta": "Experimentar grátis"
     },
     "customBand": {
-      "title": "Mais de {users} colaboradores?",
-      "text": "Fazemos uma proposta à medida da sua organização.",
+      "title": "Precisa de algo diferente?",
+      "text": "Mais mensagens, menos pessoas ou outra combinação: fazemos uma proposta à medida.",
       "cta": "Falar com a equipa"
     },
     "metadata": {
@@ -3989,6 +3998,8 @@
       "since": "desde {date}",
       "on": "a {date}",
       "none": "Sem preço",
+      "quoteOnly": "Preço sob consulta",
+      "quoteOnlyHint": "O orçamento faz-se com cada cliente. O site mostra «Falar connosco».",
       "cancelScheduled": "Cancelar",
       "confirmTitle": "Mudar o preço do {plan}?",
       "confirmNow": "O preço passa já a {amount} €/mês com IVA. O site atualiza-se em segundos. Quem já é cliente mantém o preço que pagou.",
