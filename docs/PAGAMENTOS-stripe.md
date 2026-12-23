@@ -17,10 +17,16 @@ chaves de teste e o Stripe CLI):
   é código puro, em `src/lib/billing/stripeEvent.js`.
 - `src/lib/services/billing/planSubscription.service.js`: troca de plano, fim
   da subscrição e renovações.
-- `supabase/migrations/20261223120000_plan_subscription.sql`: **por correr; é
-  o Leonardo que a corre na produção, antes do merge para a staging.** Até lá, a
-  página abre, mas «Ativar plano» dá erro (a compra grava `customer_email`), e
-  confirmar ou falhar uma compra também. Nada fica gravado a meio.
+- `supabase/migrations/20261223120000_plan_subscription.sql`: **já corrida na
+  produção pelo Leonardo (23/12). Não voltar a correr.**
+
+Variáveis na Vercel: só em **Preview e só para a branch `feature/stripe`**.
+A staging ainda não conhece o Stripe: com `PAYMENT_PROVIDER=stripe` lá, o
+«Ativar plano» deixava de funcionar. Os links da Vercel pedem login, por isso
+os avisos do Stripe podem não chegar: testar no computador com `stripe listen`.
+
+Testes a fazer com uma organização de teste, antes do PR para a staging:
+pagamento, pagamento falhado, troca de plano, cancelamento e renovação.
 
 | Evento do Stripe | O que a loja faz |
 |---|---|
