@@ -114,6 +114,29 @@ describe("setPlanPrice", () => {
   });
 });
 
+describe("Enterprise, sob consulta", () => {
+  const enterprise = {
+    id: 6, name: "Enterprise", slug: "enterprise", is_public: true, max_users: 5000,
+    prices: [price(9, 699000, "2026-01-01T00:00:00Z")],
+  };
+  const deps = { listPublicPlansWithPrices: async () => [enterprise] };
+
+  it("o site não recebe o preço antigo", async () => {
+    const [plan] = await getPublicPlanPrices({ now: NOW, deps });
+    expect(plan.priceCents).toBeNull();
+  });
+
+  it("a Administração sabe que é sob consulta e não deixa gravar um preço", async () => {
+    const [item] = await getAdminPlanPrices({ now: NOW, deps });
+    expect(item.quoteOnly).toBe(true);
+    const insertPlanPrice = vi.fn();
+    expect(
+      await setPlanPrice({ planId: 6, amount: 1, now: NOW, deps: { getPlanById: async () => enterprise, insertPlanPrice } }),
+    ).toEqual({ error: "PLAN_NOT_PRICED" });
+    expect(insertPlanPrice).not.toHaveBeenCalled();
+  });
+});
+
 describe("cancelar um preço agendado", () => {
   it("só cancela se ainda não estiver em vigor", async () => {
     const future = price(3, 34900, "2027-02-01T00:00:00Z");

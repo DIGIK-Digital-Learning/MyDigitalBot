@@ -7,7 +7,8 @@ export const PLANS = [
   { id: "team", users: 100, price: 299, dailyMessages: 10 },
   { id: "business", users: 500, price: 899, dailyMessages: 10 },
   { id: "organization", users: 1000, price: 1599, dailyMessages: 10 },
-  { id: "enterprise", users: 5000, price: 6990, dailyMessages: 10 },
+  // Sob consulta: sem preço base (ver lib/plans/quotePlans.js).
+  { id: "enterprise", users: 5000, price: null, dailyMessages: 10 },
 ];
 
 // Plano destacado na página de preços (primeiro plano pago).
@@ -15,6 +16,16 @@ export const FEATURED_PLAN_ID = "team";
 
 export function getPlan(id) {
   return PLANS.find((plan) => plan.id === id) ?? null;
+}
+
+// Um plano sem preço base: mostra «Preço sob consulta».
+export function isOnQuote(plan) {
+  return plan.price == null;
+}
+
+// O maior plano com preço: acima dele, o valor é sob consulta.
+export function largestPricedPlan(plans) {
+  return plans.filter((plan) => plan.price > 0).at(-1) ?? null;
 }
 
 const NUMBER_LOCALES = { pt: "pt-PT", en: "en-GB" };

@@ -2,7 +2,13 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { PLANS, formatCount, formatPrice } from "../pricing/plans";
+import {
+  PLANS,
+  formatCount,
+  formatPrice,
+  isOnQuote,
+  largestPricedPlan,
+} from "../pricing/plans";
 import { lerOrigemVisita } from "@/lib/origemVisita";
 import styles from "./contact.module.css";
 
@@ -38,13 +44,21 @@ export default function ContactForm({ plans = PLANS }) {
         ? current
         : {
             ...current,
-            message: t("form.planMessage", {
-              plan: tPlans(`${chosen.id}.name`),
-              users: formatCount(chosen.users, locale),
-            }),
+            message: isOnQuote(chosen)
+              ? t("form.planMessageQuote", { plan: tPlans(`${chosen.id}.name`) })
+              : t("form.planMessage", {
+                  plan: tPlans(`${chosen.id}.name`),
+                  users: formatCount(chosen.users, locale),
+                }),
           },
     );
   }, [t, tPlans, locale, plans]);
+
+  function planPriceText() {
+    if (isOnQuote(plan)) return t("form.planQuote");
+    if (plan.price === 0) return t("form.planFree");
+    return t("form.planPrice", { price: formatPrice(plan.price, locale) });
+  }
 
   function clearPlan() {
     setPlan(null);
@@ -113,11 +127,13 @@ export default function ContactForm({ plans = PLANS }) {
             <span className={styles.planChipLabel}>{t("form.planLabel")}</span>{" "}
             <strong>{tPlans(`${plan.id}.name`)}</strong>
             {" · "}
-            {t("form.planUsers", { users: formatCount(plan.users, locale) })}
+            {isOnQuote(plan)
+              ? t("form.planUsersAbove", {
+                  users: formatCount(largestPricedPlan(plans).users, locale),
+                })
+              : t("form.planUsers", { users: formatCount(plan.users, locale) })}
             {" · "}
-            {plan.price === 0
-              ? t("form.planFree")
-              : t("form.planPrice", { price: formatPrice(plan.price, locale) })}
+            {planPriceText()}
           </span>
           <button
             type="button"
