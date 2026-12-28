@@ -62,6 +62,8 @@ const ALERT_ARGB = "FFE05252";
 // definições regionais de quem abre o ficheiro.
 const NUMBER_FORMAT = "#,##0";
 const PERCENT_FORMAT = "0.0%";
+// As taxas das mensagens aparecem arredondadas como no ecrã (#339).
+const WHOLE_PERCENT_FORMAT = "0%";
 const RATIO_FORMAT = "#,##0.0";
 
 /**
@@ -654,7 +656,7 @@ function addDashboardSheet(workbook, data, meta) {
     rows: [
       { label: labels.metrics.whatsapp, value: messages.whatsapp },
       { label: labels.metrics.teams, value: messages.teams },
-      { label: labels.metrics.delivered, value: messages.delivered },
+      { label: labels.metrics.sent, value: messages.sent },
       { label: labels.metrics.read, value: messages.read },
       { label: labels.metrics.failed, value: messages.failed },
     ],
@@ -881,21 +883,33 @@ function addSummarySheet(workbook, data, meta) {
    * Damos também o `result` já calculado. Sem ele, alguns visualizadores
    * (o Google Sheets, os painéis de pré-visualização) mostram a célula
    * vazia até recalcularem o livro.
+   *
+   * O total pode ser a soma de várias linhas (`totalKeys`): as tentativas de
+   * envio são as enviadas mais as falhadas.
    */
-  function addRate({ atKey, partKey, totalKey, format = PERCENT_FORMAT }) {
+  function addRate({
+    atKey,
+    partKey,
+    totalKey,
+    totalKeys = [totalKey],
+    format = PERCENT_FORMAT,
+  }) {
     const targetRow = rowOf[atKey];
     const partRow = rowOf[partKey];
-    const totalRow = rowOf[totalKey];
+    const totalRows = totalKeys.map((key) => rowOf[key]);
 
-    if (!targetRow || !partRow || !totalRow) return;
+    if (!targetRow || !partRow || totalRows.some((row) => !row)) return;
 
-    const part = Number(sheet.getCell(`C${partRow}`).value) || 0;
-    const total = Number(sheet.getCell(`C${totalRow}`).value) || 0;
+    const valueAt = (row) => Number(sheet.getCell(`C${row}`).value) || 0;
+    const part = valueAt(partRow);
+    const total = totalRows.reduce((sum, row) => sum + valueAt(row), 0);
+    const sum = totalRows.map((row) => `C${row}`).join("+");
+    const divisor = totalRows.length > 1 ? `(${sum})` : sum;
 
     const cell = sheet.getCell(`D${targetRow}`);
 
     cell.value = {
-      formula: `IF(C${totalRow}=0,0,C${partRow}/C${totalRow})`,
+      formula: `IF(${divisor}=0,0,C${partRow}/${divisor})`,
       result: total === 0 ? 0 : part / total,
     };
 
@@ -930,18 +944,28 @@ function addSummarySheet(workbook, data, meta) {
   addMetric({ group: groups.assistants, label: metrics.total, value: assistants.total });
 
   // Mensagens
-  addMetric({ group: groups.messages, label: metrics.total, value: messages.total, key: "messages.total" });
+  addMetric({ group: groups.messages, label: metrics.total, value: messages.total });
   addMetric({ group: groups.messages, label: metrics.whatsapp, value: messages.whatsapp });
   addMetric({ group: groups.messages, label: metrics.teams, value: messages.teams });
   addMetric({ group: groups.messages, label: metrics.fromUser, value: messages.userMessages });
   addMetric({ group: groups.messages, label: metrics.fromAssistant, value: messages.assistantMessages });
-  addMetric({ group: groups.messages, label: metrics.delivered, value: messages.delivered, key: "messages.delivered" });
+  addMetric({ group: groups.messages, label: metrics.sent, value: messages.sent, key: "messages.sent" });
   addMetric({ group: groups.messages, label: metrics.read, value: messages.read, key: "messages.read" });
   addMetric({ group: groups.messages, label: metrics.failed, value: messages.failed, key: "messages.failed", isWarning: true });
 
-  addRate({ atKey: "messages.delivered", partKey: "messages.delivered", totalKey: "messages.total" });
-  addRate({ atKey: "messages.read", partKey: "messages.read", totalKey: "messages.total" });
-  addRate({ atKey: "messages.failed", partKey: "messages.failed", totalKey: "messages.total" });
+  // As mesmas contas do ecrã (metricRates, #339).
+  addRate({
+    atKey: "messages.read",
+    partKey: "messages.read",
+    totalKey: "messages.sent",
+    format: WHOLE_PERCENT_FORMAT,
+  });
+  addRate({
+    atKey: "messages.failed",
+    partKey: "messages.failed",
+    totalKeys: ["messages.sent", "messages.failed"],
+    format: WHOLE_PERCENT_FORMAT,
+  });
 
   // Automações
   addMetric({ group: groups.automations, label: metrics.rulesTotal, value: automations.rulesTotal });

@@ -11,6 +11,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import ExcelJS from "exceljs";
 
+import { metricRates } from "@/app/[locale]/(app)/analytics/lib/analytics.metrics";
 import { buildAnalyticsWorkbook } from "@/app/[locale]/(app)/analytics/lib/analytics.excel";
 
 const META = {
@@ -100,7 +101,7 @@ const META = {
       teams: "Teams",
       fromUser: "Do utilizador",
       fromAssistant: "Do assistente",
-      delivered: "Entregues",
+      sent: "Enviadas a pessoas",
       read: "Lidas",
       failed: "Falhadas",
       rulesTotal: "Regras",
@@ -138,7 +139,7 @@ const DATA = {
     teams: 125,
     userMessages: 400,
     assistantMessages: 425,
-    delivered: 800,
+    sent: 700,
     read: 618,
     failed: 25,
   },
@@ -254,23 +255,45 @@ describe("folha de resumo", () => {
   });
 
   it("grava as taxas como fórmula, não como número fechado", () => {
-    const totalRow = rowOfMetric("Mensagens", "Total");
+    const sentRow = rowOfMetric("Mensagens", "Enviadas a pessoas");
     const readRow = rowOfMetric("Mensagens", "Lidas");
 
     const cell = sheet.getCell(`D${readRow}`);
 
     expect(cell.value.formula).toBe(
-      `IF(C${totalRow}=0,0,C${readRow}/C${totalRow})`,
+      `IF(C${sentRow}=0,0,C${readRow}/C${sentRow})`,
     );
-    expect(cell.numFmt).toBe("0.0%");
+  });
+
+  it("a taxa de falha divide pelas tentativas: enviadas mais falhadas", () => {
+    const sentRow = rowOfMetric("Mensagens", "Enviadas a pessoas");
+    const failedRow = rowOfMetric("Mensagens", "Falhadas");
+    const cell = sheet.getCell(`D${failedRow}`);
+
+    expect(cell.value.formula).toBe(
+      `IF((C${sentRow}+C${failedRow})=0,0,C${failedRow}/(C${sentRow}+C${failedRow}))`,
+    );
+    expect(cell.value.result).toBeCloseTo(25 / 725, 6);
+  });
+
+  it("mostra as mesmas taxas que o ecrã (#339)", () => {
+    const rates = metricRates({ ...DATA, users: DATA.users ?? {} });
+    const shown = (label) => {
+      const cell = sheet.getCell(`D${rowOfMetric("Mensagens", label)}`);
+      expect(cell.numFmt).toBe("0%");
+      return Math.round(cell.value.result * 100);
+    };
+
+    expect(shown("Lidas")).toBe(rates.readRate);
+    expect(shown("Falhadas")).toBe(rates.failedMessageRate);
   });
 
   it("guarda o resultado calculado ao lado da fórmula", () => {
     const readRow = rowOfMetric("Mensagens", "Lidas");
     const cell = sheet.getCell(`D${readRow}`);
 
-    // 618 / 825 = 0.749...
-    expect(cell.value.result).toBeCloseTo(618 / 825, 6);
+    // 618 / 700 = 0.882...
+    expect(cell.value.result).toBeCloseTo(618 / 700, 6);
   });
 
   it("usa razão e não percentagem para cliques por link", () => {
@@ -288,7 +311,7 @@ describe("folha de resumo", () => {
       emptyWorkbook,
       {
         ...DATA,
-        messages: { total: 0, read: 0, delivered: 0, failed: 0 },
+        messages: { total: 0, read: 0, sent: 0, failed: 0 },
       },
       META,
     );

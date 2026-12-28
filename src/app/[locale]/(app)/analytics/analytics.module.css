@@ -264,10 +264,6 @@
   background: var(--an-border);
 }
 
-.statsFive {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
 .statsFour {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -1106,15 +1102,6 @@ tr[data-medal="gold"] .rankingLabel {
 /* ───────── Responsive ───────── */
 
 @media (max-width: 1200px) {
-  .statsFive {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Five cells in three columns leave a hole; let the last cell fill it. */
-  .statsFive > .stat:nth-child(5) {
-    grid-column: span 2;
-  }
-
   .statsFour {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1172,7 +1159,6 @@ tr[data-medal="gold"] .rankingLabel {
     justify-content: flex-start;
   }
 
-  .statsFive,
   .statsThree {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1205,14 +1191,12 @@ tr[data-medal="gold"] .rankingLabel {
     gap: 8px;
   }
 
-  .statsFive,
   .statsFour,
   .statsThree,
   .statsTwo {
     grid-template-columns: 1fr;
   }
 
-  .statsFive > .stat:nth-child(5),
   .statsThree > .stat:nth-child(3) {
     grid-column: auto;
   }

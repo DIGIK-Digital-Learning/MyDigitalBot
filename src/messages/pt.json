@@ -3057,7 +3057,7 @@
   },
   "Analytics": {
     "title": "Métricas",
-    "description": "Atividade, entrega, automações e links da organização no período selecionado.",
+    "description": "Atividade, leitura, automações e links da organização no período selecionado.",
     "updatedAt": "Atualizado às {time}",
     "retry": "Tentar novamente",
     "loading": "A carregar métricas...",
@@ -3084,8 +3084,6 @@
       "assistants": "Assistentes",
       "messages": "Mensagens",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
-      "delivery": "Entrega",
-      "deliveryHelper": "{read} lidas, {failed} falhadas.",
       "automations": "Automações",
       "automationsHelper": "{active} ativas, {paused} pausadas.",
       "automationRuns": "Execuções de automação",
@@ -3100,9 +3098,9 @@
       "assistantCoverage": "Assistentes atribuídos",
       "assistantCoverageHelper": "{withAssistant}/{total} utilizadores com assistente.",
       "readRate": "Taxa de leitura",
-      "readRateHelper": "{read}/{total} mensagens lidas.",
+      "readRateHelper": "{read} lidas de {sent} enviadas.",
       "failureRate": "Taxa de falha",
-      "failureRateHelper": "{failed}/{total} mensagens falhadas.",
+      "failureRateHelper": "{failed} falhadas em {attempts} tentativas de envio.",
       "clickDensity": "Cliques por link",
       "clickDensityHelper": "{clicks} cliques em {links} links."
     },
@@ -3194,7 +3192,7 @@
       },
       "activity": {
         "title": "Atividade",
-        "description": "Mensagens e entrega no período: {period}."
+        "description": "Mensagens, leitura e falhas no período: {period}. As taxas contam só o que a plataforma envia a cada pessoa, sem grupos do Teams."
       },
       "automations": {
         "title": "Automações",
@@ -3318,7 +3316,7 @@
         "teams": "Teams",
         "fromUser": "Do utilizador",
         "fromAssistant": "Do assistente",
-        "delivered": "Entregues",
+        "sent": "Enviadas a pessoas",
         "read": "Lidas",
         "failed": "Falhadas",
         "rulesTotal": "Regras",

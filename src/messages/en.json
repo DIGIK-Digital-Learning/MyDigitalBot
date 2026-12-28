@@ -3057,7 +3057,7 @@
   },
   "Analytics": {
     "title": "Analytics",
-    "description": "Activity, delivery, automations and links for the organization in the selected period.",
+    "description": "Activity, reads, automations and links for the organization in the selected period.",
     "updatedAt": "Updated at {time}",
     "retry": "Try again",
     "loading": "Loading analytics...",
@@ -3084,8 +3084,6 @@
       "assistants": "Assistants",
       "messages": "Messages",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
-      "delivery": "Delivery",
-      "deliveryHelper": "{read} read, {failed} failed.",
       "automations": "Automations",
       "automationsHelper": "{active} active, {paused} paused.",
       "automationRuns": "Automation runs",
@@ -3100,9 +3098,9 @@
       "assistantCoverage": "Assigned assistants",
       "assistantCoverageHelper": "{withAssistant}/{total} users with an assistant.",
       "readRate": "Read rate",
-      "readRateHelper": "{read}/{total} messages read.",
+      "readRateHelper": "{read} read out of {sent} sent.",
       "failureRate": "Failure rate",
-      "failureRateHelper": "{failed}/{total} messages failed.",
+      "failureRateHelper": "{failed} failed out of {attempts} send attempts.",
       "clickDensity": "Clicks per link",
       "clickDensityHelper": "{clicks} clicks on {links} links."
     },
@@ -3194,7 +3192,7 @@
       },
       "activity": {
         "title": "Activity",
-        "description": "Messages and delivery in the period: {period}."
+        "description": "Messages, reads and failures in the period: {period}. Rates only count what the platform sends to each person, not Teams groups."
       },
       "automations": {
         "title": "Automations",
@@ -3318,7 +3316,7 @@
         "teams": "Teams",
         "fromUser": "From user",
         "fromAssistant": "From assistant",
-        "delivered": "Delivered",
+        "sent": "Sent to people",
         "read": "Read",
         "failed": "Failed",
         "rulesTotal": "Rules",

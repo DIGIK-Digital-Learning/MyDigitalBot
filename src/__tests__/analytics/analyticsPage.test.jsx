@@ -61,7 +61,7 @@ const metrics = (period = "all") => ({
   users: { total: 20, withAssistant: 15, withoutAssistant: 5 },
   assistants: { total: 3, withoutOpenAiId: 1 },
   templates: { total: 4, active: 2, pending: 1, rejected: 1 },
-  messages: { total: 200, whatsapp: 150, teams: 50, delivered: 180, read: 100, failed: 10 },
+  messages: { total: 200, whatsapp: 150, teams: 50, sent: 125, read: 100, failed: 5 },
   automations: { rulesTotal: 2, runsFailed: 2 },
   scheduledBroadcasts: { failed: 1 },
   trackedLinks: { totalLinks: 4, totalClicks: 10 },
@@ -105,8 +105,13 @@ describe("ecrã das métricas", () => {
     );
     const cell = (label) => screen.getByText(label).parentElement;
     expect(cell("cards.assistantCoverage")).toHaveTextContent("75%");
-    expect(cell("cards.readRate")).toHaveTextContent("50%");
-    expect(cell("cards.failureRate")).toHaveTextContent("5%");
+    expect(cell("cards.readRate")).toHaveTextContent("80%");
+    expect(cell("cards.readRate")).toHaveTextContent('{"read":"100","sent":"125"}');
+    expect(cell("cards.failureRate")).toHaveTextContent("4%");
+    expect(cell("cards.failureRate")).toHaveTextContent(
+      '{"failed":"5","attempts":"130"}',
+    );
+    expect(screen.queryByText("cards.delivery")).toBeNull();
     expect(cell("cards.clickDensity")).toHaveTextContent("2,5");
     expect(
       screen.getByText('sections.attention.value {"total":"3"}'),

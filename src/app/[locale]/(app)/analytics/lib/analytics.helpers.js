@@ -12,7 +12,7 @@ export function buildExcelLabels(translation) {
     "teams",
     "fromUser",
     "fromAssistant",
-    "delivered",
+    "sent",
     "read",
     "failed",
     "rulesTotal",

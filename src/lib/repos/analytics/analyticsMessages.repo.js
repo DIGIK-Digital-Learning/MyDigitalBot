@@ -1,5 +1,53 @@
 import { applyPeriod } from "@/lib/helpers/analytics.helpers";
-import { countRows } from "./analyticsBase.repo";
+import { OUTBOUND_ROLES } from "@/lib/repos/conversations/messages.repo";
+import { countRows, fetchAllRows } from "./analyticsBase.repo";
+
+/**
+ * Conversas de grupo do Teams da organização.
+ *
+ * Num grupo, a resposta do bot fica registada com a pessoa que perguntou, por
+ * isso só a conversa diz que é de grupo. A conversa não guarda a organização:
+ * chega-se a ela pelos assistentes.
+ */
+async function getGroupThreadIds(orgId) {
+  const assistants = await fetchAllRows("assistant", "id", (q) =>
+    q.eq("organization_id", orgId).order("id"),
+  );
+  if (!assistants.length) return [];
+
+  const threads = await fetchAllRows("thread", "id", (q) =>
+    q
+      .eq("scope", "group")
+      .in(
+        "assistant_id",
+        assistants.map((assistant) => assistant.id),
+      )
+      .order("id"),
+  );
+
+  return threads.map((thread) => thread.id);
+}
+
+/**
+ * Só as mensagens que a plataforma tentou enviar a uma pessoa (#339).
+ *
+ * É a base das taxas de leitura e de falha: ficam de fora as mensagens
+ * escritas pelos colaboradores e as dos grupos do Teams, que não têm leitura
+ * por pessoa.
+ */
+function applySentToPerson(query, orgId, groupThreadIds) {
+  const outbound = query
+    .eq("organization_id", orgId)
+    .in("role", OUTBOUND_ROLES)
+    .not("user_id", "is", null);
+
+  /* `not.in` deixa de fora as linhas sem conversa, por isso vão à parte. */
+  return groupThreadIds.length
+    ? outbound.or(
+        `thread_id.is.null,thread_id.not.in.(${groupThreadIds.join(",")})`,
+      )
+    : outbound;
+}
 
 /**
  * Vai buscar métricas das mensagens da organização.
@@ -8,11 +56,16 @@ import { countRows } from "./analyticsBase.repo";
  * - total de mensagens;
  * - mensagens por canal;
  * - mensagens por role;
- * - mensagens entregues;
- * - mensagens lidas;
- * - mensagens falhadas.
+ * - mensagens enviadas a uma pessoa, sem as falhadas (`sent`);
+ * - dessas, as lidas (`read`);
+ * - tentativas de envio que falharam (`failed`).
+ *
+ * Não devolve as entregues: `delivered_at` só é preenchido quando a mensagem é
+ * lida, por isso o número seria sempre igual ao das lidas.
  */
 export async function getMessageMetrics(orgId, periodStart) {
+  const groupThreadIds = await getGroupThreadIds(orgId);
+
   /**
    * Executa todas as contagens em paralelo.
    *
@@ -25,7 +78,7 @@ export async function getMessageMetrics(orgId, periodStart) {
     teams,
     userMessages,
     assistantMessages,
-    delivered,
+    sent,
     read,
     failed,
   ] = await Promise.all([
@@ -77,37 +130,36 @@ export async function getMessageMetrics(orgId, periodStart) {
     ),
 
     /**
-     * Conta mensagens entregues.
-     *
-     * Uma mensagem é considerada entregue quando delivered_at está preenchido.
+     * Conta mensagens enviadas a uma pessoa e que não falharam.
      */
     countRows("message", (q) =>
       applyPeriod(
-        q.eq("organization_id", orgId).not("delivered_at", "is", null),
+        applySentToPerson(q, orgId, groupThreadIds).is("failed_at", null),
         periodStart
       )
     ),
 
     /**
-     * Conta mensagens lidas.
+     * Conta, das enviadas, as que foram lidas (read_at preenchido).
      *
-     * Uma mensagem é considerada lida quando read_at está preenchido.
+     * As falhadas ficam de fora também aqui: a leitura no Teams marca tudo o
+     * que está para trás, incluindo mensagens que não chegaram a sair.
      */
     countRows("message", (q) =>
       applyPeriod(
-        q.eq("organization_id", orgId).not("read_at", "is", null),
+        applySentToPerson(q, orgId, groupThreadIds)
+          .is("failed_at", null)
+          .not("read_at", "is", null),
         periodStart
       )
     ),
 
     /**
-     * Conta mensagens falhadas.
-     *
-     * Uma mensagem é considerada falhada quando failed_at está preenchido.
+     * Conta as tentativas de envio que falharam (failed_at preenchido).
      */
     countRows("message", (q) =>
       applyPeriod(
-        q.eq("organization_id", orgId).not("failed_at", "is", null),
+        applySentToPerson(q, orgId, groupThreadIds).not("failed_at", "is", null),
         periodStart
       )
     ),
@@ -122,7 +174,7 @@ export async function getMessageMetrics(orgId, periodStart) {
     teams,
     userMessages,
     assistantMessages,
-    delivered,
+    sent,
     read,
     failed,
   };

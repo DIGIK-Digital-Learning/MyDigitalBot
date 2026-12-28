@@ -1,6 +1,7 @@
 import { getRepositoryReadClient } from "@/lib/db/readAccess";
 import { getSupabaseAdminClient } from "@/lib/db/admin";
-const OUTBOUND_ROLES = ["assistant", "system"];
+/* Mensagens que saem da plataforma; as dos colaboradores têm role "user". */
+export const OUTBOUND_ROLES = ["assistant", "system"];
 
 function toIsoDate(value = new Date()) {
   return new Date(value).toISOString();
