@@ -205,6 +205,11 @@
   cursor: pointer;
 }
 
+/* «Tentar novamente», sozinho na página: não estica com a grelha. */
+.page > .button {
+  place-self: start;
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: default;
@@ -223,4 +228,97 @@
   min-width: 0;
   width: 100%;
   max-width: 320px;
+}
+
+/* Limites próprios de uma organização (#331). */
+.ownLimitsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ownBadge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Fica à vista quando a tabela larga desliza para o lado. */
+.limitsPanel {
+  position: sticky;
+  left: 12px;
+  width: min(720px, calc(100vw - 96px));
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #dbe7f3;
+  border-radius: 14px;
+  background: #f8fbfe;
+  white-space: normal;
+}
+
+.limitsTitle {
+  margin: 0;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.limitsHint {
+  margin: 4px 0 0;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.table .limitsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table .limitsTable th,
+.table .limitsTable td {
+  padding: 7px 10px 7px 0;
+  white-space: normal;
+}
+
+.limitsPanel .input {
+  width: 130px;
+  max-width: 100%;
+}
+
+.limitsWarning {
+  display: block;
+  margin-top: 4px;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.limitsActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .limitsPanel {
+    left: 0;
+    width: calc(100vw - 124px);
+    padding: 12px;
+  }
+
+  .table .limitsTable th,
+  .table .limitsTable td {
+    padding-right: 6px;
+    font-size: 12px;
+  }
+
+  .limitsPanel .input {
+    width: 64px;
+    padding: 6px;
+  }
 }

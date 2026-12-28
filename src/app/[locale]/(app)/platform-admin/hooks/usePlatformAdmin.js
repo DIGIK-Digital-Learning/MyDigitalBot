@@ -13,13 +13,14 @@ import {
   updatePlanLimits,
 } from "@/lib/admin/admin.api";
 
-import { filterOrganizations, planLimitsBody } from "../lib/platformAdmin.helpers";
+import { filterOrganizations, hasOwnLimits, planLimitsBody } from "../lib/platformAdmin.helpers";
 import useAdminOverview from "./useAdminOverview";
 import useDemoDeadlines from "./useDemoDeadlines";
+import useOrganizationLimits from "./useOrganizationLimits";
 
 /**
  * Estado da administração da plataforma: dados, pesquisa, mudar de plano,
- * prazo da Demo, ligar canais e limites dos planos. Uma ação de cada vez
+ * prazo da Demo, ligar canais, limites próprios e limites dos planos. Uma ação de cada vez
  * (`busy`); depois de cada uma volta a pedir os dados.
  */
 export default function usePlatformAdmin() {
@@ -66,6 +67,7 @@ export default function usePlatformAdmin() {
   }
 
   const deadlines = useDemoDeadlines({ translation, confirm, run, afterChange });
+  const ownLimits = useOrganizationLimits({ translation, confirm, run, afterChange });
 
   async function connectTeams(org) {
     const confirmed = await confirm({
@@ -115,12 +117,18 @@ export default function usePlatformAdmin() {
     const own = org.id === data.adminOrgId;
     const confirmed = await confirm({
       title: translation("Admin.organizations.confirmTitle"),
-      message: translation(
-        own
-          ? "Admin.organizations.confirmOwn"
-          : "Admin.organizations.confirmMessage",
-        { org: org.name, plan: plan.name },
-      ),
+      message: [
+        translation(
+          own
+            ? "Admin.organizations.confirmOwn"
+            : "Admin.organizations.confirmMessage",
+          { org: org.name, plan: plan.name },
+        ),
+        /* Os limites próprios não saem com a troca de plano (#331). */
+        hasOwnLimits(org) ? translation("Admin.ownLimits.keptOnPlanChange") : null,
+      ]
+        .filter(Boolean)
+        .join(" "),
       confirmText: translation("Admin.organizations.confirm"),
       cancelText: translation("Admin.cancel"),
     });
@@ -162,6 +170,7 @@ export default function usePlatformAdmin() {
     ownOrg: data?.organizations.find((org) => org.id === data.adminOrgId),
     switchPlan,
     deadlines,
+    ownLimits,
     channels: {
       whatsappDraft,
       setWhatsappDraft,

@@ -126,6 +126,24 @@ export async function setOrganizationPlanStart(orgId, startedAt) {
 }
 
 /*
+ * Grava os limites próprios de uma organização (`patch` já com os nomes das
+ * colunas; null = volta ao limite do plano).
+ */
+export async function setOrganizationLimits(orgId, patch) {
+  const sb = getSupabaseAdminClient();
+
+  const { data, error } = await sb
+    .from("organization")
+    .update(patch)
+    .eq("id", orgId)
+    .select(`id, plan_id, ${LIMIT_OVERRIDES}`)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/*
  * O email do dono de cada organização, para a equipa DIGIK saber a quem
  * ligar. Devolve `{ [ownerUserId]: email }`.
  */

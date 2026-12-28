@@ -3411,7 +3411,8 @@
       "user_type_updated": "User type changed",
       "user_type_deleted": "User type deleted",
       "organization_whatsapp_connected": "WhatsApp connected",
-      "organization_teams_connected": "Teams connected"
+      "organization_teams_connected": "Teams connected",
+      "organization_limits_changed": "Limits changed"
     },
     "Table": {
       "when": "When",
@@ -3550,6 +3551,15 @@
         "admin": "Administrator",
         "editor": "Editor",
         "viewer": "Viewer"
+      },
+      "noLimit": "no limit",
+      "limits": {
+        "users": "Users",
+        "teamMembers": "Accounts with login",
+        "assistants": "Assistants",
+        "automations": "Automations",
+        "dailyMessagesPerChannel": "Sends per day (each channel)",
+        "collaboratorWeeklyMessages": "Collaborator messages per week"
       }
     },
     "Empty": {
@@ -4016,6 +4026,27 @@
       "cancelConfirm": "Cancel the change",
       "keepScheduled": "Keep it",
       "net": "{price} excl. VAT"
+    },
+    "ownLimits": {
+      "open": "Limits",
+      "openFor": "Limits for {org}",
+      "badge": "Own limits",
+      "title": "Limits just for {org}",
+      "hint": "Fill in only what you agreed with this customer. Empty field: the plan limit applies. Other organizations do not change.",
+      "fromPlan": "{plan} plan",
+      "used": "In use",
+      "own": "Just for this customer",
+      "samePlaceholder": "same as plan",
+      "fieldLabel": "{limit}, just for {org}",
+      "belowUsage": "Already using {used}. Nothing is deleted, but no more can be created.",
+      "save": "Save limits",
+      "reset": "Back to the plan limits",
+      "confirmTitle": "Change the limits?",
+      "confirmMessage": "The new limits for {org} apply right away, and the change is recorded in the organization's history.",
+      "confirmBelow": "{org} already uses more than one of the new limits allows. Nothing is deleted, but no more can be created until usage goes down. The limits apply right away, and the change is recorded in the organization's history.",
+      "resetTitle": "Go back to the plan limits?",
+      "resetMessage": "{org} loses its own limits and gets the {plan} plan limits right away.",
+      "keptOnPlanChange": "This organization keeps its own limits."
     }
   },
   "Pagination": {

@@ -3411,7 +3411,8 @@
       "user_type_updated": "Tipo de utilizador alterado",
       "user_type_deleted": "Tipo de utilizador eliminado",
       "organization_whatsapp_connected": "WhatsApp ligado",
-      "organization_teams_connected": "Teams ligado"
+      "organization_teams_connected": "Teams ligado",
+      "organization_limits_changed": "Limites alterados"
     },
     "Table": {
       "when": "Quando",
@@ -3550,6 +3551,15 @@
         "admin": "Administrador",
         "editor": "Editor",
         "viewer": "Leitor"
+      },
+      "noLimit": "sem limite",
+      "limits": {
+        "users": "Utilizadores",
+        "teamMembers": "Contas com login",
+        "assistants": "Assistentes",
+        "automations": "Automações",
+        "dailyMessagesPerChannel": "Envios por dia (cada canal)",
+        "collaboratorWeeklyMessages": "Mensagens do colaborador por semana"
       }
     },
     "Empty": {
@@ -4016,6 +4026,27 @@
       "cancelConfirm": "Cancelar a mudança",
       "keepScheduled": "Manter",
       "net": "{price} sem IVA"
+    },
+    "ownLimits": {
+      "open": "Limites",
+      "openFor": "Limites da {org}",
+      "badge": "Limites próprios",
+      "title": "Limites só para a {org}",
+      "hint": "Escreve só o que combinaste com este cliente. Campo vazio: vale o limite do plano. As outras organizações não mudam.",
+      "fromPlan": "Plano {plan}",
+      "used": "Em uso",
+      "own": "Só para este cliente",
+      "samePlaceholder": "igual ao plano",
+      "fieldLabel": "{limit}, só para a {org}",
+      "belowUsage": "Já usa {used}. Não se apaga nada, mas não pode criar mais.",
+      "save": "Guardar limites",
+      "reset": "Voltar aos limites do plano",
+      "confirmTitle": "Mudar os limites?",
+      "confirmMessage": "Os limites novos da {org} valem já, e a mudança fica no histórico da organização.",
+      "confirmBelow": "A {org} já usa mais do que um dos limites novos. Não se apaga nada, mas não pode criar mais até baixar o uso. Os limites valem já, e a mudança fica no histórico da organização.",
+      "resetTitle": "Voltar aos limites do plano?",
+      "resetMessage": "A {org} perde os limites próprios e fica com os do plano {plan}, já.",
+      "keptOnPlanChange": "Os limites próprios desta organização mantêm-se."
     }
   },
   "Pagination": {

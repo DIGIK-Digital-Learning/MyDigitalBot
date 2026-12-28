@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
     extendOrganizationPlan: vi.fn(() => Promise.resolve()),
     setOrganizationPlanEnd: vi.fn(() => Promise.resolve()),
     updatePlanLimits: vi.fn(() => Promise.resolve()),
+    updateOrganizationLimits: vi.fn(() => Promise.resolve()),
     announceAdminPlanChanged: vi.fn(),
     connectOrganizationWhatsapp: vi.fn(() => Promise.resolve()),
     connectOrganizationTeams: vi.fn(() => Promise.resolve()),
@@ -399,5 +400,90 @@ describe("AdminPage — limites dos planos", () => {
     expect(screen.getByLabelText("Interno: Admin.limits.users")).toBeDisabled();
     expect(screen.getByText("Admin.plans.locked")).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Admin.plans.save" })).toHaveLength(2);
+  });
+});
+
+describe("AdminPage — limites próprios de uma organização (#331)", () => {
+  const NONE = {
+    users: null,
+    teamMembers: null,
+    assistants: null,
+    automations: null,
+    dailyMessagesPerChannel: null,
+    collaboratorWeeklyMessages: null,
+  };
+  const openPanel = (name) => {
+    fireEvent.click(within(rowOf(name)).getByRole("button", { name: /Admin\.ownLimits\.openFor/ }));
+    return screen.getByRole("form");
+  };
+  const field = (panel, name) =>
+    within(panel).getAllByRole("textbox").find((input) =>
+      input.getAttribute("aria-label").includes(`Admin.limits.${name}`),
+    );
+  const withOwn = (ownLimits) =>
+    mocks.api.fetchAdminOverview.mockImplementation(async () => {
+      const data = overview();
+      data.organizations[0].ownLimits = { ...NONE, ...ownLimits };
+      return data;
+    });
+
+  it("grava só para esse cliente, com os campos vazios iguais ao plano", async () => {
+    await renderReady();
+    const panel = openPanel("Zeta");
+    fireEvent.change(field(panel, "assistants"), { target: { value: "4x0" } });
+    fireEvent.change(field(panel, "automations"), { target: { value: "0" } });
+    expect(field(panel, "assistants")).toHaveValue("40");
+    expect(field(panel, "automations")).toHaveValue("");
+
+    fireEvent.submit(panel);
+    await waitFor(() =>
+      expect(mocks.api.updateOrganizationLimits).toHaveBeenCalledWith(10, { ...NONE, assistants: 40 }),
+    );
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("confirmMessage");
+    await waitFor(() => expect(screen.queryByRole("form")).toBeNull());
+    expect(mocks.api.fetchAdminOverview).toHaveBeenCalledTimes(2);
+  });
+
+  it("avisa quando o limite fica abaixo do que já usa", async () => {
+    await renderReady();
+    const panel = openPanel("Zeta");
+    fireEvent.change(field(panel, "users"), { target: { value: "2" } });
+    expect(within(panel).getByText(/Admin\.ownLimits\.belowUsage/)).toBeInTheDocument();
+
+    fireEvent.submit(panel);
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("confirmBelow");
+  });
+
+  it("cancelar a confirmação não grava e deixa o painel aberto", async () => {
+    mocks.confirm.mockResolvedValue(false);
+    await renderReady();
+    const panel = openPanel("Zeta");
+    fireEvent.submit(panel);
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.api.updateOrganizationLimits).not.toHaveBeenCalled();
+    expect(screen.getByRole("form")).toBeInTheDocument();
+  });
+
+  it("mostra a etiqueta e permite voltar aos limites do plano", async () => {
+    withOwn({ assistants: 40 });
+    await renderReady();
+    expect(within(rowOf("Zeta")).getByText("Admin.ownLimits.badge")).toBeInTheDocument();
+    expect(within(rowOf("Alpha")).queryByText("Admin.ownLimits.badge")).toBeNull();
+
+    const panel = openPanel("Zeta");
+    expect(field(panel, "assistants")).toHaveValue("40");
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.ownLimits.reset" }));
+    await waitFor(() =>
+      expect(mocks.api.updateOrganizationLimits).toHaveBeenCalledWith(10, NONE),
+    );
+  });
+
+  it("ao mudar de plano, avisa que os limites próprios ficam", async () => {
+    withOwn({ assistants: 40 });
+    await renderReady();
+    fireEvent.change(within(rowOf("Zeta")).getByRole("combobox"), { target: { value: "2" } });
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("Admin.ownLimits.keptOnPlanChange");
   });
 });

@@ -32,6 +32,18 @@ export function changeOrganizationPlan(orgId, planId) {
   });
 }
 
+/* Limites próprios de uma organização; null = volta ao limite do plano. */
+export function updateOrganizationLimits(orgId, limits) {
+  return request(
+    `/api/admin/organizations/${encodeURIComponent(orgId)}/limits`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limits }),
+    },
+  );
+}
+
 /* Prolonga a Demo de uma organização (por omissão, mais 7 dias). */
 export function extendOrganizationPlan(orgId, days = 7) {
   return request(
