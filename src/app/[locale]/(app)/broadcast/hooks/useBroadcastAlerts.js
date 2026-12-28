@@ -1,6 +1,7 @@
 "use client";
 
 import { dateLocale } from "@/i18n/dateLocale";
+import { WHATSAPP_FILE_NOT_SUPPORTED } from "@/lib/uploads/broadcastMedia";
 import {
   TEAMS_NOT_CONNECTED,
   WHATSAPP_NOT_CONNECTED,
@@ -119,6 +120,22 @@ export default function useBroadcastAlerts({
       await showAlert({
         title: translation(`ChannelPending.errorTitle${which}`),
         message: translation(`ChannelPending.errorMessage${which}`),
+        tone: "warning",
+      });
+      return true;
+    }
+
+    /* Vídeo ou documento no WhatsApp (#338). */
+    if (data?.code === WHATSAPP_FILE_NOT_SUPPORTED) {
+      const message = translation(
+        "Broadcast.composer.whatsappFileNotSupported",
+        { name: data.file },
+      );
+      await showAlert({
+        title: translation("Common.error"),
+        message: data.step
+          ? `${translation("Plans.limits.inStep", { step: data.step })} ${message}`
+          : message,
         tone: "warning",
       });
       return true;

@@ -65,6 +65,7 @@ vi.mock("@/lib/services/broadcast/readChains/sendReadChainStep", () => ({
   sendReadChainStep: vi.fn(),
 }));
 
+import { claimAdminDailySend } from "@/lib/repos/plans/adminDailySends.repo";
 import { POST as sendWhatsapp } from "@/app/api/broadcast/whatsapp/route";
 import { POST as createChain } from "@/app/api/broadcast/read-chain/route";
 
@@ -129,6 +130,64 @@ describe("POST /api/broadcast/whatsapp", () => {
     expect(response.status).toBe(400);
     expect((await response.json()).code).toBe("TOO_MANY_FILES");
     expect(mocks.sendWhatsappBroadcast).not.toHaveBeenCalled();
+  });
+});
+
+describe("vídeo e documento no WhatsApp (#338)", () => {
+  const VIDEO = { url: "https://x/aula.mp4", name: "aula.mp4", contentType: "video/mp4" };
+  const PDF = { url: "https://x/guia.pdf", name: "guia.pdf" };
+  const IMAGE = { url: "https://x/a.png", name: "a.png", contentType: "image/png" };
+
+  const send = (extra) =>
+    sendWhatsapp(
+      json({ orgId: 1, recipients: [{ userId: 5 }], message: "olá", ...extra }),
+    );
+
+  it.each([
+    ["um vídeo", [IMAGE, VIDEO], "aula.mp4"],
+    ["um PDF sem tipo", [PDF], "guia.pdf"],
+  ])("%s é recusado antes de enviar e de gastar um envio", async (_, files, name) => {
+    const response = await send({ files });
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      code: "WHATSAPP_FILE_NOT_SUPPORTED",
+      file: name,
+    });
+    expect(mocks.sendWhatsappBroadcast).not.toHaveBeenCalled();
+    expect(claimAdminDailySend).not.toHaveBeenCalled();
+  });
+
+  it("imagens continuam a passar", async () => {
+    expect((await send({ files: [IMAGE] })).status).toBe(200);
+    expect(mocks.sendWhatsappBroadcast).toHaveBeenCalled();
+  });
+
+  const createWith = (channel) =>
+    createChain(
+      json({
+        orgId: 1,
+        channel,
+        recipients: [{ userId: 5 }],
+        steps: [{ message: "um" }, { message: "dois", files: [VIDEO] }],
+      }),
+    );
+
+  it("numa sequência, diz qual é o passo", async () => {
+    const response = await createWith("whatsapp");
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      code: "WHATSAPP_FILE_NOT_SUPPORTED",
+      file: "aula.mp4",
+      step: 2,
+    });
+    expect(mocks.createMessageChain).not.toHaveBeenCalled();
+  });
+
+  it("no Teams, a mesma sequência passa", async () => {
+    await createWith("teams").catch(() => {});
+    expect(mocks.createMessageChain).toHaveBeenCalled();
   });
 });
 

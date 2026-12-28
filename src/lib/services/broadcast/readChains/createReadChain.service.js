@@ -28,6 +28,7 @@ import {
 } from "@/lib/services/broadcast/readChains/chainStepQuestions";
 import { sendReadChainStep } from "@/lib/services/broadcast/readChains/sendReadChainStep";
 import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
 import {
   checkMessageContent,
   claimDailySend,
@@ -176,6 +177,11 @@ export async function createReadChainForOrg(
   if (content.body) {
     throwHttpResponse(content.body, 400);
   }
+
+  /* Vídeos e documentos não saem pelo WhatsApp (#338): diz qual é o passo. */
+  const filesProblem =
+    channel === "whatsapp" ? whatsappFilesProblem(steps) : null;
+  if (filesProblem) throwHttpResponse(filesProblem, 400);
 
   const emptyStepIndex = steps.findIndex(
     (step) => !stepHasFreeformContent(step),

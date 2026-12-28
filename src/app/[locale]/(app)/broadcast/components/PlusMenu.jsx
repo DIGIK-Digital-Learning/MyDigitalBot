@@ -68,6 +68,12 @@ export default function PlusMenu({
    */
   filesFull = false,
   filesFullHint = undefined,
+  /*
+   * Tipos de ficheiro que o canal não envia (#338): no WhatsApp, vídeo e
+   * documento ficam desativados, com o canal onde se podem usar.
+   */
+  unsupportedKinds = [],
+  unsupportedHint = undefined,
 }) {
   const [open, setOpen] = useState(false);
   const [expandedKind, setExpandedKind] = useState(null);
@@ -146,7 +152,19 @@ export default function PlusMenu({
           style={maxHeight ? { maxHeight } : undefined}
         >
           {FILE_KINDS.map(({ kind, Icon, labelKey }) => {
-            const isExpanded = expandedKind === kind;
+            const unsupported = unsupportedKinds.includes(kind);
+            const isExpanded = expandedKind === kind && !unsupported;
+            const disabled = filesFull || unsupported;
+            const disabledHint = unsupported
+              ? unsupportedHint
+              : filesFull
+                ? filesFullHint
+                : undefined;
+            const teamsOnly = unsupported ? (
+              <span className={styles.plusItemNote}>
+                {translation("Broadcast.composer.teamsOnly")}
+              </span>
+            ) : null;
 
             /* Sem galeria disponível, vai direto ao computador. */
             if (!onPickFromMedia) {
@@ -156,14 +174,15 @@ export default function PlusMenu({
                   type="button"
                   role="menuitem"
                   className={styles.plusItem}
-                  disabled={filesFull}
-                  title={filesFull ? filesFullHint : undefined}
+                  disabled={disabled}
+                  title={disabledHint}
                   onClick={() =>
                     pick(() => onAddFile(BROADCAST_MEDIA_ACCEPT[kind]))
                   }
                 >
                   <Icon size={16} />
                   <span>{translation(labelKey)}</span>
+                  {teamsOnly}
                 </button>
               );
             }
@@ -175,21 +194,23 @@ export default function PlusMenu({
                   role="menuitem"
                   className={styles.plusItem}
                   aria-expanded={isExpanded}
-                  disabled={filesFull}
-                  title={filesFull ? filesFullHint : undefined}
+                  disabled={disabled}
+                  title={disabledHint}
                   onClick={() =>
                     setExpandedKind((prev) => (prev === kind ? null : kind))
                   }
                 >
                   <Icon size={16} />
                   <span>{translation(labelKey)}</span>
-                  <ChevronDown
-                    size={14}
-                    className={`${styles.plusChevron} ${
-                      isExpanded ? styles.plusChevronOpen : ""
-                    }`}
-                    aria-hidden
-                  />
+                  {teamsOnly || (
+                    <ChevronDown
+                      size={14}
+                      className={`${styles.plusChevron} ${
+                        isExpanded ? styles.plusChevronOpen : ""
+                      }`}
+                      aria-hidden
+                    />
+                  )}
                 </button>
 
                 {isExpanded && (
@@ -344,6 +365,8 @@ export function PlusMenuBar({ tools, translation }) {
         translation={translation}
         filesFull={Boolean(tools.messageLimits?.filesFull)}
         filesFullHint={tools.messageLimits?.filesFullHint}
+        unsupportedKinds={tools.unsupportedFiles?.kinds}
+        unsupportedHint={tools.unsupportedFiles?.hint}
       />
       <EmojiButton editorRef={tools.editorRef} translation={translation} />
       {tools.linksToggle ? (

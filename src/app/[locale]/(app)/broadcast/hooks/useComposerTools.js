@@ -156,6 +156,14 @@ export default function useComposerTools({
      * (tipos de ficheiro desativados no limite).
      */
     messageLimits,
+    /* No WhatsApp só seguem imagens (#338). */
+    unsupportedFiles:
+      channel === "whatsapp"
+        ? {
+            kinds: ["video", "document"],
+            hint: translation("Broadcast.composer.whatsappImagesOnly"),
+          }
+        : null,
   };
 
   /* Num grupo não há links rastreados (#166): o "+" deixa de os oferecer. */

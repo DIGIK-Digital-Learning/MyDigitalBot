@@ -1573,6 +1573,13 @@
   transform: rotate(180deg);
 }
 
+/* «Só no Teams», no lugar da seta: o tipo de ficheiro não sai no WhatsApp. */
+.plusItemNote {
+  margin-left: auto;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 .plusSubItem {
   padding-left: 36px;
   color: #3b4a54;

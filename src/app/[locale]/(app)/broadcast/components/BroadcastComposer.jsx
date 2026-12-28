@@ -27,6 +27,7 @@ export default function BroadcastComposer({ broadcast }) {
     limits,
     scheduledFull,
     composerWarning,
+    fileWarning,
     messageType,
     chain,
     content,
@@ -148,6 +149,7 @@ export default function BroadcastComposer({ broadcast }) {
       <MessageComposer
         title={translation("Broadcast.composer.surveyTitle")}
         {...composerProps}
+        warning={fileWarning}
         phone={
           <SurveyComposer
             {...phoneProps}
@@ -166,6 +168,7 @@ export default function BroadcastComposer({ broadcast }) {
       <MessageComposer
         title={translation("Broadcast.start.question")}
         {...composerProps}
+        warning={fileWarning}
         phone={
           <OpenQuestionComposer
             {...phoneProps}
@@ -184,6 +187,7 @@ export default function BroadcastComposer({ broadcast }) {
       <MessageComposer
         title={translation("Broadcast.composer.quizTitle")}
         {...composerProps}
+        warning={fileWarning}
         phone={
           <QuizComposer
             {...phoneProps}

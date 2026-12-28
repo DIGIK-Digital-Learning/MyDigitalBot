@@ -3,6 +3,7 @@ import {
   broadcastMediaRejection,
   isWhatsappImageTooLarge,
   buildBroadcastMediaKey,
+  whatsappUnsupportedFile,
 } from "@/lib/uploads/broadcastMedia";
 
 describe("buildBroadcastMediaKey", () => {
@@ -54,5 +55,28 @@ describe("isWhatsappImageTooLarge", () => {
 
   it("sem tamanho conhecido não bloqueia", () => {
     expect(isWhatsappImageTooLarge({ contentType: "image/png" })).toBe(false);
+  });
+});
+
+describe("whatsappUnsupportedFile (#338)", () => {
+  it("devolve o primeiro ficheiro que não é imagem", () => {
+    const pdf = { name: "guia.pdf", contentType: "application/pdf" };
+
+    expect(
+      whatsappUnsupportedFile([
+        { name: "a.png", contentType: "image/png" },
+        pdf,
+        { name: "b.mp4", contentType: "video/mp4" },
+      ]),
+    ).toBe(pdf);
+  });
+
+  it("só com imagens, sem ficheiros ou sem tipo, não há problema", () => {
+    expect(
+      whatsappUnsupportedFile([{ name: "a.webp", contentType: "image/webp" }]),
+    ).toBeNull();
+    expect(whatsappUnsupportedFile([])).toBeNull();
+    expect(whatsappUnsupportedFile(undefined)).toBeNull();
+    expect(whatsappUnsupportedFile([{ name: "a" }])).toBeNull();
   });
 });

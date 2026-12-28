@@ -310,6 +310,66 @@ describe("ScheduledPage", () => {
     expect(callsTo(`/api/scheduled-broadcasts?orgId=${ORG_ID}`)).toHaveLength(2);
   });
 
+  describe("vídeo numa agendada antiga do WhatsApp (#338)", () => {
+    beforeEach(() => {
+      state.scheduled = [
+        scheduledRow({
+          channel: "whatsapp",
+          payload: {
+            orgId: ORG_ID,
+            message: "Reunião amanhã",
+            recipients: [{ userId: 1, name: "Pedro Silva" }],
+            files: [
+              { url: "https://x/aula.mp4", name: "aula.mp4", contentType: "video/mp4" },
+            ],
+          },
+        }),
+      ];
+    });
+
+    it("os detalhes dizem que o ficheiro não segue", async () => {
+      await renderPage();
+      fireEvent.click(
+        within(rowOf("Reunião amanhã")).getByRole("button", { name: "Actions.view" }),
+      );
+
+      expect(await screen.findByRole("note")).toHaveTextContent(
+        "ViewModal.whatsappFile",
+      );
+    });
+
+    it("guardar com o vídeo é recusado; depois de o tirar, guarda", async () => {
+      state.responses["PATCH /api/scheduled-broadcasts/s1"] = () =>
+        makeResponse({ item: scheduledRow({ channel: "whatsapp" }) });
+
+      await renderPage();
+      fireEvent.click(
+        within(rowOf("Reunião amanhã")).getByRole("button", { name: "Actions.edit" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      const save = within(dialog).getByRole("button", { name: "EditModal.save" });
+      fireEvent.click(save);
+
+      await waitFor(() =>
+        expect(appMocks.alert).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: "Alerts.saveError.title",
+            tone: "warning",
+          }),
+        ),
+      );
+      expect(callsTo("/api/scheduled-broadcasts/s1", "PATCH")).toHaveLength(0);
+
+      const fileRow = within(dialog).getByText("aula.mp4").parentElement.parentElement;
+      fireEvent.click(within(fileRow).getByRole("button", { name: "EditModal.remove" }));
+      fireEvent.click(save);
+
+      await waitFor(() =>
+        expect(callsTo("/api/scheduled-broadcasts/s1", "PATCH")).toHaveLength(1),
+      );
+    });
+  });
+
   it("cancela uma sequência agendada", async () => {
     state.responses["POST /api/message-chains/c1/cancel"] = () =>
       makeResponse({ action: "cancelled" });

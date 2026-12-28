@@ -95,6 +95,32 @@ describe("PATCH /api/scheduled-broadcasts/[id]", () => {
     expect(updateScheduledBroadcast).not.toHaveBeenCalled();
   });
 
+  describe("vídeo no WhatsApp (#338)", () => {
+    const files = [
+      { url: "https://x/aula.mp4", name: "aula.mp4", contentType: "video/mp4" },
+    ];
+
+    it("não deixa guardar a agendada com o vídeo", async () => {
+      const response = await call({ payload: { message: "x", files } });
+
+      expect(response.status).toBe(400);
+      expect(await response.json()).toMatchObject({
+        code: "WHATSAPP_FILE_NOT_SUPPORTED",
+        file: "aula.mp4",
+      });
+      expect(updateScheduledBroadcast).not.toHaveBeenCalled();
+    });
+
+    it("no Teams, a mesma edição passa", async () => {
+      requireOrgForScheduledBroadcast.mockResolvedValue(
+        auth({ broadcast: { id: "b-1", status: "queued", channel: "teams" } }),
+      );
+
+      const response = await call({ payload: { message: "x", files } });
+      expect(response.status).toBe(200);
+    });
+  });
+
   it("não deixa mudar o canal", async () => {
     const response = await call({ channel: "teams", payload: { message: "x" } });
 

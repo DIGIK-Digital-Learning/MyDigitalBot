@@ -5,7 +5,10 @@ import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { hasChannel } from "@/lib/whatsapp/channel";
-import { isWhatsappImageTooLarge } from "@/lib/uploads/broadcastMedia";
+import {
+  isWhatsappImageTooLarge,
+  whatsappUnsupportedFile,
+} from "@/lib/uploads/broadcastMedia";
 import { visibleMessageLength } from "@/lib/plans/messageLimits";
 import {
   isQuizValid,
@@ -237,15 +240,27 @@ export default function useBroadcast() {
     : -1;
 
   /*
-   * Imagem acima de 5 MB numa mensagem de WhatsApp: acontece quando se junta
-   * no Teams e depois se muda de canal. Enviar fica desativado até a tirar.
+   * Ficheiro que o WhatsApp não envia: um vídeo ou documento (#338), ou uma
+   * imagem acima de 5 MB. Acontece quando se junta no Teams e depois se muda
+   * de canal. Enviar fica desativado até o tirar.
    */
-  const whatsappImageTooLarge =
-    channel === "whatsapp"
-      ? (chainMode
-          ? chainSteps.flatMap((step) => step.files || [])
-          : composerFiles
-        ).find(isWhatsappImageTooLarge)
+  const whatsappFiles =
+    channel !== "whatsapp"
+      ? []
+      : chainMode
+        ? chainSteps.flatMap((step) => step.files || [])
+        : composerFiles;
+  const unsupportedFile = whatsappUnsupportedFile(whatsappFiles);
+  const whatsappImageTooLarge = whatsappFiles.find(isWhatsappImageTooLarge);
+
+  const fileWarning = unsupportedFile
+    ? translation("Broadcast.composer.whatsappFileNotSupported", {
+        name: unsupportedFile.name,
+      })
+    : whatsappImageTooLarge
+      ? translation("Broadcast.composer.whatsappImageTooLarge", {
+          name: whatsappImageTooLarge.name,
+        })
       : null;
 
   const dailySends = dailySendsStatus({
@@ -259,10 +274,8 @@ export default function useBroadcast() {
     translation,
   });
 
-  const composerWarning = whatsappImageTooLarge
-    ? translation("Broadcast.composer.whatsappImageTooLarge", {
-        name: whatsappImageTooLarge.name,
-      })
+  const composerWarning = fileWarning
+    ? fileWarning
     : dailySends.warning
       ? dailySends.warning
       : chainStepNeedingText >= 0
@@ -304,7 +317,7 @@ export default function useBroadcast() {
     !schedule.scheduleInvalid &&
     !scheduledFull &&
     !composerContentOverLimit &&
-    !whatsappImageTooLarge &&
+    !fileWarning &&
     !dailySends.full &&
     !channelNotConnected &&
     !showStartMenu;
@@ -344,6 +357,7 @@ export default function useBroadcast() {
     scheduledFull,
     canSend,
     composerWarning,
+    fileWarning,
     activeToolPanel,
     sampleName,
     previewTime,

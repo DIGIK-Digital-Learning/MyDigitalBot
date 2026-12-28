@@ -1752,6 +1752,11 @@
   color: var(--ui-muted, #6b7280);
 }
 
+/* Ficheiro que impede a mensagem de sair (#338). */
+.chainStepProblem {
+  color: #b42318;
+}
+
 /* Editar e Remover de cada mensagem da sequência, encostados à direita. */
 .chainStepActions {
   margin-left: auto;

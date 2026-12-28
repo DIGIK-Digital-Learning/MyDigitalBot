@@ -1829,6 +1829,9 @@
       "addVideo": "Video",
       "addDocument": "Document",
       "fileTooLarge": "The file {name} is larger than {limit} MB.",
+      "whatsappFileNotSupported": "On WhatsApp you can only send images. Remove the file {name}.",
+      "whatsappImagesOnly": "On WhatsApp you can only send images. For videos and documents, use Teams.",
+      "teamsOnly": "Teams only",
       "whatsappImageTooLarge": "The image {name} is larger than 5 MB. On WhatsApp, images can be up to 5 MB.",
       "fileTypeNotAllowed": "The file {name} isn't supported. Use images (PNG, JPG, WebP, GIF), PDF or MP4.",
       "addLink": "Tracked link",
@@ -2174,6 +2177,7 @@
       "trackedLinks": "Tracked links",
       "link": "Link {index}",
       "files": "Files",
+      "whatsappFile": "WhatsApp only accepts images: {name} can't be sent.",
       "file": "File {index}",
       "image": "Image {index}",
       "close": "Close"
@@ -2271,6 +2275,7 @@
       },
       "saveError": {
         "title": "Error saving changes",
+        "whatsappFile": "On WhatsApp you can only send images. Remove the file {name} to save.",
         "message": "Couldn't save the changes to the scheduled message."
       },
       "saveConflict": {

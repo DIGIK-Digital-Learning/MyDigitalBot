@@ -107,3 +107,37 @@ describe("Criar imagem no telemóvel", () => {
     expect(screen.getByRole("img")).toBeInTheDocument();
   });
 });
+
+describe("tipos de ficheiro no menu + (#338)", () => {
+  const openMenu = (props) => {
+    render(
+      <PlusMenu
+        onAddFile={vi.fn()}
+        onPickFromMedia={vi.fn()}
+        translation={translation}
+        {...props}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Broadcast.composer.add" }));
+  };
+  const item = (key) => screen.getByRole("menuitem", { name: new RegExp(key) });
+
+  it("no WhatsApp, vídeo e documento ficam desativados e dizem porquê", () => {
+    openMenu({ unsupportedKinds: ["video", "document"], unsupportedHint: "só imagens" });
+
+    for (const key of ["addVideo", "addDocument"]) {
+      expect(item(key)).toBeDisabled();
+      expect(item(key)).toHaveAttribute("title", "só imagens");
+      expect(item(key)).toHaveTextContent("Broadcast.composer.teamsOnly");
+    }
+    expect(item("addImage")).toBeEnabled();
+  });
+
+  it("no Teams, os três tipos continuam disponíveis", () => {
+    openMenu({});
+
+    for (const key of ["addImage", "addVideo", "addDocument"]) {
+      expect(item(key)).toBeEnabled();
+    }
+  });
+});

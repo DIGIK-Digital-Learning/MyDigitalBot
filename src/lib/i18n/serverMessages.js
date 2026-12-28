@@ -225,6 +225,11 @@ export const SERVER_MESSAGES = [
     en: "Write a message or add a file.",
   },
   {
+    from: ["WhatsApp only supports images. Remove the file {name}."],
+    pt: "No WhatsApp só podes enviar imagens. Retira o ficheiro {name}.",
+    en: "On WhatsApp you can only send images. Remove the file {name}.",
+  },
+  {
     from: ["Unknown error", "Unknown send error."],
     pt: "Erro desconhecido.",
     en: "Unknown error.",

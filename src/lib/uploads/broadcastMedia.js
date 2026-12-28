@@ -13,7 +13,7 @@ export const BROADCAST_MEDIA_BUCKETS = [
 // o máximo do plano Free do Supabase).
 export const BROADCAST_MEDIA_MAX_BYTES = 50 * 1024 * 1024;
 
-// O WhatsApp só aceita imagens até 5 MB. Vídeos e PDF ficam no limite do bucket.
+// O WhatsApp só leva imagens, até 5 MB. Os vídeos e os PDF só saem pelo Teams.
 export const WHATSAPP_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 
 export const BROADCAST_IMAGE_TYPES = [
@@ -79,5 +79,22 @@ export function isWhatsappImageTooLarge(file) {
   return (
     BROADCAST_IMAGE_TYPES.includes(file?.contentType) &&
     Number(file?.size) > WHATSAPP_IMAGE_MAX_BYTES
+  );
+}
+
+/* Código da recusa de um vídeo ou documento no WhatsApp (#338). */
+export const WHATSAPP_FILE_NOT_SUPPORTED = "WHATSAPP_FILE_NOT_SUPPORTED";
+
+/**
+ * O primeiro ficheiro que o WhatsApp não envia (tudo o que não é imagem), ou
+ * null. Um ficheiro sem tipo conhecido não conta: no browser os anexos têm
+ * sempre tipo, e o servidor descobre-o antes de chamar isto.
+ */
+export function whatsappUnsupportedFile(files) {
+  return (
+    (Array.isArray(files) ? files : []).find((file) => {
+      const type = String(file?.contentType || "").toLowerCase();
+      return type !== "" && !type.startsWith("image/");
+    }) || null
   );
 }

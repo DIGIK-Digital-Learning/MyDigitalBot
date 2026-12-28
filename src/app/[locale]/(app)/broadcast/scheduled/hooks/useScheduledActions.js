@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { parseQuestionOptions } from "@/lib/questions/questionOptions";
+import { whatsappUnsupportedFile } from "@/lib/uploads/broadcastMedia";
 
 import {
   closeMessageChain,
@@ -90,6 +91,23 @@ export default function useScheduledActions({
 
     if (!groupItems && !recipients.length) {
       await showInvalidForm(t("Alerts.invalidForm.noRecipients"));
+      return;
+    }
+
+    /* Vídeo ou documento no WhatsApp (#338): tira-se para guardar. */
+    const unsupportedFile =
+      formData.channel === "whatsapp" && formData.status !== "cancelled"
+        ? whatsappUnsupportedFile(formData.files)
+        : null;
+
+    if (unsupportedFile) {
+      await showAlert({
+        title: t("Alerts.saveError.title"),
+        message: t("Alerts.saveError.whatsappFile", {
+          name: unsupportedFile.name,
+        }),
+        tone: "warning",
+      });
       return;
     }
 

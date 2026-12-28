@@ -19,6 +19,7 @@ import {
   saveTrackedLinksWithinPlan,
 } from "@/lib/services/plans/planLimits";
 import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
 
 export async function POST(req) {
   try {
@@ -68,6 +69,12 @@ export async function POST(req) {
     if (content.body) {
       return NextResponse.json(content.body, { status: 400 });
     }
+
+    /* Vídeos e documentos não saem pelo WhatsApp (#338). */
+    const filesProblem = opening.openingOnly
+      ? null
+      : whatsappFilesProblem({ files: body?.files });
+    if (filesProblem) return NextResponse.json(filesProblem, { status: 400 });
 
     /*
      * Links rastreados do plano (#189): os links novos entram na biblioteca

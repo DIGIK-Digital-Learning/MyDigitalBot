@@ -1829,6 +1829,9 @@
       "addVideo": "Vídeo",
       "addDocument": "Documento",
       "fileTooLarge": "O ficheiro {name} tem mais de {limit} MB.",
+      "whatsappFileNotSupported": "No WhatsApp só podes enviar imagens. Retira o ficheiro {name}.",
+      "whatsappImagesOnly": "No WhatsApp só podes enviar imagens. Para vídeos e documentos, usa o Teams.",
+      "teamsOnly": "Só no Teams",
       "whatsappImageTooLarge": "A imagem {name} tem mais de 5 MB. No WhatsApp as imagens podem ter até 5 MB.",
       "fileTypeNotAllowed": "O ficheiro {name} não é suportado. Usa imagens (PNG, JPG, WebP, GIF), PDF ou MP4.",
       "addLink": "Link rastreado",
@@ -2174,6 +2177,7 @@
       "trackedLinks": "Links rastreados",
       "link": "Link {index}",
       "files": "Ficheiros",
+      "whatsappFile": "O WhatsApp só aceita imagens: {name} não pode ser enviado.",
       "file": "Ficheiro {index}",
       "image": "Imagem {index}",
       "close": "Fechar"
@@ -2271,6 +2275,7 @@
       },
       "saveError": {
         "title": "Erro ao guardar alterações",
+        "whatsappFile": "No WhatsApp só podes enviar imagens. Retira o ficheiro {name} para guardar.",
         "message": "Não foi possível guardar as alterações à mensagem agendada."
       },
       "saveConflict": {
