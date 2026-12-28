@@ -2106,6 +2106,7 @@
       "total": "Total",
       "scheduled": "Agendadas",
       "sending": "A enviar",
+      "running": "A decorrer",
       "failed": "Falhadas"
     },
     "Filters": {
@@ -2119,6 +2120,7 @@
       "whatsapp": "WhatsApp"
     },
     "Statuses": {
+      "active": "Ativas",
       "all": "Todos os estados",
       "scheduled": "Agendada",
       "sending": "A enviar",

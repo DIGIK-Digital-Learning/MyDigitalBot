@@ -15,7 +15,21 @@ export const FIELD_MAP = {
   recipientCount: "recipient_count",
 };
 
+/*
+ * «Ativas» (#340): o que ainda vai sair ou está a meio. Junta vários estados,
+ * para as sequências a decorrer aparecerem logo ao abrir a página.
+ */
+export const ACTIVE_FILTER = "active";
+const ACTIVE_STATUSES = ["scheduled", "sending", "running"];
+
+export function matchesStatusFilter(status, filter) {
+  if (filter === "all") return true;
+  if (filter === ACTIVE_FILTER) return ACTIVE_STATUSES.includes(status);
+  return status === filter;
+}
+
 export const STATUS_OPTIONS = [
+  ACTIVE_FILTER,
   "all",
   "scheduled",
   "sending",

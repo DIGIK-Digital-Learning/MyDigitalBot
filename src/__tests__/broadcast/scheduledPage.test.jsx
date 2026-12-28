@@ -499,6 +499,70 @@ describe("ScheduledPage", () => {
     expect(await screen.findByText("ViewModal.title")).toBeInTheDocument();
   });
 
+  describe("filtro de estado e contadores (#340)", () => {
+    const row = (id, status, message) =>
+      scheduledRow({
+        id,
+        status,
+        payload: { ...scheduledRow().payload, message },
+      });
+
+    beforeEach(() => {
+      state.scheduled = [
+        scheduledRow(),
+        row("s2", "processing", "A sair agora"),
+        row("s3", "sent", "Já enviada"),
+        row("s4", "failed", "Correu mal"),
+        row("s5", "cancelled", "Já não vai"),
+      ];
+      state.chains = [chainRow({ status: "running" })];
+    });
+
+    const shown = () =>
+      ["Reunião amanhã", "A sair agora", "Bem-vindo à formação", "Já enviada", "Correu mal", "Já não vai"].filter(
+        (text) => screen.queryByRole("button", { name: text }),
+      );
+
+    function pickStatus(from, to) {
+      fireEvent.click(screen.getByRole("button", { name: `Statuses.${from}` }));
+      fireEvent.click(screen.getByRole("option", { name: `Statuses.${to}` }));
+    }
+
+    it("abre em «Ativas»: agendadas, a enviar e sequências a decorrer", async () => {
+      await renderPage();
+
+      expect(shown()).toEqual([
+        "Reunião amanhã",
+        "A sair agora",
+        "Bem-vindo à formação",
+      ]);
+    });
+
+    it("os outros estados continuam nos seus filtros e em «Todos»", async () => {
+      await renderPage();
+
+      pickStatus("active", "failed");
+      expect(shown()).toEqual(["Correu mal"]);
+
+      pickStatus("failed", "scheduled");
+      expect(shown()).toEqual(["Reunião amanhã"]);
+
+      pickStatus("scheduled", "all");
+      expect(shown()).toHaveLength(6);
+    });
+
+    it("conta as que estão a decorrer", async () => {
+      await renderPage();
+
+      const value = (key) =>
+        screen.getByText(`Stats.${key}`).parentElement.querySelector("strong")
+          .textContent;
+      expect(
+        ["total", "scheduled", "sending", "running", "failed"].map(value),
+      ).toEqual(["6", "1", "1", "1", "1"]);
+    });
+  });
+
   it("a pesquisa filtra a tabela", async () => {
     await renderPage();
 

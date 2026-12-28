@@ -51,7 +51,7 @@
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   width: 100%;
 }
@@ -1550,6 +1550,11 @@
 @media (max-width: 980px) {
   .statsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Cinco números em duas colunas: o total ocupa a primeira linha. */
+  .statsGrid > .statCard:first-child {
+    grid-column: 1 / -1;
   }
 
   .formGrid,

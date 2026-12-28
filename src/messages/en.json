@@ -2106,6 +2106,7 @@
       "total": "Total",
       "scheduled": "Scheduled",
       "sending": "Sending",
+      "running": "Running",
       "failed": "Failed"
     },
     "Filters": {
@@ -2119,6 +2120,7 @@
       "whatsapp": "WhatsApp"
     },
     "Statuses": {
+      "active": "Active",
       "all": "All statuses",
       "scheduled": "Scheduled",
       "sending": "Sending",
