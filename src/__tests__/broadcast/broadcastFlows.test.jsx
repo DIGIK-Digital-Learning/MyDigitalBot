@@ -11,6 +11,9 @@ import {
 
 registerAppModulePacks();
 
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ children, ...props }) => <a {...props}>{children}</a>,
+}));
 vi.mock("@/utils/supabase/client", () => ({
   createClient: () => ({
     storage: {

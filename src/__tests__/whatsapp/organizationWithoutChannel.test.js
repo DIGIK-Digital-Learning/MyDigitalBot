@@ -11,13 +11,17 @@ const mocks = vi.hoisted(() => ({
   inserted: null,
   updated: null,
   insertError: null,
+  selected: null,
 }));
 
 /* Uma tabela `organization` mínima, só com o que o repositório usa. */
 function fakeOrganizationTable() {
   const filters = [];
   const query = {
-    select: () => query,
+    select(columns) {
+      mocks.selected = columns ?? null;
+      return query;
+    },
     eq(column, value) {
       filters.push((row) => row[column] === value);
       return query;
@@ -66,7 +70,10 @@ vi.mock("@/lib/db/readAccess", () => ({
 
 import {
   TEAMS_NOT_CONNECTED,
+  TEAMS_TENANT_MISSING,
   WHATSAPP_NOT_CONNECTED,
+  channelNotConnectedBody,
+  channelPendingTextKey,
   hasTeamsChannel,
   hasWhatsappChannel,
   normalizeChannelId,
@@ -78,6 +85,7 @@ import {
 } from "@/lib/services/broadcast/whatsappChannel";
 import {
   createOrganization,
+  getOrganizationChannels,
   setOrganizationWhatsappChannel,
 } from "@/lib/repos/organizations/organizations.repo";
 import {
@@ -223,11 +231,78 @@ describe("a DIGIK liga o WhatsApp na Administração", () => {
 });
 
 describe("o Teams da organização (#301)", () => {
-  it("só fica indisponível quando está desligado de propósito", () => {
-    expect(hasTeamsChannel({ teams_enabled: false })).toBe(false);
-    expect(hasTeamsChannel({ teams_enabled: true })).toBe(true);
-    /* Uma leitura que não pediu a coluna conta como ligado, como até aqui. */
+  it("ligado = ativo e com o Tenant ID preenchido (#344)", () => {
+    const TENANT = "11111111-2222-3333-4444-555555555555";
+    expect(
+      hasTeamsChannel({ teams_enabled: true, teams_tenant_id: TENANT }),
+    ).toBe(true);
+    expect(
+      hasTeamsChannel({ teams_enabled: false, teams_tenant_id: TENANT }),
+    ).toBe(false);
+    for (const empty of [null, "", "   "]) {
+      expect(
+        hasTeamsChannel({ teams_enabled: true, teams_tenant_id: empty }),
+      ).toBe(false);
+    }
+    /* Uma leitura que não pediu as colunas não bloqueia nada. */
     expect(hasTeamsChannel({})).toBe(true);
+  });
+
+  it("a recusa diz o motivo: por ligar, ou sem Tenant ID (#344)", () => {
+    const code = (org) => channelNotConnectedBody("teams", org).code;
+    expect(code({ teams_enabled: true, teams_tenant_id: null })).toBe(
+      TEAMS_TENANT_MISSING,
+    );
+    /* Desligado e sem Tenant ID: primeiro é a DIGIK que tem de o ligar. */
+    expect(code({ teams_enabled: false, teams_tenant_id: null })).toBe(
+      TEAMS_NOT_CONNECTED,
+    );
+    expect(channelPendingTextKey(TEAMS_TENANT_MISSING)).toBe("TeamsTenant");
+    expect(channelPendingTextKey(TEAMS_NOT_CONNECTED)).toBe("Teams");
+    expect(channelPendingTextKey(WHATSAPP_NOT_CONNECTED)).toBe("Whatsapp");
+    expect(channelPendingTextKey("OUTRO")).toBeNull();
+    expect(channelPendingTextKey(undefined)).toBeNull();
+  });
+
+  it("sem Tenant ID, as rotas de Teams recusam; com ele, passam (#344)", async () => {
+    const block = (tenant) =>
+      channelBlock(7, "teams", {
+        deps: {
+          getOrganizationChannels: async () => ({
+            channel_id: CHANNEL,
+            teams_enabled: true,
+            teams_tenant_id: tenant,
+          }),
+        },
+      });
+    expect((await block(null))?.code).toBe(TEAMS_TENANT_MISSING);
+    expect(await block("tenant-1")).toBeNull();
+  });
+
+  it("a leitura dos canais pede o Tenant ID (#344)", async () => {
+    mocks.rows = [{ id: 7 }];
+    await getOrganizationChannels(7);
+    expect(mocks.selected).toContain("teams_tenant_id");
+  });
+
+  it("sem Tenant ID, a DIGIK não consegue ligar o Teams (#344)", async () => {
+    const set = vi.fn();
+    const audit = vi.fn();
+    const result = await connectOrganizationTeams({
+      orgId: 7,
+      adminOrgId: 1,
+      deps: {
+        getOrganizationChannels: async () => ({
+          teams_enabled: false,
+          teams_tenant_id: " ",
+        }),
+        setOrganizationTeamsEnabled: set,
+        recordSystemAuditEvent: audit,
+      },
+    });
+    expect(result).toEqual({ error: TEAMS_TENANT_MISSING });
+    expect(set).not.toHaveBeenCalled();
+    expect(audit).not.toHaveBeenCalled();
   });
 
   it("sem Teams, as rotas de Teams recusam e as de WhatsApp não", async () => {
@@ -264,7 +339,14 @@ describe("o Teams da organização (#301)", () => {
     const result = await connectOrganizationTeams({
       orgId: 7,
       adminOrgId: 1,
-      deps: { setOrganizationTeamsEnabled: set, recordSystemAuditEvent: audit },
+      deps: {
+        getOrganizationChannels: async () => ({
+          teams_enabled: false,
+          teams_tenant_id: "tenant-1",
+        }),
+        setOrganizationTeamsEnabled: set,
+        recordSystemAuditEvent: audit,
+      },
     });
     expect(set).toHaveBeenCalledWith(7, true);
     expect(result).toEqual({ teamsEnabled: true });
@@ -279,6 +361,7 @@ describe("o Teams da organização (#301)", () => {
       orgId: 99,
       adminOrgId: 1,
       deps: {
+        getOrganizationChannels: async () => null,
         setOrganizationTeamsEnabled: async () => null,
         recordSystemAuditEvent: vi.fn(),
       },

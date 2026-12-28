@@ -4,7 +4,6 @@ import { getBotToken } from "@/lib/teams/auth";
 import { isTrustedTeamsServiceUrl } from "@/lib/teams/serviceUrl";
 import { getOrganization } from "@/lib/repos/organizations/organizations.repo";
 import {
-  TEAMS_NOT_CONNECTED,
   channelNotConnectedBody,
   hasTeamsChannel,
 } from "@/lib/whatsapp/channel";
@@ -121,13 +120,11 @@ export async function sendTeamsGroupBroadcast(input = {}) {
   const org = await getOrganization(orgId);
   if (!org) throw new BroadcastError("Organization not found", 400);
 
-  /* Teams à espera de ligação (#301): nada sai por Teams. */
+  /* Teams por ligar (#301) ou sem Tenant ID (#344): nada sai por Teams. */
   if (!hasTeamsChannel(org)) {
-    const notConnected = new BroadcastError(
-      channelNotConnectedBody("teams").error,
-      409,
-    );
-    notConnected.code = TEAMS_NOT_CONNECTED;
+    const { error, code } = channelNotConnectedBody("teams", org);
+    const notConnected = new BroadcastError(error, 409);
+    notConnected.code = code;
     throw notConnected;
   }
 

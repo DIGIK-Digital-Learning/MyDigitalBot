@@ -12,6 +12,7 @@ import {
   connectOrganizationWhatsapp,
   updatePlanLimits,
 } from "@/lib/admin/admin.api";
+import { TEAMS_TENANT_MISSING } from "@/lib/whatsapp/channel";
 
 import { filterOrganizations, hasOwnLimits, planLimitsBody } from "../lib/platformAdmin.helpers";
 import useAdminOverview from "./useAdminOverview";
@@ -90,10 +91,18 @@ export default function usePlatformAdmin() {
     });
     if (!confirmed) return;
 
-    await run(async () => {
-      await connectOrganizationTeams(org.id);
-      await load();
-    });
+    await run(
+      async () => {
+        await connectOrganizationTeams(org.id);
+        await load();
+      },
+      (error) =>
+        error?.code === TEAMS_TENANT_MISSING
+          ? showError({
+              message: translation("Admin.organizations.teamsTenantHint"),
+            })
+          : showError(error),
+    );
   }
 
   async function connectWhatsapp(org) {

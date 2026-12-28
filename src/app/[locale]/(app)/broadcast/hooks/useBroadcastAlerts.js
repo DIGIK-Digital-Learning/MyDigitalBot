@@ -2,10 +2,7 @@
 
 import { dateLocale } from "@/i18n/dateLocale";
 import { WHATSAPP_FILE_NOT_SUPPORTED } from "@/lib/uploads/broadcastMedia";
-import {
-  TEAMS_NOT_CONNECTED,
-  WHATSAPP_NOT_CONNECTED,
-} from "@/lib/whatsapp/channel";
+import { channelPendingTextKey } from "@/lib/whatsapp/channel";
 
 import {
   formatDailyResetTime,
@@ -112,11 +109,8 @@ export default function useBroadcastAlerts({
     if (data?.code === "PLAN_EXPIRED") return promptPlanLimit(data);
 
     /* Canal ainda por ligar (#301). */
-    if (
-      data?.code === WHATSAPP_NOT_CONNECTED ||
-      data?.code === TEAMS_NOT_CONNECTED
-    ) {
-      const which = data.code === TEAMS_NOT_CONNECTED ? "Teams" : "Whatsapp";
+    const which = channelPendingTextKey(data?.code);
+    if (which) {
       await showAlert({
         title: translation(`ChannelPending.errorTitle${which}`),
         message: translation(`ChannelPending.errorMessage${which}`),

@@ -130,6 +130,11 @@ export const SERVER_MESSAGES = [
     en: "Teams isn't connected for this organisation yet.",
   },
   {
+    from: ["The Microsoft Teams Tenant ID is missing for this organization"],
+    pt: "Falta o Tenant ID do Microsoft Teams. Preenche-o em Definições > Integrações.",
+    en: "The Microsoft Teams Tenant ID is missing. Fill it in under Settings > Integrations.",
+  },
+  {
     from: [
       "The bot is no longer in this group",
       "The bot is no longer in this group.",

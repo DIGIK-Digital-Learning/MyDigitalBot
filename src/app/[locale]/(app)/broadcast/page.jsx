@@ -1,6 +1,9 @@
 "use client";
 
 import styles from "./broadcast.module.css";
+import usePermissions from "@/app/PermissionsContext";
+import { Link } from "@/i18n/navigation";
+import { PERMISSIONS } from "@/lib/auth/permissions";
 import UsageCounter from "@/app/components/UsageCounter/UsageCounter";
 
 import BroadcastHeader from "./components/BroadcastHeader";
@@ -17,12 +20,13 @@ import useBroadcast from "./hooks/useBroadcast";
  */
 export default function BroadcastPage() {
   const broadcast = useBroadcast();
+  const { can } = usePermissions();
   const {
     translation,
     orgId,
     channel,
     setChannel,
-    channelNotConnected,
+    channelPendingKey,
     dailySends,
     canSend,
     content,
@@ -70,13 +74,16 @@ export default function BroadcastPage() {
         translation={translation}
       />
 
-      {channelNotConnected ? (
+      {channelPendingKey ? (
         <p className={styles.whatsappPending} role="status">
-          {translation(
-            channel === "teams"
-              ? "ChannelPending.sendDisabledTeams"
-              : "ChannelPending.sendDisabledWhatsapp",
-          )}
+          {translation(`ChannelPending.sendDisabled${channelPendingKey}`)}{" "}
+          {/* O Tenant ID é o próprio cliente que o preenche (#344). */}
+          {channelPendingKey === "TeamsTenant" &&
+          can(PERMISSIONS.SETTINGS_INTEGRATIONS) ? (
+            <Link href="/settings/integrations">
+              {translation("ChannelPending.bannerTeamsTenantLink")}
+            </Link>
+          ) : null}
         </p>
       ) : null}
 

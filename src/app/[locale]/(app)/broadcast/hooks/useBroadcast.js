@@ -4,7 +4,11 @@ import { dateLocale } from "@/i18n/dateLocale";
 import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { hasChannel } from "@/lib/whatsapp/channel";
+import {
+  channelNotConnectedBody,
+  channelPendingTextKey,
+  hasChannel,
+} from "@/lib/whatsapp/channel";
 import {
   isWhatsappImageTooLarge,
   whatsappUnsupportedFile,
@@ -106,6 +110,9 @@ export default function useBroadcast() {
 
   /* Canal à espera de ligação (#301): ver e preparar sim, enviar não. */
   const channelNotConnected = Boolean(org) && !hasChannel(org, channel);
+  const channelPendingKey = channelNotConnected
+    ? channelPendingTextKey(channelNotConnectedBody(channel, org).code)
+    : null;
 
   const attachments = useComposerAttachments({
     orgId,
@@ -349,7 +356,7 @@ export default function useBroadcast() {
     orgId,
     channel,
     setChannel,
-    channelNotConnected,
+    channelPendingKey,
     planLimits,
     planUsage,
     limits,

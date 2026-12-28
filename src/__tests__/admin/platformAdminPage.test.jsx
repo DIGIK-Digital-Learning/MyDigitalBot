@@ -158,6 +158,40 @@ function rowOf(name) {
   return orgRows().find((row) => within(row).queryByText(name, { selector: "strong" }));
 }
 
+describe("AdminPage — Teams sem Tenant ID (#344)", () => {
+  async function renderWith(extra) {
+    const data = overview();
+    data.organizations = [{ ...data.organizations[0], teamsConnected: false, ...extra }];
+    mocks.api.fetchAdminOverview.mockResolvedValue(data);
+    await renderReady();
+    return rowOf("Zeta");
+  }
+
+  it("por ligar e sem Tenant ID: o botão fica desativado", async () => {
+    const row = await renderWith({ teamsDisabled: true, teamsTenantMissing: true });
+    expect(within(row).getByText("Admin.organizations.teamsTenantMissing")).toBeInTheDocument();
+    expect(
+      within(row).getByRole("button", { name: "Admin.organizations.teamsConnect" }),
+    ).toBeDisabled();
+  });
+
+  it("já ativo e sem Tenant ID: só o aviso, sem botão", async () => {
+    const row = await renderWith({ teamsDisabled: false, teamsTenantMissing: true });
+    expect(within(row).getByText("Admin.organizations.teamsTenantMissing")).toBeInTheDocument();
+    expect(
+      within(row).queryByRole("button", { name: "Admin.organizations.teamsConnect" }),
+    ).toBeNull();
+  });
+
+  it("com Tenant ID e por ligar: pode ligar-se", async () => {
+    const row = await renderWith({ teamsDisabled: true, teamsTenantMissing: false });
+    expect(within(row).getByText("Admin.organizations.teamsPending")).toBeInTheDocument();
+    expect(
+      within(row).getByRole("button", { name: "Admin.organizations.teamsConnect" }),
+    ).toBeEnabled();
+  });
+});
+
 describe("AdminPage — estados", () => {
   it("mostra o skeleton e depois a página", async () => {
     render(<AdminPage />);

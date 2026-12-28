@@ -24,6 +24,9 @@ const storageMock = vi.hoisted(() => ({
   })),
 }));
 
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ children, ...props }) => <a {...props}>{children}</a>,
+}));
 vi.mock("@/utils/supabase/client", () => ({
   createClient: () => ({ storage: { from: () => storageMock } }),
 }));
@@ -224,6 +227,31 @@ describe("BroadcastPage", () => {
       expect(
         screen.getByText("ChannelPending.sendDisabledTeams"),
       ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+    });
+
+    it("Teams ativo mas sem Tenant ID: diz o que falta (#344)", async () => {
+      setDefaultAppMockReturns({
+        org: {
+          org: {
+            id: ORG_ID,
+            name: "Nova",
+            channel_id: null,
+            teams_enabled: true,
+            teams_tenant_id: null,
+          },
+          loading: false,
+        },
+      });
+
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+      expect(
+        screen.getByText("ChannelPending.sendDisabledTeamsTenant"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "ChannelPending.bannerTeamsTenantLink" }),
+      ).toHaveAttribute("href", "/settings/integrations");
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 

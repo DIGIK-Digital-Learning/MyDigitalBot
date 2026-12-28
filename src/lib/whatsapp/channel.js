@@ -10,6 +10,7 @@
 
 export const WHATSAPP_NOT_CONNECTED = "WHATSAPP_NOT_CONNECTED";
 export const TEAMS_NOT_CONNECTED = "TEAMS_NOT_CONNECTED";
+export const TEAMS_TENANT_MISSING = "TEAMS_TENANT_MISSING";
 
 /* Um canal vazio ou só com espaços conta como «sem canal». */
 export function normalizeChannelId(value) {
@@ -22,13 +23,25 @@ export function hasWhatsappChannel(organization) {
   return normalizeChannelId(organization?.channel_id) !== null;
 }
 
+/* A DIGIK ainda não ligou o Teams desta organização, ou desligou-o. */
+export function isTeamsDisabled(organization) {
+  return organization?.teams_enabled === false;
+}
+
 /*
- * O Teams só fica indisponível quando a organização o tem desligado de
- * propósito. Sem a informação (por exemplo, numa leitura que não a pediu)
- * conta como ligado, como era até aqui.
+ * Falta o Tenant ID, o identificador da empresa na Microsoft (#344): sem ele o
+ * bot não sabe de que organização são as pessoas. A base de dados devolve null
+ * quando está vazio; `undefined` é uma leitura que não o pediu, e essa não
+ * bloqueia nada. Quem verifica o canal tem de ler `teams_tenant_id`.
  */
+export function isTeamsTenantMissing(organization) {
+  if (!organization || organization.teams_tenant_id === undefined) return false;
+  return normalizeChannelId(organization.teams_tenant_id) === null;
+}
+
+/* Ligado = Teams ativo e Tenant ID preenchido (#344). */
 export function hasTeamsChannel(organization) {
-  return organization?.teams_enabled !== false;
+  return !isTeamsDisabled(organization) && !isTeamsTenantMissing(organization);
 }
 
 export function hasChannel(organization, channel) {
@@ -37,9 +50,19 @@ export function hasChannel(organization, channel) {
   return true;
 }
 
-/* Corpo da resposta 409 quando se tenta usar um canal ainda por ligar. */
-export function channelNotConnectedBody(channel) {
+/*
+ * Corpo da resposta 409 quando se tenta usar um canal ainda por ligar. No
+ * Teams, a organização diz o motivo: por ligar pela DIGIK, ou sem Tenant ID,
+ * que o próprio cliente preenche.
+ */
+export function channelNotConnectedBody(channel, organization) {
   if (channel === "teams") {
+    if (!isTeamsDisabled(organization) && isTeamsTenantMissing(organization)) {
+      return {
+        error: "The Microsoft Teams Tenant ID is missing for this organization",
+        code: TEAMS_TENANT_MISSING,
+      };
+    }
     return {
       error: "Teams is not available for this organization yet",
       code: TEAMS_NOT_CONNECTED,
@@ -55,6 +78,16 @@ export function whatsappNotConnectedBody() {
   return channelNotConnectedBody("whatsapp");
 }
 
-export function isChannelNotConnectedCode(code) {
-  return code === WHATSAPP_NOT_CONNECTED || code === TEAMS_NOT_CONNECTED;
+const PENDING_TEXT_KEYS = {
+  [WHATSAPP_NOT_CONNECTED]: "Whatsapp",
+  [TEAMS_NOT_CONNECTED]: "Teams",
+  [TEAMS_TENANT_MISSING]: "TeamsTenant",
+};
+
+/*
+ * Fim da chave dos textos em `ChannelPending` (errorTitle…, errorMessage…,
+ * sendDisabled…) para um destes códigos, ou null se o erro é outro.
+ */
+export function channelPendingTextKey(code) {
+  return PENDING_TEXT_KEYS[code] ?? null;
 }
