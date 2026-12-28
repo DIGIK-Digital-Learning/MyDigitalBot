@@ -1,4 +1,5 @@
 // Acesso interno privilegiado: processamento de eventos/tarefas, sem sessão de administrador.
+// As listas dos ecrãs, no fim do ficheiro, recebem o cliente da sessão (`sb`).
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 
 const sb = getSupabaseAdminClient();
@@ -193,4 +194,57 @@ export async function markAutomationRunCancelled(id, lastError = null) {
 
   if (error) throw error;
   return data;
+}
+
+/* A fila da organização, com o nome do utilizador; as mais recentes primeiro. */
+export async function getAutomationRunsInOrg(sb, orgId, { limit }) {
+  const { data, error } = await sb
+    .from("automation_run")
+    .select(
+      `
+      *,
+      user_row:user_id (
+        id,
+        name
+      )
+    `,
+    )
+    .eq("organization_id", orgId)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+  return data || [];
+}
+
+/* Só as que já deram origem a uma mensagem agendada, com essa mensagem. */
+export async function getMaterializedRunsInOrg(sb, orgId, { limit }) {
+  const { data, error } = await sb
+    .from("automation_run")
+    .select(
+      `
+      *,
+      user_row:user!automation_run_user_id_fkey (
+        id,
+        name,
+        email
+      ),
+      scheduled_broadcast:scheduled_broadcast!automation_run_scheduled_broadcast_id_fkey (
+        id,
+        status,
+        channel,
+        scheduled_for,
+        payload,
+        recipient_count,
+        created_at
+      )
+    `,
+    )
+    .eq("organization_id", orgId)
+    .not("scheduled_broadcast_id", "is", null)
+    .order("scheduled_for", { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+  return data || [];
 }

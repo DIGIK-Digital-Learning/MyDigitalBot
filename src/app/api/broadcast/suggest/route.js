@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 
 import { handleApiError, jsonError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
+import { isHttpRefusal } from "@/lib/http/httpErrors";
+import { suggestMessageForOrg } from "@/lib/services/broadcast/suggestMessageForOrg";
 import {
   SUGGESTION_KINDS,
   SUGGESTION_PROMPT_MAX_LENGTH,
   SUGGESTION_TEXT_MAX_LENGTH,
-  suggestMessageText,
 } from "@/lib/services/broadcast/suggestMessageText";
 
 /**
@@ -35,27 +36,10 @@ export async function POST(req) {
       return jsonError("Prompt too long", 400);
     }
 
-    const { data: org } = await auth.admin
-      .from("organization")
-      .select("name")
-      .eq("id", auth.orgId)
-      .maybeSingle();
-
-    let suggestion;
-    try {
-      suggestion = await suggestMessageText({
-        organizationName: org?.name || "",
-        kind,
-        prompt,
-        currentText,
-      });
-    } catch (err) {
-      console.error("[Broadcast] text suggestion failed", err?.message);
-      return jsonError("Suggestion failed", 502);
-    }
-
-    return NextResponse.json(suggestion);
+    return NextResponse.json(await suggestMessageForOrg(auth, { kind, prompt, currentText }));
   } catch (err) {
+    /* O handleApiError esconde a mensagem dos 5xx; esta (502) é para o ecrã. */
+    if (isHttpRefusal(err)) return jsonError(err.message, err.status);
     return handleApiError(err, "Failed to suggest message text");
   }
 }
