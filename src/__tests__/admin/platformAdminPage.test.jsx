@@ -149,8 +149,7 @@ async function renderReady() {
 }
 
 function orgRows() {
-  const table = screen.getByText("Admin.organizations.name").closest("table");
-  return within(table).getAllByRole("row").slice(1);
+  return within(screen.getByRole("list", { name: "Admin.organizations.title" })).getAllByRole("listitem");
 }
 
 function rowOf(name) {
@@ -185,9 +184,9 @@ describe("AdminPage — lista das organizações", () => {
     await renderReady();
     const names = orgRows().map((row) => row.querySelector("strong").textContent);
     expect(names).toEqual(["Beta", "Gamma", "Alpha", "Delta", "DIGIK", "Zeta"]);
-    expect(rowOf("Delta").className).toMatch(/rowAttention/);
-    expect(rowOf("Beta").className).toMatch(/rowAttention/);
-    expect(rowOf("Zeta").className).not.toMatch(/rowAttention/);
+    expect(rowOf("Delta").className).toMatch(/orgAttention/);
+    expect(rowOf("Beta").className).toMatch(/orgAttention/);
+    expect(rowOf("Zeta").className).not.toMatch(/orgAttention/);
   });
 
   it("pesquisa pelo nome ou pelo email do dono", async () => {

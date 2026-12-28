@@ -3924,10 +3924,6 @@
     "organizations": {
       "title": "Organizações",
       "description": "O plano de cada organização e o que já gastou de cada limite.",
-      "name": "Organização",
-      "plan": "Plano",
-      "demo": "Prazo",
-      "sendsToday": "Envios hoje",
       "daysLeft": "{days, plural, one {Falta # dia} other {Faltam # dias}}",
       "ended": "Terminou",
       "planFor": "Plano da {org}",
@@ -3964,7 +3960,8 @@
       "teamsConnect": "Ligar Teams",
       "teamsConfirmTitle": "Ligar o Teams?",
       "teamsConfirmMessage": "A {org} passa a poder enviar por Teams. Confirma primeiro que o bot do Teams chega às pessoas desta organização.",
-      "teamsConfirm": "Ligar Teams"
+      "teamsConfirm": "Ligar Teams",
+      "sendsTodayOn": "Envios hoje: {channel}"
     },
     "plans": {
       "title": "Planos",
@@ -4033,9 +4030,6 @@
       "badge": "Limites próprios",
       "title": "Limites só para a {org}",
       "hint": "Escreve só o que combinaste com este cliente. Campo vazio: vale o limite do plano. As outras organizações não mudam.",
-      "fromPlan": "Plano {plan}",
-      "used": "Em uso",
-      "own": "Só para este cliente",
       "samePlaceholder": "igual ao plano",
       "fieldLabel": "{limit}, só para a {org}",
       "belowUsage": "Já usa {used}. Não se apaga nada, mas não pode criar mais.",
@@ -4046,7 +4040,9 @@
       "confirmBelow": "A {org} já usa mais do que um dos limites novos. Não se apaga nada, mas não pode criar mais até baixar o uso. Os limites valem já, e a mudança fica no histórico da organização.",
       "resetTitle": "Voltar aos limites do plano?",
       "resetMessage": "A {org} perde os limites próprios e fica com os do plano {plan}, já.",
-      "keptOnPlanChange": "Os limites próprios desta organização mantêm-se."
+      "keptOnPlanChange": "Os limites próprios desta organização mantêm-se.",
+      "inPlan": "No plano: {limit}",
+      "inUse": "Em uso: {used}"
     }
   },
   "Pagination": {

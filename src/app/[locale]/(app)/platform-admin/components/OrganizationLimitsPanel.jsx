@@ -27,45 +27,45 @@ export default function OrganizationLimitsPanel({ translation, org, plan, busy, 
         <p className={styles.limitsHint}>{translation("Admin.ownLimits.hint")}</p>
       </div>
 
-      <table className={styles.limitsTable}>
-        <thead>
-          <tr>
-            <th>{translation("Admin.plans.limit")}</th>
-            <th>{translation("Admin.ownLimits.fromPlan", { plan: plan?.name ?? "—" })}</th>
-            <th>{translation("Admin.ownLimits.used")}</th>
-            <th>{translation("Admin.ownLimits.own")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {OWN_LIMITS.map(([name, usage]) => (
-            <tr key={name}>
-              <th scope="row">{translation(`Admin.limits.${name}`)}</th>
-              <td>{plan?.limits[name] ?? translation("Admin.plans.unlimited")}</td>
-              <td>{usage ? org.usage[usage] : "—"}</td>
-              <td>
-                <input
-                  className={styles.input}
-                  inputMode="numeric"
-                  maxLength={6}
-                  disabled={busy}
-                  value={values[name]}
-                  placeholder={translation("Admin.ownLimits.samePlaceholder")}
-                  aria-label={translation("Admin.ownLimits.fieldLabel", {
-                    limit: translation(`Admin.limits.${name}`),
-                    org: org.name,
-                  })}
-                  onChange={(e) => ownLimits.setValue(name, e.target.value)}
-                />
-                {below.includes(name) ? (
-                  <span className={styles.limitsWarning}>
-                    {translation("Admin.ownLimits.belowUsage", { used: org.usage[usage] })}
-                  </span>
-                ) : null}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className={styles.limitsGrid}>
+        {OWN_LIMITS.map(([name, usage]) => {
+          const custom = values[name] !== "";
+          return (
+            <div
+              key={name}
+              className={`${styles.limitCard} ${custom ? styles.limitCardOwn : ""}`}
+            >
+              <span className={styles.limitName}>{translation(`Admin.limits.${name}`)}</span>
+              <span className={styles.limitFacts}>
+                {translation("Admin.ownLimits.inPlan", {
+                  limit: plan?.limits[name] ?? translation("Admin.plans.unlimited"),
+                })}
+                {usage
+                  ? ` · ${translation("Admin.ownLimits.inUse", { used: org.usage[usage] })}`
+                  : ""}
+              </span>
+              <input
+                className={styles.input}
+                inputMode="numeric"
+                maxLength={6}
+                disabled={busy}
+                value={values[name]}
+                placeholder={translation("Admin.ownLimits.samePlaceholder")}
+                aria-label={translation("Admin.ownLimits.fieldLabel", {
+                  limit: translation(`Admin.limits.${name}`),
+                  org: org.name,
+                })}
+                onChange={(e) => ownLimits.setValue(name, e.target.value)}
+              />
+              {below.includes(name) ? (
+                <span className={styles.limitsWarning}>
+                  {translation("Admin.ownLimits.belowUsage", { used: org.usage[usage] })}
+                </span>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
 
       <div className={styles.limitsActions}>
         <button type="submit" className={styles.button} disabled={busy}>
