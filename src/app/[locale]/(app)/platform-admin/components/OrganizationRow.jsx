@@ -1,4 +1,6 @@
-import { SlidersHorizontal } from "lucide-react";
+import { FileText, SlidersHorizontal } from "lucide-react";
+
+import { isOpenOffer } from "@/lib/plans/offers";
 
 import { SEND_CHANNELS, USAGE_COLUMNS } from "../lib/platformAdmin.constants";
 import { hasOwnLimits, selectablePlans } from "../lib/platformAdmin.helpers";
@@ -6,12 +8,14 @@ import styles from "../admin.module.css";
 import ChannelConnections from "./ChannelConnections";
 import DemoDeadlineCell from "./DemoDeadlineCell";
 import OrganizationLimitsPanel from "./OrganizationLimitsPanel";
+import OrganizationOfferPanel from "./OrganizationOfferPanel";
 import UsageMeter from "./UsageMeter";
 
 /* Uma organização: nome e canais, plano, prazo da Demo e o que já gastou. */
 export default function OrganizationRow({ translation, org, plans, admin }) {
-  const { busy, ownLimits } = admin;
+  const { busy, ownLimits, offers } = admin;
   const limitsOpen = ownLimits.draft?.orgId === org.id;
+  const offerOpen = offers.draft?.orgId === org.id;
   const attention = org.expired || org.overLimits?.length;
   const meter = (limit) => ({
     limit: org.limits?.[limit],
@@ -34,6 +38,11 @@ export default function OrganizationRow({ translation, org, plans, admin }) {
             ) : null}
             {hasOwnLimits(org) ? (
               <span className={styles.ownBadge}>{translation("Admin.ownLimits.badge")}</span>
+            ) : null}
+            {isOpenOffer(org.offer) ? (
+              <span className={org.offer.status === "expired" ? styles.badge : styles.ownBadge}>
+                {translation(`Admin.offer.status.${org.offer.status}`)}
+              </span>
             ) : null}
           </span>
           <span className={styles.muted}>
@@ -79,6 +88,20 @@ export default function OrganizationRow({ translation, org, plans, admin }) {
             <SlidersHorizontal size={15} aria-hidden="true" />
             {translation("Admin.ownLimits.open")}
           </button>
+          {/* A DIGIK não se vende a si própria. */}
+          {org.isPlatformOrg ? null : (
+            <button
+              type="button"
+              className={styles.limitsButton}
+              disabled={busy}
+              aria-expanded={offerOpen}
+              aria-label={translation("Admin.offer.openFor", { org: org.name })}
+              onClick={() => offers.toggle(org, plans)}
+            >
+              <FileText size={15} aria-hidden="true" />
+              {translation("Admin.offer.open")}
+            </button>
+          )}
         </div>
       </div>
 
@@ -121,6 +144,16 @@ export default function OrganizationRow({ translation, org, plans, admin }) {
           plan={plans.find((plan) => plan.id === org.plan?.id)}
           busy={busy}
           ownLimits={ownLimits}
+        />
+      ) : null}
+
+      {offerOpen ? (
+        <OrganizationOfferPanel
+          translation={translation}
+          org={org}
+          plans={plans}
+          busy={busy}
+          offers={offers}
         />
       ) : null}
     </li>

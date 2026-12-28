@@ -4043,6 +4043,53 @@
       "keptOnPlanChange": "This organization keeps its own limits.",
       "inPlan": "In the plan: {limit}",
       "inUse": "In use: {used}"
+    },
+    "offer": {
+      "open": "Offer",
+      "openFor": "Offer for {org}",
+      "title": "Custom offer for {org}",
+      "hint": "Set the agreed limits and price. Empty field: same as the starting plan. Saving changes nothing for the customer.",
+      "sentHint": "Sent. The customer can accept it until {date}. To change any value, cancel it and create another: the fields come filled in.",
+      "expiredHint": "Expired on {date}. You can renew it for another 30 days or cancel it.",
+      "name": "Offer name",
+      "namePlaceholder": "E.g. Custom plan 2027",
+      "basePlan": "Starting plan",
+      "price": "Price per month, incl. VAT (€)",
+      "save": "Save draft",
+      "send": "Mark as sent",
+      "renew": "Renew for 30 days",
+      "cancel": "Cancel offer",
+      "close": "Close",
+      "back": "Go back",
+      "sendTitle": "Mark as sent?",
+      "sendMessage": "The offer for {org} becomes valid for 30 days and can no longer be edited. The app does not show it or notify the customer yet: you have to send it yourself.",
+      "renewTitle": "Renew the offer?",
+      "renewMessage": "The offer for {org} becomes valid for another 30 days from today, with the same values.",
+      "cancelTitle": "Cancel the offer?",
+      "cancelMessage": "The offer for {org} is no longer valid. The customer's limits and plan do not change.",
+      "costNet": "Price excl. VAT",
+      "costTypical": "Estimated cost, normal use",
+      "costMax": "Estimated cost, maximum use",
+      "costNeedsUsers": "Enter the number of users to see the estimated cost.",
+      "costNote": "Monthly estimate based on the December 2026 cost sheet: people in Portugal, AI, WhatsApp and a share of fixed costs. Salaries and support are not included.",
+      "verdict": {
+        "loss": "Below cost: at this price, DIGIK loses money even with normal use.",
+        "risk": "Covers normal use, but makes a loss if the customer uses everything they can.",
+        "ok": "Covers the cost even if the customer uses everything they can."
+      },
+      "status": {
+        "draft": "Draft offer",
+        "sent": "Offer sent",
+        "expired": "Offer expired"
+      },
+      "errors": {
+        "INVALID_NAME": "Enter a name for the offer, up to 80 characters.",
+        "INVALID_AMOUNT": "The price must be an amount in euros above zero, for example 450 or 450.50.",
+        "INVALID_LIMITS": "Limits must be whole numbers above zero.",
+        "INVALID_PLAN": "Choose a valid starting plan.",
+        "OFFER_OPEN": "This organization already has an open offer. Refresh the page.",
+        "OFFER_CHANGED": "The offer has changed in the meantime. Refresh the page and try again."
+      }
     }
   },
   "Pagination": {

@@ -120,3 +120,21 @@ export function cancelPlanPrice(priceId) {
     method: "DELETE",
   });
 }
+
+/** Propostas à medida (#332): `{ name, planId, amount, limits }`. */
+export function createOffer(orgId, body) {
+  return request(`/api/admin/organizations/${encodeURIComponent(orgId)}/offer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+/* `action`: edit (com os campos em `body`), send, renew ou cancel. */
+export function changeOffer(offerId, action, body = {}) {
+  return request(`/api/admin/offers/${encodeURIComponent(offerId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, action }),
+  });
+}

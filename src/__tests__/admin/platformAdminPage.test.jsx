@@ -20,6 +20,8 @@ const mocks = vi.hoisted(() => ({
     setOrganizationPlanEnd: vi.fn(() => Promise.resolve()),
     updatePlanLimits: vi.fn(() => Promise.resolve()),
     updateOrganizationLimits: vi.fn(() => Promise.resolve()),
+    createOffer: vi.fn(() => Promise.resolve()),
+    changeOffer: vi.fn(() => Promise.resolve()),
     announceAdminPlanChanged: vi.fn(),
     connectOrganizationWhatsapp: vi.fn(() => Promise.resolve()),
     connectOrganizationTeams: vi.fn(() => Promise.resolve()),
@@ -484,5 +486,87 @@ describe("AdminPage — limites próprios de uma organização (#331)", () => {
     fireEvent.change(within(rowOf("Zeta")).getByRole("combobox"), { target: { value: "2" } });
     await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
     expect(mocks.confirm.mock.calls[0][0].message).toContain("Admin.ownLimits.keptOnPlanChange");
+  });
+});
+
+describe("AdminPage — proposta à medida (#332)", () => {
+  const openOffer = (name) => {
+    fireEvent.click(within(rowOf(name)).getByRole("button", { name: /Admin\.offer\.openFor/ }));
+    return screen.getByRole("form");
+  };
+  const withOffer = (offer) =>
+    mocks.api.fetchAdminOverview.mockImplementation(async () => {
+      const data = overview();
+      data.organizations[0].offer = {
+        id: 7,
+        planId: 1,
+        name: "À medida",
+        amountCents: 45050,
+        limits: { users: 50 },
+        expiresAt: "2027-01-27T10:00:00Z",
+        ...offer,
+      };
+      return data;
+    });
+
+  it("guarda um rascunho com os limites e o preço", async () => {
+    await renderReady();
+    const panel = openOffer("Zeta");
+    const save = within(panel).getByRole("button", { name: "Admin.offer.save" });
+    expect(save).toBeDisabled();
+    expect([...within(panel).getByRole("combobox").options].map((o) => o.text)).toEqual(["Free"]);
+
+    fireEvent.change(within(panel).getByLabelText("Admin.offer.name"), {
+      target: { value: "À medida" },
+    });
+    fireEvent.change(within(panel).getByLabelText("Admin.offer.price"), {
+      target: { value: "10" },
+    });
+    fireEvent.change(within(panel).getByLabelText(/^Admin\.limits\.users/), {
+      target: { value: "50" },
+    });
+    expect(within(panel).getByRole("status")).toHaveTextContent("Admin.offer.verdict.loss");
+
+    fireEvent.submit(panel);
+    await waitFor(() => expect(mocks.api.createOffer).toHaveBeenCalled());
+    const [orgId, body] = mocks.api.createOffer.mock.calls[0];
+    expect(orgId).toBe(10);
+    expect(body).toMatchObject({ name: "À medida", planId: 1, amount: "10" });
+    expect(body.limits).toMatchObject({ users: 50, assistants: null });
+  });
+
+  it("ao enviar, grava antes o que está nos campos", async () => {
+    withOffer({ status: "draft" });
+    await renderReady();
+    const panel = openOffer("Zeta");
+    fireEvent.change(within(panel).getByLabelText("Admin.offer.price"), {
+      target: { value: "500" },
+    });
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.offer.send" }));
+    await waitFor(() => expect(mocks.api.changeOffer).toHaveBeenCalledTimes(2));
+    expect(mocks.api.changeOffer.mock.calls[0]).toMatchObject([7, "edit", { amount: "500" }]);
+    expect(mocks.api.changeOffer.mock.calls[1]).toEqual([7, "send"]);
+  });
+
+  it("depois de enviada não se edita: só renovar ou cancelar", async () => {
+    withOffer({ status: "expired" });
+    await renderReady();
+    expect(within(rowOf("Zeta")).getByText("Admin.offer.status.expired")).toBeInTheDocument();
+    const panel = openOffer("Zeta");
+    expect(within(panel).queryByRole("textbox")).toBeNull();
+    expect(within(panel).queryByRole("button", { name: "Admin.offer.save" })).toBeNull();
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.offer.renew" }));
+    await waitFor(() => expect(mocks.api.changeOffer).toHaveBeenCalledWith(7, "renew"));
+  });
+
+  it("sem confirmar não cancela", async () => {
+    mocks.confirm.mockResolvedValue(false);
+    withOffer({ status: "sent" });
+    await renderReady();
+    fireEvent.click(
+      within(openOffer("Zeta")).getByRole("button", { name: "Admin.offer.cancel" }),
+    );
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.api.changeOffer).not.toHaveBeenCalled();
   });
 });

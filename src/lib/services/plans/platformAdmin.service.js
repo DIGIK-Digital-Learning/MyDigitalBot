@@ -24,6 +24,8 @@ import {
   lisbonParts,
   lisbonWallTime,
 } from "@/lib/plans/dailySends";
+import { latestOffersByOrg } from "@/lib/repos/plans/organizationOffers.repo";
+import { offerView } from "@/lib/plans/offers";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
@@ -149,9 +151,10 @@ function isPlatformOrg(orgId) {
  * de cada limite.
  */
 export async function getAdminOverview({ now = new Date() } = {}) {
-  const [planRows, orgRows] = await Promise.all([
+  const [planRows, orgRows, offers] = await Promise.all([
     listPlans(),
     listOrganizationsWithPlan(),
+    latestOffersByOrg(),
   ]);
   /* O email do dono é só informação: se falhar, a página mostra o resto. */
   const ownerEmails = await listOwnerEmails(
@@ -202,6 +205,8 @@ export async function getAdminOverview({ now = new Date() } = {}) {
           : null,
         limits,
         ownLimits: ownLimits(org),
+        /* A proposta à medida mais recente (#332). */
+        offer: offerView(offers.get(org.id), now),
         usage,
       };
     }),

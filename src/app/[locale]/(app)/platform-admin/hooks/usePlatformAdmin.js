@@ -17,11 +17,13 @@ import { filterOrganizations, hasOwnLimits, planLimitsBody } from "../lib/platfo
 import useAdminOverview from "./useAdminOverview";
 import useDemoDeadlines from "./useDemoDeadlines";
 import useOrganizationLimits from "./useOrganizationLimits";
+import useOrganizationOffer from "./useOrganizationOffer";
 
 /**
  * Estado da administração da plataforma: dados, pesquisa, mudar de plano,
- * prazo da Demo, ligar canais, limites próprios e limites dos planos. Uma ação de cada vez
- * (`busy`); depois de cada uma volta a pedir os dados.
+ * prazo da Demo, ligar canais, limites próprios, propostas e limites dos
+ * planos. Uma ação de cada vez (`busy`); depois de cada uma volta a pedir os
+ * dados.
  */
 export default function usePlatformAdmin() {
   const translation = useTranslations();
@@ -68,6 +70,7 @@ export default function usePlatformAdmin() {
 
   const deadlines = useDemoDeadlines({ translation, confirm, run, afterChange });
   const ownLimits = useOrganizationLimits({ translation, confirm, run, afterChange });
+  const offers = useOrganizationOffer({ translation, confirm, run, afterChange, showAlert });
 
   async function connectTeams(org) {
     const confirmed = await confirm({
@@ -171,6 +174,7 @@ export default function usePlatformAdmin() {
     switchPlan,
     deadlines,
     ownLimits,
+    offers,
     channels: {
       whatsappDraft,
       setWhatsappDraft,

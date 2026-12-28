@@ -481,3 +481,78 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Proposta à medida (#332). */
+.limitCard .select {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.offerSummary,
+.costFigures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px 18px;
+  margin: 0;
+}
+
+.offerSummary dt,
+.costFigures dt {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.offerSummary dd,
+.costFigures dd {
+  margin: 2px 0 0;
+  color: #0f172a;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.costFigures dd {
+  font-size: 18px;
+}
+
+.cost {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid #dbe5ef;
+  border-left: 4px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cost p {
+  margin: 0;
+}
+
+.costVerdict {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.costLoss {
+  border-left-color: #f04438;
+}
+
+.costLoss .costVerdict {
+  color: #b42318;
+}
+
+.costRisk {
+  border-left-color: #f59e0b;
+}
+
+.costRisk .costVerdict {
+  color: #b45309;
+}
+
+.costOk {
+  border-left-color: #12b76a;
+}
+
+.costOk .costVerdict {
+  color: #027a48;
+}

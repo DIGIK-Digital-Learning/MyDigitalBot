@@ -54,6 +54,10 @@ vi.mock("@/lib/repos/plans/plans.repo", () => ({
   getPlanByName: mocks.getPlanByName,
 }));
 
+vi.mock("@/lib/repos/plans/organizationOffers.repo", () => ({
+  latestOffersByOrg: async () => new Map(),
+}));
+
 vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordSystemAuditEvent: mocks.recordSystemAuditEvent,
   recordAuditEvent: vi.fn(),
