@@ -141,6 +141,18 @@ export async function getOrganization(orgId) {
   return data;
 }
 
+/* Só o nome, ou null se a organização não existir. */
+export async function getOrganizationName(sb, orgId) {
+  const { data, error } = await sb
+    .from("organization")
+    .select("name")
+    .eq("id", orgId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data?.name ?? null;
+}
+
 export async function getOrganizationByChannelId(channelId) {
   const sb = getRepositoryReadClient();
   if (!channelId) return null;

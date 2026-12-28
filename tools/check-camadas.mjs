@@ -72,6 +72,19 @@ function importsOf(code) {
   return found;
 }
 
+/**
+ * Linhas onde começa uma query: .from("tabela") ou .rpc("função"). Buffer.from
+ * e Array.from não contam, nem o que está em comentários.
+ */
+function queryLines(code) {
+  const clean = code
+    .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "))
+    .replace(/^\s*\/\/.*$/gm, "");
+  return [...clean.matchAll(/(?<!\b(?:Buffer|Array))\s*\.(?:from|rpc)\(\s*["'`]/g)].map(
+    (match) => clean.slice(0, match.index + match[0].search(/\./)).split("\n").length,
+  );
+}
+
 const isFrontend = (p) => p.startsWith("src/app/[locale]/");
 const isAppArea = (p) => p.startsWith("src/app/[locale]/(app)/");
 const isRoute = (p) => p.startsWith("src/app/api/") && /\/route\.js$/.test(p);
@@ -181,6 +194,31 @@ const rules = [
             .filter((s) => /^@\/lib\/repos(\/|$)/.test(s))
             .map((spec) => `${f.path} → ${spec}`),
         ),
+  },
+  {
+    id: "route-fala-com-bd",
+    kind: "ratchet",
+    title: "Routes com queries ou com o cliente da service role",
+    why: "A query fica no repo. Escrita na route não importa nenhum repo e passava despercebida.",
+    collect: () =>
+      files
+        .filter((f) => isRoute(f.path))
+        .flatMap((f) => [
+          ...importsOf(f.code)
+            .filter((s) => /^@\/lib\/db\/admin$/.test(s))
+            .map((spec) => `${f.path} → ${spec}`),
+          ...queryLines(f.code).map((line) => `${f.path}:${line}`),
+        ]),
+  },
+  {
+    id: "service-faz-query",
+    kind: "ratchet",
+    title: "Services com queries escritas lá dentro (saltam o repo)",
+    why: "O service aplica as regras; quem fala com a base de dados é o repo.",
+    collect: () =>
+      files
+        .filter((f) => f.path.startsWith("src/lib/services/"))
+        .flatMap((f) => queryLines(f.code).map((line) => `${f.path}:${line}`)),
   },
   {
     id: "repo-importa-service",
