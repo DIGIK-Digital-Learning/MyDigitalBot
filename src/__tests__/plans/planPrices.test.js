@@ -15,9 +15,9 @@ import {
   getAdminPlanPrices,
   getPublicPlanPrices,
   nextScheduledPrice,
-  parseAmountToCents,
   setPlanPrice,
 } from "@/lib/services/plans/planPrices.service";
+import { parseAmountToCents } from "@/lib/billing/amount";
 
 const NOW = new Date("2026-12-18T12:00:00Z");
 const price = (id, cents, from) => ({ id, plan_id: 3, amount_cents: cents, currency: "EUR", valid_from: from });

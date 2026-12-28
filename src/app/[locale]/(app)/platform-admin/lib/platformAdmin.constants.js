@@ -31,6 +31,19 @@ export const USAGE_COLUMNS = [
   ["trackedLinks", "trackedLinks"],
 ];
 
+/*
+ * Os limites que se podem trocar só para uma organização (#331), com o uso
+ * correspondente quando se conta (os outros mudam todos os dias).
+ */
+export const OWN_LIMITS = [
+  ["users", "users"],
+  ["teamMembers", "teamMembers"],
+  ["assistants", "assistants"],
+  ["automations", "automations"],
+  ["dailyMessagesPerChannel", null],
+  ["collaboratorWeeklyMessages", null],
+];
+
 export const INTERNAL_PLAN_NAME = "Interno";
 
 /* Até onde se pode levar uma Demo de uma vez (o servidor valida o mesmo). */

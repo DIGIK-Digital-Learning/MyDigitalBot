@@ -3411,7 +3411,8 @@
       "user_type_updated": "Tipo de utilizador alterado",
       "user_type_deleted": "Tipo de utilizador eliminado",
       "organization_whatsapp_connected": "WhatsApp ligado",
-      "organization_teams_connected": "Teams ligado"
+      "organization_teams_connected": "Teams ligado",
+      "organization_limits_changed": "Limites alterados"
     },
     "Table": {
       "when": "Quando",
@@ -3550,6 +3551,15 @@
         "admin": "Administrador",
         "editor": "Editor",
         "viewer": "Leitor"
+      },
+      "noLimit": "sem limite",
+      "limits": {
+        "users": "Utilizadores",
+        "teamMembers": "Contas com login",
+        "assistants": "Assistentes",
+        "automations": "Automações",
+        "dailyMessagesPerChannel": "Envios por dia (cada canal)",
+        "collaboratorWeeklyMessages": "Mensagens do colaborador por semana"
       }
     },
     "Empty": {
@@ -3689,7 +3699,8 @@
       "assistants": "Até {count} assistentes",
       "automations": "Até {count} automações",
       "dailyMessagesPerChannel": "{count} envios por dia em cada canal",
-      "customUserTypes": "{count} tipos de utilizador personalizados"
+      "customUserTypes": "{count} tipos de utilizador personalizados",
+      "collaboratorWeeklyMessages": "{count} mensagens por colaborador e por semana em cada canal"
     },
     "limitsUnlimited": {
       "users": "Colaboradores sem limite",
@@ -3697,7 +3708,8 @@
       "assistants": "Assistentes sem limite",
       "automations": "Automações sem limite",
       "dailyMessagesPerChannel": "Envios diários sem limite",
-      "customUserTypes": "Tipos de utilizador sem limite"
+      "customUserTypes": "Tipos de utilizador sem limite",
+      "collaboratorWeeklyMessages": "Mensagens por colaborador sem limite"
     },
     "billing": {
       "title": "Dados de faturação",
@@ -3760,6 +3772,19 @@
       "net": "{price}/mês sem IVA",
       "totalPt": "Total: {total}/mês ({net} + {vat} de IVA a 23%).",
       "totalNoVat": "Total: {total}/mês, sem IVA."
+    },
+    "offer": {
+      "title": "A tua proposta: {name}",
+      "sent": "Preparámos este plano à medida para a tua empresa. Válida até {date}.",
+      "accepted": "Proposta aceite. A equipa do MyDigitalBot vai contactar-te para tratar do pagamento e ativar o plano.",
+      "expired": "Esta proposta expirou a {date}. Fala connosco se ainda te interessa.",
+      "accept": "Aceitar proposta",
+      "back": "Voltar",
+      "confirmTitle": "Aceitar a proposta?",
+      "confirmMessage": "Avisamos a equipa do MyDigitalBot, que te contacta para tratar do pagamento. O plano e os limites só mudam depois disso.",
+      "errorTitle": "Não foi possível aceitar",
+      "notAvailable": "Esta proposta já não está disponível. Atualizámos a página com o estado atual.",
+      "error": "Algo correu mal. Tenta de novo daqui a pouco."
     }
   },
   "Dashboard": {
@@ -3914,10 +3939,6 @@
     "organizations": {
       "title": "Organizações",
       "description": "O plano de cada organização e o que já gastou de cada limite.",
-      "name": "Organização",
-      "plan": "Plano",
-      "demo": "Prazo",
-      "sendsToday": "Envios hoje",
       "daysLeft": "{days, plural, one {Falta # dia} other {Faltam # dias}}",
       "ended": "Terminou",
       "planFor": "Plano da {org}",
@@ -3954,7 +3975,8 @@
       "teamsConnect": "Ligar Teams",
       "teamsConfirmTitle": "Ligar o Teams?",
       "teamsConfirmMessage": "A {org} passa a poder enviar por Teams. Confirma primeiro que o bot do Teams chega às pessoas desta organização.",
-      "teamsConfirm": "Ligar Teams"
+      "teamsConfirm": "Ligar Teams",
+      "sendsTodayOn": "Envios hoje: {channel}"
     },
     "plans": {
       "title": "Planos",
@@ -4016,6 +4038,83 @@
       "cancelConfirm": "Cancelar a mudança",
       "keepScheduled": "Manter",
       "net": "{price} sem IVA"
+    },
+    "ownLimits": {
+      "open": "Limites",
+      "openFor": "Limites da {org}",
+      "badge": "Limites próprios",
+      "title": "Limites só para a {org}",
+      "hint": "Escreve só o que combinaste com este cliente. Campo vazio: vale o limite do plano. As outras organizações não mudam.",
+      "samePlaceholder": "igual ao plano",
+      "fieldLabel": "{limit}, só para a {org}",
+      "belowUsage": "Já usa {used}. Não se apaga nada, mas não pode criar mais.",
+      "save": "Guardar limites",
+      "reset": "Voltar aos limites do plano",
+      "confirmTitle": "Mudar os limites?",
+      "confirmMessage": "Os limites novos da {org} valem já, e a mudança fica no histórico da organização.",
+      "confirmBelow": "A {org} já usa mais do que um dos limites novos. Não se apaga nada, mas não pode criar mais até baixar o uso. Os limites valem já, e a mudança fica no histórico da organização.",
+      "resetTitle": "Voltar aos limites do plano?",
+      "resetMessage": "A {org} perde os limites próprios e fica com os do plano {plan}, já.",
+      "keptOnPlanChange": "Os limites próprios desta organização mantêm-se.",
+      "inPlan": "No plano: {limit}",
+      "inUse": "Em uso: {used}"
+    },
+    "offer": {
+      "open": "Proposta",
+      "openFor": "Proposta para a {org}",
+      "title": "Proposta à medida para a {org}",
+      "hint": "Ajusta os limites e o preço combinados. Campo vazio: igual ao plano de partida. Guardar não muda nada para o cliente.",
+      "sentHint": "Enviada. O cliente pode aceitá-la até {date}. Para mudar valores, cancela-a e faz outra: os campos vêm preenchidos.",
+      "expiredHint": "Expirou a {date}. Podes renová-la por mais 30 dias ou cancelá-la.",
+      "name": "Nome da proposta",
+      "namePlaceholder": "Ex.: Plano à medida 2027",
+      "basePlan": "Plano de partida",
+      "price": "Preço por mês, com IVA (€)",
+      "save": "Guardar rascunho",
+      "send": "Marcar como enviada",
+      "renew": "Renovar 30 dias",
+      "cancel": "Cancelar proposta",
+      "close": "Fechar",
+      "back": "Voltar",
+      "sendTitle": "Marcar como enviada?",
+      "sendMessage": "A proposta da {org} fica válida durante 30 dias e já não se pode editar. A app não avisa o cliente: tens de lha enviar tu.",
+      "renewTitle": "Renovar a proposta?",
+      "renewMessage": "A proposta da {org} fica válida por mais 30 dias, a contar de hoje, com os mesmos valores.",
+      "cancelTitle": "Cancelar a proposta?",
+      "cancelMessage": "A proposta da {org} deixa de valer. Os limites e o plano do cliente não mudam.",
+      "costNet": "Preço sem IVA",
+      "costTypical": "Custo estimado, uso normal",
+      "costMax": "Custo estimado, uso máximo",
+      "costNeedsUsers": "Escreve o número de utilizadores para ver o custo estimado.",
+      "costNote": "Estimativa por mês, com os valores da folha de custos de dezembro de 2026: pessoas em Portugal, IA, WhatsApp e parte dos custos fixos. Não inclui salários nem suporte.",
+      "verdict": {
+        "loss": "Abaixo do custo: com este preço, a DIGIK perde dinheiro mesmo com uso normal.",
+        "risk": "Cobre o uso normal, mas dá prejuízo se o cliente usar tudo o que pode.",
+        "ok": "Cobre o custo mesmo que o cliente use tudo o que pode."
+      },
+      "status": {
+        "draft": "Proposta em rascunho",
+        "sent": "Proposta enviada",
+        "expired": "Proposta expirada",
+        "accepted": "Proposta aceite"
+      },
+      "errors": {
+        "INVALID_NAME": "Escreve um nome para a proposta, com 80 carateres no máximo.",
+        "INVALID_AMOUNT": "O preço tem de ser um valor em euros acima de zero, por exemplo 450 ou 450,50.",
+        "INVALID_LIMITS": "Os limites têm de ser números inteiros acima de zero.",
+        "INVALID_PLAN": "Escolhe um plano de partida válido.",
+        "OFFER_OPEN": "Esta organização já tem uma proposta em aberto. Atualiza a página.",
+        "OFFER_CHANGED": "A proposta mudou entretanto. Atualiza a página e tenta outra vez."
+      },
+      "acceptedHint": "Aceite pelo cliente a {date}. Combina o pagamento e, depois de pago, muda o plano e aplica estes valores em «Limites». No fim, cancela esta proposta para poderes fazer outra.",
+      "sendEmail": "Enviar proposta",
+      "sendEmailTitle": "Enviar a proposta?",
+      "sendEmailMessage": "A app manda um email aos administradores da {org} com os valores e o link para a proposta. Fica válida durante 30 dias e já não se pode editar.",
+      "renewEmail": "Renovar 30 dias",
+      "renewEmailTitle": "Renovar a proposta?",
+      "renewEmailMessage": "A proposta da {org} fica válida por mais 30 dias, a contar de hoje, com os mesmos valores. A app volta a mandar o email ao cliente com a data nova.",
+      "emailFailedTitle": "O email não saiu",
+      "emailFailedMessage": "A proposta ficou enviada, mas o email ao cliente falhou. Carrega em «Renovar 30 dias» para tentar outra vez, ou envia-lhe tu os valores."
     }
   },
   "Pagination": {

@@ -2,7 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/repos/plans/plans.repo", () => ({ getOrganizationPlan: vi.fn() }));
 
-import { getOrgLimits, hasRoomFor } from "@/lib/services/plans/planLimits";
+import {
+  getOrgLimits,
+  hasRoomFor,
+  LIMIT_OVERRIDE_COLUMNS,
+} from "@/lib/services/plans/planLimits";
 
 /* Um plano como fica na tabela depois da migration. */
 const DEMO = {
@@ -101,6 +105,30 @@ describe("getOrgLimits", () => {
     });
 
     expect(result.limits.users).toBe(12);
+  });
+
+  it.each(Object.entries(LIMIT_OVERRIDE_COLUMNS))(
+    "limite próprio de %s: só esse muda (#330)",
+    async (name, column) => {
+      const org = { id: 7, plan_started_at: null, plan: DEMO };
+      const base = await limitsOf(org);
+      const custom = await limitsOf({ ...org, [column]: 777 });
+
+      expect(custom.limits).toEqual({ ...base.limits, [name]: 777 });
+    },
+  );
+
+  it("o limite próprio também vale num plano sem limite, e pode ser mais baixo", async () => {
+    const result = await limitsOf({
+      id: 7,
+      plan_started_at: null,
+      max_users_override: 6000,
+      max_assistants_override: 2,
+      plan: ENTERPRISE,
+    });
+
+    expect(result.limits.users).toBe(6000);
+    expect(result.limits.assistants).toBe(2);
   });
 
   it("sem plano é erro, para nunca ficar sem limites por engano", async () => {
