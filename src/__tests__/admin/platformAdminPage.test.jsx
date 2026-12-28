@@ -19,6 +19,9 @@ const mocks = vi.hoisted(() => ({
     extendOrganizationPlan: vi.fn(() => Promise.resolve()),
     setOrganizationPlanEnd: vi.fn(() => Promise.resolve()),
     updatePlanLimits: vi.fn(() => Promise.resolve()),
+    updateOrganizationLimits: vi.fn(() => Promise.resolve()),
+    createOffer: vi.fn(() => Promise.resolve()),
+    changeOffer: vi.fn(() => Promise.resolve()),
     announceAdminPlanChanged: vi.fn(),
     connectOrganizationWhatsapp: vi.fn(() => Promise.resolve()),
     connectOrganizationTeams: vi.fn(() => Promise.resolve()),
@@ -148,8 +151,7 @@ async function renderReady() {
 }
 
 function orgRows() {
-  const table = screen.getByText("Admin.organizations.name").closest("table");
-  return within(table).getAllByRole("row").slice(1);
+  return within(screen.getByRole("list", { name: "Admin.organizations.title" })).getAllByRole("listitem");
 }
 
 function rowOf(name) {
@@ -184,9 +186,9 @@ describe("AdminPage — lista das organizações", () => {
     await renderReady();
     const names = orgRows().map((row) => row.querySelector("strong").textContent);
     expect(names).toEqual(["Beta", "Gamma", "Alpha", "Delta", "DIGIK", "Zeta"]);
-    expect(rowOf("Delta").className).toMatch(/rowAttention/);
-    expect(rowOf("Beta").className).toMatch(/rowAttention/);
-    expect(rowOf("Zeta").className).not.toMatch(/rowAttention/);
+    expect(rowOf("Delta").className).toMatch(/orgAttention/);
+    expect(rowOf("Beta").className).toMatch(/orgAttention/);
+    expect(rowOf("Zeta").className).not.toMatch(/orgAttention/);
   });
 
   it("pesquisa pelo nome ou pelo email do dono", async () => {
@@ -399,5 +401,200 @@ describe("AdminPage — limites dos planos", () => {
     expect(screen.getByLabelText("Interno: Admin.limits.users")).toBeDisabled();
     expect(screen.getByText("Admin.plans.locked")).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Admin.plans.save" })).toHaveLength(2);
+  });
+});
+
+describe("AdminPage — limites próprios de uma organização (#331)", () => {
+  const NONE = {
+    users: null,
+    teamMembers: null,
+    assistants: null,
+    automations: null,
+    dailyMessagesPerChannel: null,
+    collaboratorWeeklyMessages: null,
+  };
+  const openPanel = (name) => {
+    fireEvent.click(within(rowOf(name)).getByRole("button", { name: /Admin\.ownLimits\.openFor/ }));
+    return screen.getByRole("form");
+  };
+  const field = (panel, name) =>
+    within(panel).getAllByRole("textbox").find((input) =>
+      input.getAttribute("aria-label").includes(`Admin.limits.${name}`),
+    );
+  const withOwn = (ownLimits) =>
+    mocks.api.fetchAdminOverview.mockImplementation(async () => {
+      const data = overview();
+      data.organizations[0].ownLimits = { ...NONE, ...ownLimits };
+      return data;
+    });
+
+  it("grava só para esse cliente, com os campos vazios iguais ao plano", async () => {
+    await renderReady();
+    const panel = openPanel("Zeta");
+    fireEvent.change(field(panel, "assistants"), { target: { value: "4x0" } });
+    fireEvent.change(field(panel, "automations"), { target: { value: "0" } });
+    expect(field(panel, "assistants")).toHaveValue("40");
+    expect(field(panel, "automations")).toHaveValue("");
+
+    fireEvent.submit(panel);
+    await waitFor(() =>
+      expect(mocks.api.updateOrganizationLimits).toHaveBeenCalledWith(10, { ...NONE, assistants: 40 }),
+    );
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("confirmMessage");
+    await waitFor(() => expect(screen.queryByRole("form")).toBeNull());
+    expect(mocks.api.fetchAdminOverview).toHaveBeenCalledTimes(2);
+  });
+
+  it("avisa quando o limite fica abaixo do que já usa", async () => {
+    await renderReady();
+    const panel = openPanel("Zeta");
+    fireEvent.change(field(panel, "users"), { target: { value: "2" } });
+    expect(within(panel).getByText(/Admin\.ownLimits\.belowUsage/)).toBeInTheDocument();
+
+    fireEvent.submit(panel);
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("confirmBelow");
+  });
+
+  it("cancelar a confirmação não grava e deixa o painel aberto", async () => {
+    mocks.confirm.mockResolvedValue(false);
+    await renderReady();
+    const panel = openPanel("Zeta");
+    fireEvent.submit(panel);
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.api.updateOrganizationLimits).not.toHaveBeenCalled();
+    expect(screen.getByRole("form")).toBeInTheDocument();
+  });
+
+  it("mostra a etiqueta e permite voltar aos limites do plano", async () => {
+    withOwn({ assistants: 40 });
+    await renderReady();
+    expect(within(rowOf("Zeta")).getByText("Admin.ownLimits.badge")).toBeInTheDocument();
+    expect(within(rowOf("Alpha")).queryByText("Admin.ownLimits.badge")).toBeNull();
+
+    const panel = openPanel("Zeta");
+    expect(field(panel, "assistants")).toHaveValue("40");
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.ownLimits.reset" }));
+    await waitFor(() =>
+      expect(mocks.api.updateOrganizationLimits).toHaveBeenCalledWith(10, NONE),
+    );
+  });
+
+  it("ao mudar de plano, avisa que os limites próprios ficam", async () => {
+    withOwn({ assistants: 40 });
+    await renderReady();
+    fireEvent.change(within(rowOf("Zeta")).getByRole("combobox"), { target: { value: "2" } });
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.confirm.mock.calls[0][0].message).toContain("Admin.ownLimits.keptOnPlanChange");
+  });
+});
+
+describe("AdminPage — proposta à medida (#332)", () => {
+  const openOffer = (name) => {
+    fireEvent.click(within(rowOf(name)).getByRole("button", { name: /Admin\.offer\.openFor/ }));
+    return screen.getByRole("form");
+  };
+  const withOffer = (offer) =>
+    mocks.api.fetchAdminOverview.mockImplementation(async () => {
+      const data = overview();
+      data.organizations[0].offer = {
+        id: 7,
+        planId: 1,
+        name: "À medida",
+        amountCents: 45050,
+        limits: { users: 50 },
+        expiresAt: "2027-01-27T10:00:00Z",
+        ...offer,
+      };
+      return data;
+    });
+
+  it("com os emails ligados envia ao cliente e avisa se o email falhar (#333)", async () => {
+    withOffer({ status: "draft" });
+    const withoutEmails = mocks.api.fetchAdminOverview.getMockImplementation();
+    mocks.api.fetchAdminOverview.mockImplementation(async () => ({
+      ...(await withoutEmails()),
+      offerEmails: true,
+    }));
+    mocks.api.changeOffer.mockResolvedValue({ email: "failed" });
+    await renderReady();
+    const panel = openOffer("Zeta");
+    expect(within(panel).queryByRole("button", { name: "Admin.offer.send" })).toBeNull();
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.offer.sendEmail" }));
+    await waitFor(() =>
+      expect(mocks.alert).toHaveBeenCalledWith(
+        expect.objectContaining({ message: "Admin.offer.emailFailedMessage" }),
+      ),
+    );
+  });
+
+  it("uma aceite pelo cliente já não se renova, mas cancela-se", async () => {
+    withOffer({ status: "accepted", acceptedAt: "2026-12-28T10:00:00Z" });
+    await renderReady();
+    const panel = openOffer("Zeta");
+    expect(within(panel).getByText(/acceptedHint/)).toBeInTheDocument();
+    expect(within(panel).queryByRole("button", { name: "Admin.offer.renew" })).toBeNull();
+    expect(within(panel).getByRole("button", { name: "Admin.offer.cancel" })).toBeEnabled();
+  });
+
+  it("guarda um rascunho com os limites e o preço", async () => {
+    await renderReady();
+    const panel = openOffer("Zeta");
+    const save = within(panel).getByRole("button", { name: "Admin.offer.save" });
+    expect(save).toBeDisabled();
+    expect([...within(panel).getByRole("combobox").options].map((o) => o.text)).toEqual(["Free"]);
+
+    fireEvent.change(within(panel).getByLabelText("Admin.offer.name"), {
+      target: { value: "À medida" },
+    });
+    fireEvent.change(within(panel).getByLabelText("Admin.offer.price"), {
+      target: { value: "10" },
+    });
+    fireEvent.change(within(panel).getByLabelText(/^Admin\.limits\.users/), {
+      target: { value: "50" },
+    });
+    expect(within(panel).getByRole("status")).toHaveTextContent("Admin.offer.verdict.loss");
+
+    fireEvent.submit(panel);
+    await waitFor(() => expect(mocks.api.createOffer).toHaveBeenCalled());
+    const [orgId, body] = mocks.api.createOffer.mock.calls[0];
+    expect(orgId).toBe(10);
+    expect(body).toMatchObject({ name: "À medida", planId: 1, amount: "10" });
+    expect(body.limits).toMatchObject({ users: 50, assistants: null });
+  });
+
+  it("ao enviar, grava antes o que está nos campos", async () => {
+    withOffer({ status: "draft" });
+    await renderReady();
+    const panel = openOffer("Zeta");
+    fireEvent.change(within(panel).getByLabelText("Admin.offer.price"), {
+      target: { value: "500" },
+    });
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.offer.send" }));
+    await waitFor(() => expect(mocks.api.changeOffer).toHaveBeenCalledTimes(2));
+    expect(mocks.api.changeOffer.mock.calls[0]).toMatchObject([7, "edit", { amount: "500" }]);
+    expect(mocks.api.changeOffer.mock.calls[1]).toEqual([7, "send"]);
+  });
+
+  it("depois de enviada não se edita: só renovar ou cancelar", async () => {
+    withOffer({ status: "expired" });
+    await renderReady();
+    expect(within(rowOf("Zeta")).getByText("Admin.offer.status.expired")).toBeInTheDocument();
+    const panel = openOffer("Zeta");
+    expect(within(panel).queryByRole("textbox")).toBeNull();
+    expect(within(panel).queryByRole("button", { name: "Admin.offer.save" })).toBeNull();
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.offer.renew" }));
+    await waitFor(() => expect(mocks.api.changeOffer).toHaveBeenCalledWith(7, "renew"));
+  });
+
+  it("sem confirmar não cancela", async () => {
+    mocks.confirm.mockResolvedValue(false);
+    withOffer({ status: "sent" });
+    await renderReady();
+    fireEvent.click(
+      within(openOffer("Zeta")).getByRole("button", { name: "Admin.offer.cancel" }),
+    );
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
+    expect(mocks.api.changeOffer).not.toHaveBeenCalled();
   });
 });

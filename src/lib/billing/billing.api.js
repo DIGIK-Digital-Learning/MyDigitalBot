@@ -38,3 +38,26 @@ export async function settleTestPayment(orgId, purchaseId, outcome) {
   if (!response.ok) throw new Error(data.error || `test-payment ${response.status}`);
   return data;
 }
+
+/** A proposta à medida da organização (#333), ou null. */
+export async function fetchOffer(orgId) {
+  const response = await fetch(`/api/billing/offer?orgId=${encodeURIComponent(orgId)}`);
+  const data = await readJson(response);
+  if (!response.ok) throw new Error(data.error || "Failed to load offer");
+  return data.item;
+}
+
+export async function acceptOffer(orgId, offerId) {
+  const response = await fetch("/api/billing/offer", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ orgId, offerId }),
+  });
+  const data = await readJson(response);
+  if (!response.ok) {
+    throw Object.assign(new Error(data.error || "Failed to update offer"), {
+      code: data.code || null,
+    });
+  }
+  return data;
+}

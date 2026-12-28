@@ -40,6 +40,28 @@ export const LIMIT_COLUMNS = {
   chainMessages: "max_chain_messages",
 };
 
+/*
+ * Os limites que se podem trocar só para uma organização (#330) e a coluna de
+ * organization onde o valor próprio está guardado. Vazio = limite do plano.
+ */
+export const LIMIT_OVERRIDE_COLUMNS = {
+  users: "max_users_override",
+  teamMembers: "max_team_members_override",
+  assistants: "max_assistants_override",
+  automations: "max_automations_override",
+  dailyMessagesPerChannel: "max_daily_messages_per_channel_override",
+  collaboratorWeeklyMessages: "max_collaborator_weekly_messages_override",
+};
+
+/* Os limites do plano, com os valores próprios da organização por cima. */
+export function withOrgOverrides(planLimits, org) {
+  const limits = { ...planLimits };
+  for (const [name, column] of Object.entries(LIMIT_OVERRIDE_COLUMNS)) {
+    limits[name] = org?.[column] ?? limits[name] ?? null;
+  }
+  return limits;
+}
+
 /* Quando acaba um plano com duração (a Demo); null num plano sem prazo. */
 export function planExpiresAt(startedAt, durationDays) {
   if (!startedAt || !durationDays) return null;
@@ -48,9 +70,9 @@ export function planExpiresAt(startedAt, durationDays) {
 
 /**
  * Os limites de uma organização e o estado do plano dela. Cada limite é um
- * número, ou null quando o plano não tem limite. O limite de utilizadores pode
- * ser trocado só para esta organização (max_users_override), como já faz a
- * função create_user_with_plan_limit.
+ * número, ou null quando o plano não tem limite. Alguns podem ser trocados só
+ * para esta organização (LIMIT_OVERRIDE_COLUMNS). As funções da base de dados
+ * create_user_with_plan_limit e add_org_member_with_limits fazem a mesma conta.
  *
  * `expired` diz se um plano com duração (a Demo, 7 dias) já acabou.
  */
@@ -71,11 +93,11 @@ export async function getOrgLimits(orgId, { now = new Date(), deps = {} } = {}) 
     throw new Error(`Organization ${orgId} has no plan`);
   }
 
-  const limits = {};
+  const planLimits = {};
   for (const [name, column] of Object.entries(LIMIT_COLUMNS)) {
-    limits[name] = org.plan[column] ?? null;
+    planLimits[name] = org.plan[column] ?? null;
   }
-  limits.users = org.max_users_override ?? limits.users;
+  const limits = withOrgOverrides(planLimits, org);
 
   const startedAt = org.plan_started_at ? new Date(org.plan_started_at) : null;
   const expiresAt = planExpiresAt(startedAt, org.plan.duration_days);

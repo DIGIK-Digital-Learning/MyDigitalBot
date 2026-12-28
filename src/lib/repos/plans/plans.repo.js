@@ -1,5 +1,9 @@
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 
+/* Limites próprios de uma organização (#330). Vazio = limite do plano. */
+const LIMIT_OVERRIDES =
+  "max_users_override, max_team_members_override, max_assistants_override, max_automations_override, max_daily_messages_per_channel_override, max_collaborator_weekly_messages_override";
+
 /**
  * A organização com o plano dela. A tabela plan só é acessível pelo servidor
  * (service role), por isso esta leitura usa o cliente de administração.
@@ -9,7 +13,7 @@ export async function getOrganizationPlan(orgId) {
 
   const { data, error } = await sb
     .from("organization")
-    .select("id, plan_started_at, max_users_override, plan:plan_id (*)")
+    .select(`id, plan_started_at, ${LIMIT_OVERRIDES}, plan:plan_id (*)`)
     .eq("id", orgId)
     .maybeSingle();
 
@@ -37,7 +41,7 @@ export async function listOrganizationsWithPlan() {
   const { data, error } = await sb
     .from("organization")
     .select(
-      "id, name, owner_user_id, plan_started_at, max_users_override, plan_id, channel_id, teams_enabled",
+      `id, name, owner_user_id, plan_started_at, ${LIMIT_OVERRIDES}, plan_id, channel_id, teams_enabled`,
     )
     .order("name", { ascending: true });
 
@@ -115,6 +119,24 @@ export async function setOrganizationPlanStart(orgId, startedAt) {
     .update({ plan_started_at: startedAt.toISOString() })
     .eq("id", orgId)
     .select("id, plan_id, plan_started_at")
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/*
+ * Grava os limites próprios de uma organização (`patch` já com os nomes das
+ * colunas; null = volta ao limite do plano).
+ */
+export async function setOrganizationLimits(orgId, patch) {
+  const sb = getSupabaseAdminClient();
+
+  const { data, error } = await sb
+    .from("organization")
+    .update(patch)
+    .eq("id", orgId)
+    .select(`id, plan_id, ${LIMIT_OVERRIDES}`)
     .maybeSingle();
 
   if (error) throw error;

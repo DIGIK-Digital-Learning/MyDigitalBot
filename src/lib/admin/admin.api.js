@@ -32,6 +32,18 @@ export function changeOrganizationPlan(orgId, planId) {
   });
 }
 
+/* Limites próprios de uma organização; null = volta ao limite do plano. */
+export function updateOrganizationLimits(orgId, limits) {
+  return request(
+    `/api/admin/organizations/${encodeURIComponent(orgId)}/limits`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limits }),
+    },
+  );
+}
+
 /* Prolonga a Demo de uma organização (por omissão, mais 7 dias). */
 export function extendOrganizationPlan(orgId, days = 7) {
   return request(
@@ -106,5 +118,23 @@ export function savePlanPrice(body) {
 export function cancelPlanPrice(priceId) {
   return request(`/api/admin/plan-prices/${encodeURIComponent(priceId)}`, {
     method: "DELETE",
+  });
+}
+
+/** Propostas à medida (#332): `{ name, planId, amount, limits }`. */
+export function createOffer(orgId, body) {
+  return request(`/api/admin/organizations/${encodeURIComponent(orgId)}/offer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+/* `action`: edit (com os campos em `body`), send, renew ou cancel. */
+export function changeOffer(offerId, action, body = {}) {
+  return request(`/api/admin/offers/${encodeURIComponent(offerId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, action }),
   });
 }

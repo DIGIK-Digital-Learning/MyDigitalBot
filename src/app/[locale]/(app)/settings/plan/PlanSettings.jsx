@@ -14,6 +14,7 @@ import { countryOptions, isEuCountry, postalCodeRequired } from "@/lib/billing/c
 import { chargeFor, netFromGross, taxTreatmentForCountry } from "@/lib/billing/vat";
 
 import settingsStyles from "../settings.module.css";
+import CustomerOffer from "./CustomerOffer";
 import styles from "./plan.module.css";
 
 
@@ -214,6 +215,8 @@ export default function PlanSettings() {
           </button>
         </div>
       ) : null}
+
+      <CustomerOffer orgId={orgId} money={money} formatDate={formatDate} />
 
       <section className={settingsStyles.section} aria-labelledby="current-plan-title">
         <div className={settingsStyles.sectionHeading}>

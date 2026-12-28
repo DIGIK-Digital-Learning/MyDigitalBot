@@ -4,11 +4,16 @@
  * o nome repetido (23505) chega à route como erro da base de dados.
  */
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
+import { assertTagsBelongToOrg, assertUsersBelongToOrg } from "@/lib/auth/guards";
 import { getSessionReadClient } from "@/lib/db/readAccess";
+import { throwHttpError } from "@/lib/http/httpErrors";
 import {
+  addTagsToUsers,
+  clearTagsOfUsers,
   createTag,
   deleteTag,
   getTagsInOrg,
+  removeTagsFromUsers,
   updateTag,
 } from "@/lib/repos/users/tag.repo.js";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
@@ -59,5 +64,33 @@ export async function deleteTagForOrg(orgAuth) {
     entityId: orgAuth.tagId,
     entityLabel: orgAuth.tag?.name,
     details: { color: orgAuth.tag?.color ?? null },
+  });
+}
+
+/* "set" troca as tags todas pelas novas. */
+async function applyTagChange(sb, op, userIds, tagIds) {
+  if (op === "add") return addTagsToUsers(sb, userIds, tagIds);
+  if (op === "remove") return removeTagsFromUsers(sb, userIds, tagIds);
+  if (op !== "set") throwHttpError("invalid op", 400);
+
+  await clearTagsOfUsers(sb, userIds);
+  if (tagIds.length) await addTagsToUsers(sb, userIds, tagIds);
+}
+
+/** Junta, tira ou troca as tags de vários utilizadores da organização. */
+export async function changeTagsOfUsers(orgAuth, { userIds, tagIds, op }) {
+  const safeUserIds = await assertUsersBelongToOrg(orgAuth.admin, orgAuth.orgId, userIds);
+  const safeTagIds = await assertTagsBelongToOrg(orgAuth.admin, orgAuth.orgId, tagIds);
+
+  await applyTagChange(orgAuth.admin, op, safeUserIds, safeTagIds);
+
+  await recordAuditEvent(orgAuth, {
+    action: AUDIT_ACTIONS.USER_TAGS_UPDATED,
+    details: {
+      op,
+      userCount: safeUserIds.length,
+      userIds: safeUserIds,
+      tagIds: safeTagIds,
+    },
   });
 }

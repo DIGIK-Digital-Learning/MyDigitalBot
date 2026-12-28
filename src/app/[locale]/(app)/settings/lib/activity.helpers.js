@@ -272,6 +272,19 @@ export function detailEntries(item, translation, locale = "pt") {
     consume("fields");
   }
 
+  /* Limites mudados pela DIGIK (#331): uma linha por limite, "20 → 40". */
+  if (has(details, "limits") && typeof details.limits === "object") {
+    const shown = (value) => value ?? translation("Details.noLimit");
+    for (const [name, change] of Object.entries(details.limits)) {
+      entries.push({
+        key: `limit-${name}`,
+        label: translateOr(translation, `Details.limits.${name}`, name),
+        value: `${shown(change?.from)} → ${shown(change?.to)}`,
+      });
+    }
+    consume("limits");
+  }
+
   if (has(details, "recipientCount")) {
     push("recipients", details.recipientCount);
     consume("recipientCount");

@@ -98,3 +98,35 @@ export async function addTagsToUser(sb, userId, tagIds = []) {
 
   return data || [];
 }
+
+/*
+ * Tags de vários utilizadores de uma vez. `user_tag` não tem organização: quem
+ * chama confirma antes que os utilizadores e as tags são todos da mesma.
+ */
+export async function addTagsToUsers(sb, userIds, tagIds) {
+  const rows = userIds.flatMap((userId) =>
+    tagIds.map((tagId) => ({ user_id: userId, tag_id: tagId })),
+  );
+
+  const { error } = await sb
+    .from("user_tag")
+    .upsert(rows, { onConflict: "user_id,tag_id", ignoreDuplicates: true });
+
+  if (error) throw error;
+}
+
+export async function removeTagsFromUsers(sb, userIds, tagIds) {
+  const { error } = await sb
+    .from("user_tag")
+    .delete()
+    .in("user_id", userIds)
+    .in("tag_id", tagIds);
+
+  if (error) throw error;
+}
+
+export async function clearTagsOfUsers(sb, userIds) {
+  const { error } = await sb.from("user_tag").delete().in("user_id", userIds);
+
+  if (error) throw error;
+}
