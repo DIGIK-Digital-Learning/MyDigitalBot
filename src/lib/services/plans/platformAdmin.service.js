@@ -4,6 +4,7 @@ import {
   listOrganizationsWithPlan,
   listOwnerEmails,
   listPlans,
+  setOrganizationLimits,
   setOrganizationPlan,
   setOrganizationPlanStart,
   updatePlan,
@@ -23,6 +24,9 @@ import {
   lisbonParts,
   lisbonWallTime,
 } from "@/lib/plans/dailySends";
+import { latestOffersByOrg } from "@/lib/repos/plans/organizationOffers.repo";
+import { offerView } from "@/lib/plans/offers";
+import { offerEmailsEnabled } from "@/lib/services/plans/offerNotices.service";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
@@ -31,7 +35,11 @@ import {
 } from "@/lib/repos/organizations/organizations.repo";
 import { hasTeamsChannel, hasWhatsappChannel } from "@/lib/whatsapp/channel";
 
-import { LIMIT_COLUMNS } from "./planLimits";
+import {
+  LIMIT_COLUMNS,
+  LIMIT_OVERRIDE_COLUMNS,
+  withOrgOverrides,
+} from "./planLimits";
 
 /*
  * Área de administração dos planos (#208), só para a equipa DIGIK: os planos
@@ -117,6 +125,16 @@ function limitsOver(usage, limits) {
   );
 }
 
+/* Os limites próprios de uma organização (#331); null = vale o do plano. */
+function ownLimits(org) {
+  return Object.fromEntries(
+    Object.entries(LIMIT_OVERRIDE_COLUMNS).map(([name, column]) => [
+      name,
+      org[column] ?? null,
+    ]),
+  );
+}
+
 /* Quando acaba um plano com prazo (a Demo). */
 function planExpiry(startedAt, durationDays) {
   return startedAt && durationDays
@@ -134,9 +152,10 @@ function isPlatformOrg(orgId) {
  * de cada limite.
  */
 export async function getAdminOverview({ now = new Date() } = {}) {
-  const [planRows, orgRows] = await Promise.all([
+  const [planRows, orgRows, offers] = await Promise.all([
     listPlans(),
     listOrganizationsWithPlan(),
+    latestOffersByOrg(),
   ]);
   /* O email do dono é só informação: se falhar, a página mostra o resto. */
   const ownerEmails = await listOwnerEmails(
@@ -163,9 +182,7 @@ export async function getAdminOverview({ now = new Date() } = {}) {
         ? new Date(org.plan_started_at)
         : null;
       const expiresAt = planExpiry(startedAt, plan?.durationDays);
-      const limits = plan
-        ? { ...plan.limits, users: org.max_users_override ?? plan.limits.users }
-        : null;
+      const limits = plan ? withOrgOverrides(plan.limits, org) : null;
       const usage = await organizationUsage(org.id, now);
 
       return {
@@ -188,6 +205,9 @@ export async function getAdminOverview({ now = new Date() } = {}) {
             )
           : null,
         limits,
+        ownLimits: ownLimits(org),
+        /* A proposta à medida mais recente (#332). */
+        offer: offerView(offers.get(org.id), now),
         usage,
       };
     }),
@@ -196,6 +216,8 @@ export async function getAdminOverview({ now = new Date() } = {}) {
   return {
     plans,
     organizations,
+    /* Se «Enviar proposta» manda mesmo o email ao cliente (#333). */
+    offerEmails: offerEmailsEnabled(),
     internalPlanId:
       plans.find((plan) => plan.name === INTERNAL_PLAN_NAME)?.id ?? null,
   };
@@ -281,6 +303,77 @@ export function planLimitsPatch(input = {}) {
   }
 
   return { patch };
+}
+
+/* Acima disto é engano ao escrever, e não um limite combinado. */
+const MAX_OWN_LIMIT = 1_000_000;
+
+/**
+ * Valida os limites próprios de uma organização (#331): um número inteiro
+ * positivo, ou null para voltar ao limite do plano. Só os de
+ * LIMIT_OVERRIDE_COLUMNS. Devolve `{ patch }` ou `{ error }`.
+ */
+export function ownLimitsPatch(limits) {
+  const entries =
+    limits && typeof limits === "object" && !Array.isArray(limits)
+      ? Object.entries(limits)
+      : [];
+  if (!entries.length) return { error: "INVALID_LIMITS" };
+
+  const patch = {};
+  for (const [name, value] of entries) {
+    const column = Object.hasOwn(LIMIT_OVERRIDE_COLUMNS, name)
+      ? LIMIT_OVERRIDE_COLUMNS[name]
+      : null;
+    if (!column) return { error: "INVALID_LIMITS" };
+
+    if (value !== null && !(Number.isInteger(value) && value > 0 && value <= MAX_OWN_LIMIT)) {
+      return { error: "INVALID_LIMITS" };
+    }
+    patch[column] = value;
+  }
+
+  return { patch };
+}
+
+/**
+ * Muda os limites próprios de uma organização, sem mudar de plano. Valem
+ * logo. Fica no histórico do cliente o que mudou, de quanto para quanto.
+ */
+export async function changeOrganizationLimits({ orgId, limits, adminOrgId }) {
+  const { patch, error } = ownLimitsPatch(limits);
+  if (error) return { error };
+
+  const org = (await listOrganizationsWithPlan()).find(
+    (row) => Number(row.id) === Number(orgId),
+  );
+  if (!org) return { error: "ORG_NOT_FOUND" };
+
+  const plan = org.plan_id ? await getPlanById(org.plan_id) : null;
+  const planLimits = plan ? toPlanView(plan).limits : {};
+  const before = withOrgOverrides(planLimits, org);
+
+  const updated = await setOrganizationLimits(orgId, patch);
+  if (!updated) return { error: "ORG_NOT_FOUND" };
+  const after = withOrgOverrides(planLimits, updated);
+
+  const changes = {};
+  for (const name of Object.keys(LIMIT_OVERRIDE_COLUMNS)) {
+    if (before[name] !== after[name]) {
+      changes[name] = { from: before[name], to: after[name] };
+    }
+  }
+
+  if (Object.keys(changes).length && Number(orgId) !== Number(adminOrgId)) {
+    await recordSystemAuditEvent(orgId, {
+      action: AUDIT_ACTIONS.ORGANIZATION_LIMITS_CHANGED,
+      entityType: "organization",
+      entityId: orgId,
+      details: { limits: changes },
+    });
+  }
+
+  return { limits: after, ownLimits: ownLimits(updated) };
 }
 
 /**

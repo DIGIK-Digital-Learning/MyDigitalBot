@@ -136,6 +136,9 @@ repo    → acesso à base de dados
 - Uma route nunca importa um repo. Se não há regra de negócio, o service é
   uma linha — e essa linha é o que permite acrescentar a regra seguinte sem
   mexer na route.
+- Uma route também não escreve queries, nem com o cliente que o guard devolve
+  (`orgAuth.admin`, `getSessionReadClient(orgAuth)`): esse cliente segue para o
+  repo, como primeiro argumento.
 - Um repo nunca importa um service.
 - Erros: o service lança, a route traduz para HTTP.
 - Cliente Supabase: quem chama decide. Funções de repo que correm com a
@@ -154,6 +157,9 @@ Supabase):
 
 - A route normal termina em `handleApiError(error, "mensagem genérica")`, que
   traduz os dois casos.
+- O `handleApiError` esconde a mensagem dos erros 5xx. Se o ecrã precisa dela
+  (ex.: o 502 de `broadcast/suggest`), a route trata a recusa antes, com
+  `isHttpRefusal(error)`.
 - Uma route com `catch` próprio (crons, webhooks, rotas públicas) só traduz
   as recusas do service com `isHttpRefusal(error)`. Outros erros podem
   trazer `status` (um `BroadcastError`, uma resposta da Bird) e não devem
@@ -246,7 +252,8 @@ O `check:camadas` tem dois tipos de regra:
 - **zero** — browser a importar backend; `vi.mock` com caminho inexistente;
   imports para ficheiros que não existem. Têm de dar sempre zero.
 - **ratchet** — frontend a usar o cliente Supabase; `fetch(` fora de
-  `*.api.js`; routes a importar repos; repos a importar services. O número
+  `*.api.js`; routes a importar repos; routes e services com queries escritas
+  lá dentro (`.from("…")`, `.rpc("…")`); repos a importar services. O número
   só pode descer. O máximo está
   em `tools/check-camadas.baseline.json`; quando uma reorganização o baixa,
   correr `npm run check:camadas -- --update-baseline` e fazer commit do

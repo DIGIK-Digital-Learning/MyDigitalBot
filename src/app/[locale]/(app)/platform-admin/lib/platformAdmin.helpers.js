@@ -1,6 +1,6 @@
 /* Contas puras da administração da plataforma (sem React nem pedidos). */
 
-import { INTERNAL_PLAN_NAME, LIMIT_ORDER } from "./platformAdmin.constants";
+import { INTERNAL_PLAN_NAME, LIMIT_ORDER, OWN_LIMITS } from "./platformAdmin.constants";
 
 /* O dia de uma data em Lisboa, no formato dos campos de data ("2026-11-04"). */
 export function lisbonDate(value) {
@@ -85,4 +85,88 @@ export function planLimitsBody(draft) {
 /* Só dígitos nos campos dos limites. */
 export function onlyDigits(value) {
   return value.replace(/[^\d]/g, "");
+}
+
+/* A organização tem algum limite próprio (#331)? */
+export function hasOwnLimits(org) {
+  return Object.values(org.ownLimits || {}).some((value) => value != null);
+}
+
+/* Os limites próprios como texto, para os campos ("" = igual ao plano). */
+export function ownLimitsDraft(org) {
+  return Object.fromEntries(
+    OWN_LIMITS.map(([name]) => [name, String(org.ownLimits?.[name] ?? "")]),
+  );
+}
+
+/* Campos → o corpo a gravar ("" passa a null = igual ao plano). */
+export function ownLimitsBody(draft) {
+  return Object.fromEntries(
+    OWN_LIMITS.map(([name]) => [name, draft[name] === "" ? null : Number(draft[name])]),
+  );
+}
+
+/*
+ * Os limites que ficam abaixo do que a organização já usa. Não se apaga
+ * nada: só não pode criar mais até baixar o uso.
+ */
+export function limitsBelowUsage(org, planLimits, draft) {
+  return OWN_LIMITS.filter(([name, usage]) => {
+    if (!usage) return false;
+    const limit = draft[name] === "" ? (planLimits?.[name] ?? null) : Number(draft[name]);
+    return limit != null && org.usage[usage] > limit;
+  }).map(([name]) => name);
+}
+
+/* Cêntimos → "299 €" ou "243,09 €". */
+export function euros(cents, locale) {
+  return new Intl.NumberFormat(locale === "en" ? "en-GB" : "pt-PT", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+    useGrouping: "always",
+  }).format(cents / 100);
+}
+
+/* Planos que servem de ponto de partida a uma proposta: sem Demo nem Interno. */
+export function offerPlans(plans) {
+  return plans.filter((plan) => !plan.durationDays && plan.name !== INTERNAL_PLAN_NAME);
+}
+
+/*
+ * Os campos da proposta (#332). Já havendo uma (mesmo cancelada), parte dos
+ * valores dela; senão, do plano do cliente ou do primeiro que sirva.
+ */
+export function offerDraft(org, plans) {
+  const choices = offerPlans(plans);
+  const last = org.offer;
+  const wanted = last?.planId ?? org.plan?.id;
+  const plan = choices.find((item) => item.id === wanted) ?? choices[0];
+
+  return {
+    name: last?.name ?? "",
+    planId: String(plan?.id ?? ""),
+    amount: last ? (last.amountCents / 100).toFixed(2).replace(".", ",") : "",
+    limits: ownLimitsDraft({ ownLimits: last?.limits }),
+  };
+}
+
+export function offerBody(values) {
+  return {
+    name: values.name.trim(),
+    planId: Number(values.planId),
+    amount: values.amount,
+    limits: ownLimitsBody(values.limits),
+  };
+}
+
+/* Os limites com que o cliente fica: os da proposta e, onde vazio, os do plano. */
+export function offerLimits(values, plan) {
+  return Object.fromEntries(
+    Object.entries(ownLimitsBody(values.limits)).map(([name, value]) => [
+      name,
+      value ?? plan?.limits[name] ?? null,
+    ]),
+  );
 }

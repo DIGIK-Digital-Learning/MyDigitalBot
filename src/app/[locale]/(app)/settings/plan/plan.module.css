@@ -173,3 +173,21 @@
   margin: 0 0 12px;
   font-weight: 600;
 }
+
+.offer {
+  border-color: var(--color-primary);
+}
+
+.offerLimits {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.offerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.offerActions a {
+  text-decoration: none;
+}

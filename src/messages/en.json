@@ -3411,7 +3411,8 @@
       "user_type_updated": "User type changed",
       "user_type_deleted": "User type deleted",
       "organization_whatsapp_connected": "WhatsApp connected",
-      "organization_teams_connected": "Teams connected"
+      "organization_teams_connected": "Teams connected",
+      "organization_limits_changed": "Limits changed"
     },
     "Table": {
       "when": "When",
@@ -3550,6 +3551,15 @@
         "admin": "Administrator",
         "editor": "Editor",
         "viewer": "Viewer"
+      },
+      "noLimit": "no limit",
+      "limits": {
+        "users": "Users",
+        "teamMembers": "Accounts with login",
+        "assistants": "Assistants",
+        "automations": "Automations",
+        "dailyMessagesPerChannel": "Sends per day (each channel)",
+        "collaboratorWeeklyMessages": "Collaborator messages per week"
       }
     },
     "Empty": {
@@ -3689,7 +3699,8 @@
       "assistants": "Up to {count} assistants",
       "automations": "Up to {count} automations",
       "dailyMessagesPerChannel": "{count} sends per day on each channel",
-      "customUserTypes": "{count} custom user types"
+      "customUserTypes": "{count} custom user types",
+      "collaboratorWeeklyMessages": "{count} messages per collaborator per week on each channel"
     },
     "limitsUnlimited": {
       "users": "Unlimited collaborators",
@@ -3697,7 +3708,8 @@
       "assistants": "Unlimited assistants",
       "automations": "Unlimited automations",
       "dailyMessagesPerChannel": "Unlimited daily sends",
-      "customUserTypes": "Unlimited user types"
+      "customUserTypes": "Unlimited user types",
+      "collaboratorWeeklyMessages": "Unlimited messages per collaborator"
     },
     "billing": {
       "title": "Billing details",
@@ -3760,6 +3772,19 @@
       "net": "{price}/month excl. VAT",
       "totalPt": "Total: {total}/month ({net} + {vat} VAT at 23%).",
       "totalNoVat": "Total: {total}/month, no VAT."
+    },
+    "offer": {
+      "title": "Your offer: {name}",
+      "sent": "We prepared this custom plan for your company. Valid until {date}.",
+      "accepted": "Offer accepted. The MyDigitalBot team will contact you to arrange the payment and activate the plan.",
+      "expired": "This offer expired on {date}. Contact us if you are still interested.",
+      "accept": "Accept offer",
+      "back": "Go back",
+      "confirmTitle": "Accept the offer?",
+      "confirmMessage": "We notify the MyDigitalBot team, who will contact you to arrange the payment. Your plan and limits only change after that.",
+      "errorTitle": "We couldn't accept the offer",
+      "notAvailable": "This offer is no longer available. We've refreshed the page with its current state.",
+      "error": "Something went wrong. Please try again shortly."
     }
   },
   "Dashboard": {
@@ -3914,10 +3939,6 @@
     "organizations": {
       "title": "Organizations",
       "description": "Each organization's plan and how much of each limit it has used.",
-      "name": "Organization",
-      "plan": "Plan",
-      "demo": "Ends",
-      "sendsToday": "Sends today",
       "daysLeft": "{days, plural, one {# day left} other {# days left}}",
       "ended": "Ended",
       "planFor": "{org}'s plan",
@@ -3954,7 +3975,8 @@
       "teamsConnect": "Connect Teams",
       "teamsConfirmTitle": "Connect Teams?",
       "teamsConfirmMessage": "{org} will be able to send over Teams. First make sure the Teams bot reaches the people in this organisation.",
-      "teamsConfirm": "Connect Teams"
+      "teamsConfirm": "Connect Teams",
+      "sendsTodayOn": "Sends today: {channel}"
     },
     "plans": {
       "title": "Plans",
@@ -4016,6 +4038,83 @@
       "cancelConfirm": "Cancel the change",
       "keepScheduled": "Keep it",
       "net": "{price} excl. VAT"
+    },
+    "ownLimits": {
+      "open": "Limits",
+      "openFor": "Limits for {org}",
+      "badge": "Own limits",
+      "title": "Limits just for {org}",
+      "hint": "Fill in only what you agreed with this customer. Empty field: the plan limit applies. Other organizations do not change.",
+      "samePlaceholder": "same as plan",
+      "fieldLabel": "{limit}, just for {org}",
+      "belowUsage": "Already using {used}. Nothing is deleted, but no more can be created.",
+      "save": "Save limits",
+      "reset": "Back to the plan limits",
+      "confirmTitle": "Change the limits?",
+      "confirmMessage": "The new limits for {org} apply right away, and the change is recorded in the organization's history.",
+      "confirmBelow": "{org} already uses more than one of the new limits allows. Nothing is deleted, but no more can be created until usage goes down. The limits apply right away, and the change is recorded in the organization's history.",
+      "resetTitle": "Go back to the plan limits?",
+      "resetMessage": "{org} loses its own limits and gets the {plan} plan limits right away.",
+      "keptOnPlanChange": "This organization keeps its own limits.",
+      "inPlan": "In the plan: {limit}",
+      "inUse": "In use: {used}"
+    },
+    "offer": {
+      "open": "Offer",
+      "openFor": "Offer for {org}",
+      "title": "Custom offer for {org}",
+      "hint": "Set the agreed limits and price. Empty field: same as the starting plan. Saving changes nothing for the customer.",
+      "sentHint": "Sent. The customer can accept it until {date}. To change any value, cancel it and create another: the fields come filled in.",
+      "expiredHint": "Expired on {date}. You can renew it for another 30 days or cancel it.",
+      "name": "Offer name",
+      "namePlaceholder": "E.g. Custom plan 2027",
+      "basePlan": "Starting plan",
+      "price": "Price per month, incl. VAT (€)",
+      "save": "Save draft",
+      "send": "Mark as sent",
+      "renew": "Renew for 30 days",
+      "cancel": "Cancel offer",
+      "close": "Close",
+      "back": "Go back",
+      "sendTitle": "Mark as sent?",
+      "sendMessage": "The offer for {org} becomes valid for 30 days and can no longer be edited. The app does not notify the customer: you have to send it yourself.",
+      "renewTitle": "Renew the offer?",
+      "renewMessage": "The offer for {org} becomes valid for another 30 days from today, with the same values.",
+      "cancelTitle": "Cancel the offer?",
+      "cancelMessage": "The offer for {org} is no longer valid. The customer's limits and plan do not change.",
+      "costNet": "Price excl. VAT",
+      "costTypical": "Estimated cost, normal use",
+      "costMax": "Estimated cost, maximum use",
+      "costNeedsUsers": "Enter the number of users to see the estimated cost.",
+      "costNote": "Monthly estimate based on the December 2026 cost sheet: people in Portugal, AI, WhatsApp and a share of fixed costs. Salaries and support are not included.",
+      "verdict": {
+        "loss": "Below cost: at this price, DIGIK loses money even with normal use.",
+        "risk": "Covers normal use, but makes a loss if the customer uses everything they can.",
+        "ok": "Covers the cost even if the customer uses everything they can."
+      },
+      "status": {
+        "draft": "Draft offer",
+        "sent": "Offer sent",
+        "expired": "Offer expired",
+        "accepted": "Offer accepted"
+      },
+      "errors": {
+        "INVALID_NAME": "Enter a name for the offer, up to 80 characters.",
+        "INVALID_AMOUNT": "The price must be an amount in euros above zero, for example 450 or 450.50.",
+        "INVALID_LIMITS": "Limits must be whole numbers above zero.",
+        "INVALID_PLAN": "Choose a valid starting plan.",
+        "OFFER_OPEN": "This organization already has an open offer. Refresh the page.",
+        "OFFER_CHANGED": "The offer has changed in the meantime. Refresh the page and try again."
+      },
+      "acceptedHint": "Accepted by the customer on {date}. Arrange the payment and, once paid, change the plan and apply these values in «Limits». Then cancel this offer so you can create another.",
+      "sendEmail": "Send offer",
+      "sendEmailTitle": "Send the offer?",
+      "sendEmailMessage": "The app emails the administrators of {org} with the values and a link to the offer. It is valid for 30 days and can no longer be edited.",
+      "renewEmail": "Renew for 30 days",
+      "renewEmailTitle": "Renew the offer?",
+      "renewEmailMessage": "The offer for {org} becomes valid for another 30 days from today, with the same values. The app emails the customer again with the new date.",
+      "emailFailedTitle": "The email was not sent",
+      "emailFailedMessage": "The offer is marked as sent, but the email to the customer failed. Click «Renew for 30 days» to try again, or send them the values yourself."
     }
   },
   "Pagination": {

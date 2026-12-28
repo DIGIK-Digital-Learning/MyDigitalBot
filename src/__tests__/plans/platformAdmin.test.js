@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   listOrganizationsWithPlan: vi.fn(),
   listPlans: vi.fn(),
   setOrganizationPlan: vi.fn(),
+  setOrganizationLimits: vi.fn(),
   updatePlan: vi.fn(),
   setOrganizationPlanStart: vi.fn(),
   listOwnerEmails: vi.fn(),
@@ -45,11 +46,16 @@ vi.mock("@/lib/repos/plans/plans.repo", () => ({
   listOrganizationsWithPlan: mocks.listOrganizationsWithPlan,
   listPlans: mocks.listPlans,
   setOrganizationPlan: mocks.setOrganizationPlan,
+  setOrganizationLimits: mocks.setOrganizationLimits,
   setOrganizationPlanStart: mocks.setOrganizationPlanStart,
   listOwnerEmails: mocks.listOwnerEmails,
   updatePlan: mocks.updatePlan,
   getOrganizationPlan: vi.fn(),
   getPlanByName: mocks.getPlanByName,
+}));
+
+vi.mock("@/lib/repos/plans/organizationOffers.repo", () => ({
+  latestOffersByOrg: async () => new Map(),
 }));
 
 vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
@@ -95,6 +101,7 @@ import { GET as overviewRoute } from "@/app/api/admin/overview/route";
 import { GET as meRoute } from "@/app/api/admin/me/route";
 import { PATCH as changePlanRoute } from "@/app/api/admin/organizations/[id]/route";
 import { PATCH as editPlanRoute } from "@/app/api/admin/plans/[id]/route";
+import { PATCH as limitsRoute } from "@/app/api/admin/organizations/[id]/limits/route";
 import { POST as extendRoute } from "@/app/api/admin/organizations/[id]/extend/route";
 import { PATCH as endRoute } from "@/app/api/admin/organizations/[id]/end/route";
 
@@ -269,6 +276,89 @@ describe("visão geral", () => {
       },
     });
     expect(homa.limits.users).toBe(3);
+  });
+});
+
+describe("limites próprios por organização (#330)", () => {
+  it("a visão geral mostra o limite próprio, e os outros vêm do plano", async () => {
+    signedInAs(1);
+    const rows = await mocks.listOrganizationsWithPlan();
+    mocks.listOrganizationsWithPlan.mockResolvedValue(
+      rows.map((org) => (org.id === 9 ? { ...org, max_assistants_override: 35 } : org)),
+    );
+
+    const { plans, organizations } = await (await overviewRoute()).json();
+    const homa = organizations.find((org) => org.id === 9);
+    const plan = plans.find((item) => item.id === homa.plan.id);
+
+    expect(homa.limits).toEqual({ ...plan.limits, assistants: 35 });
+  });
+});
+
+describe("mudar os limites próprios (#331)", () => {
+  const change = (orgId, limits) => limitsRoute(json({ limits }), params(orgId));
+
+  beforeEach(() => {
+    mocks.setOrganizationLimits.mockImplementation(async (orgId, patch) => ({
+      id: orgId,
+      ...patch,
+    }));
+  });
+
+  it("grava só o que veio e deixa no histórico de quanto para quanto", async () => {
+    signedInAs(1);
+    const response = await change(9, { users: 12, assistants: null });
+
+    expect(response.status).toBe(200);
+    expect((await response.json()).ownLimits).toMatchObject({ users: 12, assistants: null });
+    expect(mocks.setOrganizationLimits).toHaveBeenCalledWith(9, {
+      max_users_override: 12,
+      max_assistants_override: null,
+    });
+    expect(mocks.recordSystemAuditEvent).toHaveBeenCalledWith(
+      9,
+      expect.objectContaining({
+        action: "organization.limits_changed",
+        details: { limits: { users: { from: 3, to: 12 } } },
+      }),
+    );
+  });
+
+  it("sem mudança real, ou na própria organização, não fica no histórico", async () => {
+    signedInAs(1);
+    await change(9, { users: 3 });
+    await change(1, { users: 50 });
+
+    expect(mocks.setOrganizationLimits).toHaveBeenCalledTimes(2);
+    expect(mocks.recordSystemAuditEvent).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ users: 0 }],
+    [{ users: -1 }],
+    [{ users: 1.5 }],
+    [{ users: "12" }],
+    [{ users: 1_000_001 }],
+    [{ messageChars: 10 }],
+    [{ constructor: 10 }],
+    [{}],
+    [undefined],
+    [[5]],
+  ])("recusa %j sem gravar", async (limits) => {
+    signedInAs(1);
+    expect((await change(9, limits)).status).toBe(400);
+    expect(mocks.setOrganizationLimits).not.toHaveBeenCalled();
+  });
+
+  it("organização que não existe dá 404", async () => {
+    signedInAs(1);
+    expect((await change(77, { users: 5 })).status).toBe(404);
+  });
+
+  it("um cliente não pode mudar os próprios limites", async () => {
+    signedInAs(9, 1);
+    expect((await change(9, { users: 500 })).status).toBe(403);
+    expect(mocks.setOrganizationLimits).not.toHaveBeenCalled();
   });
 });
 
