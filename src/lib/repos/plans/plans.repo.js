@@ -1,5 +1,9 @@
 import { getSupabaseAdminClient } from "@/lib/db/admin";
 
+/* Limites próprios de uma organização (#330). Vazio = limite do plano. */
+const LIMIT_OVERRIDES =
+  "max_users_override, max_team_members_override, max_assistants_override, max_automations_override, max_daily_messages_per_channel_override, max_collaborator_weekly_messages_override";
+
 /**
  * A organização com o plano dela. A tabela plan só é acessível pelo servidor
  * (service role), por isso esta leitura usa o cliente de administração.
@@ -9,7 +13,7 @@ export async function getOrganizationPlan(orgId) {
 
   const { data, error } = await sb
     .from("organization")
-    .select("id, plan_started_at, max_users_override, plan:plan_id (*)")
+    .select(`id, plan_started_at, ${LIMIT_OVERRIDES}, plan:plan_id (*)`)
     .eq("id", orgId)
     .maybeSingle();
 
@@ -37,7 +41,7 @@ export async function listOrganizationsWithPlan() {
   const { data, error } = await sb
     .from("organization")
     .select(
-      "id, name, owner_user_id, plan_started_at, max_users_override, plan_id, channel_id, teams_enabled",
+      `id, name, owner_user_id, plan_started_at, ${LIMIT_OVERRIDES}, plan_id, channel_id, teams_enabled`,
     )
     .order("name", { ascending: true });
 

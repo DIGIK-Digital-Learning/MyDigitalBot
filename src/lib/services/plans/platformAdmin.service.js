@@ -31,7 +31,7 @@ import {
 } from "@/lib/repos/organizations/organizations.repo";
 import { hasTeamsChannel, hasWhatsappChannel } from "@/lib/whatsapp/channel";
 
-import { LIMIT_COLUMNS } from "./planLimits";
+import { LIMIT_COLUMNS, withOrgOverrides } from "./planLimits";
 
 /*
  * Área de administração dos planos (#208), só para a equipa DIGIK: os planos
@@ -163,9 +163,7 @@ export async function getAdminOverview({ now = new Date() } = {}) {
         ? new Date(org.plan_started_at)
         : null;
       const expiresAt = planExpiry(startedAt, plan?.durationDays);
-      const limits = plan
-        ? { ...plan.limits, users: org.max_users_override ?? plan.limits.users }
-        : null;
+      const limits = plan ? withOrgOverrides(plan.limits, org) : null;
       const usage = await organizationUsage(org.id, now);
 
       return {

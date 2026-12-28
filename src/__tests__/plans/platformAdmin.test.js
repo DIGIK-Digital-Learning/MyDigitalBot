@@ -272,6 +272,22 @@ describe("visão geral", () => {
   });
 });
 
+describe("limites próprios por organização (#330)", () => {
+  it("a visão geral mostra o limite próprio, e os outros vêm do plano", async () => {
+    signedInAs(1);
+    const rows = await mocks.listOrganizationsWithPlan();
+    mocks.listOrganizationsWithPlan.mockResolvedValue(
+      rows.map((org) => (org.id === 9 ? { ...org, max_assistants_override: 35 } : org)),
+    );
+
+    const { plans, organizations } = await (await overviewRoute()).json();
+    const homa = organizations.find((org) => org.id === 9);
+    const plan = plans.find((item) => item.id === homa.plan.id);
+
+    expect(homa.limits).toEqual({ ...plan.limits, assistants: 35 });
+  });
+});
+
 describe("mudar de plano", () => {
   it("o cliente fica com o plano novo e a mudança no histórico dele", async () => {
     signedInAs(1);
