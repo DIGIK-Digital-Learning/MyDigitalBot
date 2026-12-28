@@ -3,6 +3,7 @@ import { offerExpiry, offerView } from "@/lib/plans/offers";
 import { insertOffer, updateOfferIn } from "@/lib/repos/plans/organizationOffers.repo";
 import { getPlanById, listOrganizationsWithPlan } from "@/lib/repos/plans/plans.repo";
 
+import { emailOfferToCustomer } from "./offerNotices.service";
 import { INTERNAL_PLAN_NAME, ownLimitsPatch } from "./platformAdmin.service";
 import { LIMIT_OVERRIDE_COLUMNS } from "./planLimits";
 
@@ -70,6 +71,13 @@ function changed(row, now) {
   return row ? { offer: offerView(row, now) } : { error: "OFFER_CHANGED" };
 }
 
+/* Grava e manda (ou volta a mandar) a proposta por email ao cliente (#333). */
+async function changedAndEmailed(row, now) {
+  const result = changed(row, now);
+  if (result.error) return result;
+  return { ...result, email: await emailOfferToCustomer(row.organization_id, result.offer) };
+}
+
 /** Envia o rascunho: começam a contar os 30 dias. */
 export async function sendOffer({ offerId, now = new Date() }) {
   const patch = {
@@ -77,13 +85,13 @@ export async function sendOffer({ offerId, now = new Date() }) {
     sent_at: now.toISOString(),
     expires_at: offerExpiry(now).toISOString(),
   };
-  return changed(await updateOfferIn(offerId, ["draft"], patch, { now }), now);
+  return changedAndEmailed(await updateOfferIn(offerId, ["draft"], patch, { now }), now);
 }
 
 /** Mais 30 dias a partir de hoje, quer já tenha expirado quer não. */
 export async function renewOffer({ offerId, now = new Date() }) {
   const patch = { expires_at: offerExpiry(now).toISOString() };
-  return changed(await updateOfferIn(offerId, ["sent"], patch, { now }), now);
+  return changedAndEmailed(await updateOfferIn(offerId, ["sent"], patch, { now }), now);
 }
 
 /** Cancela um rascunho ou uma enviada. Uma paga não se cancela aqui. */

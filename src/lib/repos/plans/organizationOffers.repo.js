@@ -3,7 +3,7 @@ import { getSupabaseAdminClient } from "@/lib/db/admin";
 /* Propostas de planos à medida (#332). Só o servidor (service role). */
 
 const OFFER_COLUMNS =
-  "id, organization_id, plan_id, name, limits, amount_cents, currency, status, sent_at, expires_at, paid_at, created_at";
+  "id, organization_id, plan_id, name, limits, amount_cents, currency, status, sent_at, expires_at, paid_at, accepted_at, created_at";
 
 /* A proposta mais recente de cada organização: `Map` por organização. */
 export async function latestOffersByOrg() {
@@ -46,6 +46,56 @@ export async function updateOfferIn(offerId, statuses, patch, { now }) {
     .in("status", statuses)
     .select(OFFER_COLUMNS)
     .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/* A proposta mais recente de uma organização, ou null. */
+export async function latestOfferOfOrg(orgId) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("organization_offer")
+    .select(OFFER_COLUMNS)
+    .eq("organization_id", orgId)
+    .order("id", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/*
+ * O cliente aceita a proposta que está a ver (#333). Só uma enviada, dentro do
+ * prazo, desta organização e ainda por aceitar; senão devolve null.
+ */
+export async function acceptSentOffer({ orgId, offerId, userId, now }) {
+  const sb = getSupabaseAdminClient();
+  const at = now.toISOString();
+  const { data, error } = await sb
+    .from("organization_offer")
+    .update({ accepted_at: at, accepted_by: userId ?? null, updated_at: at })
+    .eq("id", offerId)
+    .eq("organization_id", orgId)
+    .eq("status", "sent")
+    .is("accepted_at", null)
+    .gt("expires_at", at)
+    .select(OFFER_COLUMNS)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+}
+
+/* Nome, língua e dono da organização, para os emails da proposta. */
+export async function getOfferOrganization(orgId) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("organization")
+    .select("id, name, locale, owner_user_id")
+    .eq("id", orgId)
+    .single();
 
   if (error) throw error;
   return data;

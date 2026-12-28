@@ -9,7 +9,8 @@ import { offerBody, offerDraft, onlyDigits } from "../lib/platformAdmin.helpers"
 
 /**
  * Proposta à medida de uma organização (#332): um painel aberto de cada vez.
- * `run`, `afterChange` e `showAlert` são os da página.
+ * `run`, `afterChange` e `showAlert` são os da página; `emails` diz se a app
+ * manda a proposta ao cliente (#333) ou se é a DIGIK a enviá-la à mão.
  */
 export default function useOrganizationOffer({
   translation,
@@ -17,6 +18,7 @@ export default function useOrganizationOffer({
   run,
   afterChange,
   showAlert,
+  emails,
 }) {
   /* { orgId, values } do painel aberto, ou null. */
   const [draft, setDraft] = useState(null);
@@ -62,10 +64,13 @@ export default function useOrganizationOffer({
 
   /* `action`: send, renew ou cancel, sempre com confirmação. */
   async function act(org, action) {
+    /* Enviar e renovar escrevem ao cliente quando os emails estão ligados. */
+    const mailed = emails && ["send", "renew"].includes(action);
+    const key = mailed ? `${action}Email` : action;
     const confirmed = await confirm({
-      title: translation(`Admin.offer.${action}Title`),
-      message: translation(`Admin.offer.${action}Message`, { org: org.name }),
-      confirmText: translation(`Admin.offer.${action}`),
+      title: translation(`Admin.offer.${key}Title`),
+      message: translation(`Admin.offer.${key}Message`, { org: org.name }),
+      confirmText: translation(`Admin.offer.${key}`),
       cancelText: translation("Admin.offer.back"),
     });
     if (!confirmed) return;
@@ -73,11 +78,18 @@ export default function useOrganizationOffer({
     await run(async () => {
       /* O que está nos campos é o que segue: grava antes de enviar. */
       if (action === "send") await changeOffer(org.offer.id, "edit", offerBody(draft.values));
-      await changeOffer(org.offer.id, action);
+      const result = await changeOffer(org.offer.id, action);
       if (action === "cancel") setDraft(null);
       await afterChange(org);
+      if (mailed && result?.email !== "sent") {
+        await showAlert({
+          title: translation("Admin.offer.emailFailedTitle"),
+          message: translation("Admin.offer.emailFailedMessage"),
+          tone: "danger",
+        });
+      }
     }, showError);
   }
 
-  return { draft, toggle, close: () => setDraft(null), setField, setLimit, save, act };
+  return { draft, emails, toggle, close: () => setDraft(null), setField, setLimit, save, act };
 }

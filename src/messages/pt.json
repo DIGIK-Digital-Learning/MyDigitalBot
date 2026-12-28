@@ -3699,7 +3699,8 @@
       "assistants": "Até {count} assistentes",
       "automations": "Até {count} automações",
       "dailyMessagesPerChannel": "{count} envios por dia em cada canal",
-      "customUserTypes": "{count} tipos de utilizador personalizados"
+      "customUserTypes": "{count} tipos de utilizador personalizados",
+      "collaboratorWeeklyMessages": "{count} mensagens por colaborador e por semana em cada canal"
     },
     "limitsUnlimited": {
       "users": "Colaboradores sem limite",
@@ -3707,7 +3708,8 @@
       "assistants": "Assistentes sem limite",
       "automations": "Automações sem limite",
       "dailyMessagesPerChannel": "Envios diários sem limite",
-      "customUserTypes": "Tipos de utilizador sem limite"
+      "customUserTypes": "Tipos de utilizador sem limite",
+      "collaboratorWeeklyMessages": "Mensagens por colaborador sem limite"
     },
     "billing": {
       "title": "Dados de faturação",
@@ -3770,6 +3772,19 @@
       "net": "{price}/mês sem IVA",
       "totalPt": "Total: {total}/mês ({net} + {vat} de IVA a 23%).",
       "totalNoVat": "Total: {total}/mês, sem IVA."
+    },
+    "offer": {
+      "title": "A tua proposta: {name}",
+      "sent": "Preparámos este plano à medida para a tua empresa. Válida até {date}.",
+      "accepted": "Proposta aceite. A equipa do MyDigitalBot vai contactar-te para tratar do pagamento e ativar o plano.",
+      "expired": "Esta proposta expirou a {date}. Fala connosco se ainda te interessa.",
+      "accept": "Aceitar proposta",
+      "back": "Voltar",
+      "confirmTitle": "Aceitar a proposta?",
+      "confirmMessage": "Avisamos a equipa do MyDigitalBot, que te contacta para tratar do pagamento. O plano e os limites só mudam depois disso.",
+      "errorTitle": "Não foi possível aceitar",
+      "notAvailable": "Esta proposta já não está disponível. Atualizámos a página com o estado atual.",
+      "error": "Algo correu mal. Tenta de novo daqui a pouco."
     }
   },
   "Dashboard": {
@@ -4062,7 +4077,7 @@
       "close": "Fechar",
       "back": "Voltar",
       "sendTitle": "Marcar como enviada?",
-      "sendMessage": "A proposta da {org} fica válida durante 30 dias e já não se pode editar. A app ainda não a mostra nem avisa o cliente: tens de lha enviar tu.",
+      "sendMessage": "A proposta da {org} fica válida durante 30 dias e já não se pode editar. A app não avisa o cliente: tens de lha enviar tu.",
       "renewTitle": "Renovar a proposta?",
       "renewMessage": "A proposta da {org} fica válida por mais 30 dias, a contar de hoje, com os mesmos valores.",
       "cancelTitle": "Cancelar a proposta?",
@@ -4080,7 +4095,8 @@
       "status": {
         "draft": "Proposta em rascunho",
         "sent": "Proposta enviada",
-        "expired": "Proposta expirada"
+        "expired": "Proposta expirada",
+        "accepted": "Proposta aceite"
       },
       "errors": {
         "INVALID_NAME": "Escreve um nome para a proposta, com 80 carateres no máximo.",
@@ -4089,7 +4105,16 @@
         "INVALID_PLAN": "Escolhe um plano de partida válido.",
         "OFFER_OPEN": "Esta organização já tem uma proposta em aberto. Atualiza a página.",
         "OFFER_CHANGED": "A proposta mudou entretanto. Atualiza a página e tenta outra vez."
-      }
+      },
+      "acceptedHint": "Aceite pelo cliente a {date}. Combina o pagamento e, depois de pago, muda o plano e aplica estes valores em «Limites». No fim, cancela esta proposta para poderes fazer outra.",
+      "sendEmail": "Enviar proposta",
+      "sendEmailTitle": "Enviar a proposta?",
+      "sendEmailMessage": "A app manda um email aos administradores da {org} com os valores e o link para a proposta. Fica válida durante 30 dias e já não se pode editar.",
+      "renewEmail": "Renovar 30 dias",
+      "renewEmailTitle": "Renovar a proposta?",
+      "renewEmailMessage": "A proposta da {org} fica válida por mais 30 dias, a contar de hoje, com os mesmos valores. A app volta a mandar o email ao cliente com a data nova.",
+      "emailFailedTitle": "O email não saiu",
+      "emailFailedMessage": "A proposta ficou enviada, mas o email ao cliente falhou. Carrega em «Renovar 30 dias» para tentar outra vez, ou envia-lhe tu os valores."
     }
   },
   "Pagination": {

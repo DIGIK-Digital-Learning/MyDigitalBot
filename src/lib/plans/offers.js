@@ -9,14 +9,16 @@ export function offerExpiry(now) {
   return new Date(now.getTime() + OFFER_VALID_DAYS * DAY_MS);
 }
 
-/* O estado que se mostra: uma enviada fora do prazo está «expirada». */
+/* O estado que se mostra: aceite pelo cliente (#333), ou expirada se passou o prazo. */
 export function offerStatus(row, now = new Date()) {
-  return row.status === "sent" && new Date(row.expires_at) <= now ? "expired" : row.status;
+  if (row.status !== "sent") return row.status;
+  if (row.accepted_at) return "accepted";
+  return new Date(row.expires_at) <= now ? "expired" : "sent";
 }
 
 /* Em aberto: ainda se pode editar, enviar, renovar ou cancelar. */
 export function isOpenOffer(offer) {
-  return ["draft", "sent", "expired"].includes(offer?.status);
+  return ["draft", "sent", "accepted", "expired"].includes(offer?.status);
 }
 
 export function offerView(row, now = new Date()) {
@@ -30,5 +32,6 @@ export function offerView(row, now = new Date()) {
     status: offerStatus(row, now),
     sentAt: row.sent_at ?? null,
     expiresAt: row.expires_at ?? null,
+    acceptedAt: row.accepted_at ?? null,
   };
 }

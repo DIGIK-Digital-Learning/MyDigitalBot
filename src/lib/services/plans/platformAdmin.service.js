@@ -26,6 +26,7 @@ import {
 } from "@/lib/plans/dailySends";
 import { latestOffersByOrg } from "@/lib/repos/plans/organizationOffers.repo";
 import { offerView } from "@/lib/plans/offers";
+import { offerEmailsEnabled } from "@/lib/services/plans/offerNotices.service";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
@@ -215,6 +216,8 @@ export async function getAdminOverview({ now = new Date() } = {}) {
   return {
     plans,
     organizations,
+    /* Se «Enviar proposta» manda mesmo o email ao cliente (#333). */
+    offerEmails: offerEmailsEnabled(),
     internalPlanId:
       plans.find((plan) => plan.name === INTERNAL_PLAN_NAME)?.id ?? null,
   };

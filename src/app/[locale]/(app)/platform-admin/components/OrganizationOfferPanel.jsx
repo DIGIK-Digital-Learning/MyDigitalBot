@@ -22,7 +22,8 @@ export default function OrganizationOfferPanel({ translation, org, plans, busy, 
   const locale = useLocale();
   const { values } = offers.draft;
   const status = org.offer?.status;
-  const sent = status === "sent" || status === "expired";
+  const accepted = status === "accepted";
+  const sent = accepted || status === "sent" || status === "expired";
   const plan = plans.find((item) => item.id === Number(values.planId));
   const limits = offerLimits(values, plan);
   const grossCents = parseAmountToCents(values.amount);
@@ -30,14 +31,14 @@ export default function OrganizationOfferPanel({ translation, org, plans, busy, 
   const t = (key, vars) => translation(`Admin.offer.${key}`, vars);
   const unlimited = translation("Admin.plans.unlimited");
 
-  const action = (name) => (
+  const action = (name, label = name) => (
     <button
       type="button"
       className={styles.linkButton}
       disabled={busy}
       onClick={() => offers.act(org, name)}
     >
-      {t(name)}
+      {t(label)}
     </button>
   );
 
@@ -56,8 +57,10 @@ export default function OrganizationOfferPanel({ translation, org, plans, busy, 
         </h3>
         <p className={styles.limitsHint}>
           {sent
-            ? t(status === "sent" ? "sentHint" : "expiredHint", {
-                date: dayMonthYear(lisbonDate(org.offer.expiresAt)),
+            ? t(`${status}Hint`, {
+                date: dayMonthYear(
+                  lisbonDate(accepted ? org.offer.acceptedAt : org.offer.expiresAt),
+                ),
               })
             : t("hint")}
         </p>
@@ -160,9 +163,8 @@ export default function OrganizationOfferPanel({ translation, org, plans, busy, 
       />
 
       <div className={styles.limitsActions}>
-        {sent ? (
-          action("renew")
-        ) : (
+        {sent && !accepted ? action("renew", offers.emails ? "renewEmail" : "renew") : null}
+        {sent ? null : (
           <button
             type="submit"
             className={styles.button}
@@ -171,7 +173,7 @@ export default function OrganizationOfferPanel({ translation, org, plans, busy, 
             {t("save")}
           </button>
         )}
-        {status === "draft" ? action("send") : null}
+        {status === "draft" ? action("send", offers.emails ? "sendEmail" : "send") : null}
         {sent || status === "draft" ? action("cancel") : null}
         <button type="button" className={styles.linkButton} disabled={busy} onClick={offers.close}>
           {t("close")}

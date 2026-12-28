@@ -70,7 +70,14 @@ export default function usePlatformAdmin() {
 
   const deadlines = useDemoDeadlines({ translation, confirm, run, afterChange });
   const ownLimits = useOrganizationLimits({ translation, confirm, run, afterChange });
-  const offers = useOrganizationOffer({ translation, confirm, run, afterChange, showAlert });
+  const offers = useOrganizationOffer({
+    translation,
+    confirm,
+    run,
+    afterChange,
+    showAlert,
+    emails: Boolean(data?.offerEmails),
+  });
 
   async function connectTeams(org) {
     const confirmed = await confirm({

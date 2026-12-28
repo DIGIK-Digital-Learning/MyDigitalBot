@@ -509,6 +509,34 @@ describe("AdminPage — proposta à medida (#332)", () => {
       return data;
     });
 
+  it("com os emails ligados envia ao cliente e avisa se o email falhar (#333)", async () => {
+    withOffer({ status: "draft" });
+    const withoutEmails = mocks.api.fetchAdminOverview.getMockImplementation();
+    mocks.api.fetchAdminOverview.mockImplementation(async () => ({
+      ...(await withoutEmails()),
+      offerEmails: true,
+    }));
+    mocks.api.changeOffer.mockResolvedValue({ email: "failed" });
+    await renderReady();
+    const panel = openOffer("Zeta");
+    expect(within(panel).queryByRole("button", { name: "Admin.offer.send" })).toBeNull();
+    fireEvent.click(within(panel).getByRole("button", { name: "Admin.offer.sendEmail" }));
+    await waitFor(() =>
+      expect(mocks.alert).toHaveBeenCalledWith(
+        expect.objectContaining({ message: "Admin.offer.emailFailedMessage" }),
+      ),
+    );
+  });
+
+  it("uma aceite pelo cliente já não se renova, mas cancela-se", async () => {
+    withOffer({ status: "accepted", acceptedAt: "2026-12-28T10:00:00Z" });
+    await renderReady();
+    const panel = openOffer("Zeta");
+    expect(within(panel).getByText(/acceptedHint/)).toBeInTheDocument();
+    expect(within(panel).queryByRole("button", { name: "Admin.offer.renew" })).toBeNull();
+    expect(within(panel).getByRole("button", { name: "Admin.offer.cancel" })).toBeEnabled();
+  });
+
   it("guarda um rascunho com os limites e o preço", async () => {
     await renderReady();
     const panel = openOffer("Zeta");
