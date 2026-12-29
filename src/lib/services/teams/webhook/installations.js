@@ -21,6 +21,7 @@ import {
 } from "@/lib/teams/activity";
 import { getTeamName } from "@/lib/teams/members";
 import { sendReply } from "@/lib/teams/sendReply";
+import { replyLocale } from "@/lib/services/teams/webhook/replyLocale";
 import {
   assertTeamsThread,
   ensureTeamsConversation,
@@ -60,7 +61,7 @@ export async function handleUserInstallation(activity) {
 
     await sendReply(
       activity,
-      "Something went wrong, please contact the developers of MyDigitalBot.",
+      botText(await replyLocale(activity), "teamsActivityIncomplete"),
     );
 
     return;
@@ -71,10 +72,7 @@ export async function handleUserInstallation(activity) {
   if (!org) {
     await sendReply(
       activity,
-      botText(
-        localeFromTeams(activity?.locale),
-        "teamsTenantNotRegisteredInstall",
-      ),
+      botText(localeFromTeams(activity?.locale), "teamsOrgNotConnected"),
     );
 
     return;
@@ -125,7 +123,10 @@ export async function handleUserInstallation(activity) {
     });
   }
 
-  await sendReply(activity, "Conversation successfully connected.");
+  await sendReply(
+    activity,
+    botText(botLocale({ organization: org, user }), "teamsInstallDone"),
+  );
 }
 
 export async function handleGroupInstallation(activity) {
@@ -159,7 +160,7 @@ export async function handleGroupInstallation(activity) {
   if (!org) {
     await sendReply(
       activity,
-      "This tenant isn't registered in MyDigitalBot.com yet. Ask your admin to register it.",
+      botText(localeFromTeams(activity?.locale), "teamsOrgNotConnectedGroup"),
     );
 
     return;
@@ -278,9 +279,12 @@ export async function handleGroupInstallation(activity) {
   await sendReply(
     activity,
 
-    conversationType === "channel"
-      ? "Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo."
-      : "Fui adicionado a este chat. Menciona-me (@MyDigitalBot) para falares comigo.",
+    botText(
+      botLocale({ organization: org }),
+      conversationType === "channel"
+        ? "teamsAddedToChannel"
+        : "teamsAddedToChat",
+    ),
   );
 }
 

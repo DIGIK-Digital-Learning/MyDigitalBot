@@ -292,7 +292,7 @@ export async function handleUserInteraction(activity) {
     /* Sem organização, a única pista da língua é a do Teams (#241). */
     await sendReply(
       activity,
-      botText(localeFromTeams(activity?.locale), "teamsTenantNotRegistered"),
+      botText(localeFromTeams(activity?.locale), "teamsOrgNotConnected"),
     );
 
     return;
@@ -308,7 +308,10 @@ export async function handleUserInteraction(activity) {
     typeof activity?.text === "string" ? activity.text.trim() : "";
 
   if (!aadObjectId || !teamsConversationId || !message) {
-    await sendReply(activity, "Invalid Teams message.");
+    await sendReply(
+      activity,
+      botText(botLocale({ organization: org }), "teamsMessageUnreadable"),
+    );
 
     return;
   }

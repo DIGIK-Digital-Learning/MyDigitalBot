@@ -20,12 +20,14 @@ import * as audit from "@/lib/services/audit/recordAuditEvent";
 import * as reply from "@/lib/teams/sendReply";
 import * as members from "@/lib/teams/members";
 import * as guards from "@/lib/auth/guards";
+import { BOT_TEXTS } from "@/lib/bot/botTexts";
 import { createTrace } from "../utils/webhookTrace";
 
 /*
  * Comportamento completo do webhook do Teams, cenário a cenário. As sequências
  * gravadas em __snapshots__ foram tiradas da route antiga, antes de ser
- * dividida: não se atualizam para fazer passar uma reorganização.
+ * dividida: não se atualizam para fazer passar uma reorganização. Os textos
+ * das respostas e a leitura da língua mudaram de propósito na #345.
  */
 
 vi.mock("@supabase/supabase-js", () => ({ createClient: vi.fn(() => ({})) }));
@@ -495,4 +497,83 @@ describe("instalação num grupo", () => {
       setThreadConversationId: GROUP_THREAD,
     }],
   ], group);
+});
+
+/* #345: a língua das respostas e o passo seguinte. */
+describe("língua das respostas", () => {
+  beforeEach(() => reply.sendReply.mockClear());
+
+  const EN_ORG = { ...ORG, locale: "en" };
+  const PT_ORG = { ...ORG, locale: "pt" };
+  const replies = () => reply.sendReply.mock.calls.map(([, text]) => text);
+  const install = { type: "installationUpdate", action: "add", text: undefined };
+  const inGroup = { conversation: { id: "group-1", conversationType: "channel" } };
+
+  const STEPS = [
+    ["--help", { text: "--help" }, {}, "teamsHelp"],
+    ["--status", { text: "--status" }, {}, "teamsStatus"],
+    ["--send", { text: "--send" }, {}, "teamsWelcome"],
+    ["--connect", { text: "--connect" }, {}, "teamsConnected"],
+    ["--connect sem dados", { text: "--connect", from: {} }, {}, "teamsActivityIncomplete"],
+    ["--register", { text: "--register" }, {}, "teamsRegistered"],
+    ["--register sem dados", { text: "--register", from: {} }, {}, "teamsActivityIncomplete"],
+    ["--register noutra empresa", { text: "--register" }, {
+      getUserByAadObjectId: { ...USER, organization_id: 2 },
+    }, "teamsLinkedElsewhere"],
+    ["--reconnect sem email", { text: "--reconnect" }, {}, "teamsReconnectUsage"],
+    ["--reconnect sem autorização", { text: "--reconnect a@b.pt" }, {
+      getUserByEmail: 42, getUserByAadObjectId: null,
+    }, "teamsReconnectNotAllowed"],
+    ["instalação", install, {}, "teamsInstallDone"],
+    ["instalação sem dados", { ...install, from: {} }, {}, "teamsActivityIncomplete"],
+    ["instalação num canal", { ...install, ...inGroup }, {}, "teamsAddedToChannel"],
+    ["mensagem sem AAD", { from: { id: "29:ana" } }, {}, "teamsMessageUnreadable"],
+  ];
+
+  it.each(STEPS)(
+    "%s: segue a organização, mesmo com o Teams noutra língua",
+    async (_name, fields, overrides, key) => {
+      Object.assign(answers, overrides, { getOrganizationByTeamsTenantId: PT_ORG });
+      await deliver(activity({ ...fields, locale: "en-US" }));
+      expect(replies()).toEqual([BOT_TEXTS.pt[key]]);
+
+      reply.sendReply.mockClear();
+      answers.getOrganizationByTeamsTenantId = EN_ORG;
+      await deliver(activity({ ...fields, locale: "pt-PT" }));
+      expect(replies()).toEqual([BOT_TEXTS.en[key]]);
+    },
+  );
+
+  it("a língua do colaborador passa à frente da da organização", async () => {
+    Object.assign(answers, {
+      getOrganizationByTeamsTenantId: PT_ORG,
+      getUserByAadObjectId: { ...USER, locale: "en" },
+    });
+    await deliver(activity({ text: "--status" }));
+    expect(replies()).toEqual([BOT_TEXTS.en.teamsStatus]);
+  });
+
+  it("sem organização usa a língua do Teams", async () => {
+    answers.getOrganizationByTeamsTenantId = null;
+    await deliver(activity({ text: "--connect", locale: "en-US" }));
+    await deliver(activity({ text: "--connect", locale: "pt-PT" }));
+    expect(replies()).toEqual([
+      BOT_TEXTS.en.teamsOrgNotConnected,
+      BOT_TEXTS.pt.teamsOrgNotConnected,
+    ]);
+  });
+
+  it("se a base de dados falhar, --status responde na mesma", async () => {
+    answers.getOrganizationByTeamsTenantId = new Error("sem base");
+    await deliver(activity({ text: "--status", locale: "pt-PT" }));
+    expect(replies()).toEqual([BOT_TEXTS.pt.teamsStatus]);
+  });
+
+  it("os textos do Teams só dizem «tenant» no nome do identificador", () => {
+    for (const texts of Object.values(BOT_TEXTS)) {
+      for (const [key, text] of Object.entries(texts)) {
+        if (key !== "teamsIdCompany") expect(text).not.toMatch(/tenant/i);
+      }
+    }
+  });
 });
