@@ -149,7 +149,12 @@ export default function useScheduledActions({
       const normalized = normalizeBroadcast(data.item);
 
       setItems((prev) =>
-        prev.map((item) => (item.id === normalized.id ? normalized : item)),
+        prev.map((item) =>
+          item.id === normalized.id
+            ? /* A resposta da edição não traz o email de quem criou. */
+              { ...normalized, createdBy: item.createdBy }
+            : item,
+        ),
       );
 
       closeEditModal();

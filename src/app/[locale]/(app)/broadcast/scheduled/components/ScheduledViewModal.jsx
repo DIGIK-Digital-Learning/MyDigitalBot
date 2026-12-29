@@ -15,6 +15,7 @@ import {
 
 import styles from "../scheduled.module.css";
 import {
+  creatorLabel,
   formatDateTime,
   getScheduledGroups,
   getPayloadQuestion,
@@ -514,7 +515,7 @@ export default function ScheduledViewModal({
               <span className={styles.detailLabel}>
                 {translation("Table.createdBy")}
               </span>
-              <p>{selectedItem.createdBy || "-"}</p>
+              <p>{creatorLabel(selectedItem, translation)}</p>
             </div>
 
             <div className={styles.detailGridWide}>

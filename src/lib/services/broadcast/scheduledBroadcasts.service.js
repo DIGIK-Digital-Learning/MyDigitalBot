@@ -22,6 +22,7 @@ import {
   updateScheduledBroadcast,
 } from "@/lib/repos/broadcast/scheduledBroadcasts.repo";
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
+import { creatorEmails } from "@/lib/services/broadcast/creatorEmails";
 import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
 import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
 import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
@@ -35,7 +36,20 @@ import {
   saveTrackedLinksWithinPlan,
 } from "@/lib/services/plans/planLimits";
 
-export { getOrgScheduledBroadcasts };
+/** As agendadas da organização, com o email de quem criou cada uma. */
+export async function listScheduledBroadcasts(orgId, { source, deps = {} } = {}) {
+  const list = deps.getOrgScheduledBroadcasts || getOrgScheduledBroadcasts;
+  const rows = await list(orgId, { source });
+  const emails = await creatorEmails(
+    rows.map((row) => row.created_by_user_id),
+    { deps },
+  );
+
+  return rows.map((row) => ({
+    ...row,
+    created_by_email: emails[row.created_by_user_id] ?? null,
+  }));
+}
 
 const MUTABLE_STATUSES = new Set(["queued"]);
 

@@ -215,18 +215,20 @@
 
 .table {
   min-width: 1180px;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-}
-
-.row {
   display: grid;
   grid-template-columns:
     minmax(240px, 2fr) 1.15fr 0.9fr 0.85fr 1fr minmax(220px, 1.7fr)
     auto;
+  column-gap: 16px;
+  background: #fff;
+}
+
+/* As colunas são as da tabela, para o cabeçalho ficar alinhado com as linhas. */
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 16px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--ui-border, #dfe7f1);
 }
@@ -630,9 +632,6 @@
 @media (max-width: 1200px) {
   .table {
     min-width: 1100px;
-  }
-
-  .row {
     grid-template-columns:
       minmax(240px, 2fr) 1fr 0.9fr 0.85fr 1fr minmax(180px, 1.5fr)
       auto;

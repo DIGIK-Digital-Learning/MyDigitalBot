@@ -260,6 +260,12 @@
   font-size: 0.95rem;
 }
 
+/* Um email comprido passa para a linha de baixo em vez de alargar a tabela. */
+.table td.createdBy {
+  min-width: 200px;
+  overflow-wrap: anywhere;
+}
+
 .table tbody tr:nth-child(even) {
   background: #fafcff;
 }

@@ -11,7 +11,8 @@ export const FIELD_MAP = {
   status: "status",
   createdAt: "created_at",
   updatedAt: "updated_at",
-  createdBy: "created_by_user_id",
+  createdById: "created_by_user_id",
+  createdBy: "created_by_email",
   recipientCount: "recipient_count",
 };
 
@@ -142,6 +143,7 @@ export function normalizeBroadcast(row) {
     status: normalizeStatus(row?.[FIELD_MAP.status]),
     createdAt: row?.[FIELD_MAP.createdAt] ?? null,
     updatedAt: row?.[FIELD_MAP.updatedAt] ?? null,
+    createdById: row?.[FIELD_MAP.createdById] ?? null,
     createdBy: row?.[FIELD_MAP.createdBy] ?? null,
     recipientsCount: row?.[FIELD_MAP.recipientCount] ?? null,
     payload,
@@ -164,10 +166,17 @@ export function normalizeChain(chain) {
     timezone: chain.timezone || "Europe/Lisbon",
     status: chain.status,
     createdAt: chain.createdAt,
-    createdBy: chain.createdByUserId,
+    createdById: chain.createdByUserId ?? null,
+    createdBy: chain.createdByEmail ?? null,
     recipientsCount: chain.recipientCount,
     chain,
   };
+}
+
+/* Quem criou: o email, ou o aviso de que a conta já não se encontra. */
+export function creatorLabel(item, translation) {
+  if (item?.createdBy) return item.createdBy;
+  return item?.createdById ? translation("Table.unknownCreator") : "-";
 }
 
 export function isChain(item) {

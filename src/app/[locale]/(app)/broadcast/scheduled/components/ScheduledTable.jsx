@@ -5,6 +5,7 @@ import styles from "../scheduled.module.css";
 import { Link } from "@/i18n/navigation";
 import {
   canCloseChain,
+  creatorLabel,
   formatDateTime,
   isChain,
   previewText,
@@ -184,7 +185,9 @@ export default function ScheduledTable({
                         ) : null}
                       </td>
 
-                      <td>{item.createdBy || "-"}</td>
+                      <td className={styles.createdBy}>
+                        {creatorLabel(item, translation)}
+                      </td>
 
                       <td>
                         {chain ? (
