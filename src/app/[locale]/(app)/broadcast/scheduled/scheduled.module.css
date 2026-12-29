@@ -260,10 +260,15 @@
   font-size: 0.95rem;
 }
 
-/* Um email comprido passa para a linha de baixo em vez de alargar a tabela. */
+/*
+ * Um email comprido fica com reticências (inteiro ao passar o rato), para não
+ * empurrar os botões das ações para fora da tabela.
+ */
 .table td.createdBy {
-  min-width: 200px;
-  overflow-wrap: anywhere;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .table tbody tr:nth-child(even) {

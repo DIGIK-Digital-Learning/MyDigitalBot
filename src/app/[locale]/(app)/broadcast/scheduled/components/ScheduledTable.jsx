@@ -185,7 +185,10 @@ export default function ScheduledTable({
                         ) : null}
                       </td>
 
-                      <td className={styles.createdBy}>
+                      <td
+                        className={styles.createdBy}
+                        title={creatorLabel(item, translation)}
+                      >
                         {creatorLabel(item, translation)}
                       </td>
 
