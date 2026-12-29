@@ -19,33 +19,6 @@
 
 /* ───────── Header ───────── */
 
-.header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.headerCopy {
-  min-width: 0;
-}
-
-.header h1 {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(28px, 3.2vw, 34px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.header p {
-  margin: 6px 0 0;
-  color: var(--dash-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .headerActions {
   display: flex;
   align-items: center;
@@ -544,11 +517,6 @@ a.stat:hover .statLabel {
 @media (max-width: 720px) {
   .page {
     padding: 24px 16px 42px;
-  }
-
-  .header {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .headerActions {

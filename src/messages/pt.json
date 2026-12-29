@@ -995,6 +995,8 @@
     "mainNavigation": "Navegação principal"
   },
   "Users": {
+    "pageTitle": "Colaboradores",
+    "pageSubtitle": "As pessoas que recebem as mensagens e falam com os assistentes.",
     "title": "Utilizadores",
     "searchPlaceholder": "Procurar",
     "manageTags": "Gerir Grupos",
@@ -1286,6 +1288,8 @@
     "retry": "Tentar novamente"
   },
   "Automations": {
+    "pageTitle": "Automações",
+    "pageSubtitle": "Mensagens que saem sozinhas quando acontece um evento, como a entrada de um colaborador.",
     "searchAutomations": "Pesquisar automações...",
     "runInactivity": "Correr inatividade",
     "materialize": "Materializar",
@@ -1475,6 +1479,8 @@
     "unknown": "Outro / desconhecido"
   },
   "Broadcast": {
+    "pageTitle": "Enviar mensagem",
+    "pageSubtitle": "Escolhe o canal, escreve a mensagem e envia já ou agenda para mais tarde.",
     "title": "Mensagens WhatsApp",
     "selected": "Selecionados:",
     "send": "Enviar",
@@ -2105,7 +2111,7 @@
       }
     },
     "Title": "Mensagens agendadas",
-    "Subtitle": "Mensagens agendadas da organização {organization}",
+    "Subtitle": "As mensagens que ainda vão sair, as sequências a decorrer e o histórico de envios agendados.",
     "NewMessage": "Nova mensagem",
     "Loading": "A carregar mensagens agendadas...",
     "Timezone": "Fuso horário",
@@ -2616,6 +2622,8 @@
     }
   },
   "Assistants": {
+    "pageTitle": "Assistentes",
+    "pageSubtitle": "Cria e configura os assistentes com IA que respondem aos colaboradores.",
     "myAssistants": "Os meus Assistentes",
     "createAssistant": "Novo assistente",
     "loadingOrg": "A carregar organização…",

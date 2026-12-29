@@ -42,7 +42,7 @@ export default function DashboardPage() {
   if (authLoading || orgLoading || (loading && orgId && !overview)) {
     return (
       <main className={styles.page}>
-        {/* <DashboardHeader t={t} /> */}
+        <DashboardHeader t={t} />
         <DashboardLoadingState />
       </main>
     );
@@ -51,7 +51,7 @@ export default function DashboardPage() {
   if (!orgId) {
     return (
       <main className={styles.page}>
-        {/* <DashboardHeader t={t} /> */}
+        <DashboardHeader t={t} />
 
         <div className={styles.errorBox}>
           <p>{t("organizationMissing")}</p>
@@ -78,12 +78,7 @@ export default function DashboardPage() {
 
   return (
     <main className={styles.page}>
-      {/* <DashboardHeader
-        t={t}
-        updatedLabel={updatedLabel}
-        loading={loading}
-        onRefresh={refresh}
-      /> */}
+      <DashboardHeader t={t} />
 
       {error && (
         <div className={styles.errorBox} role="alert">

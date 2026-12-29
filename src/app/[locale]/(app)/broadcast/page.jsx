@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader/PageHeader";
 import styles from "./broadcast.module.css";
 import usePermissions from "@/app/PermissionsContext";
 import { Link } from "@/i18n/navigation";
@@ -39,6 +40,11 @@ export default function BroadcastPage() {
 
   return (
     <div className={styles.screen}>
+      <PageHeader
+        title={translation("Broadcast.pageTitle")}
+        subtitle={translation("Broadcast.pageSubtitle")}
+      />
+
       <BroadcastHeader
         channel={channel}
         setChannel={setChannel}

@@ -27,13 +27,6 @@
 
 /* ───────── Header ───────── */
 
-.header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
 .headerActions {
   display: flex;
   align-items: center;
@@ -1150,11 +1143,6 @@ tr[data-medal="gold"] .rankingLabel {
     height: calc(100vh - 24px);
   }
 
-  .header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .headerActions {
     justify-content: flex-start;
   }
@@ -1220,8 +1208,8 @@ tr[data-medal="gold"] .rankingLabel {
 .exportWarning p { margin: 0; }
 
 /* Applied only to the cloned DOM used for PDF capture. */
-.exportingPdf .section,
-.exportingPdf .header { box-shadow: none; overflow: visible; }.exportingPdf .sectionActions,
+.exportingPdf .section { box-shadow: none; overflow: visible; }
+.exportingPdf .sectionActions,
 .exportingPdf .lcTooltip { visibility: hidden; }
 
 .exportingPdf .columns > .section:only-child,

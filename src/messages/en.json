@@ -995,6 +995,8 @@
     "mainNavigation": "Main navigation"
   },
   "Users": {
+    "pageTitle": "Users",
+    "pageSubtitle": "The people who receive your messages and talk to the assistants.",
     "title": "Users",
     "searchPlaceholder": "Search",
     "manageTags": "Manage Groups",
@@ -1286,6 +1288,8 @@
     "retry": "Try again"
   },
   "Automations": {
+    "pageTitle": "Automations",
+    "pageSubtitle": "Messages that go out on their own when something happens, such as a new user joining.",
     "searchAutomations": "Search automations...",
     "runInactivity": "Run inactivity",
     "materialize": "Materialize",
@@ -1475,6 +1479,8 @@
     "unknown": "Other / unknown"
   },
   "Broadcast": {
+    "pageTitle": "Send message",
+    "pageSubtitle": "Choose the channel, write the message and send it now or schedule it for later.",
     "title": "WhatsApp messages",
     "selected": "Selected:",
     "send": "Send",
@@ -2105,7 +2111,7 @@
       }
     },
     "Title": "Scheduled messages",
-    "Subtitle": "Scheduled messages for organization {organization}",
+    "Subtitle": "Messages still to go out, sequences in progress and the history of scheduled sends.",
     "NewMessage": "New message",
     "Loading": "Loading scheduled messages...",
     "Timezone": "Timezone",
@@ -2616,6 +2622,8 @@
     }
   },
   "Assistants": {
+    "pageTitle": "Assistants",
+    "pageSubtitle": "Create and set up the AI assistants that answer your users.",
     "myAssistants": "My Assistants",
     "createAssistant": "New assistant",
     "loadingOrg": "Loading organization…",

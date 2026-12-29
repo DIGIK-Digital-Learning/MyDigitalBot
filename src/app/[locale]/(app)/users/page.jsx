@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader/PageHeader";
 import CreateUserModal from "./components/CreateUserModal";
 import EditUserModal from "./components/EditUserModal";
 import FilterMenu from "./components/FilterMenu";
@@ -23,6 +24,11 @@ export default function UsersPage() {
 
   return (
     <div className={styles.usersScreen}>
+      <PageHeader
+        title={translation("Users.pageTitle")}
+        subtitle={translation("Users.pageSubtitle")}
+      />
+
       <UsersToolbar
         translation={translation}
         query={filters.query}

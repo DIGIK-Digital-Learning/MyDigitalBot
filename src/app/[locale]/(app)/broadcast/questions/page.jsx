@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader/PageHeader";
 import { SkeletonTable } from "@/app/components/Skeleton/Skeleton";
 
 import styles from "./questions.module.css";
@@ -26,12 +27,10 @@ export default function QuestionsPage() {
 
   return (
     <div className={styles.screen}>
-      <div className={styles.header}>
-        <div className={styles.headerLeft}>
-          <h1 className={styles.title}>{translation("Questions.title")}</h1>
-          <p className={styles.subtitle}>{translation("Questions.subtitle")}</p>
-        </div>
-
+      <PageHeader
+        title={translation("Questions.title")}
+        subtitle={translation("Questions.subtitle")}
+      >
         <div className={styles.stats}>
           <div className={styles.statCard}>
             <div className={styles.statLabel}>
@@ -47,7 +46,7 @@ export default function QuestionsPage() {
             <div className={styles.statValue}>{toReviewTotal}</div>
           </div>
         </div>
-      </div>
+      </PageHeader>
 
       <QuestionsToolbar
         filters={filters}

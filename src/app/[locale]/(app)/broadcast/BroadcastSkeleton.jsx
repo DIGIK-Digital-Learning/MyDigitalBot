@@ -1,5 +1,6 @@
 import {
   Skeleton,
+  SkeletonHeader,
   SkeletonStatus,
   SkeletonText,
 } from "@/app/components/Skeleton/Skeleton";
@@ -12,6 +13,8 @@ import styles from "./broadcast.module.css";
 export default function BroadcastSkeleton() {
   return (
     <SkeletonStatus className={styles.screen}>
+      <SkeletonHeader />
+
       <div className={styles.headerRow}>
         <Skeleton width={120} height={38} radius={999} />
         <Skeleton width={120} height={38} radius={999} />

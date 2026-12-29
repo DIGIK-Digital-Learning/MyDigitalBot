@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader/PageHeader";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -39,14 +40,10 @@ export default function TeamsGroupsPage() {
 
   return (
     <div className={styles.screen}>
-      <div className={styles.header}>
-        <div className={styles.headerLeft}>
-          <h1 className={styles.title}>{translation("TeamsGroups.title")}</h1>
-          <p className={styles.subtitle}>
-            {translation("TeamsGroups.subtitle")}
-          </p>
-        </div>
-
+      <PageHeader
+        title={translation("TeamsGroups.title")}
+        subtitle={translation("TeamsGroups.subtitle")}
+      >
         <div className={styles.stats}>
           <div className={styles.statCard}>
             <div className={styles.statLabel}>
@@ -66,7 +63,7 @@ export default function TeamsGroupsPage() {
             </div>
           </div>
         </div>
-      </div>
+      </PageHeader>
 
       <div className={styles.toolbar}>
         <div className={styles.searchWrap}>
