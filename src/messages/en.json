@@ -927,7 +927,7 @@
     "broadcastCreate": "Send",
     "broadcastScheduled": "See Scheduled",
     "trackedLinks": "Tracked Links",
-    "questions": "Questions",
+    "questions": "Question tables",
     "media": "Media",
     "admin": "Admin",
     "login": "Login",
@@ -2421,8 +2421,8 @@
     }
   },
   "Questions": {
-    "title": "Questions",
-    "subtitle": "Results of the quizzes and open questions sent via WhatsApp and Teams.",
+    "title": "Question tables",
+    "subtitle": "Answers to the quizzes, polls and open questions sent via WhatsApp and Teams.",
     "totalQuestions": "Questions",
     "toReview": "To review",
     "search": "Search by question text",
@@ -3009,7 +3009,7 @@
         "invalid_company": "Enter your company name.",
         "invalid_country": "Choose your country.",
         "terms_required": "To create an account you need to accept the Terms of Service.",
-        "domain_taken": "Your company already has a MyDigitalBot account. Ask its administrator to invite you to the Team.",
+        "domain_taken": "Your company already has a MyDigitalBot account. Ask its administrator to invite you as a manager.",
         "captcha_failed": "We couldn't confirm you're not a robot. Please try again.",
         "too_many": "Too many attempts. Wait a few minutes and try again.",
         "disabled": "Sign-up isn't available yet.",
@@ -3374,8 +3374,8 @@
       "media": "Media",
       "tracked_link": "Tracked links",
       "organization": "Organization",
-      "team_member": "Team",
-      "user_type": "User types"
+      "team_member": "Managers",
+      "user_type": "Manager types"
     },
     "Channels": {
       "whatsapp": "WhatsApp",
@@ -3424,13 +3424,13 @@
       "unknown": "Unknown action",
       "organization_plan_extended": "Plan extended",
       "organization_plan_end_changed": "Plan end changed",
-      "team_member_invited": "Person invited to the team",
-      "team_member_type_changed": "User type changed",
-      "team_member_removed": "Person removed from the team",
-      "team_member_invite_resent": "Invitation resent",
-      "user_type_created": "User type created",
-      "user_type_updated": "User type changed",
-      "user_type_deleted": "User type deleted",
+      "team_member_invited": "Manager invited",
+      "team_member_type_changed": "Manager's type changed",
+      "team_member_removed": "Manager removed",
+      "team_member_invite_resent": "Manager invitation resent",
+      "user_type_created": "Manager type created",
+      "user_type_updated": "Manager type edited",
+      "user_type_deleted": "Manager type deleted",
       "organization_whatsapp_connected": "WhatsApp connected",
       "organization_teams_connected": "Teams connected",
       "organization_limits_changed": "Limits changed"
@@ -3489,7 +3489,7 @@
         "sent": "Sent",
         "waitingForReply": "Waiting for reply",
         "error": "Error",
-        "type": "User type",
+        "type": "Manager type",
         "existingAccount": "Already had an account",
         "permissions": "Permissions",
         "renamedFrom": "Previous name",
@@ -3576,7 +3576,7 @@
       "noLimit": "no limit",
       "limits": {
         "users": "Users",
-        "teamMembers": "Accounts with login",
+        "teamMembers": "Managers",
         "assistants": "Assistants",
         "automations": "Automations",
         "dailyMessagesPerChannel": "Sends per day (each channel)",
@@ -3684,8 +3684,8 @@
     },
     "tabs": {
       "organization": "Organization",
-      "team": "Team",
-      "userTypes": "User types",
+      "team": "Managers",
+      "userTypes": "Manager types",
       "integrations": "Integrations",
       "activity": "Activity history",
       "plan": "Plan and billing"
@@ -3716,20 +3716,20 @@
     },
     "limits": {
       "users": "Up to {count} collaborators",
-      "teamMembers": "Up to {count} Team accounts",
+      "teamMembers": "Up to {count} managers",
       "assistants": "Up to {count} assistants",
       "automations": "Up to {count} automations",
       "dailyMessagesPerChannel": "{count} sends per day on each channel",
-      "customUserTypes": "{count} custom user types",
+      "customUserTypes": "{count} custom manager types",
       "collaboratorWeeklyMessages": "{count} messages per collaborator per week on each channel"
     },
     "limitsUnlimited": {
       "users": "Unlimited collaborators",
-      "teamMembers": "Unlimited Team accounts",
+      "teamMembers": "Unlimited managers",
       "assistants": "Unlimited assistants",
       "automations": "Unlimited automations",
       "dailyMessagesPerChannel": "Unlimited daily sends",
-      "customUserTypes": "Unlimited user types",
+      "customUserTypes": "Unlimited manager types",
       "collaboratorWeeklyMessages": "Unlimited messages per collaborator"
     },
     "billing": {
@@ -3922,7 +3922,7 @@
       "messageFilesLabel": "Message files",
       "messageFilesHint": "Each message can carry up to this many files.",
       "usersLabel": "Users",
-      "usersHint": "Counts collaborators and team accounts: they share the same plan seats.",
+      "usersHint": "Counts collaborators and managers: they share the same plan seats.",
       "filesLabel": "Assistant files",
       "filesHint": "Each assistant can have up to this many files in its collection.",
       "assistantsLabel": "Assistants",
@@ -4016,8 +4016,8 @@
     "limits": {
       "durationDays": "Duration (days)",
       "users": "Users",
-      "teamMembers": "Accounts with login",
-      "customUserTypes": "User types",
+      "teamMembers": "Managers",
+      "customUserTypes": "Manager types",
       "assistants": "Assistants",
       "assistantInstructionChars": "Instruction characters",
       "filesPerAssistant": "Files per assistant",
@@ -4233,14 +4233,14 @@
     }
   },
   "Permissions": {
-    "denied": "Your user type does not allow this.",
+    "denied": "Your manager type does not allow this.",
     "noPage": {
       "title": "No access to this page",
-      "description": "Your user type does not have access to this page. If you need it, ask an Administrator of your organization."
+      "description": "Your manager type does not have access to this page. If you need it, ask an Administrator of your organization."
     }
   },
   "Team": {
-    "title": "Team",
+    "title": "Managers",
     "description": "The people who sign in to your organization's app. Each account also takes one collaborator seat in the plan.",
     "owner": "Owner",
     "you": "You",
@@ -4255,18 +4255,18 @@
       "accounts": "Accounts",
       "accountsHint": "Accounts that sign in to the app, including the owner. The maximum depends on the plan.",
       "seats": "Seats",
-      "seatsHint": "Collaborators plus team accounts: they share the same plan seats."
+      "seatsHint": "Collaborators plus managers: they share the same plan seats."
     },
     "invite": {
       "email": "Email",
       "emailPlaceholder": "name@company.com",
-      "type": "User type",
+      "type": "Manager type",
       "button": "Invite",
       "sending": "Inviting…",
       "help": "The person gets an email with a link to choose a password and sign in. Each person can only belong to one organization.",
       "sentTitle": "Invitation sent",
       "sent": "We sent the invitation to {email}.",
-      "added": "{email} already had an account and joined the team. They can sign in with their current password.",
+      "added": "{email} already had an account and is now a manager. They can sign in with their current password.",
       "errorTitle": "Couldn't invite"
     },
     "table": {
@@ -4287,24 +4287,24 @@
     },
     "remove": {
       "action": "Remove",
-      "title": "Remove {email} from the team?",
+      "title": "Remove {email} from the managers?",
       "message": "The account is deleted and the person can no longer sign in. You can invite them again later.",
       "confirm": "Remove",
       "cancel": "Cancel"
     },
     "errors": {
       "title": "Couldn't save",
-      "load": "Couldn't load the team.",
+      "load": "Couldn't load the managers.",
       "generic": "Something went wrong. Try again.",
       "INVALID_EMAIL": "Enter a valid email.",
-      "INVALID_TYPE": "Choose a user type.",
-      "ALREADY_MEMBER": "That person is already on your team.",
+      "INVALID_TYPE": "Choose a manager type.",
+      "ALREADY_MEMBER": "That person is already a manager.",
       "IN_OTHER_ORGANIZATION": "That email already belongs to another organization. Each person can only belong to one.",
       "TEAM_LIMIT_REACHED": "You've reached your plan's maximum number of accounts. Remove an account or change plan.",
-      "USER_LIMIT_REACHED": "There are no free seats in your plan: team accounts count as collaborators.",
+      "USER_LIMIT_REACHED": "There are no free seats in your plan: managers count as collaborators.",
       "OWNER_LOCKED": "The organization owner is always an Administrator.",
       "CANNOT_CHANGE_SELF": "You can't change or remove your own account.",
-      "NOT_FOUND": "That account is no longer on the team.",
+      "NOT_FOUND": "That account is no longer a manager.",
       "INVITE_FAILED": "Couldn't send the invitation. Try again.",
       "NOT_PENDING": "That person has already signed in: no invitation needed.",
       "NOT_ALLOWED": "You can't give permissions you don't have yourself."
@@ -4312,13 +4312,13 @@
     "strongerLocked": "This person has a type with permissions you don't have."
   },
   "UserTypes": {
-    "title": "User types",
-    "description": "What each team member can do in the app. The Administrator can do everything; Editor and Viewer come with the app and can be duplicated to create a similar type.",
+    "title": "Manager types",
+    "description": "What each manager can do in the app. The Administrator can do everything; Editor and Viewer come with the app and can be duplicated to create a similar type.",
     "add": "Add type",
     "copyOf": "Copy of {name}",
     "usage": {
       "label": "Custom",
-      "hint": "How many user types your organization can create. The maximum depends on the plan."
+      "hint": "How many manager types your organization can create. The maximum depends on the plan."
     },
     "table": {
       "name": "Name",
@@ -4336,8 +4336,8 @@
       "delete": "Delete"
     },
     "editor": {
-      "newTitle": "New user type",
-      "editTitle": "Edit user type",
+      "newTitle": "New manager type",
+      "editTitle": "Edit manager type",
       "viewTitle": "{name} permissions",
       "hint": "Tick what this type can do. Ticking an action also ticks that area's «View». Changes apply right away to everyone with this type.",
       "systemHint": "Built-in types can't be edited. For a similar one, use «Duplicate».",
@@ -4354,7 +4354,7 @@
     },
     "saved": {
       "title": "Type saved",
-      "created": "The «{name}» type was created. You can now give it to someone on the team.",
+      "created": "The «{name}» type was created. You can now give it to a manager.",
       "updated": "The «{name}» type was changed. Everyone with it now has these permissions."
     },
     "remove": {
@@ -4365,13 +4365,13 @@
     },
     "errors": {
       "title": "Couldn't save",
-      "load": "Couldn't load the user types.",
+      "load": "Couldn't load the manager types.",
       "generic": "Something went wrong. Try again.",
       "INVALID_NAME": "Enter a name of up to 80 characters.",
       "NO_PERMISSIONS": "Tick at least one permission.",
       "NAME_TAKEN": "There's already a type with that name.",
-      "TYPE_LIMIT_REACHED": "You've reached your plan's maximum number of user types. Delete one to create another.",
-      "TYPE_IN_USE": "Some team members have this type. Change their type before deleting it.",
+      "TYPE_LIMIT_REACHED": "You've reached your plan's maximum number of manager types. Delete one to create another.",
+      "TYPE_IN_USE": "Some managers have this type. Change their type before deleting it.",
       "SYSTEM_LOCKED": "Built-in types can't be edited or deleted.",
       "NOT_ALLOWED": "You can't give permissions you don't have yourself.",
       "NOT_FOUND": "That type no longer exists."
@@ -4380,7 +4380,7 @@
       "general": "General",
       "messages": "Messages",
       "automation": "Automations and metrics",
-      "admin": "Settings and Team"
+      "admin": "Settings and Managers"
     },
     "areas": {
       "dashboard": "Portal",
@@ -4390,12 +4390,12 @@
       "send": "Send",
       "scheduled": "Scheduled",
       "links": "Tracked links",
-      "questions": "Questions",
+      "questions": "Question tables",
       "media": "Media",
       "automations": "Automations",
       "analytics": "Metrics",
       "settings": "Settings",
-      "team": "Team"
+      "team": "Managers"
     },
     "permissions": {
       "dashboard_view": "View",
@@ -4432,7 +4432,7 @@
       "settings_audit_view": "Activity history: view",
       "team_view": "See who has access",
       "team_manage": "Invite, change type and remove",
-      "team_user_types": "Manage user types"
+      "team_user_types": "Manage manager types"
     }
   },
   "ChannelPending": {

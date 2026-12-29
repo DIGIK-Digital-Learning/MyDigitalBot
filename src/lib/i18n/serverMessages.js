@@ -967,13 +967,13 @@ export const SERVER_MESSAGES = [
   },
   {
     from: ["Team limit reached"],
-    pt: "A equipa atingiu o limite do plano.",
-    en: "The team has reached its plan limit.",
+    pt: "Chegaste ao máximo de gestores do teu plano.",
+    en: "You've reached your plan's maximum number of managers.",
   },
   {
     from: ["Already a member"],
-    pt: "Esta pessoa já está na equipa.",
-    en: "This person is already on the team.",
+    pt: "Esta pessoa já está nos Gestores.",
+    en: "This person is already a manager.",
   },
   {
     from: ["Name taken"],
