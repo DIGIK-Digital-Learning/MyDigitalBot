@@ -1299,8 +1299,8 @@
     "messageRead": "Mensagem lida",
     "messageUnread": "Mensagem por ler",
     "triggerDescriptions": {
-      "userCreated": "Enviar X minutos depois de um novo utilizador ser criado. No Teams, conta a partir do momento em que se liga ao bot.",
-      "userInactive": "Enviar X minutos após um período de inatividade do utilizador.",
+      "userCreated": "Enviar X dias depois de um novo utilizador ser criado. No Teams, conta a partir do momento em que se liga ao bot.",
+      "userInactive": "Enviar depois de o utilizador estar X dias sem escrever.",
       "messageRead": "Reservado para futuras automações com confirmação de leitura.",
       "messageUnread": "Reservado para futuras automações com mensagens por ler."
     },
@@ -1318,6 +1318,12 @@
       "runStatus": "Estado da execução",
       "queueDetails": "Detalhes da fila",
       "delay": "Atraso",
+      "delayLabels": {
+        "nextSend": "Próximo envio",
+        "lessThanDay": "Menos de 1 dia",
+        "days": "{days, plural, one {# dia} other {# dias}}",
+        "moreThanDays": "Mais de {days, plural, one {# dia} other {# dias}}"
+      },
       "assistant": "Assistente",
       "active": "Ativo",
       "activate": "Ativar",
@@ -1345,7 +1351,9 @@
       "anyAssistant": "Qualquer assistente",
       "anyAssistantFallback": "Qualquer assistente (fallback)",
       "assistantFallbackHelp": "As regras de inatividade específicas por assistente têm prioridade. “Qualquer assistente (fallback)” só se aplica quando o assistente atual do utilizador não tem uma regra de inatividade específica neste canal.",
-      "delay": "Atraso (minutos)",
+      "delay": "Atraso (dias)",
+      "delayHelp": "Com 0, a mensagem sai no próximo envio diário. Com mais dias, sai no primeiro envio depois de esse tempo passar. Os envios são feitos uma vez por dia, por volta das 13h no inverno e das 14h no verão (hora de Portugal continental).",
+      "delayKeep": "Esta automação tem um atraso de {minutes, plural, one {# minuto} other {# minutos}}. Deixa o campo vazio para o manter ou escreve os dias que queres.",
       "message": "Mensagem",
       "openingHint": "Se o contacto estiver fora da janela de 24 horas, recebe primeiro a mensagem de abertura e esta mensagem fica em espera até responder.",
       "comingSoon": "em breve",
@@ -1365,7 +1373,7 @@
         },
         "invalidDelay": {
           "title": "Atraso inválido",
-          "message": "O atraso deve ser um número igual ou superior a 0 minutos."
+          "message": "Escreve o atraso em dias inteiros, a partir de 0."
         },
         "contentRequired": {
           "title": "Conteúdo em falta",

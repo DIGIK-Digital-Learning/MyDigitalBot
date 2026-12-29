@@ -1299,8 +1299,8 @@
     "messageRead": "Message read",
     "messageUnread": "Message unread",
     "triggerDescriptions": {
-      "userCreated": "Send X minutes after a new user is created. On Teams, it counts from the moment they connect to the bot.",
-      "userInactive": "Send X minutes after a period of user inactivity.",
+      "userCreated": "Send X days after a new user is created. On Teams, it counts from the moment they connect to the bot.",
+      "userInactive": "Send after the user has gone X days without writing.",
       "messageRead": "Reserved for future automations with read receipts.",
       "messageUnread": "Reserved for future automations with unread messages."
     },
@@ -1318,6 +1318,12 @@
       "runStatus": "Run status",
       "queueDetails": "Queue details",
       "delay": "Delay",
+      "delayLabels": {
+        "nextSend": "Next send",
+        "lessThanDay": "Less than 1 day",
+        "days": "{days, plural, one {# day} other {# days}}",
+        "moreThanDays": "More than {days, plural, one {# day} other {# days}}"
+      },
       "assistant": "Assistant",
       "active": "Active",
       "activate": "Activate",
@@ -1345,7 +1351,9 @@
       "anyAssistant": "Any assistant",
       "anyAssistantFallback": "Any assistant (fallback)",
       "assistantFallbackHelp": "Inactivity rules specific to an assistant take priority. “Any assistant (fallback)” only applies when the user's current assistant has no specific inactivity rule on this channel.",
-      "delay": "Delay (minutes)",
+      "delay": "Delay (days)",
+      "delayHelp": "With 0, the message goes out in the next daily send. With more days, it goes out in the first send after that time has passed. Messages are sent once a day, at around 1 pm in winter and 2 pm in summer (mainland Portugal time).",
+      "delayKeep": "This automation has a delay of {minutes, plural, one {# minute} other {# minutes}}. Leave the field empty to keep it, or enter the number of days you want.",
       "message": "Message",
       "openingHint": "If the contact is outside the 24-hour window, they first receive the opening message and this message is held until they reply.",
       "comingSoon": "coming soon",
@@ -1365,7 +1373,7 @@
         },
         "invalidDelay": {
           "title": "Invalid delay",
-          "message": "The delay must be a number equal to or greater than 0 minutes."
+          "message": "Enter the delay in whole days, starting from 0."
         },
         "contentRequired": {
           "title": "Content missing",
