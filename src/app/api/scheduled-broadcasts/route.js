@@ -1,6 +1,6 @@
 import { withSessionReadAccess } from "@/lib/db/readAccess";
 import { NextResponse } from "next/server";
-import { getOrgScheduledBroadcasts } from "@/lib/services/broadcast/scheduledBroadcasts.service";
+import { listScheduledBroadcasts } from "@/lib/services/broadcast/scheduledBroadcasts.service";
 import { handleApiError, requireOwnedOrg } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 
@@ -56,7 +56,7 @@ export async function GET(req) {
     if (orgAuth.error) return orgAuth.error;
 
     return await withSessionReadAccess(orgAuth, async () => {
-      const data = await getOrgScheduledBroadcasts(
+      const data = await listScheduledBroadcasts(
         orgAuth.orgId,
         { source },
       );

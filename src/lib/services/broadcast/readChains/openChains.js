@@ -16,6 +16,7 @@ import {
 } from "@/lib/repos/plans/adminDailySends.repo";
 import { dailySendsDayStart } from "@/lib/plans/dailySends";
 import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
+import { creatorEmails } from "@/lib/services/broadcast/creatorEmails";
 import { checkMessageContent } from "@/lib/services/plans/planLimits";
 
 /*
@@ -114,14 +115,22 @@ export async function listOpenChains(orgId, { deps = {} } = {}) {
   const list = deps.listOpenMessageChains || listOpenMessageChains;
   const rows = await list(orgId);
 
-  return (
-    rows
-      .map(summarizeChain)
-      /* Uma corrente a decorrer sem ninguém à espera já terminou. */
-      .filter(
-        (chain) => chain.status !== "running" || chain.recipientsWaiting > 0,
-      )
+  const chains = rows
+    .map(summarizeChain)
+    /* Uma corrente a decorrer sem ninguém à espera já terminou. */
+    .filter(
+      (chain) => chain.status !== "running" || chain.recipientsWaiting > 0,
+    );
+
+  const emails = await creatorEmails(
+    chains.map((chain) => chain.createdByUserId),
+    { deps },
   );
+
+  return chains.map((chain) => ({
+    ...chain,
+    createdByEmail: emails[chain.createdByUserId] ?? null,
+  }));
 }
 
 /**
