@@ -1,14 +1,16 @@
-import styles from "../analytics.module.css";
+"use client";
 
-/*
- * Sem título nem descrição: só as ações da página, que não vão para o PDF
- * (data-html2canvas-ignore). Por isso o cabeçalho não é uma secção do PDF:
- * sairia com 0 px de altura.
- */
+import { useTranslations } from "next-intl";
+
+import SharedPageHeader from "@/app/components/PageHeader/PageHeader";
+
+/* O nome da página e as ações, à direita. Não é uma secção do PDF. */
 export default function PageHeader({ children }) {
+  const t = useTranslations("Analytics");
+
   return (
-    <header className={styles.header}>
+    <SharedPageHeader title={t("title")} subtitle={t("description")}>
       {children}
-    </header>
+    </SharedPageHeader>
   );
 }

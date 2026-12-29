@@ -120,16 +120,16 @@ describe("submenu das Definições na barra lateral", () => {
     const en = JSON.parse(read("../../messages/en.json"));
     expect(pt.Settings.tabs).toEqual({
       organization: "Organização",
-      team: "Equipa",
-      userTypes: "Tipos de utilizador",
+      team: "Gestores",
+      userTypes: "Tipos de gestor",
       integrations: "Integrações",
       activity: "Histórico de atividade",
       plan: "Plano e pagamento",
     });
     expect(en.Settings.tabs).toEqual({
       organization: "Organization",
-      team: "Team",
-      userTypes: "User types",
+      team: "Managers",
+      userTypes: "Manager types",
       integrations: "Integrations",
       activity: "Activity history",
       plan: "Plan and billing",

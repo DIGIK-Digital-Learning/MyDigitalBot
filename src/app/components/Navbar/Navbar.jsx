@@ -76,7 +76,8 @@ export default function Navbar() {
     [pendingHref, pathNoLocale],
   );
 
-  const usersSectionActive = isActive("/users");
+  /* «Grupos Teams» está neste grupo, mas o endereço não começa por /users (#343). */
+  const usersSectionActive = isActive("/users") || isActive("/teams-groups");
   const broadcastSectionActive = isActive("/broadcast");
   const settingsSectionActive = isActive("/settings");
   const [usersOpen, setUsersOpen] = useState(usersSectionActive);
@@ -193,26 +194,26 @@ export default function Navbar() {
                 </button>
 
                 {usersOpen && (
-                  <div id="broadcast-subnav" className={styles.subnav}>
+                  <div id="users-subnav" className={styles.subnav}>
                     <Link
                       href="/users"
                       onClick={onNavClick("/users")}
-                      className={`${styles.navItem} ${
+                      className={`${styles.subnavItem} ${
                         isActive("/users") ? styles.active : ""
                       }`}
                     >
-                      <Users aria-hidden className={styles.icon} />
+                      <Users aria-hidden className={styles.subnavIcon} />
                       <span>{translation("Nav.users")}</span>
                     </Link>
 
                     <Link
                       href="/teams-groups"
                       onClick={onNavClick("/teams-groups")}
-                      className={`${styles.navItem} ${
+                      className={`${styles.subnavItem} ${
                         isActive("/teams-groups") ? styles.active : ""
                       }`}
                     >
-                      <UsersRound aria-hidden className={styles.icon} />
+                      <UsersRound aria-hidden className={styles.subnavIcon} />
                       <span>{translation("Nav.teamsGroups")}</span>
                     </Link>
                   </div>

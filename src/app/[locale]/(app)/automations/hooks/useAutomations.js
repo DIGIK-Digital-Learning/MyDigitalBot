@@ -8,7 +8,7 @@ import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
 import useRefreshOnReturn from "@/app/hooks/useRefreshOnReturn";
 import { TRIGGER_NOT_AVAILABLE } from "@/lib/automations/triggers";
-import { TEAMS_NOT_CONNECTED, WHATSAPP_NOT_CONNECTED } from "@/lib/whatsapp/channel";
+import { channelPendingTextKey } from "@/lib/whatsapp/channel";
 
 import {
   deleteAutomationRule,
@@ -157,11 +157,8 @@ export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
       if (await promptPlanLimit(data)) return;
 
       /* Canal ainda por ligar (#301): a automação não pode ficar ativa. */
-      if (
-        data?.code === WHATSAPP_NOT_CONNECTED ||
-        data?.code === TEAMS_NOT_CONNECTED
-      ) {
-        const which = data.code === TEAMS_NOT_CONNECTED ? "Teams" : "Whatsapp";
+      const which = channelPendingTextKey(data?.code);
+      if (which) {
         await showAlert({
           title: channelTranslation(`errorTitle${which}`),
           message: channelTranslation(`errorMessage${which}`),

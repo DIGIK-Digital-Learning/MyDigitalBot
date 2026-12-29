@@ -310,6 +310,66 @@ describe("ScheduledPage", () => {
     expect(callsTo(`/api/scheduled-broadcasts?orgId=${ORG_ID}`)).toHaveLength(2);
   });
 
+  describe("vídeo numa agendada antiga do WhatsApp (#338)", () => {
+    beforeEach(() => {
+      state.scheduled = [
+        scheduledRow({
+          channel: "whatsapp",
+          payload: {
+            orgId: ORG_ID,
+            message: "Reunião amanhã",
+            recipients: [{ userId: 1, name: "Pedro Silva" }],
+            files: [
+              { url: "https://x/aula.mp4", name: "aula.mp4", contentType: "video/mp4" },
+            ],
+          },
+        }),
+      ];
+    });
+
+    it("os detalhes dizem que o ficheiro não segue", async () => {
+      await renderPage();
+      fireEvent.click(
+        within(rowOf("Reunião amanhã")).getByRole("button", { name: "Actions.view" }),
+      );
+
+      expect(await screen.findByRole("note")).toHaveTextContent(
+        "ViewModal.whatsappFile",
+      );
+    });
+
+    it("guardar com o vídeo é recusado; depois de o tirar, guarda", async () => {
+      state.responses["PATCH /api/scheduled-broadcasts/s1"] = () =>
+        makeResponse({ item: scheduledRow({ channel: "whatsapp" }) });
+
+      await renderPage();
+      fireEvent.click(
+        within(rowOf("Reunião amanhã")).getByRole("button", { name: "Actions.edit" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      const save = within(dialog).getByRole("button", { name: "EditModal.save" });
+      fireEvent.click(save);
+
+      await waitFor(() =>
+        expect(appMocks.alert).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: "Alerts.saveError.title",
+            tone: "warning",
+          }),
+        ),
+      );
+      expect(callsTo("/api/scheduled-broadcasts/s1", "PATCH")).toHaveLength(0);
+
+      const fileRow = within(dialog).getByText("aula.mp4").parentElement.parentElement;
+      fireEvent.click(within(fileRow).getByRole("button", { name: "EditModal.remove" }));
+      fireEvent.click(save);
+
+      await waitFor(() =>
+        expect(callsTo("/api/scheduled-broadcasts/s1", "PATCH")).toHaveLength(1),
+      );
+    });
+  });
+
   it("cancela uma sequência agendada", async () => {
     state.responses["POST /api/message-chains/c1/cancel"] = () =>
       makeResponse({ action: "cancelled" });
@@ -437,6 +497,70 @@ describe("ScheduledPage", () => {
     render(<ScheduledPage />);
 
     expect(await screen.findByText("ViewModal.title")).toBeInTheDocument();
+  });
+
+  describe("filtro de estado e contadores (#340)", () => {
+    const row = (id, status, message) =>
+      scheduledRow({
+        id,
+        status,
+        payload: { ...scheduledRow().payload, message },
+      });
+
+    beforeEach(() => {
+      state.scheduled = [
+        scheduledRow(),
+        row("s2", "processing", "A sair agora"),
+        row("s3", "sent", "Já enviada"),
+        row("s4", "failed", "Correu mal"),
+        row("s5", "cancelled", "Já não vai"),
+      ];
+      state.chains = [chainRow({ status: "running" })];
+    });
+
+    const shown = () =>
+      ["Reunião amanhã", "A sair agora", "Bem-vindo à formação", "Já enviada", "Correu mal", "Já não vai"].filter(
+        (text) => screen.queryByRole("button", { name: text }),
+      );
+
+    function pickStatus(from, to) {
+      fireEvent.click(screen.getByRole("button", { name: `Statuses.${from}` }));
+      fireEvent.click(screen.getByRole("option", { name: `Statuses.${to}` }));
+    }
+
+    it("abre em «Ativas»: agendadas, a enviar e sequências a decorrer", async () => {
+      await renderPage();
+
+      expect(shown()).toEqual([
+        "Reunião amanhã",
+        "A sair agora",
+        "Bem-vindo à formação",
+      ]);
+    });
+
+    it("os outros estados continuam nos seus filtros e em «Todos»", async () => {
+      await renderPage();
+
+      pickStatus("active", "failed");
+      expect(shown()).toEqual(["Correu mal"]);
+
+      pickStatus("failed", "scheduled");
+      expect(shown()).toEqual(["Reunião amanhã"]);
+
+      pickStatus("scheduled", "all");
+      expect(shown()).toHaveLength(6);
+    });
+
+    it("conta as que estão a decorrer", async () => {
+      await renderPage();
+
+      const value = (key) =>
+        screen.getByText(`Stats.${key}`).parentElement.querySelector("strong")
+          .textContent;
+      expect(
+        ["total", "scheduled", "sending", "running", "failed"].map(value),
+      ).toEqual(["6", "1", "1", "1", "1"]);
+    });
   });
 
   it("a pesquisa filtra a tabela", async () => {

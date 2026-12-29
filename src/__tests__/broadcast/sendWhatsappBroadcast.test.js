@@ -476,6 +476,26 @@ describe("sendWhatsappBroadcast", () => {
     );
   });
 
+  it.each([
+    ["vídeo", { url: "https://x/aula.mp4", contentType: "video/mp4" }],
+    ["PDF", { url: "https://x/guia.pdf", contentType: "application/pdf" }],
+  ])("recusa um %s em vez de enviar só o texto (#338)", async (_, file) => {
+    mocks.isWindowOpenForUser.mockResolvedValue(true);
+
+    await expect(
+      sendWhatsappBroadcast({
+        orgId: 1,
+        message: "Olá",
+        files: [file],
+        recipients: [{ userId: 42 }],
+      }),
+    ).rejects.toMatchObject({
+      status: 400,
+      code: "WHATSAPP_FILE_NOT_SUPPORTED",
+    });
+    expect(mocks.fetch).not.toHaveBeenCalled();
+  });
+
   it("rejects a send with nothing to deliver", async () => {
     await expect(
       sendWhatsappBroadcast({ orgId: 1, recipients: [{ userId: 42 }] }),

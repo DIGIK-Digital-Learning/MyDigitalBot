@@ -25,7 +25,9 @@ export function dayMonthYear(isoDay) {
 export function attentionRank(org) {
   if (org.expired) return 0;
   /* Canais à espera de ligação (#301): a DIGIK tem de agir. */
-  if (org.whatsappConnected === false || org.teamsConnected === false) return 1;
+  if (org.whatsappConnected === false) return 1;
+  /* Com o Teams ativo e sem Tenant ID (#344), quem age é o cliente. */
+  if (org.teamsConnected === false && org.teamsDisabled !== false) return 1;
   if (org.expiresAt) return 2;
   if (org.overLimits?.length) return 3;
   return 4;

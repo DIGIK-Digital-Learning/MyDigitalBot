@@ -30,10 +30,17 @@ import { offerEmailsEnabled } from "@/lib/services/plans/offerNotices.service";
 import { recordSystemAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { AUDIT_ACTIONS } from "@/lib/audit/auditEvents";
 import {
+  getOrganizationChannels,
   setOrganizationTeamsEnabled,
   setOrganizationWhatsappChannel,
 } from "@/lib/repos/organizations/organizations.repo";
-import { hasTeamsChannel, hasWhatsappChannel } from "@/lib/whatsapp/channel";
+import {
+  TEAMS_TENANT_MISSING,
+  hasTeamsChannel,
+  hasWhatsappChannel,
+  isTeamsDisabled,
+  isTeamsTenantMissing,
+} from "@/lib/whatsapp/channel";
 
 import {
   LIMIT_COLUMNS,
@@ -192,6 +199,9 @@ export async function getAdminOverview({ now = new Date() } = {}) {
         /* À espera de ligação do WhatsApp (#301). */
         whatsappConnected: hasWhatsappChannel(org),
         teamsConnected: hasTeamsChannel(org),
+        /* O que falta no Teams: a DIGIK ligá-lo ou o Tenant ID (#344). */
+        teamsDisabled: isTeamsDisabled(org),
+        teamsTenantMissing: isTeamsTenantMissing(org),
         isPlatformOrg: isPlatformOrg(org.id),
         overLimits: limitsOver(usage, limits),
         plan: plan ? { id: plan.id, name: plan.name } : null,
@@ -546,13 +556,22 @@ export async function connectOrganizationWhatsapp({
 
 /**
  * A DIGIK liga o Teams de uma organização à espera (#301). Fica no
- * histórico do cliente.
+ * histórico do cliente. Sem o Tenant ID não se liga (#344): o bot não
+ * reconheceria ninguém dessa empresa.
  */
 export async function connectOrganizationTeams({
   orgId,
   adminOrgId,
-  deps = { setOrganizationTeamsEnabled, recordSystemAuditEvent },
+  deps = {
+    getOrganizationChannels,
+    setOrganizationTeamsEnabled,
+    recordSystemAuditEvent,
+  },
 }) {
+  const current = await deps.getOrganizationChannels(orgId);
+  if (!current) return { error: "ORG_NOT_FOUND" };
+  if (isTeamsTenantMissing(current)) return { error: TEAMS_TENANT_MISSING };
+
   const org = await deps.setOrganizationTeamsEnabled(orgId, true);
   if (!org) return { error: "ORG_NOT_FOUND" };
 

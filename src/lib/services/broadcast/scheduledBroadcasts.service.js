@@ -24,6 +24,7 @@ import {
 import { recordAuditEvent } from "@/lib/services/audit/recordAuditEvent";
 import { buildScheduledPayload } from "@/lib/services/broadcast/scheduledPayload";
 import { channelBlock } from "@/lib/services/broadcast/whatsappChannel";
+import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
 import {
   claimDailySend,
   getOrgLimits,
@@ -39,6 +40,14 @@ export { getOrgScheduledBroadcasts };
 const MUTABLE_STATUSES = new Set(["queued"]);
 
 const DELETABLE_STATUSES = new Set(["queued", "cancelled"]);
+
+/* Vídeos e documentos não saem pelo WhatsApp (#338): nem se agendam. */
+function assertWhatsappFiles(channel, payload) {
+  if (channel !== "whatsapp" || payload?.openingOnly) return;
+
+  const problem = whatsappFilesProblem({ files: payload?.files });
+  if (problem) throwHttpResponse(problem, 400);
+}
 
 /**
  * Agenda uma mensagem. `channel` já vem validado ("teams" ou "whatsapp")
@@ -103,6 +112,8 @@ export async function scheduleBroadcastForOrg(
       400,
     );
   }
+
+  assertWhatsappFiles(channel, payload);
 
   const built = await buildScheduledPayload({
     orgAuth,
@@ -201,6 +212,11 @@ export async function updateScheduledBroadcastForOrg(orgAuth, patch, { channel, 
    * validações do agendamento e o número de destinatários é recalculado.
    */
   if (payload !== undefined) {
+    /* Cancelar é sempre possível, mesmo com um ficheiro que não sai. */
+    if (patch.status !== "cancelled") {
+      assertWhatsappFiles(orgAuth.broadcast.channel, payload);
+    }
+
     const built = await buildScheduledPayload({
       orgAuth,
       channel: orgAuth.broadcast.channel,

@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader/PageHeader";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -81,6 +82,11 @@ export default function AutomationsPage() {
 
   return (
     <div className={styles.usersScreen}>
+      <PageHeader
+        title={translation("pageTitle")}
+        subtitle={translation("pageSubtitle")}
+      />
+
       <AutomationsToolbar
         q={q}
         onSearch={setQ}

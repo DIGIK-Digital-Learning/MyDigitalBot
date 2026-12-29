@@ -27,6 +27,7 @@ import {
 import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import useServerMessage from "@/app/hooks/useServerMessage";
+import { whatsappUnsupportedFile } from "@/lib/uploads/broadcastMedia";
 
 function getItemPayload(item) {
   return item?.payload && typeof item.payload === "object" ? item.payload : {};
@@ -390,6 +391,12 @@ export default function ScheduledViewModal({
   const isGroupItem = Boolean(getScheduledGroups(selectedItem));
 
   const files = useMemo(() => getFiles(payload, translation), [payload, translation]);
+
+  /* Vídeo ou documento que o WhatsApp não envia (#338). */
+  const unsupportedFile =
+    selectedItem?.channel === "whatsapp"
+      ? whatsappUnsupportedFile(files)
+      : null;
 
   const trackedLinks = Array.isArray(payload.trackedLinks)
     ? payload.trackedLinks
@@ -795,6 +802,15 @@ export default function ScheduledViewModal({
                 </a>
               ))}
             </div>
+
+            {unsupportedFile ? (
+              <div className={styles.deliveryErrorBox} role="note">
+                {translation("ViewModal.whatsappFile", {
+                  name:
+                    unsupportedFile.name || translation("EditModal.fileFallback"),
+                })}
+              </div>
+            ) : null}
           </div>
         ) : null}
 

@@ -21,6 +21,11 @@ export default function ScheduledStats({ translation, stats }) {
       </article>
 
       <article className={styles.statCard}>
+        <span className={styles.statLabel}>{translation("Stats.running")}</span>
+        <strong className={styles.statValue}>{stats.running}</strong>
+      </article>
+
+      <article className={styles.statCard}>
         <span className={styles.statLabel}>{translation("Stats.failed")}</span>
         <strong className={styles.statValue}>{stats.failed}</strong>
       </article>

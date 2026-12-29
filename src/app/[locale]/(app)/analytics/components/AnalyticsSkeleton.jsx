@@ -37,7 +37,7 @@ export default function AnalyticsSkeleton() {
         <StatsSkeleton count={4} className={styles.statsFour} />
       </SectionSkeleton>
       <SectionSkeleton>
-        <StatsSkeleton count={5} className={styles.statsFive} />
+        <StatsSkeleton count={4} className={styles.statsFour} />
       </SectionSkeleton>
       <div className={styles.columns}>
         <SectionSkeleton>

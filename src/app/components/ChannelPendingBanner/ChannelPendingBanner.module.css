@@ -8,3 +8,12 @@
   border-bottom: 1px solid #f3d98b;
   color: #6d4c00;
 }
+
+.banner p {
+  margin: 0;
+}
+
+.banner a {
+  color: inherit;
+  text-decoration: underline;
+}

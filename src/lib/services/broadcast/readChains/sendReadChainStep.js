@@ -1,5 +1,6 @@
 import { sendWhatsappBroadcast } from "@/lib/services/broadcast/sendWhatsappBroadcast";
 import { sendTeamsBroadcast } from "@/lib/services/broadcast/sendTeamsBroadcast";
+import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
 import { createMessage } from "@/lib/repos/conversations/messages.repo";
 import { getLatestUserThreadForChannel } from "@/lib/repos/conversations/threads.repo";
 import {
@@ -183,6 +184,31 @@ export async function sendReadChainStep({
   }
 
   const stepPayload = chainStep.payload || {};
+
+  /*
+   * Sequência criada antes do #338, com um vídeo ou um PDF num passo: a falha
+   * fica registada com o motivo, em vez de o passo sair sem o ficheiro.
+   */
+  const filesProblem = whatsappFilesProblem({ files: stepPayload.files });
+  if (filesProblem) {
+    await recordStepFailure({
+      chain,
+      chainRecipient,
+      chainStep,
+      stepIndex,
+      errorMessage: filesProblem.error,
+    });
+
+    return {
+      ok: false,
+      sent: false,
+      waitingForReply: false,
+      kind: "failed",
+      stepIndex,
+      error: filesProblem.error,
+      result: null,
+    };
+  }
 
   const result = await sendWhatsappBroadcast({
     orgId: chain.organization_id,

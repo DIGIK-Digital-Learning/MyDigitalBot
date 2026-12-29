@@ -41,7 +41,7 @@ export async function listOrganizationsWithPlan() {
   const { data, error } = await sb
     .from("organization")
     .select(
-      `id, name, owner_user_id, plan_started_at, ${LIMIT_OVERRIDES}, plan_id, channel_id, teams_enabled`,
+      `id, name, owner_user_id, plan_started_at, ${LIMIT_OVERRIDES}, plan_id, channel_id, teams_enabled, teams_tenant_id`,
     )
     .order("name", { ascending: true });
 

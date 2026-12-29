@@ -123,6 +123,37 @@ export function filterDeliveries(materialized, q, ruleMap) {
   );
 }
 
+/*
+ * O atraso pede-se em dias porque os envios só correm uma vez por dia (#346).
+ * A base continua a guardar minutos, por isso as regras antigas podem ter
+ * atrasos que não são dias certos.
+ */
+const MINUTES_PER_DAY = 24 * 60;
+
+export function daysToDelayMinutes(days) {
+  return days * MINUTES_PER_DAY;
+}
+
+/* Dias a pôr no formulário; null quando o atraso não é de dias certos. */
+export function delayMinutesToDays(minutes) {
+  const days = Number(minutes || 0) / MINUTES_PER_DAY;
+  return Number.isInteger(days) ? days : null;
+}
+
+/* Chave e valores do texto do atraso na lista de regras. */
+export function delayLabel(minutes) {
+  const total = Number(minutes || 0);
+  const days = Math.floor(total / MINUTES_PER_DAY);
+
+  if (total <= 0) return { key: "nextSend", values: {} };
+  if (days === 0) return { key: "lessThanDay", values: {} };
+
+  return {
+    key: total % MINUTES_PER_DAY === 0 ? "days" : "moreThanDays",
+    values: { days },
+  };
+}
+
 /* Chave de tradução do nome de um gatilho. */
 export function triggerLabelKey(value) {
   switch (value) {

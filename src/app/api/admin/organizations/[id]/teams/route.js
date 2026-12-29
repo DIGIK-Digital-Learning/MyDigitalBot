@@ -27,7 +27,7 @@ export async function POST(_req, { params }) {
     if (result.error) {
       return NextResponse.json(
         { error: result.error, code: result.error },
-        { status: 404 },
+        { status: result.error === "ORG_NOT_FOUND" ? 404 : 409 },
       );
     }
 

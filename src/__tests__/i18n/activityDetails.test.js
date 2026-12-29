@@ -39,7 +39,7 @@ describe("detalhes do histórico", () => {
     const texts = show(pt, "pt", details);
     expect(texts).toEqual(
       expect.arrayContaining([
-        "Tipo de utilizador: Leitor",
+        "Tipo de gestor: Leitor",
         "Já tinha conta: Não",
         "N.º da mensagem: 2",
         "Motivo: Compra",
@@ -48,7 +48,7 @@ describe("detalhes do histórico", () => {
     expect(texts.join()).not.toMatch(/Missing|existingAccount/);
 
     expect(show(en, "en", details)).toEqual(
-      expect.arrayContaining(["User type: Viewer", "Reason: Purchase"]),
+      expect.arrayContaining(["Manager type: Viewer", "Reason: Purchase"]),
     );
   });
 });

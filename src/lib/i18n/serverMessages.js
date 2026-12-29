@@ -130,6 +130,11 @@ export const SERVER_MESSAGES = [
     en: "Teams isn't connected for this organisation yet.",
   },
   {
+    from: ["The Microsoft Teams Tenant ID is missing for this organization"],
+    pt: "Falta o Tenant ID do Microsoft Teams. Preenche-o em Definições > Integrações.",
+    en: "The Microsoft Teams Tenant ID is missing. Fill it in under Settings > Integrations.",
+  },
+  {
     from: [
       "The bot is no longer in this group",
       "The bot is no longer in this group.",
@@ -223,6 +228,11 @@ export const SERVER_MESSAGES = [
     ],
     pt: "Escreve uma mensagem ou junta um ficheiro.",
     en: "Write a message or add a file.",
+  },
+  {
+    from: ["WhatsApp only supports images. Remove the file {name}."],
+    pt: "No WhatsApp só podes enviar imagens. Retira o ficheiro {name}.",
+    en: "On WhatsApp you can only send images. Remove the file {name}.",
   },
   {
     from: ["Unknown error", "Unknown send error."],
@@ -957,13 +967,13 @@ export const SERVER_MESSAGES = [
   },
   {
     from: ["Team limit reached"],
-    pt: "A equipa atingiu o limite do plano.",
-    en: "The team has reached its plan limit.",
+    pt: "Chegaste ao máximo de gestores do teu plano.",
+    en: "You've reached your plan's maximum number of managers.",
   },
   {
     from: ["Already a member"],
-    pt: "Esta pessoa já está na equipa.",
-    en: "This person is already on the team.",
+    pt: "Esta pessoa já está nos Gestores.",
+    en: "This person is already a manager.",
   },
   {
     from: ["Name taken"],

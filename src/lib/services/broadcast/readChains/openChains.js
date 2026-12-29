@@ -15,6 +15,7 @@ import {
   refundChainStepSends,
 } from "@/lib/repos/plans/adminDailySends.repo";
 import { dailySendsDayStart } from "@/lib/plans/dailySends";
+import { whatsappFilesProblem } from "@/lib/services/broadcast/whatsappFiles";
 import { checkMessageContent } from "@/lib/services/plans/planLimits";
 
 /*
@@ -80,6 +81,11 @@ export function summarizeChain(row) {
       fileCount:
         (step.payload?.files?.length || 0) +
         (step.payload?.imageUrls?.length || 0),
+      /* Vídeo ou documento que o WhatsApp não envia (#338), pelo nome. */
+      unsupportedFile:
+        row.channel === "whatsapp"
+          ? (whatsappFilesProblem({ files: step.payload?.files })?.file ?? null)
+          : null,
       hasQuestion: Boolean(step.payload?.question),
       delayMinutes: Number(step.payload?.delayAfterPreviousReadMinutes) || 0,
       /* Quantos destinatários já receberam esta mensagem. */

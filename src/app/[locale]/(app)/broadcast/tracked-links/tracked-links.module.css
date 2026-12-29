@@ -7,14 +7,6 @@
   width: 100%;
 }
 
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
 .headerLeft {
   display: flex;
   flex-direction: column;
@@ -418,10 +410,6 @@
 }
 
 @media (max-width: 900px) {
-  .header {
-    align-items: stretch;
-  }
-
   .stats {
     width: 100%;
   }

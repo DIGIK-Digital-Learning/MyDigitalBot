@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import { safeNumber } from "../lib/analytics.metrics";
+import { safeNumber, sendAttempts } from "../lib/analytics.metrics";
 import styles from "../analytics.module.css";
 import Section from "./Section";
 import Stat from "./Stat";
@@ -70,7 +70,7 @@ export default function OverviewSections({
         description={t("groups.activity.description", { period: periodLabel })}
         {...sectionProps("activity")}
       >
-        <div className={`${styles.stats} ${styles.statsFive}`}>
+        <div className={`${styles.stats} ${styles.statsFour}`}>
           <Stat
             label={t("cards.messages")}
             value={format(messages.total)}
@@ -80,21 +80,12 @@ export default function OverviewSections({
             })}
           />
           <Stat
-            label={t("cards.delivery")}
-            value={format(messages.delivered)}
-            meta={t("cards.deliveryHelper", {
-              read: format(messages.read),
-              failed: format(messages.failed),
-            })}
-            attention={safeNumber(messages.failed) > 0}
-          />
-          <Stat
             label={t("cards.readRate")}
             value={`${rates.readRate}%`}
             percent={rates.readRate}
             meta={t("cards.readRateHelper", {
               read: format(messages.read),
-              total: format(messages.total),
+              sent: format(messages.sent),
             })}
           />
           <Stat
@@ -103,7 +94,7 @@ export default function OverviewSections({
             percent={rates.failedMessageRate}
             meta={t("cards.failureRateHelper", {
               failed: format(messages.failed),
-              total: format(messages.total),
+              attempts: format(sendAttempts(messages)),
             })}
             attention={rates.failedMessageRate > 0}
           />

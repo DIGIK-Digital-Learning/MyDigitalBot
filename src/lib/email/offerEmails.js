@@ -24,7 +24,7 @@ const TEXTS = {
     help: "Alguma dúvida, ou queres mudar alguma coisa? Responde a este email.",
     limits: {
       users: "Utilizadores",
-      teamMembers: "Contas com login",
+      teamMembers: "Gestores",
       assistants: "Assistentes",
       automations: "Automações",
       dailyMessagesPerChannel: "Envios por dia (cada canal)",
@@ -46,7 +46,7 @@ const TEXTS = {
     help: "Any questions, or something to change? Just reply to this email.",
     limits: {
       users: "Users",
-      teamMembers: "Accounts with login",
+      teamMembers: "Managers",
       assistants: "Assistants",
       automations: "Automations",
       dailyMessagesPerChannel: "Sends per day (each channel)",

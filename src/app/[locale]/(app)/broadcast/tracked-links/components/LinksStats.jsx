@@ -1,6 +1,8 @@
+import PageHeader from "@/app/components/PageHeader/PageHeader";
+
 import styles from "../tracked-links.module.css";
 
-/* Links criados (contam para o plano) e links diferentes já enviados. */
+/* O nome da página e os números: links criados (contam para o plano) e links diferentes já enviados. */
 export default function LinksStats({
   createdCount,
   createdLimit,
@@ -9,7 +11,10 @@ export default function LinksStats({
   translation,
 }) {
   return (
-    <div className={styles.header}>
+    <PageHeader
+      title={translation("TrackedLinks.title")}
+      subtitle={translation("TrackedLinks.subtitle")}
+    >
       <div className={styles.stats}>
         {/* Os que contam para o plano (os eliminados não contam). */}
         <div
@@ -39,6 +44,6 @@ export default function LinksStats({
           <div className={styles.statValue}>{sentCount}</div>
         </div>
       </div>
-    </div>
+    </PageHeader>
   );
 }

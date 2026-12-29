@@ -87,7 +87,7 @@ export async function getAnalyticsOverview({ orgId, period }) {
 
     /**
      * Métricas das mensagens:
-     * total, canais, roles, entregues, lidas e falhadas.
+     * total, canais, roles, enviadas, lidas e falhadas.
      */
     getMessageMetrics(orgId, periodStart),
 

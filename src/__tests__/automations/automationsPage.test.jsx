@@ -180,7 +180,10 @@ describe("ecrã das automações", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Olá novo colega")).toBeInTheDocument();
     expect(screen.getByText("rulesTable.any")).toBeInTheDocument();
-    expect(screen.getByText("60 min")).toBeInTheDocument();
+    expect(screen.getByText("rulesTable.delayLabels.nextSend")).toBeInTheDocument();
+    expect(
+      screen.getByText("rulesTable.delayLabels.lessThanDay"),
+    ).toBeInTheDocument();
     expect(mocks.refreshOnReturn).toHaveBeenCalled();
     expect(mocks.reloadUsage).toHaveBeenCalled();
 

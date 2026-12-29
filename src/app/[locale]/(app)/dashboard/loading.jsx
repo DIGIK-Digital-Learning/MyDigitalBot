@@ -1,3 +1,5 @@
+import { SkeletonHeader } from "@/app/components/Skeleton/Skeleton";
+
 import { DashboardLoadingState } from "./components/DashboardLoadingState";
 import styles from "./dashboard.module.css";
 
@@ -5,6 +7,7 @@ import styles from "./dashboard.module.css";
 export default function Loading() {
   return (
     <main className={styles.page}>
+      <SkeletonHeader />
       <DashboardLoadingState />
     </main>
   );

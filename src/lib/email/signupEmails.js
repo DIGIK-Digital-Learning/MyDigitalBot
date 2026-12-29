@@ -67,7 +67,7 @@ const WELCOME = {
     intro: (c) =>
       `A conta da <strong>${c}</strong> está criada. Tens <strong>7 dias</strong> para experimentar o MyDigitalBot.`,
     channels:
-      "A equipa do MyDigitalBot vai ligar o WhatsApp e o Teams da tua empresa e avisa-te quando estiverem prontos. Até lá podes preparar tudo: criar assistentes, grupos e mensagens, e convidar colegas para a Equipa.",
+      "A equipa do MyDigitalBot vai ligar o WhatsApp e o Teams da tua empresa e avisa-te quando estiverem prontos. Até lá podes preparar tudo: criar assistentes, grupos e mensagens, e convidar outros gestores.",
     cta: "Abrir o MyDigitalBot",
     help: "Alguma dúvida? Responde a este email ou escreve para geral@digik.pt.",
   },
@@ -77,7 +77,7 @@ const WELCOME = {
     intro: (c) =>
       `The <strong>${c}</strong> account is ready. You have <strong>7 days</strong> to try MyDigitalBot.`,
     channels:
-      "The MyDigitalBot team will connect your company's WhatsApp and Teams and let you know when they're ready. Meanwhile you can set everything up: create assistants, groups and messages, and invite colleagues to your Team.",
+      "The MyDigitalBot team will connect your company's WhatsApp and Teams and let you know when they're ready. Meanwhile you can set everything up: create assistants, groups and messages, and invite other managers.",
     cta: "Open MyDigitalBot",
     help: "Any questions? Reply to this email or write to geral@digik.pt.",
   },

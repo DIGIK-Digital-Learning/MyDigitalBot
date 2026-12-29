@@ -24,6 +24,7 @@ import {
   questionExpiryDate,
 } from "@/lib/whatsapp/question";
 import { BroadcastError, normalizeFiles, isImageType } from "./shared";
+import { whatsappFilesProblem } from "./whatsappFiles";
 import {
   WHATSAPP_NOT_CONNECTED,
   hasWhatsappChannel,
@@ -366,6 +367,17 @@ export async function sendWhatsappBroadcast(input = {}) {
     .map((f) => f.url);
 
   const sendOpeningOnly = Boolean(openingOnly);
+
+  /*
+   * Última barreira (#338): apanha as agendadas antigas que ainda têm um
+   * vídeo ou um PDF. Falham com o motivo, em vez de saírem sem o ficheiro.
+   */
+  const filesProblem = sendOpeningOnly ? null : whatsappFilesProblem({ files });
+  if (filesProblem) {
+    const unsupported = new BroadcastError(filesProblem.error, 400);
+    unsupported.code = filesProblem.code;
+    throw unsupported;
+  }
 
   const parsed = parseQuestionOptions({ question: rawQuestion });
   if (parsed.error) throw new BroadcastError(parsed.error, 400);

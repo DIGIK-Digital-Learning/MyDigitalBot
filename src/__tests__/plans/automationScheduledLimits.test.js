@@ -179,6 +179,39 @@ describe("POST /api/broadcast/schedule — 100 agendadas", () => {
   });
 });
 
+describe("POST /api/broadcast/schedule — vídeo no WhatsApp (#338)", () => {
+  const scheduleVideo = (channel) =>
+    schedule(
+      json({
+        orgId: 1,
+        channel,
+        scheduledFor: "2099-01-01T12:00:00Z",
+        payload: {
+          recipients: [{ userId: 1 }],
+          files: [{ url: "https://x/aula.mp4", name: "aula.mp4", contentType: "video/mp4" }],
+        },
+      }),
+    );
+
+  beforeEach(() => mocks.countManualQueuedBroadcasts.mockResolvedValue(0));
+
+  it("não agenda no WhatsApp e diz qual é o ficheiro", async () => {
+    const response = await scheduleVideo("whatsapp");
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      code: "WHATSAPP_FILE_NOT_SUPPORTED",
+      file: "aula.mp4",
+    });
+    expect(mocks.createScheduledBroadcast).not.toHaveBeenCalled();
+  });
+
+  it("agenda no Teams", async () => {
+    expect((await scheduleVideo("teams")).status).toBe(200);
+    expect(mocks.createScheduledBroadcast).toHaveBeenCalled();
+  });
+});
+
 describe("countManualQueuedBroadcasts — só conta as agendadas à mão", () => {
   it("as das automações (de qualquer forma marcadas) não contam", async () => {
     const { countManualQueuedBroadcasts } = await vi.importActual(

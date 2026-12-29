@@ -39,6 +39,26 @@ function row(overrides = {}) {
 }
 
 describe("listOpenChains", () => {
+  it("diz que ficheiro impede um passo de sair no WhatsApp, e só aí (#338)", async () => {
+    const steps = [
+      { step_index: 1, payload: { message: "a", files: [{ url: "https://x/a.png" }] } },
+      { step_index: 2, payload: { message: "b", files: [{ url: "https://x/guia.pdf" }] } },
+    ];
+    const list = (channel) =>
+      listOpenChains(7, {
+        deps: {
+          listOpenMessageChains: async () => [
+            row({ channel, message_chain_step: steps }),
+          ],
+        },
+      });
+
+    const [whatsapp] = await list("whatsapp");
+    const [teams] = await list("teams");
+    expect(whatsapp.steps.map((s) => s.unsupportedFile)).toEqual([null, "guia.pdf"]);
+    expect(teams.steps.map((s) => s.unsupportedFile)).toEqual([null, null]);
+  });
+
   it("resume cada corrente com os passos por ordem e o texto sem formatação", async () => {
     const [chain] = await listOpenChains(7, {
       deps: { listOpenMessageChains: async () => [row()] },

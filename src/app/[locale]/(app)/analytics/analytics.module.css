@@ -27,13 +27,6 @@
 
 /* ───────── Header ───────── */
 
-.header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
 .headerActions {
   display: flex;
   align-items: center;
@@ -262,10 +255,6 @@
   display: grid;
   gap: 1px;
   background: var(--an-border);
-}
-
-.statsFive {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .statsFour {
@@ -1106,15 +1095,6 @@ tr[data-medal="gold"] .rankingLabel {
 /* ───────── Responsive ───────── */
 
 @media (max-width: 1200px) {
-  .statsFive {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* Five cells in three columns leave a hole; let the last cell fill it. */
-  .statsFive > .stat:nth-child(5) {
-    grid-column: span 2;
-  }
-
   .statsFour {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1163,16 +1143,10 @@ tr[data-medal="gold"] .rankingLabel {
     height: calc(100vh - 24px);
   }
 
-  .header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .headerActions {
     justify-content: flex-start;
   }
 
-  .statsFive,
   .statsThree {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1205,14 +1179,12 @@ tr[data-medal="gold"] .rankingLabel {
     gap: 8px;
   }
 
-  .statsFive,
   .statsFour,
   .statsThree,
   .statsTwo {
     grid-template-columns: 1fr;
   }
 
-  .statsFive > .stat:nth-child(5),
   .statsThree > .stat:nth-child(3) {
     grid-column: auto;
   }
@@ -1236,8 +1208,8 @@ tr[data-medal="gold"] .rankingLabel {
 .exportWarning p { margin: 0; }
 
 /* Applied only to the cloned DOM used for PDF capture. */
-.exportingPdf .section,
-.exportingPdf .header { box-shadow: none; overflow: visible; }.exportingPdf .sectionActions,
+.exportingPdf .section { box-shadow: none; overflow: visible; }
+.exportingPdf .sectionActions,
 .exportingPdf .lcTooltip { visibility: hidden; }
 
 .exportingPdf .columns > .section:only-child,

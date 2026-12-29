@@ -7,31 +7,6 @@
   width: 100%;
 }
 
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  width: 100%;
-}
-
-.headerText {
-  min-width: 0;
-}
-
-/* Sem título: o botão "Nova mensagem" fica encostado à direita. */
-.headerActions {
-  justify-content: flex-end;
-}
-
-.title {
-  margin: 0;
-  font-size: 2rem;
-  line-height: 1.1;
-  color: #0f1c3f;
-}
-
 /*
  * Contador do limite do plano ("2 / 100", #186), no fim da barra dos filtros:
  * à altura do "Atualizar" e por cima das ações da tabela. O margin-left:auto
@@ -43,15 +18,9 @@
   margin-left: auto;
 }
 
-.subtitle {
-  margin: 6px 0 0;
-  color: var(--ui-muted, #6b7280);
-  font-size: 0.98rem;
-}
-
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   width: 100%;
 }
@@ -1552,6 +1521,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Cinco números em duas colunas: o total ocupa a primeira linha. */
+  .statsGrid > .statCard:first-child {
+    grid-column: 1 / -1;
+  }
+
   .formGrid,
   .detailGrid {
     grid-template-columns: 1fr;
@@ -1646,10 +1620,6 @@
 @media (max-width: 640px) {
   .statsGrid {
     grid-template-columns: 1fr;
-  }
-
-  .header {
-    align-items: stretch;
   }
 
   .modal {
@@ -1750,6 +1720,11 @@
 
 .chainStepMeta {
   color: var(--ui-muted, #6b7280);
+}
+
+/* Ficheiro que impede a mensagem de sair (#338). */
+.chainStepProblem {
+  color: #b42318;
 }
 
 /* Editar e Remover de cada mensagem da sequência, encostados à direita. */

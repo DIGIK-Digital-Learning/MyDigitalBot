@@ -927,7 +927,7 @@
     "broadcastCreate": "Send",
     "broadcastScheduled": "See Scheduled",
     "trackedLinks": "Tracked Links",
-    "questions": "Questions",
+    "questions": "Question tables",
     "media": "Media",
     "admin": "Admin",
     "login": "Login",
@@ -995,6 +995,8 @@
     "mainNavigation": "Main navigation"
   },
   "Users": {
+    "pageTitle": "Users",
+    "pageSubtitle": "The people who receive your messages and talk to the assistants.",
     "title": "Users",
     "searchPlaceholder": "Search",
     "manageTags": "Manage Groups",
@@ -1286,6 +1288,8 @@
     "retry": "Try again"
   },
   "Automations": {
+    "pageTitle": "Automations",
+    "pageSubtitle": "Messages that go out on their own when something happens, such as a new user joining.",
     "searchAutomations": "Search automations...",
     "runInactivity": "Run inactivity",
     "materialize": "Materialize",
@@ -1299,8 +1303,8 @@
     "messageRead": "Message read",
     "messageUnread": "Message unread",
     "triggerDescriptions": {
-      "userCreated": "Send X minutes after a new user is created. On Teams, it counts from the moment they connect to the bot.",
-      "userInactive": "Send X minutes after a period of user inactivity.",
+      "userCreated": "Send X days after a new user is created. On Teams, it counts from the moment they connect to the bot.",
+      "userInactive": "Send after the user has gone X days without writing.",
       "messageRead": "Reserved for future automations with read receipts.",
       "messageUnread": "Reserved for future automations with unread messages."
     },
@@ -1318,6 +1322,12 @@
       "runStatus": "Run status",
       "queueDetails": "Queue details",
       "delay": "Delay",
+      "delayLabels": {
+        "nextSend": "Next send",
+        "lessThanDay": "Less than 1 day",
+        "days": "{days, plural, one {# day} other {# days}}",
+        "moreThanDays": "More than {days, plural, one {# day} other {# days}}"
+      },
       "assistant": "Assistant",
       "active": "Active",
       "activate": "Activate",
@@ -1345,7 +1355,9 @@
       "anyAssistant": "Any assistant",
       "anyAssistantFallback": "Any assistant (fallback)",
       "assistantFallbackHelp": "Inactivity rules specific to an assistant take priority. “Any assistant (fallback)” only applies when the user's current assistant has no specific inactivity rule on this channel.",
-      "delay": "Delay (minutes)",
+      "delay": "Delay (days)",
+      "delayHelp": "With 0, the message goes out in the next daily send. With more days, it goes out in the first send after that time has passed. Messages are sent once a day, at around 1 pm in winter and 2 pm in summer (mainland Portugal time).",
+      "delayKeep": "This automation has a delay of {minutes, plural, one {# minute} other {# minutes}}. Leave the field empty to keep it, or enter the number of days you want.",
       "message": "Message",
       "openingHint": "If the contact is outside the 24-hour window, they first receive the opening message and this message is held until they reply.",
       "comingSoon": "coming soon",
@@ -1365,7 +1377,7 @@
         },
         "invalidDelay": {
           "title": "Invalid delay",
-          "message": "The delay must be a number equal to or greater than 0 minutes."
+          "message": "Enter the delay in whole days, starting from 0."
         },
         "contentRequired": {
           "title": "Content missing",
@@ -1467,6 +1479,8 @@
     "unknown": "Other / unknown"
   },
   "Broadcast": {
+    "pageTitle": "Send message",
+    "pageSubtitle": "Choose the channel, write the message and send it now or schedule it for later.",
     "title": "WhatsApp messages",
     "selected": "Selected:",
     "send": "Send",
@@ -1829,6 +1843,9 @@
       "addVideo": "Video",
       "addDocument": "Document",
       "fileTooLarge": "The file {name} is larger than {limit} MB.",
+      "whatsappFileNotSupported": "On WhatsApp you can only send images. Remove the file {name}.",
+      "whatsappImagesOnly": "On WhatsApp you can only send images. For videos and documents, use Teams.",
+      "teamsOnly": "Teams only",
       "whatsappImageTooLarge": "The image {name} is larger than 5 MB. On WhatsApp, images can be up to 5 MB.",
       "fileTypeNotAllowed": "The file {name} isn't supported. Use images (PNG, JPG, WebP, GIF), PDF or MP4.",
       "addLink": "Tracked link",
@@ -2094,7 +2111,7 @@
       }
     },
     "Title": "Scheduled messages",
-    "Subtitle": "Scheduled messages for organization {organization}",
+    "Subtitle": "Messages still to go out, sequences in progress and the history of scheduled sends.",
     "NewMessage": "New message",
     "Loading": "Loading scheduled messages...",
     "Timezone": "Timezone",
@@ -2103,6 +2120,7 @@
       "total": "Total",
       "scheduled": "Scheduled",
       "sending": "Sending",
+      "running": "Running",
       "failed": "Failed"
     },
     "Filters": {
@@ -2116,6 +2134,7 @@
       "whatsapp": "WhatsApp"
     },
     "Statuses": {
+      "active": "Active",
       "all": "All statuses",
       "scheduled": "Scheduled",
       "sending": "Sending",
@@ -2174,6 +2193,7 @@
       "trackedLinks": "Tracked links",
       "link": "Link {index}",
       "files": "Files",
+      "whatsappFile": "WhatsApp only accepts images: {name} can't be sent.",
       "file": "File {index}",
       "image": "Image {index}",
       "close": "Close"
@@ -2271,6 +2291,7 @@
       },
       "saveError": {
         "title": "Error saving changes",
+        "whatsappFile": "On WhatsApp you can only send images. Remove the file {name} to save.",
         "message": "Couldn't save the changes to the scheduled message."
       },
       "saveConflict": {
@@ -2400,8 +2421,8 @@
     }
   },
   "Questions": {
-    "title": "Questions",
-    "subtitle": "Results of the quizzes and open questions sent via WhatsApp and Teams.",
+    "title": "Question tables",
+    "subtitle": "Answers to the quizzes, polls and open questions sent via WhatsApp and Teams.",
     "totalQuestions": "Questions",
     "toReview": "To review",
     "search": "Search by question text",
@@ -2601,6 +2622,8 @@
     }
   },
   "Assistants": {
+    "pageTitle": "Assistants",
+    "pageSubtitle": "Create and set up the AI assistants that answer your users.",
     "myAssistants": "My Assistants",
     "createAssistant": "New assistant",
     "loadingOrg": "Loading organization…",
@@ -2986,7 +3009,7 @@
         "invalid_company": "Enter your company name.",
         "invalid_country": "Choose your country.",
         "terms_required": "To create an account you need to accept the Terms of Service.",
-        "domain_taken": "Your company already has a MyDigitalBot account. Ask its administrator to invite you to the Team.",
+        "domain_taken": "Your company already has a MyDigitalBot account. Ask its administrator to invite you as a manager.",
         "captcha_failed": "We couldn't confirm you're not a robot. Please try again.",
         "too_many": "Too many attempts. Wait a few minutes and try again.",
         "disabled": "Sign-up isn't available yet.",
@@ -3052,7 +3075,7 @@
   },
   "Analytics": {
     "title": "Analytics",
-    "description": "Activity, delivery, automations and links for the organization in the selected period.",
+    "description": "Activity, reads, automations and links for the organization in the selected period.",
     "updatedAt": "Updated at {time}",
     "retry": "Try again",
     "loading": "Loading analytics...",
@@ -3079,8 +3102,6 @@
       "assistants": "Assistants",
       "messages": "Messages",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
-      "delivery": "Delivery",
-      "deliveryHelper": "{read} read, {failed} failed.",
       "automations": "Automations",
       "automationsHelper": "{active} active, {paused} paused.",
       "automationRuns": "Automation runs",
@@ -3095,9 +3116,9 @@
       "assistantCoverage": "Assigned assistants",
       "assistantCoverageHelper": "{withAssistant}/{total} users with an assistant.",
       "readRate": "Read rate",
-      "readRateHelper": "{read}/{total} messages read.",
+      "readRateHelper": "{read} read out of {sent} sent.",
       "failureRate": "Failure rate",
-      "failureRateHelper": "{failed}/{total} messages failed.",
+      "failureRateHelper": "{failed} failed out of {attempts} send attempts.",
       "clickDensity": "Clicks per link",
       "clickDensityHelper": "{clicks} clicks on {links} links."
     },
@@ -3189,7 +3210,7 @@
       },
       "activity": {
         "title": "Activity",
-        "description": "Messages and delivery in the period: {period}."
+        "description": "Messages, reads and failures in the period: {period}. Rates only count what the platform sends to each person, not Teams groups."
       },
       "automations": {
         "title": "Automations",
@@ -3313,7 +3334,7 @@
         "teams": "Teams",
         "fromUser": "From user",
         "fromAssistant": "From assistant",
-        "delivered": "Delivered",
+        "sent": "Sent to people",
         "read": "Read",
         "failed": "Failed",
         "rulesTotal": "Rules",
@@ -3353,8 +3374,8 @@
       "media": "Media",
       "tracked_link": "Tracked links",
       "organization": "Organization",
-      "team_member": "Team",
-      "user_type": "User types"
+      "team_member": "Managers",
+      "user_type": "Manager types"
     },
     "Channels": {
       "whatsapp": "WhatsApp",
@@ -3403,13 +3424,13 @@
       "unknown": "Unknown action",
       "organization_plan_extended": "Plan extended",
       "organization_plan_end_changed": "Plan end changed",
-      "team_member_invited": "Person invited to the team",
-      "team_member_type_changed": "User type changed",
-      "team_member_removed": "Person removed from the team",
-      "team_member_invite_resent": "Invitation resent",
-      "user_type_created": "User type created",
-      "user_type_updated": "User type changed",
-      "user_type_deleted": "User type deleted",
+      "team_member_invited": "Manager invited",
+      "team_member_type_changed": "Manager's type changed",
+      "team_member_removed": "Manager removed",
+      "team_member_invite_resent": "Manager invitation resent",
+      "user_type_created": "Manager type created",
+      "user_type_updated": "Manager type edited",
+      "user_type_deleted": "Manager type deleted",
       "organization_whatsapp_connected": "WhatsApp connected",
       "organization_teams_connected": "Teams connected",
       "organization_limits_changed": "Limits changed"
@@ -3468,7 +3489,7 @@
         "sent": "Sent",
         "waitingForReply": "Waiting for reply",
         "error": "Error",
-        "type": "User type",
+        "type": "Manager type",
         "existingAccount": "Already had an account",
         "permissions": "Permissions",
         "renamedFrom": "Previous name",
@@ -3555,7 +3576,7 @@
       "noLimit": "no limit",
       "limits": {
         "users": "Users",
-        "teamMembers": "Accounts with login",
+        "teamMembers": "Managers",
         "assistants": "Assistants",
         "automations": "Automations",
         "dailyMessagesPerChannel": "Sends per day (each channel)",
@@ -3649,7 +3670,7 @@
       "description": "Configure the identifiers for the messaging platforms.",
       "teamsTitle": "Microsoft Teams",
       "tenantId": "Tenant ID",
-      "tenantIdHelp": "The Microsoft tenant identifier associated with this organization.",
+      "tenantIdHelp": "The Microsoft tenant identifier associated with this organization. Without it, nothing is sent over Teams.",
       "whatsappTitle": "WhatsApp Business",
       "wabaId": "Whatsapp Business Account ID",
       "namespace": "Namespace",
@@ -3663,8 +3684,8 @@
     },
     "tabs": {
       "organization": "Organization",
-      "team": "Team",
-      "userTypes": "User types",
+      "team": "Managers",
+      "userTypes": "Manager types",
       "integrations": "Integrations",
       "activity": "Activity history",
       "plan": "Plan and billing"
@@ -3695,20 +3716,20 @@
     },
     "limits": {
       "users": "Up to {count} collaborators",
-      "teamMembers": "Up to {count} Team accounts",
+      "teamMembers": "Up to {count} managers",
       "assistants": "Up to {count} assistants",
       "automations": "Up to {count} automations",
       "dailyMessagesPerChannel": "{count} sends per day on each channel",
-      "customUserTypes": "{count} custom user types",
+      "customUserTypes": "{count} custom manager types",
       "collaboratorWeeklyMessages": "{count} messages per collaborator per week on each channel"
     },
     "limitsUnlimited": {
       "users": "Unlimited collaborators",
-      "teamMembers": "Unlimited Team accounts",
+      "teamMembers": "Unlimited managers",
       "assistants": "Unlimited assistants",
       "automations": "Unlimited automations",
       "dailyMessagesPerChannel": "Unlimited daily sends",
-      "customUserTypes": "Unlimited user types",
+      "customUserTypes": "Unlimited manager types",
       "collaboratorWeeklyMessages": "Unlimited messages per collaborator"
     },
     "billing": {
@@ -3901,7 +3922,7 @@
       "messageFilesLabel": "Message files",
       "messageFilesHint": "Each message can carry up to this many files.",
       "usersLabel": "Users",
-      "usersHint": "Counts collaborators and team accounts: they share the same plan seats.",
+      "usersHint": "Counts collaborators and managers: they share the same plan seats.",
       "filesLabel": "Assistant files",
       "filesHint": "Each assistant can have up to this many files in its collection.",
       "assistantsLabel": "Assistants",
@@ -3973,6 +3994,8 @@
       },
       "teamsPending": "Waiting for Teams",
       "teamsConnect": "Connect Teams",
+      "teamsTenantMissing": "Teams without Tenant ID",
+      "teamsTenantHint": "The Microsoft Teams Tenant ID is missing. The customer fills it in under Settings > Integrations; only then can Teams be connected.",
       "teamsConfirmTitle": "Connect Teams?",
       "teamsConfirmMessage": "{org} will be able to send over Teams. First make sure the Teams bot reaches the people in this organisation.",
       "teamsConfirm": "Connect Teams",
@@ -3993,8 +4016,8 @@
     "limits": {
       "durationDays": "Duration (days)",
       "users": "Users",
-      "teamMembers": "Accounts with login",
-      "customUserTypes": "User types",
+      "teamMembers": "Managers",
+      "customUserTypes": "Manager types",
       "assistants": "Assistants",
       "assistantInstructionChars": "Instruction characters",
       "filesPerAssistant": "Files per assistant",
@@ -4210,14 +4233,14 @@
     }
   },
   "Permissions": {
-    "denied": "Your user type does not allow this.",
+    "denied": "Your manager type does not allow this.",
     "noPage": {
       "title": "No access to this page",
-      "description": "Your user type does not have access to this page. If you need it, ask an Administrator of your organization."
+      "description": "Your manager type does not have access to this page. If you need it, ask an Administrator of your organization."
     }
   },
   "Team": {
-    "title": "Team",
+    "title": "Managers",
     "description": "The people who sign in to your organization's app. Each account also takes one collaborator seat in the plan.",
     "owner": "Owner",
     "you": "You",
@@ -4232,18 +4255,18 @@
       "accounts": "Accounts",
       "accountsHint": "Accounts that sign in to the app, including the owner. The maximum depends on the plan.",
       "seats": "Seats",
-      "seatsHint": "Collaborators plus team accounts: they share the same plan seats."
+      "seatsHint": "Collaborators plus managers: they share the same plan seats."
     },
     "invite": {
       "email": "Email",
       "emailPlaceholder": "name@company.com",
-      "type": "User type",
+      "type": "Manager type",
       "button": "Invite",
       "sending": "Inviting…",
       "help": "The person gets an email with a link to choose a password and sign in. Each person can only belong to one organization.",
       "sentTitle": "Invitation sent",
       "sent": "We sent the invitation to {email}.",
-      "added": "{email} already had an account and joined the team. They can sign in with their current password.",
+      "added": "{email} already had an account and is now a manager. They can sign in with their current password.",
       "errorTitle": "Couldn't invite"
     },
     "table": {
@@ -4264,24 +4287,24 @@
     },
     "remove": {
       "action": "Remove",
-      "title": "Remove {email} from the team?",
+      "title": "Remove {email} from the managers?",
       "message": "The account is deleted and the person can no longer sign in. You can invite them again later.",
       "confirm": "Remove",
       "cancel": "Cancel"
     },
     "errors": {
       "title": "Couldn't save",
-      "load": "Couldn't load the team.",
+      "load": "Couldn't load the managers.",
       "generic": "Something went wrong. Try again.",
       "INVALID_EMAIL": "Enter a valid email.",
-      "INVALID_TYPE": "Choose a user type.",
-      "ALREADY_MEMBER": "That person is already on your team.",
+      "INVALID_TYPE": "Choose a manager type.",
+      "ALREADY_MEMBER": "That person is already a manager.",
       "IN_OTHER_ORGANIZATION": "That email already belongs to another organization. Each person can only belong to one.",
       "TEAM_LIMIT_REACHED": "You've reached your plan's maximum number of accounts. Remove an account or change plan.",
-      "USER_LIMIT_REACHED": "There are no free seats in your plan: team accounts count as collaborators.",
+      "USER_LIMIT_REACHED": "There are no free seats in your plan: managers count as collaborators.",
       "OWNER_LOCKED": "The organization owner is always an Administrator.",
       "CANNOT_CHANGE_SELF": "You can't change or remove your own account.",
-      "NOT_FOUND": "That account is no longer on the team.",
+      "NOT_FOUND": "That account is no longer a manager.",
       "INVITE_FAILED": "Couldn't send the invitation. Try again.",
       "NOT_PENDING": "That person has already signed in: no invitation needed.",
       "NOT_ALLOWED": "You can't give permissions you don't have yourself."
@@ -4289,13 +4312,13 @@
     "strongerLocked": "This person has a type with permissions you don't have."
   },
   "UserTypes": {
-    "title": "User types",
-    "description": "What each team member can do in the app. The Administrator can do everything; Editor and Viewer come with the app and can be duplicated to create a similar type.",
+    "title": "Manager types",
+    "description": "What each manager can do in the app. The Administrator can do everything; Editor and Viewer come with the app and can be duplicated to create a similar type.",
     "add": "Add type",
     "copyOf": "Copy of {name}",
     "usage": {
       "label": "Custom",
-      "hint": "How many user types your organization can create. The maximum depends on the plan."
+      "hint": "How many manager types your organization can create. The maximum depends on the plan."
     },
     "table": {
       "name": "Name",
@@ -4313,8 +4336,8 @@
       "delete": "Delete"
     },
     "editor": {
-      "newTitle": "New user type",
-      "editTitle": "Edit user type",
+      "newTitle": "New manager type",
+      "editTitle": "Edit manager type",
       "viewTitle": "{name} permissions",
       "hint": "Tick what this type can do. Ticking an action also ticks that area's «View». Changes apply right away to everyone with this type.",
       "systemHint": "Built-in types can't be edited. For a similar one, use «Duplicate».",
@@ -4331,7 +4354,7 @@
     },
     "saved": {
       "title": "Type saved",
-      "created": "The «{name}» type was created. You can now give it to someone on the team.",
+      "created": "The «{name}» type was created. You can now give it to a manager.",
       "updated": "The «{name}» type was changed. Everyone with it now has these permissions."
     },
     "remove": {
@@ -4342,13 +4365,13 @@
     },
     "errors": {
       "title": "Couldn't save",
-      "load": "Couldn't load the user types.",
+      "load": "Couldn't load the manager types.",
       "generic": "Something went wrong. Try again.",
       "INVALID_NAME": "Enter a name of up to 80 characters.",
       "NO_PERMISSIONS": "Tick at least one permission.",
       "NAME_TAKEN": "There's already a type with that name.",
-      "TYPE_LIMIT_REACHED": "You've reached your plan's maximum number of user types. Delete one to create another.",
-      "TYPE_IN_USE": "Some team members have this type. Change their type before deleting it.",
+      "TYPE_LIMIT_REACHED": "You've reached your plan's maximum number of manager types. Delete one to create another.",
+      "TYPE_IN_USE": "Some managers have this type. Change their type before deleting it.",
       "SYSTEM_LOCKED": "Built-in types can't be edited or deleted.",
       "NOT_ALLOWED": "You can't give permissions you don't have yourself.",
       "NOT_FOUND": "That type no longer exists."
@@ -4357,7 +4380,7 @@
       "general": "General",
       "messages": "Messages",
       "automation": "Automations and metrics",
-      "admin": "Settings and Team"
+      "admin": "Settings and Managers"
     },
     "areas": {
       "dashboard": "Portal",
@@ -4367,12 +4390,12 @@
       "send": "Send",
       "scheduled": "Scheduled",
       "links": "Tracked links",
-      "questions": "Questions",
+      "questions": "Question tables",
       "media": "Media",
       "automations": "Automations",
       "analytics": "Metrics",
       "settings": "Settings",
-      "team": "Team"
+      "team": "Managers"
     },
     "permissions": {
       "dashboard_view": "View",
@@ -4409,13 +4432,18 @@
       "settings_audit_view": "Activity history: view",
       "team_view": "See who has access",
       "team_manage": "Invite, change type and remove",
-      "team_user_types": "Manage user types"
+      "team_user_types": "Manage manager types"
     }
   },
   "ChannelPending": {
     "bannerWhatsapp": "WhatsApp isn't connected yet. The MyDigitalBot team will connect it and let you know. Until then you can set everything up, but nothing is sent over WhatsApp.",
     "bannerTeams": "Teams isn't available yet. The MyDigitalBot team will connect it and let you know. Until then you can set everything up, but nothing is sent over Teams.",
     "bannerBoth": "WhatsApp and Teams aren't connected yet. The MyDigitalBot team will connect them and let you know. Until then you can set everything up, but no messages are sent yet.",
+    "bannerTeamsTenant": "The Microsoft Teams Tenant ID is missing. Without it, nothing is sent over Teams.",
+    "bannerTeamsTenantLink": "Fill it in under Integrations",
+    "sendDisabledTeamsTenant": "The Microsoft Teams Tenant ID is missing, so you can't send from here yet.",
+    "errorTitleTeamsTenant": "Teams Tenant ID missing",
+    "errorMessageTeamsTenant": "Fill in the Microsoft Teams Tenant ID under Settings > Integrations to be able to send.",
     "sendDisabledWhatsapp": "WhatsApp isn't connected yet, so you can't send from here.",
     "sendDisabledTeams": "Teams isn't available yet, so you can't send from here.",
     "errorTitleWhatsapp": "WhatsApp not connected yet",

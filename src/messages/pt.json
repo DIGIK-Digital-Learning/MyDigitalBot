@@ -927,7 +927,7 @@
     "broadcastCreate": "Enviar",
     "broadcastScheduled": "Ver Agendadas",
     "trackedLinks": "Links Rastreados",
-    "questions": "Perguntas",
+    "questions": "Tabelas de perguntas",
     "media": "Multimédia",
     "admin": "Administração",
     "login": "Login",
@@ -995,6 +995,8 @@
     "mainNavigation": "Navegação principal"
   },
   "Users": {
+    "pageTitle": "Colaboradores",
+    "pageSubtitle": "As pessoas que recebem as mensagens e falam com os assistentes.",
     "title": "Utilizadores",
     "searchPlaceholder": "Procurar",
     "manageTags": "Gerir Grupos",
@@ -1286,6 +1288,8 @@
     "retry": "Tentar novamente"
   },
   "Automations": {
+    "pageTitle": "Automações",
+    "pageSubtitle": "Mensagens que saem sozinhas quando acontece um evento, como a entrada de um colaborador.",
     "searchAutomations": "Pesquisar automações...",
     "runInactivity": "Correr inatividade",
     "materialize": "Materializar",
@@ -1299,8 +1303,8 @@
     "messageRead": "Mensagem lida",
     "messageUnread": "Mensagem por ler",
     "triggerDescriptions": {
-      "userCreated": "Enviar X minutos depois de um novo utilizador ser criado. No Teams, conta a partir do momento em que se liga ao bot.",
-      "userInactive": "Enviar X minutos após um período de inatividade do utilizador.",
+      "userCreated": "Enviar X dias depois de um novo utilizador ser criado. No Teams, conta a partir do momento em que se liga ao bot.",
+      "userInactive": "Enviar depois de o utilizador estar X dias sem escrever.",
       "messageRead": "Reservado para futuras automações com confirmação de leitura.",
       "messageUnread": "Reservado para futuras automações com mensagens por ler."
     },
@@ -1318,6 +1322,12 @@
       "runStatus": "Estado da execução",
       "queueDetails": "Detalhes da fila",
       "delay": "Atraso",
+      "delayLabels": {
+        "nextSend": "Próximo envio",
+        "lessThanDay": "Menos de 1 dia",
+        "days": "{days, plural, one {# dia} other {# dias}}",
+        "moreThanDays": "Mais de {days, plural, one {# dia} other {# dias}}"
+      },
       "assistant": "Assistente",
       "active": "Ativo",
       "activate": "Ativar",
@@ -1345,7 +1355,9 @@
       "anyAssistant": "Qualquer assistente",
       "anyAssistantFallback": "Qualquer assistente (fallback)",
       "assistantFallbackHelp": "As regras de inatividade específicas por assistente têm prioridade. “Qualquer assistente (fallback)” só se aplica quando o assistente atual do utilizador não tem uma regra de inatividade específica neste canal.",
-      "delay": "Atraso (minutos)",
+      "delay": "Atraso (dias)",
+      "delayHelp": "Com 0, a mensagem sai no próximo envio diário. Com mais dias, sai no primeiro envio depois de esse tempo passar. Os envios são feitos uma vez por dia, por volta das 13h no inverno e das 14h no verão (hora de Portugal continental).",
+      "delayKeep": "Esta automação tem um atraso de {minutes, plural, one {# minuto} other {# minutos}}. Deixa o campo vazio para o manter ou escreve os dias que queres.",
       "message": "Mensagem",
       "openingHint": "Se o contacto estiver fora da janela de 24 horas, recebe primeiro a mensagem de abertura e esta mensagem fica em espera até responder.",
       "comingSoon": "em breve",
@@ -1365,7 +1377,7 @@
         },
         "invalidDelay": {
           "title": "Atraso inválido",
-          "message": "O atraso deve ser um número igual ou superior a 0 minutos."
+          "message": "Escreve o atraso em dias inteiros, a partir de 0."
         },
         "contentRequired": {
           "title": "Conteúdo em falta",
@@ -1467,6 +1479,8 @@
     "unknown": "Outro / desconhecido"
   },
   "Broadcast": {
+    "pageTitle": "Enviar mensagem",
+    "pageSubtitle": "Escolhe o canal, escreve a mensagem e envia já ou agenda para mais tarde.",
     "title": "Mensagens WhatsApp",
     "selected": "Selecionados:",
     "send": "Enviar",
@@ -1829,6 +1843,9 @@
       "addVideo": "Vídeo",
       "addDocument": "Documento",
       "fileTooLarge": "O ficheiro {name} tem mais de {limit} MB.",
+      "whatsappFileNotSupported": "No WhatsApp só podes enviar imagens. Retira o ficheiro {name}.",
+      "whatsappImagesOnly": "No WhatsApp só podes enviar imagens. Para vídeos e documentos, usa o Teams.",
+      "teamsOnly": "Só no Teams",
       "whatsappImageTooLarge": "A imagem {name} tem mais de 5 MB. No WhatsApp as imagens podem ter até 5 MB.",
       "fileTypeNotAllowed": "O ficheiro {name} não é suportado. Usa imagens (PNG, JPG, WebP, GIF), PDF ou MP4.",
       "addLink": "Link rastreado",
@@ -2094,7 +2111,7 @@
       }
     },
     "Title": "Mensagens agendadas",
-    "Subtitle": "Mensagens agendadas da organização {organization}",
+    "Subtitle": "As mensagens que ainda vão sair, as sequências a decorrer e o histórico de envios agendados.",
     "NewMessage": "Nova mensagem",
     "Loading": "A carregar mensagens agendadas...",
     "Timezone": "Fuso horário",
@@ -2103,6 +2120,7 @@
       "total": "Total",
       "scheduled": "Agendadas",
       "sending": "A enviar",
+      "running": "A decorrer",
       "failed": "Falhadas"
     },
     "Filters": {
@@ -2116,6 +2134,7 @@
       "whatsapp": "WhatsApp"
     },
     "Statuses": {
+      "active": "Ativas",
       "all": "Todos os estados",
       "scheduled": "Agendada",
       "sending": "A enviar",
@@ -2174,6 +2193,7 @@
       "trackedLinks": "Links rastreados",
       "link": "Link {index}",
       "files": "Ficheiros",
+      "whatsappFile": "O WhatsApp só aceita imagens: {name} não pode ser enviado.",
       "file": "Ficheiro {index}",
       "image": "Imagem {index}",
       "close": "Fechar"
@@ -2271,6 +2291,7 @@
       },
       "saveError": {
         "title": "Erro ao guardar alterações",
+        "whatsappFile": "No WhatsApp só podes enviar imagens. Retira o ficheiro {name} para guardar.",
         "message": "Não foi possível guardar as alterações à mensagem agendada."
       },
       "saveConflict": {
@@ -2400,8 +2421,8 @@
     }
   },
   "Questions": {
-    "title": "Perguntas",
-    "subtitle": "Resultados dos quizzes e das perguntas abertas enviadas por WhatsApp e Teams.",
+    "title": "Tabelas de perguntas",
+    "subtitle": "Respostas aos quizzes, às sondagens e às perguntas abertas enviadas por WhatsApp e Teams.",
     "totalQuestions": "Perguntas",
     "toReview": "Para rever",
     "search": "Procura pelo texto da pergunta",
@@ -2601,6 +2622,8 @@
     }
   },
   "Assistants": {
+    "pageTitle": "Assistentes",
+    "pageSubtitle": "Cria e configura os assistentes com IA que respondem aos colaboradores.",
     "myAssistants": "Os meus Assistentes",
     "createAssistant": "Novo assistente",
     "loadingOrg": "A carregar organização…",
@@ -2986,7 +3009,7 @@
         "invalid_company": "Escreve o nome da empresa.",
         "invalid_country": "Escolhe o país.",
         "terms_required": "Para criar a conta tens de aceitar os Termos de Utilização.",
-        "domain_taken": "A tua empresa já tem uma conta no MyDigitalBot. Pede ao administrador que te convide para a Equipa.",
+        "domain_taken": "A tua empresa já tem uma conta no MyDigitalBot. Pede ao administrador que te convide como gestor.",
         "captcha_failed": "Não foi possível confirmar que não és um robô. Tenta outra vez.",
         "too_many": "Demasiadas tentativas. Espera alguns minutos e tenta outra vez.",
         "disabled": "O registo ainda não está disponível.",
@@ -3052,7 +3075,7 @@
   },
   "Analytics": {
     "title": "Métricas",
-    "description": "Atividade, entrega, automações e links da organização no período selecionado.",
+    "description": "Atividade, leitura, automações e links da organização no período selecionado.",
     "updatedAt": "Atualizado às {time}",
     "retry": "Tentar novamente",
     "loading": "A carregar métricas...",
@@ -3079,8 +3102,6 @@
       "assistants": "Assistentes",
       "messages": "Mensagens",
       "messagesHelper": "{whatsapp} WhatsApp, {teams} Teams.",
-      "delivery": "Entrega",
-      "deliveryHelper": "{read} lidas, {failed} falhadas.",
       "automations": "Automações",
       "automationsHelper": "{active} ativas, {paused} pausadas.",
       "automationRuns": "Execuções de automação",
@@ -3095,9 +3116,9 @@
       "assistantCoverage": "Assistentes atribuídos",
       "assistantCoverageHelper": "{withAssistant}/{total} utilizadores com assistente.",
       "readRate": "Taxa de leitura",
-      "readRateHelper": "{read}/{total} mensagens lidas.",
+      "readRateHelper": "{read} lidas de {sent} enviadas.",
       "failureRate": "Taxa de falha",
-      "failureRateHelper": "{failed}/{total} mensagens falhadas.",
+      "failureRateHelper": "{failed} falhadas em {attempts} tentativas de envio.",
       "clickDensity": "Cliques por link",
       "clickDensityHelper": "{clicks} cliques em {links} links."
     },
@@ -3189,7 +3210,7 @@
       },
       "activity": {
         "title": "Atividade",
-        "description": "Mensagens e entrega no período: {period}."
+        "description": "Mensagens, leitura e falhas no período: {period}. As taxas contam só o que a plataforma envia a cada pessoa, sem grupos do Teams."
       },
       "automations": {
         "title": "Automações",
@@ -3313,7 +3334,7 @@
         "teams": "Teams",
         "fromUser": "Do utilizador",
         "fromAssistant": "Do assistente",
-        "delivered": "Entregues",
+        "sent": "Enviadas a pessoas",
         "read": "Lidas",
         "failed": "Falhadas",
         "rulesTotal": "Regras",
@@ -3353,8 +3374,8 @@
       "media": "Multimédia",
       "tracked_link": "Links rastreados",
       "organization": "Organização",
-      "team_member": "Equipa",
-      "user_type": "Tipos de utilizador"
+      "team_member": "Gestores",
+      "user_type": "Tipos de gestor"
     },
     "Channels": {
       "whatsapp": "WhatsApp",
@@ -3403,13 +3424,13 @@
       "unknown": "Ação desconhecida",
       "organization_plan_extended": "Plano prolongado",
       "organization_plan_end_changed": "Fim do plano alterado",
-      "team_member_invited": "Pessoa convidada para a Equipa",
-      "team_member_type_changed": "Tipo de utilizador mudado",
-      "team_member_removed": "Pessoa removida da Equipa",
-      "team_member_invite_resent": "Convite da Equipa reenviado",
-      "user_type_created": "Tipo de utilizador criado",
-      "user_type_updated": "Tipo de utilizador alterado",
-      "user_type_deleted": "Tipo de utilizador eliminado",
+      "team_member_invited": "Gestor convidado",
+      "team_member_type_changed": "Tipo de gestor mudado",
+      "team_member_removed": "Gestor removido",
+      "team_member_invite_resent": "Convite de gestor reenviado",
+      "user_type_created": "Tipo de gestor criado",
+      "user_type_updated": "Tipo de gestor alterado",
+      "user_type_deleted": "Tipo de gestor eliminado",
       "organization_whatsapp_connected": "WhatsApp ligado",
       "organization_teams_connected": "Teams ligado",
       "organization_limits_changed": "Limites alterados"
@@ -3468,7 +3489,7 @@
         "sent": "Enviadas",
         "waitingForReply": "À espera de resposta",
         "error": "Erro",
-        "type": "Tipo de utilizador",
+        "type": "Tipo de gestor",
         "existingAccount": "Já tinha conta",
         "permissions": "Permissões",
         "renamedFrom": "Nome anterior",
@@ -3555,7 +3576,7 @@
       "noLimit": "sem limite",
       "limits": {
         "users": "Utilizadores",
-        "teamMembers": "Contas com login",
+        "teamMembers": "Gestores",
         "assistants": "Assistentes",
         "automations": "Automações",
         "dailyMessagesPerChannel": "Envios por dia (cada canal)",
@@ -3649,7 +3670,7 @@
       "description": "Configura os identificadores das plataformas de mensagens.",
       "teamsTitle": "Microsoft Teams",
       "tenantId": "Tenant ID",
-      "tenantIdHelp": "Identificador do tenant Microsoft associado a esta organização.",
+      "tenantIdHelp": "Identificador do tenant Microsoft associado a esta organização. Sem ele, nada sai por Teams.",
       "whatsappTitle": "WhatsApp Business",
       "wabaId": "Whatsapp Business Account ID",
       "namespace": "Namespace",
@@ -3663,8 +3684,8 @@
     },
     "tabs": {
       "organization": "Organização",
-      "team": "Equipa",
-      "userTypes": "Tipos de utilizador",
+      "team": "Gestores",
+      "userTypes": "Tipos de gestor",
       "integrations": "Integrações",
       "activity": "Histórico de atividade",
       "plan": "Plano e pagamento"
@@ -3695,20 +3716,20 @@
     },
     "limits": {
       "users": "Até {count} colaboradores",
-      "teamMembers": "Até {count} contas na Equipa",
+      "teamMembers": "Até {count} gestores",
       "assistants": "Até {count} assistentes",
       "automations": "Até {count} automações",
       "dailyMessagesPerChannel": "{count} envios por dia em cada canal",
-      "customUserTypes": "{count} tipos de utilizador personalizados",
+      "customUserTypes": "{count} tipos de gestor personalizados",
       "collaboratorWeeklyMessages": "{count} mensagens por colaborador e por semana em cada canal"
     },
     "limitsUnlimited": {
       "users": "Colaboradores sem limite",
-      "teamMembers": "Contas na Equipa sem limite",
+      "teamMembers": "Gestores sem limite",
       "assistants": "Assistentes sem limite",
       "automations": "Automações sem limite",
       "dailyMessagesPerChannel": "Envios diários sem limite",
-      "customUserTypes": "Tipos de utilizador sem limite",
+      "customUserTypes": "Tipos de gestor sem limite",
       "collaboratorWeeklyMessages": "Mensagens por colaborador sem limite"
     },
     "billing": {
@@ -3901,7 +3922,7 @@
       "messageFilesLabel": "Ficheiros da mensagem",
       "messageFilesHint": "Cada mensagem pode levar até este número de ficheiros.",
       "usersLabel": "Utilizadores",
-      "usersHint": "Conta os colaboradores e as contas da Equipa: partilham os mesmos lugares do plano.",
+      "usersHint": "Conta os colaboradores e os gestores: partilham os mesmos lugares do plano.",
       "filesLabel": "Ficheiros do assistente",
       "filesHint": "Cada assistente pode ter até este número de ficheiros na coleção.",
       "assistantsLabel": "Assistentes",
@@ -3973,6 +3994,8 @@
       },
       "teamsPending": "À espera de Teams",
       "teamsConnect": "Ligar Teams",
+      "teamsTenantMissing": "Teams sem Tenant ID",
+      "teamsTenantHint": "Falta o Tenant ID do Microsoft Teams. O cliente preenche-o em Definições > Integrações; só depois se pode ligar.",
       "teamsConfirmTitle": "Ligar o Teams?",
       "teamsConfirmMessage": "A {org} passa a poder enviar por Teams. Confirma primeiro que o bot do Teams chega às pessoas desta organização.",
       "teamsConfirm": "Ligar Teams",
@@ -3993,8 +4016,8 @@
     "limits": {
       "durationDays": "Duração (dias)",
       "users": "Utilizadores",
-      "teamMembers": "Contas com login",
-      "customUserTypes": "Tipos de utilizador",
+      "teamMembers": "Gestores",
+      "customUserTypes": "Tipos de gestor",
       "assistants": "Assistentes",
       "assistantInstructionChars": "Caracteres das instruções",
       "filesPerAssistant": "Ficheiros por assistente",
@@ -4210,14 +4233,14 @@
     }
   },
   "Permissions": {
-    "denied": "O teu tipo de utilizador não permite fazer isto.",
+    "denied": "O teu tipo de gestor não permite fazer isto.",
     "noPage": {
       "title": "Sem acesso a esta página",
-      "description": "O teu tipo de utilizador não tem acesso a esta página. Se precisares, pede a um Administrador da tua organização."
+      "description": "O teu tipo de gestor não tem acesso a esta página. Se precisares, pede a um Administrador da tua organização."
     }
   },
   "Team": {
-    "title": "Equipa",
+    "title": "Gestores",
     "description": "As pessoas que entram na app da tua organização. Cada conta ocupa também um lugar de colaborador do plano.",
     "owner": "Dono",
     "you": "Tu",
@@ -4232,18 +4255,18 @@
       "accounts": "Contas",
       "accountsHint": "Contas que entram na app, incluindo o dono. O máximo depende do plano.",
       "seats": "Lugares",
-      "seatsHint": "Colaboradores mais contas da Equipa: partilham os mesmos lugares do plano."
+      "seatsHint": "Colaboradores mais gestores: partilham os mesmos lugares do plano."
     },
     "invite": {
       "email": "Email",
       "emailPlaceholder": "nome@empresa.pt",
-      "type": "Tipo de utilizador",
+      "type": "Tipo de gestor",
       "button": "Convidar",
       "sending": "A convidar…",
       "help": "A pessoa recebe um email com um link para escolher a palavra-passe e entrar. Cada pessoa só pode estar numa organização.",
       "sentTitle": "Convite enviado",
       "sent": "Enviámos o convite para {email}.",
-      "added": "{email} já tinha conta e entrou na Equipa. Pode entrar com a palavra-passe que já tem.",
+      "added": "{email} já tinha conta e passou a ser gestor. Pode entrar com a palavra-passe que já tem.",
       "errorTitle": "Não foi possível convidar"
     },
     "table": {
@@ -4264,24 +4287,24 @@
     },
     "remove": {
       "action": "Remover",
-      "title": "Remover {email} da Equipa?",
+      "title": "Remover {email} dos Gestores?",
       "message": "A conta é apagada e a pessoa deixa de entrar na app. Podes voltar a convidá-la mais tarde.",
       "confirm": "Remover",
       "cancel": "Cancelar"
     },
     "errors": {
       "title": "Não foi possível guardar",
-      "load": "Não foi possível carregar a Equipa.",
+      "load": "Não foi possível carregar os Gestores.",
       "generic": "Algo correu mal. Tenta novamente.",
       "INVALID_EMAIL": "Escreve um email válido.",
-      "INVALID_TYPE": "Escolhe um tipo de utilizador.",
-      "ALREADY_MEMBER": "Essa pessoa já está na tua Equipa.",
+      "INVALID_TYPE": "Escolhe um tipo de gestor.",
+      "ALREADY_MEMBER": "Essa pessoa já está nos Gestores.",
       "IN_OTHER_ORGANIZATION": "Esse email já pertence a outra organização. Cada pessoa só pode estar numa.",
       "TEAM_LIMIT_REACHED": "Chegaste ao máximo de contas do teu plano. Remove uma conta ou muda de plano.",
-      "USER_LIMIT_REACHED": "Não há lugares livres no teu plano: as contas da Equipa contam como colaboradores.",
+      "USER_LIMIT_REACHED": "Não há lugares livres no teu plano: os gestores contam como colaboradores.",
       "OWNER_LOCKED": "O dono da organização é sempre Administrador.",
       "CANNOT_CHANGE_SELF": "Não podes mudar nem remover a tua própria conta.",
-      "NOT_FOUND": "Essa conta já não está na Equipa.",
+      "NOT_FOUND": "Essa conta já não está nos Gestores.",
       "INVITE_FAILED": "Não foi possível enviar o convite. Tenta novamente.",
       "NOT_PENDING": "Essa pessoa já entrou na app: não precisa de convite.",
       "NOT_ALLOWED": "Não podes dar permissões que tu próprio não tens."
@@ -4289,13 +4312,13 @@
     "strongerLocked": "Esta pessoa tem um tipo com permissões que tu não tens."
   },
   "UserTypes": {
-    "title": "Tipos de utilizador",
-    "description": "O que cada pessoa da Equipa pode fazer na app. O Administrador pode tudo; o Editor e o Leitor vêm com a app e podem duplicar-se para criar um tipo parecido.",
+    "title": "Tipos de gestor",
+    "description": "O que cada gestor pode fazer na app. O Administrador pode tudo; o Editor e o Leitor vêm com a app e podem duplicar-se para criar um tipo parecido.",
     "add": "Adicionar tipo",
     "copyOf": "Cópia de {name}",
     "usage": {
       "label": "Personalizados",
-      "hint": "Quantos tipos de utilizador a tua organização pode criar. O máximo depende do plano."
+      "hint": "Quantos tipos de gestor a tua organização pode criar. O máximo depende do plano."
     },
     "table": {
       "name": "Nome",
@@ -4313,8 +4336,8 @@
       "delete": "Eliminar"
     },
     "editor": {
-      "newTitle": "Novo tipo de utilizador",
-      "editTitle": "Editar tipo de utilizador",
+      "newTitle": "Novo tipo de gestor",
+      "editTitle": "Editar tipo de gestor",
       "viewTitle": "Permissões do {name}",
       "hint": "Marca o que este tipo pode fazer. Ao marcar uma ação, o «Ver» da área marca-se sozinho. As mudanças valem logo para quem tem este tipo.",
       "systemHint": "Os tipos que vêm com a app não se editam. Para um parecido, usa «Duplicar».",
@@ -4331,7 +4354,7 @@
     },
     "saved": {
       "title": "Tipo guardado",
-      "created": "O tipo «{name}» foi criado. Já o podes dar a alguém na Equipa.",
+      "created": "O tipo «{name}» foi criado. Já o podes dar a um gestor.",
       "updated": "O tipo «{name}» foi alterado. Quem o tem passa a ter estas permissões."
     },
     "remove": {
@@ -4342,13 +4365,13 @@
     },
     "errors": {
       "title": "Não foi possível guardar",
-      "load": "Não foi possível carregar os tipos de utilizador.",
+      "load": "Não foi possível carregar os tipos de gestor.",
       "generic": "Algo correu mal. Tenta novamente.",
       "INVALID_NAME": "Escreve um nome com até 80 caracteres.",
       "NO_PERMISSIONS": "Marca pelo menos uma permissão.",
       "NAME_TAKEN": "Já existe um tipo com esse nome.",
-      "TYPE_LIMIT_REACHED": "Chegaste ao máximo de tipos de utilizador do teu plano. Elimina um para criar outro.",
-      "TYPE_IN_USE": "Há pessoas na Equipa com este tipo. Muda-lhes o tipo antes de o eliminar.",
+      "TYPE_LIMIT_REACHED": "Chegaste ao máximo de tipos de gestor do teu plano. Elimina um para criar outro.",
+      "TYPE_IN_USE": "Há gestores com este tipo. Muda-lhes o tipo antes de o eliminar.",
       "SYSTEM_LOCKED": "Os tipos que vêm com a app não se editam nem se eliminam.",
       "NOT_ALLOWED": "Não podes dar permissões que tu próprio não tens.",
       "NOT_FOUND": "Esse tipo já não existe."
@@ -4357,7 +4380,7 @@
       "general": "Geral",
       "messages": "Mensagens",
       "automation": "Automações e métricas",
-      "admin": "Definições e Equipa"
+      "admin": "Definições e Gestores"
     },
     "areas": {
       "dashboard": "Portal",
@@ -4367,12 +4390,12 @@
       "send": "Enviar",
       "scheduled": "Agendadas",
       "links": "Links rastreados",
-      "questions": "Perguntas",
+      "questions": "Tabelas de perguntas",
       "media": "Multimédia",
       "automations": "Automações",
       "analytics": "Métricas",
       "settings": "Definições",
-      "team": "Equipa"
+      "team": "Gestores"
     },
     "permissions": {
       "dashboard_view": "Ver",
@@ -4409,13 +4432,18 @@
       "settings_audit_view": "Histórico de atividade: ver",
       "team_view": "Ver quem tem acesso",
       "team_manage": "Convidar, mudar o tipo e remover",
-      "team_user_types": "Gerir tipos de utilizador"
+      "team_user_types": "Gerir tipos de gestor"
     }
   },
   "ChannelPending": {
     "bannerWhatsapp": "O WhatsApp ainda não está ligado. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por WhatsApp.",
     "bannerTeams": "O Teams ainda não está disponível. A equipa do MyDigitalBot vai ligá-lo e avisar-te. Até lá podes preparar tudo, mas nada sai por Teams.",
     "bannerBoth": "O WhatsApp e o Teams ainda não estão ligados. A equipa do MyDigitalBot vai ligá-los e avisar-te. Até lá podes preparar tudo, mas ainda não sai nenhuma mensagem.",
+    "bannerTeamsTenant": "Falta o Tenant ID do Microsoft Teams. Sem ele, nada sai por Teams.",
+    "bannerTeamsTenantLink": "Preencher nas Integrações",
+    "sendDisabledTeamsTenant": "Falta o Tenant ID do Microsoft Teams, por isso ainda não podes enviar por aqui.",
+    "errorTitleTeamsTenant": "Falta o Tenant ID do Teams",
+    "errorMessageTeamsTenant": "Preenche o Tenant ID do Microsoft Teams em Definições > Integrações para poderes enviar.",
     "sendDisabledWhatsapp": "O WhatsApp ainda não está ligado, por isso ainda não podes enviar por aqui.",
     "sendDisabledTeams": "O Teams ainda não está disponível, por isso ainda não podes enviar por aqui.",
     "errorTitleWhatsapp": "WhatsApp ainda não ligado",

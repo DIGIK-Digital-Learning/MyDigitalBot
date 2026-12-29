@@ -94,7 +94,7 @@ export async function getOrganizationChannels(orgId) {
   const sb = getSupabaseAdminClient();
   const { data, error } = await sb
     .from("organization")
-    .select("channel_id, teams_enabled")
+    .select("channel_id, teams_enabled, teams_tenant_id")
     .eq("id", orgId)
     .maybeSingle();
 

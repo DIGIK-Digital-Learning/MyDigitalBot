@@ -24,6 +24,9 @@ const storageMock = vi.hoisted(() => ({
   })),
 }));
 
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ children, ...props }) => <a {...props}>{children}</a>,
+}));
 vi.mock("@/utils/supabase/client", () => ({
   createClient: () => ({ storage: { from: () => storageMock } }),
 }));
@@ -224,6 +227,31 @@ describe("BroadcastPage", () => {
       expect(
         screen.getByText("ChannelPending.sendDisabledTeams"),
       ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+    });
+
+    it("Teams ativo mas sem Tenant ID: diz o que falta (#344)", async () => {
+      setDefaultAppMockReturns({
+        org: {
+          org: {
+            id: ORG_ID,
+            name: "Nova",
+            channel_id: null,
+            teams_enabled: true,
+            teams_tenant_id: null,
+          },
+          loading: false,
+        },
+      });
+
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+      expect(
+        screen.getByText("ChannelPending.sendDisabledTeamsTenant"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "ChannelPending.bannerTeamsTenantLink" }),
+      ).toHaveAttribute("href", "/settings/integrations");
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 
@@ -541,8 +569,8 @@ describe("BroadcastPage", () => {
       screen.getAllByRole("menuitem").map((item) => item.textContent),
     ).toEqual([
       "Broadcast.composer.addImage",
-      "Broadcast.composer.addVideo",
-      "Broadcast.composer.addDocument",
+      "Broadcast.composer.addVideoBroadcast.composer.teamsOnly",
+      "Broadcast.composer.addDocumentBroadcast.composer.teamsOnly",
       "Broadcast.composer.addLink",
       "Broadcast.suggest.title",
       "Broadcast.image.title",
@@ -1145,6 +1173,57 @@ describe("BroadcastPage", () => {
 
       expect(
         screen.getByText("Broadcast.composer.whatsappImageTooLarge:grande.png"),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Broadcast.send" }),
+      ).toBeDisabled();
+    });
+
+    const VIDEO = () => new File(["x"], "aula.mp4", { type: "video/mp4" });
+
+    it("no WhatsApp, recusa um vídeo antes de o enviar para o armazenamento (#338)", async () => {
+      await openWhatsapp();
+      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+
+      fireEvent.change(screen.getByTestId("file-input"), {
+        target: { files: [VIDEO()] },
+      });
+
+      await waitFor(() =>
+        expect(appMocks.alert).toHaveBeenCalledWith(
+          expect.objectContaining({
+            message: "Broadcast.composer.whatsappFileNotSupported:aula.mp4",
+          }),
+        ),
+      );
+      expect(storageMock.upload).not.toHaveBeenCalled();
+    });
+
+    it("um vídeo junto no Teams bloqueia o envio ao passar para o WhatsApp (#338)", async () => {
+      render(<BroadcastPage />);
+      await screen.findByText("Pedro Silva");
+
+      const blank = screen.queryByText("Broadcast.start.blank");
+      if (blank) fireEvent.click(blank);
+
+      fireEvent.change(screen.getByTestId("file-input"), {
+        target: { files: [VIDEO()] },
+      });
+      await waitFor(() => expect(storageMock.upload).toHaveBeenCalled());
+      await screen.findByText("aula.mp4");
+      fireEvent.click(screen.getByText("Pedro Silva"));
+      expect(
+        screen.getByRole("button", { name: "Broadcast.send" }),
+      ).toBeEnabled();
+
+      fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
+      const blankOnWhatsapp = screen.queryByText("Broadcast.start.blank");
+      if (blankOnWhatsapp) fireEvent.click(blankOnWhatsapp);
+
+      expect(
+        screen.getByText(
+          "Broadcast.composer.whatsappFileNotSupported:aula.mp4",
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Broadcast.send" }),

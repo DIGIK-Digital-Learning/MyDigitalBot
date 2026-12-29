@@ -1,4 +1,17 @@
 /* ===== LAYOUT ROOT ===== */
+/* O nome da página em cima e as três colunas por baixo, no espaço que sobra. */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.pageHead {
+  flex: 0 0 auto;
+  padding: 16px 24px 0;
+}
+
 .hub {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr) 380px;
@@ -9,7 +22,7 @@
    * assistentes é a lista que faz scroll, não a página. O mínimo evita
    * colunas espremidas em ecrãs muito baixos. Ver as regras :has() abaixo.
    */
-  height: 100%;
+  flex: 1 1 0;
   min-height: 520px;
   width: 100%;
   padding: 16px 24px 20px;
@@ -20,7 +33,7 @@
 /*
  * Só nesta página: a coluna principal da app fica com a altura do ecrã
  * (menos a barra de cima), e o conteúdo por baixo das faixas estica até ao
- * fundo. É isto que dá ao .hub uma altura certa para os 100%. Só com as três
+ * fundo. É isto que dá à .page uma altura certa para os 100%. Só com as três
  * colunas lado a lado: abaixo de 1200px o chat vai para baixo e a página
  * volta a crescer e a fazer scroll.
  */
@@ -659,8 +672,11 @@ body.modalOpen {
    * Aqui a página volta a crescer (o chat está por baixo), por isso é a lista
    * que tem um máximo: no máximo a altura do ecrã, e o resto faz scroll.
    */
-  .hub {
+  .page {
     height: auto;
+  }
+  .hub {
+    flex: none;
     min-height: 0;
     grid-template-columns: 240px minmax(0, 1fr);
     grid-template-areas:
@@ -682,6 +698,9 @@ body.modalOpen {
 
 /* Telemóvel e tablet: uma coluna, com a lista em cima e altura limitada. */
 @media (max-width: 900px) {
+  .pageHead {
+    padding: 12px 12px 0;
+  }
   .hub {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:

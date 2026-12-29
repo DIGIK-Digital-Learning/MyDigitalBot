@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/app/components/PageHeader/PageHeader";
 import { Search } from "lucide-react";
 
 import { SkeletonTable } from "@/app/components/Skeleton/Skeleton";
@@ -29,12 +30,10 @@ export default function MediaPage() {
 
   return (
     <div className={styles.screen}>
-      <div className={styles.header}>
-        <div className={styles.headerLeft}>
-          <h1 className={styles.title}>{translation("Media.title")}</h1>
-          <p className={styles.subtitle}>{translation("Media.subtitle")}</p>
-        </div>
-
+      <PageHeader
+        title={translation("Media.title")}
+        subtitle={translation("Media.subtitle")}
+      >
         <div className={styles.stats}>
           <div className={styles.statCard}>
             <div className={styles.statLabel}>
@@ -50,7 +49,7 @@ export default function MediaPage() {
             <div className={styles.statValue}>{items.length}</div>
           </div>
         </div>
-      </div>
+      </PageHeader>
 
       <div className={styles.toolbar}>
         <div className={styles.searchWrap}>

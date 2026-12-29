@@ -1,5 +1,6 @@
 import {
   Skeleton,
+  SkeletonHeader,
   SkeletonStatus,
   SkeletonText,
 } from "@/app/components/Skeleton/Skeleton";
@@ -52,21 +53,27 @@ export function DetailSkeleton({ label }) {
 /** A página inteira a carregar, com as três colunas (loading.jsx). */
 export default function AssistantsSkeleton() {
   return (
-    <SkeletonStatus className={styles.hub}>
-      <aside className={styles.listCol}>
-        <div className={styles.listHeader}>
-          <Skeleton width="55%" />
-        </div>
-        <div className={styles.list}>
-          <ListItems />
-        </div>
-      </aside>
-      <section className={styles.mainCol}>
-        <DetailCards />
-      </section>
-      <section className={styles.chatCol}>
-        <SkeletonText lines={3} />
-      </section>
+    <SkeletonStatus className={styles.page}>
+      <div className={styles.pageHead}>
+        <SkeletonHeader />
+      </div>
+
+      <div className={styles.hub}>
+        <aside className={styles.listCol}>
+          <div className={styles.listHeader}>
+            <Skeleton width="55%" />
+          </div>
+          <div className={styles.list}>
+            <ListItems />
+          </div>
+        </aside>
+        <section className={styles.mainCol}>
+          <DetailCards />
+        </section>
+        <section className={styles.chatCol}>
+          <SkeletonText lines={3} />
+        </section>
+      </div>
     </SkeletonStatus>
   );
 }

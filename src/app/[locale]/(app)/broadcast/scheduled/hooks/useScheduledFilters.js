@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 
 import {
+  ACTIVE_FILTER,
   CHANNEL_OPTIONS,
   STATUS_OPTIONS,
+  matchesStatusFilter,
   toDateInputValue,
 } from "../lib/scheduled.helpers";
 
@@ -13,7 +15,7 @@ export default function useScheduledFilters({ items, translation }) {
   const t = translation;
 
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("scheduled");
+  const [statusFilter, setStatusFilter] = useState(ACTIVE_FILTER);
   const [channelFilter, setChannelFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
 
@@ -30,8 +32,7 @@ export default function useScheduledFilters({ items, translation }) {
           .toLowerCase()
           .includes(query);
 
-      const matchesStatus =
-        statusFilter === "all" || item.status === statusFilter;
+      const matchesStatus = matchesStatusFilter(item.status, statusFilter);
       const matchesChannel =
         channelFilter === "all" || item.channel === channelFilter;
       const matchesDate =
@@ -62,6 +63,7 @@ export default function useScheduledFilters({ items, translation }) {
       total: items.length,
       scheduled: items.filter((item) => item.status === "scheduled").length,
       sending: items.filter((item) => item.status === "sending").length,
+      running: items.filter((item) => item.status === "running").length,
       failed: items.filter((item) => item.status === "failed").length,
     };
   }, [items]);

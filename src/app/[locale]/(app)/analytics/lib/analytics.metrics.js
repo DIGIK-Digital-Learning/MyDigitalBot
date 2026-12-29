@@ -125,13 +125,23 @@ export function metricGroups(metrics) {
 }
 
 /**
+ * Tentativas de envio: as mensagens que saíram mais as que falharam.
+ */
+export function sendAttempts(messages) {
+  return safeNumber(messages?.sent) + safeNumber(messages?.failed);
+}
+
+/**
  * Percentagens e contas calculadas para as células.
+ *
+ * Taxa de leitura = lidas ÷ enviadas; taxa de falha = falhadas ÷ tentativas
+ * (#339). O Excel usa as mesmas contas, em fórmula.
  */
 export function metricRates({ users, messages, trackedLinks, automations, scheduledBroadcasts }) {
   return {
     assistantCoverageRate: safePercent(users.withAssistant, users.total),
-    readRate: safePercent(messages.read, messages.total),
-    failedMessageRate: safePercent(messages.failed, messages.total),
+    readRate: safePercent(messages.read, messages.sent),
+    failedMessageRate: safePercent(messages.failed, sendAttempts(messages)),
     clicksPerLink:
       safeNumber(trackedLinks.totalLinks) > 0
         ? safeNumber(trackedLinks.totalClicks) / safeNumber(trackedLinks.totalLinks)

@@ -8,7 +8,11 @@ import usePermissions from "@/app/PermissionsContext";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { isTriggerAvailable } from "@/lib/automations/triggers";
 
-import { safeJsonParse, triggerLabelKey } from "../lib/automations.helpers";
+import {
+  delayLabel,
+  safeJsonParse,
+  triggerLabelKey,
+} from "../lib/automations.helpers";
 import styles from "../automations.module.css";
 import { triggerIcon } from "./triggerIcons";
 
@@ -50,6 +54,7 @@ export default function RulesTable({
             : null;
           const payload = safeJsonParse(rule.payload, {});
           const TriggerIcon = triggerIcon(rule.trigger_type);
+          const delay = delayLabel(rule.delay_minutes);
 
           return (
             <div
@@ -79,7 +84,9 @@ export default function RulesTable({
 
               <div className={styles.cellPhone}>{rule.channel}</div>
 
-              <div className={styles.cellPhone}>{rule.delay_minutes} min</div>
+              <div className={`${styles.cellPhone} ${styles.cellDelay}`}>
+                {translation(`rulesTable.delayLabels.${delay.key}`, delay.values)}
+              </div>
 
               <div className={styles.cellPhone}>
                 {assistant?.name || translation("rulesTable.any")}

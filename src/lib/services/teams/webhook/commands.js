@@ -7,13 +7,14 @@ import {
   updateUser,
 } from "@/lib/repos/users/user.repo";
 import { botText } from "@/lib/bot/botTexts";
-import { botLocale } from "@/lib/bot/botLanguage";
+import { botLocale, localeFromTeams } from "@/lib/bot/botLanguage";
 import {
   getAadObjectId,
   getConversationType,
   getFromId,
   getTenantId,
 } from "@/lib/teams/activity";
+import { replyLocale } from "@/lib/services/teams/webhook/replyLocale";
 import {
   assertAssistantMatchesOrganization,
   connectPersonalChat,
@@ -22,6 +23,27 @@ import {
   userBelongsToOrganization,
 } from "@/lib/services/teams/webhook/teamsUser";
 
+/* Sem organização, a única pista da língua é a do Teams (#241). */
+function orgNotConnected(activity) {
+  return botText(localeFromTeams(activity?.locale), "teamsOrgNotConnected");
+}
+
+/*
+ * O Teams não enviou tudo o que é preciso para ligar a conta. Quem escreve
+ * recebe o passo seguinte; o que falta fica no registo do servidor (#345).
+ */
+async function activityIncomplete(activity) {
+  console.warn("[TEAMS command] Missing required fields", {
+    tenantId: Boolean(getTenantId(activity)),
+    aadObjectId: Boolean(getAadObjectId(activity)),
+    teamsUserId: Boolean(getFromId(activity)),
+    conversationId: Boolean(activity?.conversation?.id),
+    serviceUrl: Boolean(activity?.serviceUrl),
+  });
+
+  return botText(await replyLocale(activity), "teamsActivityIncomplete");
+}
+
 async function cmdWhoAmI(activity) {
   const tenantId = getTenantId(activity);
 
@@ -29,10 +51,12 @@ async function cmdWhoAmI(activity) {
 
   const fromId = getFromId(activity);
 
+  const locale = await replyLocale(activity);
+
   return [
-    `Tenant ID: ${tenantId || "-"}`,
-    `From Id: ${fromId || "-"}`,
-    `Aad Object Id: ${aadObjectId || "-"}`,
+    `${botText(locale, "teamsIdCompany")}: ${tenantId || "-"}`,
+    `${botText(locale, "teamsIdUser")}: ${fromId || "-"}`,
+    `${botText(locale, "teamsIdMicrosoft")}: ${aadObjectId || "-"}`,
   ].join("<br>");
 }
 
@@ -48,23 +72,17 @@ async function cmdConnect(activity) {
   const serviceUrl = activity?.serviceUrl ?? null;
 
   if (!tenantId) {
-    return "The Tenant Id couldn't be detected. Please try again or contact support.";
+    return activityIncomplete(activity);
   }
 
   const org = await getOrganizationByTeamsTenantId(tenantId);
 
   if (!org) {
-    return "Your organization isn't registered in MyDigitalBot.com. Ask your admin or register it first.";
+    return orgNotConnected(activity);
   }
 
   if (!aadObjectId || !fromId || !conversationId || !serviceUrl) {
-    return [
-      "I'm missing required data to connect your account",
-      `AAD Object ID: ${aadObjectId || "-"}`,
-      `Teams User ID: ${fromId || "-"}`,
-      `Conversation ID: ${conversationId || "-"}`,
-      `ServiceUrl: ${serviceUrl || "-"}`,
-    ].join("<br>");
+    return activityIncomplete(activity);
   }
 
   const user = await getTeamsUserForOrganization({
@@ -73,11 +91,12 @@ async function cmdConnect(activity) {
   });
 
   if (!user) {
+    const locale = botLocale({ organization: org });
+
     return [
-      "You're not linked to a MyDigitalBot user in this organization.",
-      "Send this to your admin so they can check the account:",
-      `Tenant ID: ${tenantId}`,
-      `AAD Object ID: ${aadObjectId}`,
+      botText(locale, "teamsConnectNotLinked"),
+      `${botText(locale, "teamsIdCompany")}: ${tenantId}`,
+      `${botText(locale, "teamsIdMicrosoft")}: ${aadObjectId}`,
     ].join("<br>");
   }
 
@@ -96,7 +115,7 @@ async function cmdConnect(activity) {
     teamsFromId: fromId,
   }).catch(() => {});
 
-  return "Connected! You can now use the bot normally";
+  return botText(botLocale({ organization: org, user }), "teamsConnected");
 }
 
 /**
@@ -116,21 +135,21 @@ async function cmdRegister(activity) {
   const serviceUrl = activity?.serviceUrl ?? null;
 
   if (!tenantId) {
-    return "Couldn't read the Tenant ID from this message.";
+    return activityIncomplete(activity);
   }
 
   if (!aadObjectId || !fromId) {
-    return "I don't have access to your Teams IDs right now.";
+    return activityIncomplete(activity);
   }
 
   if (!conversationId || !serviceUrl) {
-    return "Missing conversationId/serviceUrl. Try again in a 1:1 chat.";
+    return activityIncomplete(activity);
   }
 
   const org = await getOrganizationByTeamsTenantId(tenantId);
 
   if (!org) {
-    return "Your organization isn't registered in MyDigitalBot.com. Ask your admin.";
+    return orgNotConnected(activity);
   }
 
   /*
@@ -140,11 +159,7 @@ async function cmdRegister(activity) {
 
   if (existingByAad) {
     if (!userBelongsToOrganization(existingByAad, org.id)) {
-      return (
-        "This Teams account is already linked " +
-        "to a user in another organization. " +
-        "Ask your administrator to correct the link."
-      );
+      return botText(botLocale({ organization: org }), "teamsLinkedElsewhere");
     }
 
     const assistant = await getAssistantById(existingByAad.assistant_id);
@@ -162,10 +177,9 @@ async function cmdRegister(activity) {
       teamsFromId: fromId,
     }).catch(() => {});
 
-    return (
-      "Obrigado por se registar na MyDigitalBot.<br>" +
-      "Agora poderás receber comunicações da Empresa e " +
-      "interagir com o teu Assistente Virtual."
+    return botText(
+      botLocale({ organization: org, user: existingByAad }),
+      "teamsRegistered",
     );
   }
 
@@ -196,26 +210,28 @@ async function cmdReconnect(args, activity) {
     : String(args || "").trim();
 
   if (!tenantId) {
-    return "Couldn't read the Tenant ID from this message.";
+    return activityIncomplete(activity);
   }
 
   if (!email) {
-    return "Usage: --reconnect email@example.com";
+    return botText(await replyLocale(activity), "teamsReconnectUsage");
   }
 
   if (!aadObjectId || !fromId) {
-    return "I don't have access to your Teams IDs right now.";
+    return activityIncomplete(activity);
   }
 
   if (!conversationId || !serviceUrl) {
-    return "Missing conversationId/serviceUrl. Try again in a 1:1 chat.";
+    return activityIncomplete(activity);
   }
 
   const org = await getOrganizationByTeamsTenantId(tenantId);
 
   if (!org) {
-    return "Your organization isn't registered in MyDigitalBot.com.";
+    return orgNotConnected(activity);
   }
+
+  const locale = botLocale({ organization: org });
 
   let userRef;
 
@@ -223,7 +239,7 @@ async function cmdReconnect(args, activity) {
     userRef = await getUserByEmail(email, tenantId);
   } catch (error) {
     if (error.code === "AMBIGUOUS_EMAIL_TENANT") {
-      return "That email exists multiple times in this tenant. Ask your admin to fix duplicates.";
+      return botText(locale, "teamsReconnectDuplicate");
     }
 
     throw error;
@@ -232,25 +248,19 @@ async function cmdReconnect(args, activity) {
   const userId = typeof userRef === "object" ? userRef?.id : userRef;
 
   if (!userId) {
-    return `No user found for ${email} in this tenant.`;
+    return botText(locale, "teamsReconnectNotFound", { email });
   }
 
   const fullUser = await getUserById(userId);
 
   if (!userBelongsToOrganization(fullUser, org.id)) {
-    return (
-      "The selected user does not belong to this organization. " +
-      "Ask your administrator to correct the account."
-    );
+    return botText(locale, "teamsReconnectOtherOrg");
   }
 
   const alreadyLinked = await getUserByAadObjectId(aadObjectId);
 
   if (!alreadyLinked || String(alreadyLinked.id) !== String(userId)) {
-    return (
-      "For security, an administrator must link this Teams identity " +
-      "to the requested account before reconnecting it."
-    );
+    return botText(locale, "teamsReconnectNotAllowed");
   }
 
   const assistant = await getAssistantById(fullUser.assistant_id);
@@ -270,17 +280,21 @@ async function cmdReconnect(args, activity) {
     userId,
   });
 
-  return `Linked Teams to ${email} and connected this conversation.`;
+  return botText(
+    botLocale({ organization: org, user: fullUser }),
+    "teamsReconnected",
+    { email },
+  );
 }
 
 /** Texto com que o bot responde a um comando. */
 export async function runCommand(cmd, activity) {
   switch (cmd.command) {
     case "help":
-      return `--help: Lista de Comandos<br>--status: Verificar o estado do MyDigitalBot<br>--whoami: Mostra os teus IDs do Teams<br>--assistentes: Trocar de assistente<br>--reconnect: Voltar a ligar ao banco de dados<br>--register: Ligar a tua conta do Teams à MyDigitalBot`;
+      return botText(await replyLocale(activity), "teamsHelp");
 
     case "status":
-      return "Bot is active";
+      return botText(await replyLocale(activity), "teamsStatus");
 
     case "whoami":
       return await cmdWhoAmI(activity);
@@ -295,9 +309,11 @@ export async function runCommand(cmd, activity) {
       return await cmdReconnect(cmd.args, activity);
 
     case "send":
-      return `Bem-vindo à aplicação MyDigitalBot.<br>Para começares a usar a aplicação, escreve --register.<br>Para mais opções, escreve --help`;
+      return botText(await replyLocale(activity), "teamsWelcome");
 
     default:
-      return `Comando desconhecido: ${cmd.command}<br>Tenta --help`;
+      return botText(await replyLocale(activity), "teamsUnknownCommand", {
+        command: `--${cmd.command}`,
+      });
   }
 }

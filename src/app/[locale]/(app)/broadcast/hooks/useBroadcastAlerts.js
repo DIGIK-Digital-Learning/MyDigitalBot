@@ -1,10 +1,8 @@
 "use client";
 
 import { dateLocale } from "@/i18n/dateLocale";
-import {
-  TEAMS_NOT_CONNECTED,
-  WHATSAPP_NOT_CONNECTED,
-} from "@/lib/whatsapp/channel";
+import { WHATSAPP_FILE_NOT_SUPPORTED } from "@/lib/uploads/broadcastMedia";
+import { channelPendingTextKey } from "@/lib/whatsapp/channel";
 
 import {
   formatDailyResetTime,
@@ -111,14 +109,27 @@ export default function useBroadcastAlerts({
     if (data?.code === "PLAN_EXPIRED") return promptPlanLimit(data);
 
     /* Canal ainda por ligar (#301). */
-    if (
-      data?.code === WHATSAPP_NOT_CONNECTED ||
-      data?.code === TEAMS_NOT_CONNECTED
-    ) {
-      const which = data.code === TEAMS_NOT_CONNECTED ? "Teams" : "Whatsapp";
+    const which = channelPendingTextKey(data?.code);
+    if (which) {
       await showAlert({
         title: translation(`ChannelPending.errorTitle${which}`),
         message: translation(`ChannelPending.errorMessage${which}`),
+        tone: "warning",
+      });
+      return true;
+    }
+
+    /* Vídeo ou documento no WhatsApp (#338). */
+    if (data?.code === WHATSAPP_FILE_NOT_SUPPORTED) {
+      const message = translation(
+        "Broadcast.composer.whatsappFileNotSupported",
+        { name: data.file },
+      );
+      await showAlert({
+        title: translation("Common.error"),
+        message: data.step
+          ? `${translation("Plans.limits.inStep", { step: data.step })} ${message}`
+          : message,
         tone: "warning",
       });
       return true;

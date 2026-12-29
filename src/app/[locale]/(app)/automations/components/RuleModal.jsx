@@ -2,6 +2,10 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import styles from "../automations.module.css";
+import {
+  daysToDelayMinutes,
+  delayMinutesToDays,
+} from "../lib/automations.helpers";
 import PillSelect from "@/app/components/PillSelect/PillSelect";
 import { useAlert } from "@/app/components/Alert/AlertProvider";
 
@@ -33,7 +37,7 @@ export function RuleModal({
   const [triggerType, setTriggerType] = useState("user.created");
   const [channel, setChannel] = useState("whatsapp");
   const [assistantId, setAssistantId] = useState("");
-  const [delayMinutes, setDelayMinutes] = useState("0");
+  const [delayDays, setDelayDays] = useState("0");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -45,11 +49,20 @@ export function RuleModal({
     setTriggerType(initialRule?.trigger_type || "user.created");
     setChannel(initialRule?.channel || "whatsapp");
     setAssistantId(initialRule?.assistant_id ?? "");
-    setDelayMinutes(String(initialRule?.delay_minutes ?? 0));
+    setDelayDays(String(delayMinutesToDays(initialRule?.delay_minutes) ?? ""));
     setMessage(payload.message || "");
   }, [initialRule, open, safeJsonParse]);
 
   if (!open) return null;
+
+  /*
+   * Regra antiga com um atraso que não é de dias certos (ex.: 90 minutos): o
+   * campo abre vazio e, se ninguém o preencher, o atraso fica como estava.
+   */
+  const keepsOldDelay =
+    delayDays === "" &&
+    isEdit &&
+    delayMinutesToDays(initialRule.delay_minutes) === null;
 
   const assistantOptions = [
     {
@@ -89,9 +102,10 @@ export function RuleModal({
       return;
     }
 
-    const parsedDelay = Number(delayMinutes);
+    const days = Number(delayDays);
+    const validDays = delayDays !== "" && Number.isInteger(days) && days >= 0;
 
-    if (!Number.isFinite(parsedDelay) || parsedDelay < 0) {
+    if (!keepsOldDelay && !validDays) {
       await showAlert({
         title: translation("alerts.invalidDelay.title"),
         message: translation("alerts.invalidDelay.message"),
@@ -117,7 +131,9 @@ export function RuleModal({
       trigger_type: triggerType,
       channel,
       assistant_id: assistantId === "" ? null : Number(assistantId),
-      delay_minutes: parsedDelay,
+      delay_minutes: keepsOldDelay
+        ? initialRule.delay_minutes
+        : daysToDelayMinutes(days),
       payload: { message },
     });
   }
@@ -180,14 +196,29 @@ export function RuleModal({
           </div>
 
           <div className={styles.formGroup}>
-            <label>{translation("delay")}</label>
+            <label htmlFor="automation-delay">{translation("delay")}</label>
             <input
+              id="automation-delay"
               type="number"
               min="0"
-              value={delayMinutes}
-              onChange={(e) => setDelayMinutes(e.target.value)}
-              required
+              step="1"
+              value={delayDays}
+              onChange={(e) => setDelayDays(e.target.value)}
+              aria-describedby="automation-delay-help"
             />
+            <div
+              id="automation-delay-help"
+              style={{ fontSize: 12, color: "#6b7280", marginTop: 6 }}
+            >
+              {keepsOldDelay && (
+                <p style={{ margin: "0 0 6px" }}>
+                  {translation("delayKeep", {
+                    minutes: initialRule.delay_minutes,
+                  })}
+                </p>
+              )}
+              {translation("delayHelp")}
+            </div>
           </div>
 
           <div className={styles.formGroup}>

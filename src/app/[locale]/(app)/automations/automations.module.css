@@ -420,6 +420,12 @@
   gap: 16px;
 }
 
+/* «Menos de 1 dia» passa para a linha de baixo em vez de ficar cortado. */
+.cellPhone.cellDelay {
+  white-space: normal;
+  overflow: visible;
+}
+
 .formGroup {
   display: flex;
   flex-direction: column;

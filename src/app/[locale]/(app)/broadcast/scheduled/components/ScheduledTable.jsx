@@ -281,6 +281,13 @@ export default function ScheduledTable({
                                     })}
                                   </span>
                                 ) : null}
+                                {step.unsupportedFile ? (
+                                  <span className={styles.chainStepProblem}>
+                                    {translation("ViewModal.whatsappFile", {
+                                      name: step.unsupportedFile,
+                                    })}
+                                  </span>
+                                ) : null}
                                 {step.hasQuestion ? (
                                   <span className={styles.chainStepMeta}>
                                     {translation("Chain.question")}

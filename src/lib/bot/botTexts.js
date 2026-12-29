@@ -45,10 +45,52 @@ export const BOT_TEXTS = {
       "A tua conta está ligada à MyDigitalBot.<br>Já podes receber comunicações da tua empresa e falar com o teu assistente.",
     teamsRegisterPersonalOnly:
       "O registo só está disponível na conversa privada com o bot.",
-    teamsTenantNotRegistered:
-      "Parece que o teu tenant não está registado e por causa disso não consegues utilizar este serviço.<br>Por favor vai a MyDigitalBot.com e regista a tua organização.",
-    teamsTenantNotRegisteredInstall:
-      "Este Tenant da Microsoft Teams não está registado em MyDigitalBot. Por favor contacta o teu administrador para registar esta Organização em MyDigitalBot.com.<br>Para mais ajuda escreve --help.",
+    teamsOrgNotConnected:
+      "A tua empresa ainda não está ligada à MyDigitalBot no Teams.<br>Pede ao administrador para a ligar na MyDigitalBot, em Definições > Integrações. Escreve --whoami para veres o ID da empresa de que ele vai precisar.",
+    teamsOrgNotConnectedGroup:
+      "A tua empresa ainda não está ligada à MyDigitalBot no Teams, por isso ainda não posso responder aqui.<br>Pede ao administrador para a ligar na MyDigitalBot, em Definições > Integrações.",
+
+    /* Ligar a conta do Teams (#345). Cada erro diz o que fazer a seguir. */
+    teamsConnected:
+      "A tua conta está ligada. Já podes falar comigo.<br>Para veres o que podes fazer, escreve --help.",
+    teamsReconnected:
+      "A tua conta do Teams está ligada a {email}. Já podes falar comigo.",
+    teamsActivityIncomplete:
+      "O Teams não me enviou os dados de que preciso para ligar a tua conta.<br>Volta a tentar na conversa privada comigo. Se continuar, fala com o administrador da tua empresa.",
+    teamsMessageUnreadable:
+      "Não consegui ler a tua mensagem.<br>Volta a enviá-la na conversa privada comigo. Se continuar, fala com o administrador da tua empresa.",
+    teamsConnectNotLinked:
+      "A tua conta do Teams ainda não está ligada à MyDigitalBot.<br>Escreve --register para a ligares. Se não resultar, envia estes dados ao administrador da tua empresa:",
+    teamsLinkedElsewhere:
+      "Esta conta do Teams já está ligada a outra empresa na MyDigitalBot.<br>Pede ao administrador da tua empresa para corrigir a ligação.",
+    teamsReconnectUsage:
+      "Falta o email. Escreve --reconnect e o teu email, por exemplo: --reconnect nome@empresa.pt",
+    teamsReconnectDuplicate:
+      "Esse email está repetido na tua empresa.<br>Pede ao administrador para corrigir os repetidos e volta a tentar.",
+    teamsReconnectNotFound:
+      "Não encontrei {email} na tua empresa.<br>Confirma se o email está bem escrito. Se estiver, pede ao administrador para te adicionar.",
+    teamsReconnectOtherOrg:
+      "Essa conta não pertence à tua empresa.<br>Confirma o email ou pede ao administrador para corrigir a conta.",
+    teamsReconnectNotAllowed:
+      "Por segurança, só podes voltar a ligar a conta que já é tua.<br>Escreve --register para ligares a conta com o email da tua conta Microsoft. Se não resultar, fala com o administrador da tua empresa.",
+    teamsInstallDone:
+      "Olá! A nossa conversa está ligada.<br>Já podes receber comunicações da tua empresa e falar com o teu assistente.",
+    teamsAddedToChannel:
+      "Fui adicionado a este canal. Menciona-me (@MyDigitalBot) para falares comigo.",
+    teamsAddedToChat:
+      "Fui adicionado a este chat. Menciona-me (@MyDigitalBot) para falares comigo.",
+
+    /* Comandos do Teams. Os nomes dos comandos não se traduzem. */
+    teamsHelp:
+      "--help: ver esta lista de comandos<br>--status: ver se o bot está a funcionar<br>--whoami: ver os teus dados de ligação ao Teams<br>--assistentes: trocar de assistente<br>--register: ligar a tua conta do Teams à MyDigitalBot<br>--reconnect e o teu email: voltar a ligar a tua conta",
+    teamsStatus: "O bot está a funcionar.",
+    teamsWelcome:
+      "Bem-vindo à MyDigitalBot.<br>Para começares, escreve --register.<br>Para mais opções, escreve --help.",
+    teamsUnknownCommand:
+      "Não conheço o comando {command}.<br>Escreve --help para veres a lista.",
+    teamsIdCompany: "ID da empresa (Tenant ID)",
+    teamsIdUser: "ID da tua conta no Teams (From ID)",
+    teamsIdMicrosoft: "ID da tua conta Microsoft (AAD Object ID)",
   },
   en: {
     quizCorrect: "Correct! ✅",
@@ -79,10 +121,50 @@ export const BOT_TEXTS = {
       "Your account is connected to MyDigitalBot.<br>You can now get messages from your company and talk to your assistant.",
     teamsRegisterPersonalOnly:
       "Registration is only available in your private chat with the bot.",
-    teamsTenantNotRegistered:
-      "It looks like your tenant isn't registered, so you can't use this service.<br>Please go to MyDigitalBot.com and register your organization.",
-    teamsTenantNotRegisteredInstall:
-      "This Microsoft Teams tenant isn't registered in MyDigitalBot. Please ask your administrator to register this organization at MyDigitalBot.com.<br>For more help, type --help.",
+    teamsOrgNotConnected:
+      "Your company isn't connected to MyDigitalBot on Teams yet.<br>Ask your administrator to connect it in MyDigitalBot, under Settings > Integrations. Type --whoami to see the company ID they will need.",
+    teamsOrgNotConnectedGroup:
+      "Your company isn't connected to MyDigitalBot on Teams yet, so I can't reply here.<br>Ask your administrator to connect it in MyDigitalBot, under Settings > Integrations.",
+
+    teamsConnected:
+      "Your account is connected. You can now talk to me.<br>To see what you can do, type --help.",
+    teamsReconnected:
+      "Your Teams account is connected to {email}. You can now talk to me.",
+    teamsActivityIncomplete:
+      "Teams didn't send me the details I need to connect your account.<br>Try again in your private chat with me. If it keeps happening, contact your company's administrator.",
+    teamsMessageUnreadable:
+      "I couldn't read your message.<br>Send it again in your private chat with me. If it keeps happening, contact your company's administrator.",
+    teamsConnectNotLinked:
+      "Your Teams account isn't connected to MyDigitalBot yet.<br>Type --register to connect it. If that doesn't work, send these details to your company's administrator:",
+    teamsLinkedElsewhere:
+      "This Teams account is already connected to another company in MyDigitalBot.<br>Ask your company's administrator to correct it.",
+    teamsReconnectUsage:
+      "The email is missing. Type --reconnect and your email, for example: --reconnect name@company.com",
+    teamsReconnectDuplicate:
+      "That email appears more than once in your company.<br>Ask your administrator to fix the duplicates and try again.",
+    teamsReconnectNotFound:
+      "I couldn't find {email} in your company.<br>Check that the email is spelled correctly. If it is, ask your administrator to add you.",
+    teamsReconnectOtherOrg:
+      "That account doesn't belong to your company.<br>Check the email or ask your administrator to correct the account.",
+    teamsReconnectNotAllowed:
+      "For security, you can only reconnect the account that is already yours.<br>Type --register to connect the account with your Microsoft account email. If that doesn't work, contact your company's administrator.",
+    teamsInstallDone:
+      "Hi! Our chat is connected.<br>You can now get messages from your company and talk to your assistant.",
+    teamsAddedToChannel:
+      "I've been added to this channel. Mention me (@MyDigitalBot) to talk to me.",
+    teamsAddedToChat:
+      "I've been added to this chat. Mention me (@MyDigitalBot) to talk to me.",
+
+    teamsHelp:
+      "--help: see this list of commands<br>--status: check that the bot is working<br>--whoami: see your Teams connection details<br>--assistants: switch assistant<br>--register: connect your Teams account to MyDigitalBot<br>--reconnect and your email: reconnect your account",
+    teamsStatus: "The bot is working.",
+    teamsWelcome:
+      "Welcome to MyDigitalBot.<br>To get started, type --register.<br>For more options, type --help.",
+    teamsUnknownCommand:
+      "I don't know the command {command}.<br>Type --help to see the list.",
+    teamsIdCompany: "Company ID (Tenant ID)",
+    teamsIdUser: "Your Teams account ID (From ID)",
+    teamsIdMicrosoft: "Your Microsoft account ID (AAD Object ID)",
   },
 };
 

@@ -96,6 +96,31 @@ describe("sendReadChainStep with a question step", () => {
     );
   });
 
+  it("um passo antigo com vídeo falha com o motivo registado (#338)", async () => {
+    const result = await sendReadChainStep({
+      chain: CHAIN,
+      chainRecipient: RECIPIENT,
+      chainStep: {
+        id: "step-2",
+        payload: {
+          message: "Vê a aula",
+          files: [{ url: "https://x/aula.mp4", name: "aula.mp4", contentType: "video/mp4" }],
+        },
+      },
+      stepIndex: 2,
+    });
+
+    const reason = "WhatsApp only supports images. Remove the file aula.mp4.";
+    expect(result).toMatchObject({ ok: false, sent: false, error: reason });
+    expect(mocks.sendWhatsappBroadcast).not.toHaveBeenCalled();
+    expect(mocks.createMessageChainDelivery).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "failed", errorMessage: reason }),
+    );
+    expect(mocks.markMessageChainDeliveryFailed).toHaveBeenCalledWith(
+      expect.objectContaining({ stepIndex: 2, errorMessage: reason }),
+    );
+  });
+
   it("sends a plain step without a question id", async () => {
     mocks.getLatestUserThreadForChannel.mockResolvedValue(null);
 

@@ -80,17 +80,36 @@ export default function ChannelConnections({ translation, org, busy, channels })
       ) : null}
       {org.teamsConnected === false ? (
         <>
-          <span className={styles.badge}>
-            {translation("Admin.organizations.teamsPending")}
-          </span>
-          <button
-            type="button"
-            className={styles.linkButton}
-            disabled={busy}
-            onClick={() => channels.connectTeams(org)}
+          <span
+            className={styles.badge}
+            title={
+              org.teamsTenantMissing
+                ? translation("Admin.organizations.teamsTenantHint")
+                : undefined
+            }
           >
-            {translation("Admin.organizations.teamsConnect")}
-          </button>
+            {translation(
+              org.teamsTenantMissing
+                ? "Admin.organizations.teamsTenantMissing"
+                : "Admin.organizations.teamsPending",
+            )}
+          </span>
+          {/* Sem o Tenant ID não se liga (#344); já ativo, só falta ele. */}
+          {org.teamsTenantMissing && !org.teamsDisabled ? null : (
+            <button
+              type="button"
+              className={styles.linkButton}
+              disabled={busy || org.teamsTenantMissing}
+              title={
+                org.teamsTenantMissing
+                  ? translation("Admin.organizations.teamsTenantHint")
+                  : undefined
+              }
+              onClick={() => channels.connectTeams(org)}
+            >
+              {translation("Admin.organizations.teamsConnect")}
+            </button>
+          )}
         </>
       ) : null}
     </>

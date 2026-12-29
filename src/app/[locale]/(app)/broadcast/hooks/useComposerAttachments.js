@@ -6,6 +6,7 @@ import {
   BROADCAST_MEDIA_ACCEPT,
   broadcastMediaRejection,
   isWhatsappImageTooLarge,
+  whatsappUnsupportedFile,
 } from "@/lib/uploads/broadcastMedia";
 
 import { uploadBroadcastFiles } from "../lib/broadcastUploads.api";
@@ -72,6 +73,19 @@ export default function useComposerAttachments({
       const reason =
         broadcastMediaRejection(contentTypeOf(file), file.size) ||
         (Number(file.size) > fileSizeLimitBytes ? "size" : null);
+
+      /* No WhatsApp só seguem imagens (#338). */
+      if (
+        !reason &&
+        channel === "whatsapp" &&
+        whatsappUnsupportedFile([{ contentType: contentTypeOf(file) }])
+      ) {
+        throw new Error(
+          translation("Broadcast.composer.whatsappFileNotSupported", {
+            name: file.name,
+          }),
+        );
+      }
 
       /* No WhatsApp, as imagens acima de 5 MB não chegam ao contacto. */
       if (
@@ -219,6 +233,20 @@ export default function useComposerAttachments({
   async function addFromMediaPicker(picked) {
     /* Ficheiros por mensagem (#187): a escolha a mais fica por juntar. */
     if (!(await acceptComposerFiles(picked.length))) return false;
+
+    /* No WhatsApp só seguem imagens (#338). */
+    const unsupported =
+      channel === "whatsapp" ? whatsappUnsupportedFile(picked) : null;
+    if (unsupported) {
+      await showAlert({
+        title: translation("Common.error"),
+        message: translation("Broadcast.composer.whatsappFileNotSupported", {
+          name: unsupported.name,
+        }),
+        tone: "warning",
+      });
+      return false;
+    }
 
     /* No WhatsApp, as imagens acima de 5 MB não chegam ao contacto. */
     const tooLarge =
