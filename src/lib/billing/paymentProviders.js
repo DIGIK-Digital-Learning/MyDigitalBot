@@ -15,6 +15,8 @@
  * src/lib/services/billing/planPurchase.service.js.
  */
 
+import { stripeProvider } from "@/lib/billing/stripeProvider";
+
 /*
  * Pagamento a fingir: leva a uma página «Pagamento de teste» com «Pagar» e
  * «Falhar». Nunca funciona na produção da Vercel (VERCEL_ENV=production),
@@ -37,7 +39,7 @@ export function isSimulatedPaymentAllowed(env = process.env) {
 
 const PROVIDERS = {
   simulated: simulatedProvider,
-  // stripe: stripeProvider,   ← o Diogo acrescenta aqui
+  stripe: stripeProvider,
 };
 
 /*
@@ -49,6 +51,10 @@ export function getPaymentProvider(env = process.env) {
   const provider = PROVIDERS[name];
   if (!provider) return { error: "PAYMENT_PROVIDER_UNKNOWN" };
   if (provider === simulatedProvider && !isSimulatedPaymentAllowed(env)) {
+    return { error: "PAYMENT_PROVIDER_NOT_CONFIGURED" };
+  }
+  /* Stripe escolhido mas sem chave: recusar antes de gravar a compra. */
+  if (provider === stripeProvider && !(env.STRIPE_SECRET_KEY || "").trim()) {
     return { error: "PAYMENT_PROVIDER_NOT_CONFIGURED" };
   }
   return { provider };

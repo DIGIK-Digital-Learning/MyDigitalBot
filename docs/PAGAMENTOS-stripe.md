@@ -5,6 +5,116 @@ a página **Definições → Plano e pagamento**, os dados de faturação, o reg
 das compras e a mudança de plano. Hoje o pagamento é **simulado**. Ligar o
 Stripe é trocar só essa peça.
 
+## Estado a 23/12 (branch `feature/stripe`)
+
+Feito no código, com testes; **ainda não testado contra o Stripe** (faltam as
+chaves de teste e o Stripe CLI):
+
+- `src/lib/billing/stripeProvider.js`: o fornecedor `stripe` (Checkout em
+  `mode: "subscription"`, `price_data` com o `amountCents` da loja).
+- `src/app/api/billing/webhook/route.js`: valida a assinatura com o corpo em
+  bruto e entrega o evento a `stripeWebhook.service.js`. A leitura dos eventos
+  é código puro, em `src/lib/billing/stripeEvent.js`.
+- `src/lib/services/billing/planSubscription.service.js`: troca de plano, fim
+  da subscrição e renovações.
+- `supabase/migrations/20261223120000_plan_subscription.sql`: **já corrida na
+  produção pelo Leonardo (23/12). Não voltar a correr.**
+
+Variáveis na Vercel: só em **Preview e só para a branch `feature/stripe`**.
+A staging ainda não conhece o Stripe: com `PAYMENT_PROVIDER=stripe` lá, o
+«Ativar plano» deixava de funcionar. Os links da Vercel pedem login, por isso
+os avisos do Stripe podem não chegar: testar no computador com `stripe listen`.
+
+Testes a fazer com uma organização de teste, antes do PR para a staging:
+pagamento, pagamento falhado, troca de plano, cancelamento e renovação.
+
+| Evento do Stripe | O que a loja faz |
+|---|---|
+| `checkout.session.completed` | confirma a compra **só se** `payment_status` for `paid`; senão espera |
+| `checkout.session.async_payment_succeeded` | confirma a compra |
+| `checkout.session.async_payment_failed`, `checkout.session.expired` | falha a compra |
+| `invoice.paid` | grava o pagamento em `plan_payment` (o primeiro e cada renovação) |
+| `invoice.payment_failed` | nada (o Stripe volta a tentar); fica no registo |
+| `customer.subscription.deleted` | termina o plano, **se** a subscrição for a da compra em vigor |
+
+Decisões tomadas nesta branch:
+
+1. **Trocar de plano.** Cada compra abre uma subscrição nova. Depois de a
+   compra nova ser confirmada, a loja cancela no Stripe a subscrição anterior
+   (`endSupersededPurchases`). **Sem acerto do mês já pago** (por confirmar com
+   a gestão). Se o cancelamento falhar, o webhook responde 500 e o aviso
+   repetido tenta outra vez.
+2. **Fim da subscrição.** A compra em vigor de uma organização é a de
+   `plan_applied_at` mais recente sem `ended_at`. O fim de uma subscrição
+   antiga (cancelada numa troca) não desliga o plano novo
+   (`endPlanForSubscription`).
+3. **Pagamento com confirmação posterior.** Ver a tabela. Recomenda-se abrir
+   só com cartão.
+4. **Renovações.** Uma linha em `plan_payment` por fatura do Stripe. Cobra-se
+   sempre o valor da compra; se o valor pago for diferente, fica um aviso no
+   registo.
+5. **Falha a meio da confirmação.** `confirmPlanPurchase` marca a compra como
+   paga, muda o plano e só então grava `plan_applied_at`. Um aviso repetido
+   que encontre a compra paga sem `plan_applied_at` acaba o trabalho.
+
+A configurar no painel do Stripe (modo de teste primeiro):
+
+- o endpoint do webhook, com os seis eventos da tabela;
+- em «Subscrições → gerir pagamentos falhados», **cancelar a subscrição**
+  quando as tentativas acabarem (é isso que faz chegar o
+  `customer.subscription.deleted`);
+- os métodos de pagamento aceites.
+
+### Fatura: Gestix
+
+Decidido pelo Diogo a 23/12: a fatura sai pela **Gestix**, a mesma conta da
+DIGIK Academy, e não pela Ifthenpay. A Gestix emite uma fatura-recibo por
+cada pagamento do Stripe e pergunta à app os dados de faturação do comprador,
+pelo email do pagamento:
+
+```
+GET /api/billing/gestix/buyer?email=<email do pagamento>
+Authorization: Bearer <token>
+```
+
+O contrato é o mesmo do serviço da Academy (`GESTIX_API.md`, 04/12/2026):
+`200` com `encontrado`, `nif`, `nif_valido_pt`, `nome`, `morada`,
+`codigo_postal`, `localidade`, `pais`; `404 {"encontrado": false}`; `401`;
+`400`; `500`. Acrescenta `regime_iva` (`pt_vat`, `eu_reverse_charge`,
+`outside_eu`), `iva_taxa` (23 ou 0) e `nome_vies`. A app procura a compra
+paga mais recente desse email (`plan_purchase.customer_email`) e devolve a
+faturação **atual** da organização.
+
+- O token não fica na app: na Vercel fica só o hash, em `GESTIX_TOKEN_HASH`
+  (sha256 em hex). O token vai para as Preferences da Gestix, nunca por email
+  nem chat. Sem `GESTIX_TOKEN_HASH`, a rota responde sempre `401`.
+- Para a Gestix, um `404` faz a fatura sair como «Consumidor final». Qualquer
+  outro erro deixa a fatura por emitir até se fazer «Retry».
+
+**Por confirmar com a Gestix** (antes de abrir a loja):
+
+1. A Gestix aceita **dois serviços** de dados de faturação na mesma conta (o
+   da Academy e este), ou só um? Se só um: ou o serviço da Academy passa a
+   perguntar a este quando não encontra o email, ou a Gestix separa por conta
+   Stripe.
+2. O MyDigitalBot vende pela **mesma conta Stripe** da Academy?
+3. Faturas **sem IVA**: em `eu_reverse_charge` e `outside_eu` o Stripe cobra
+   o valor sem IVA. A Gestix lê `regime_iva` e põe o motivo de isenção certo?
+   (O código de isenção decide-o a contabilidade.)
+4. **Renovações**: a Gestix fatura cada `invoice.paid` da subscrição, ou só o
+   primeiro pagamento?
+
+Para testar no computador:
+
+```
+stripe listen --forward-to localhost:3000/api/billing/webhook
+```
+
+com `PAYMENT_PROVIDER=stripe`, `STRIPE_SECRET_KEY` (chave **de teste**) e
+`STRIPE_WEBHOOK_SECRET` (o segredo que o `stripe listen` mostra) no
+`.env.local`. O `.env.local` aponta para a base de dados da produção: usar só
+uma organização de teste.
+
 ## Como funciona hoje
 
 1. O dono ou um Administrador abre `/settings/plan`, escolhe um plano
@@ -114,6 +224,7 @@ O `proxy.js` não toca em `/api`, por isso a rota recebe o pedido do Stripe sem 
 
 | Variável | Valor |
 |---|---|
+| `GESTIX_TOKEN_HASH` | hash sha256 (hex) do token da Gestix; ver «Fatura: Gestix» |
 | `PAYMENT_PROVIDER` | `stripe` (sem ela, a app usa o simulado; na produção recusa) |
 | `STRIPE_SECRET_KEY` | chave secreta (Secret) |
 | `STRIPE_WEBHOOK_SECRET` | segredo do webhook (Secret) |

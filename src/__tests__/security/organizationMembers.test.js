@@ -404,6 +404,10 @@ function guardCalls(source) {
 const NO_SESSION_ROUTES = [
   "assistants/[assistantId]/files",
   "auth/signout",
+  /* Webhook do Stripe: quem chama é o Stripe; a route valida a assinatura. */
+  "billing/webhook",
+  /* Gestix: quem chama é a Gestix, com o token dela. */
+  "billing/gestix/",
   "broadcast/read-chain/process-read",
   "contact",
   "cron/",
