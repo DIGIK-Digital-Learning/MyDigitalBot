@@ -1,8 +1,11 @@
 import {
+  CLOSED_CHAIN_STATUSES,
   closeMessageChain,
+  countClosedMessageChains,
   deleteUnsentChainQuestion,
   getMessageChainById,
   lastDeliveredChainStep,
+  listClosedMessageChains,
   listMessageChainSteps,
   listOpenMessageChains,
   messageChainStepTouched,
@@ -21,8 +24,8 @@ import { checkMessageContent } from "@/lib/services/plans/planLimits";
 
 /*
  * Correntes nas Mensagens agendadas: as que esperam pela hora (podem ser
- * canceladas) e as que estão a decorrer (podem ser paradas). As concluídas
- * não aparecem.
+ * canceladas) e as que estão a decorrer (podem ser paradas). As que já
+ * acabaram vêm à parte, por partes (listClosedChains, #355).
  */
 
 const PREVIEW_LENGTH = 140;
@@ -47,11 +50,38 @@ function stepPreview(payload) {
 /* Uma corrente tem sempre pelo menos 2 mensagens (como ao criar). */
 export const MIN_CHAIN_STEPS = 2;
 
-/* O estado mostrado: à espera da hora, a sair agora ou a decorrer. */
-function displayStatus(status) {
+/*
+ * O estado mostrado: à espera da hora, a sair agora, a decorrer ou como
+ * acabou. Uma corrente ativa sem ninguém à espera já terminou.
+ */
+function displayStatus(status, waiting) {
   if (status === "scheduled") return "scheduled";
   if (status === "processing") return "sending";
-  return "running";
+  if (status === "active") return waiting > 0 ? "running" : "completed";
+  return CLOSED_CHAIN_STATUSES.includes(status) ? status : "running";
+}
+
+const OPEN_DISPLAY_STATUSES = ["scheduled", "sending", "running"];
+
+/*
+ * Em que ponto está uma mensagem da corrente: já chegou a todos (sent) ou a
+ * alguns (partial), falhou (failed), tem hora marcada (scheduled), ainda
+ * espera a sua vez (waiting) ou já não vai sair (notSent).
+ */
+function stepStatus({ reached, total, failed, dueAt, open }) {
+  if (reached > 0) return reached >= total ? "sent" : "partial";
+  if (failed > 0) return "failed";
+  if (!open) return "notSent";
+  return dueAt ? "scheduled" : "waiting";
+}
+
+/* A primeira e a última de uma lista de datas ISO (null se não há nenhuma). */
+function earliest(dates) {
+  return dates.filter(Boolean).sort((a, b) => new Date(a) - new Date(b))[0] ?? null;
+}
+
+function latest(dates) {
+  return dates.filter(Boolean).sort((a, b) => new Date(b) - new Date(a))[0] ?? null;
 }
 
 export function summarizeChain(row) {
@@ -61,17 +91,73 @@ export function summarizeChain(row) {
   const recipients = row.message_chain_recipient || [];
   const deliveries = row.message_chain_delivery || [];
 
+  const recipientsWaiting = recipients.filter(
+    (recipient) => recipient.status === "active",
+  ).length;
+  const status = displayStatus(row.status, recipientsWaiting);
+  const open = OPEN_DISPLAY_STATUSES.includes(status);
+  const recipientCount = row.recipient_count || recipients.length;
+
+  /* As mensagens com hora marcada (o tempo de espera depois da leitura). */
+  const due = open
+    ? deliveries.filter((delivery) => delivery.status === "scheduled")
+    : [];
+
+  function stepProgress(stepIndex) {
+    const reached = recipients.filter(
+      (recipient) => Number(recipient.current_step_index) >= stepIndex,
+    ).length;
+    const ofStep = deliveries.filter(
+      (delivery) => Number(delivery.step_index) === stepIndex,
+    );
+    const failed = ofStep.filter(
+      (delivery) => delivery.status === "failed",
+    ).length;
+    const dueAt = earliest(
+      due
+        .filter((delivery) => Number(delivery.step_index) === stepIndex)
+        .map((delivery) => delivery.due_at),
+    );
+
+    return {
+      /* Quantos destinatários já receberam esta mensagem. */
+      reached,
+      failed,
+      dueAt,
+      status: stepStatus({
+        reached,
+        total: recipientCount,
+        failed,
+        dueAt,
+        open,
+      }),
+    };
+  }
+
   return {
     id: row.id,
     kind: "chain",
     channel: row.channel,
-    status: displayStatus(row.status),
+    status,
     scheduledFor: row.scheduled_for || null,
     timezone: row.timezone || null,
     createdAt: row.created_at || null,
     startedAt: row.started_at || null,
+    /* A partir de quando sai a próxima mensagem com hora marcada. */
+    nextAt:
+      status === "running"
+        ? earliest(due.map((delivery) => delivery.due_at))
+        : null,
+    /* Quando acabou: o último a chegar ao fim, ou quando foi fechada. */
+    endedAt: open
+      ? null
+      : ((status === "completed"
+          ? latest(recipients.map((recipient) => recipient.completed_at))
+          : null) ??
+        row.updated_at ??
+        null),
     createdByUserId: row.created_by_user_id || null,
-    recipientCount: row.recipient_count || recipients.length,
+    recipientCount,
     stepCount: steps.length,
     preview: stepPreview(steps[0]?.payload),
     steps: steps.map((step) => ({
@@ -89,10 +175,7 @@ export function summarizeChain(row) {
           : null,
       hasQuestion: Boolean(step.payload?.question),
       delayMinutes: Number(step.payload?.delayAfterPreviousReadMinutes) || 0,
-      /* Quantos destinatários já receberam esta mensagem. */
-      reached: recipients.filter(
-        (recipient) => Number(recipient.current_step_index) >= step.step_index,
-      ).length,
+      ...stepProgress(Number(step.step_index)),
       /*
        * Já não se tira: alguém a recebeu, ou tem esta ou uma seguinte marcada
        * para sair.
@@ -106,22 +189,12 @@ export function summarizeChain(row) {
           (delivery) => Number(delivery.step_index) >= step.step_index,
         ),
     })),
-    recipientsWaiting: recipients.filter((r) => r.status === "active").length,
+    recipientsWaiting,
     recipientsDone: recipients.filter((r) => r.status === "completed").length,
   };
 }
 
-export async function listOpenChains(orgId, { deps = {} } = {}) {
-  const list = deps.listOpenMessageChains || listOpenMessageChains;
-  const rows = await list(orgId);
-
-  const chains = rows
-    .map(summarizeChain)
-    /* Uma corrente a decorrer sem ninguém à espera já terminou. */
-    .filter(
-      (chain) => chain.status !== "running" || chain.recipientsWaiting > 0,
-    );
-
+async function withCreatorEmails(chains, deps) {
   const emails = await creatorEmails(
     chains.map((chain) => chain.createdByUserId),
     { deps },
@@ -131,6 +204,55 @@ export async function listOpenChains(orgId, { deps = {} } = {}) {
     ...chain,
     createdByEmail: emails[chain.createdByUserId] ?? null,
   }));
+}
+
+export async function listOpenChains(orgId, { deps = {} } = {}) {
+  const list = deps.listOpenMessageChains || listOpenMessageChains;
+  const rows = await list(orgId);
+
+  return withCreatorEmails(
+    rows
+      .map(summarizeChain)
+      .filter((chain) => OPEN_DISPLAY_STATUSES.includes(chain.status)),
+    deps,
+  );
+}
+
+export const CLOSED_CHAINS_PAGE = 20;
+
+/*
+ * As correntes que já acabaram, por partes e da mais recente para a mais
+ * antiga. `nextBefore` pede a parte seguinte; null quando não há mais.
+ */
+export async function listClosedChains(
+  orgId,
+  { status = null, before = null, deps = {} } = {},
+) {
+  const list = deps.listClosedMessageChains || listClosedMessageChains;
+  /* Uma a mais, só para saber se ainda há outras. */
+  const rows = await list(orgId, {
+    status,
+    before,
+    limit: CLOSED_CHAINS_PAGE + 1,
+  });
+  const page = rows.slice(0, CLOSED_CHAINS_PAGE);
+
+  return {
+    items: await withCreatorEmails(page.map(summarizeChain), deps),
+    nextBefore:
+      rows.length > CLOSED_CHAINS_PAGE ? page[page.length - 1].created_at : null,
+  };
+}
+
+/* Quantas já acabaram e quantas falharam, para os números do topo. */
+export async function countClosedChains(orgId, { deps = {} } = {}) {
+  const count = deps.countClosedMessageChains || countClosedMessageChains;
+  const [total, failed] = await Promise.all([
+    count(orgId),
+    count(orgId, { status: "failed" }),
+  ]);
+
+  return { total, failed };
 }
 
 /**

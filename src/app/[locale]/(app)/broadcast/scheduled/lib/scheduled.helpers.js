@@ -29,6 +29,19 @@ export function matchesStatusFilter(status, filter) {
   return status === filter;
 }
 
+/* Os estados em que uma sequência já acabou (#355). */
+const CLOSED_CHAIN_STATUSES = ["completed", "failed", "stopped", "cancelled"];
+
+/* O filtro mostra sequências que já acabaram? Só nesses é que se vão buscar. */
+export function filterShowsClosedChains(filter) {
+  return filter === "all" || CLOSED_CHAIN_STATUSES.includes(filter);
+}
+
+/* O que ainda vai sair lê-se do mais próximo para o mais distante. */
+export function filterIsUpcoming(filter) {
+  return filter === ACTIVE_FILTER || ACTIVE_STATUSES.includes(filter);
+}
+
 export const STATUS_OPTIONS = [
   ACTIVE_FILTER,
   "all",
@@ -36,7 +49,9 @@ export const STATUS_OPTIONS = [
   "sending",
   "running",
   "sent",
+  "completed",
   "failed",
+  "stopped",
   "cancelled",
 ];
 
@@ -190,6 +205,11 @@ export function canEditItem(item) {
 
 export function canDeleteItem(item) {
   return !isChain(item) && !["sending", "sent"].includes(item.status);
+}
+
+/* Uma sequência que já acabou só se consulta. */
+export function isClosedChain(item) {
+  return isChain(item) && CLOSED_CHAIN_STATUSES.includes(item.status);
 }
 
 /* Uma corrente cancela-se antes de começar e para-se a decorrer. */

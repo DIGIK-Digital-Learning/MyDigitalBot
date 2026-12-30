@@ -11,6 +11,7 @@ import ScheduledHeader from "./components/ScheduledHeader";
 import ScheduledStats from "./components/ScheduledStats";
 import ScheduledFilters from "./components/ScheduledFilters";
 import ScheduledTable from "./components/ScheduledTable";
+import ClosedChainsMore from "./components/ClosedChainsMore";
 import ScheduledViewModal from "./components/ScheduledViewModal";
 import ScheduledEditModal from "./components/ScheduledEditModal";
 import ChainStepEditModal from "./components/ChainStepEditModal";
@@ -27,6 +28,7 @@ export default function ScheduledPage() {
     planUsage,
     isNewScheduled,
     list,
+    closedChains,
     filters,
     modals,
     actions,
@@ -66,7 +68,10 @@ export default function ScheduledPage() {
       {list.error ? <div className={styles.errorBox}>{list.error}</div> : null}
 
       <ScheduledTable
-        loading={list.loading}
+        loading={
+          list.loading ||
+          (closedChains.loading && filters.filteredItems.length === 0)
+        }
         translation={t}
         filteredItems={filters.pageItems}
         openViewModal={modals.openViewModal}
@@ -99,6 +104,10 @@ export default function ScheduledPage() {
           />
         }
       />
+
+      {list.loading ? null : (
+        <ClosedChainsMore closedChains={closedChains} translation={t} />
+      )}
 
       {modals.selectedItem ? (
         <ScheduledViewModal

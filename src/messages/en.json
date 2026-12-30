@@ -2030,6 +2030,18 @@
     "Chain": {
       "tag": "Sequence · {count, plural, one {# message} other {# messages}}",
       "progress": "{done} of {total} people finished",
+      "next": "Next message from {date}",
+      "nextAfterRead": "The next one goes out once the previous is read",
+      "ended": "Ended on {date}",
+      "failed": "{count, plural, one {Failed for # person} other {Failed for # people}}",
+      "stepStatuses": {
+        "sent": "Sent",
+        "partial": "Sent to some",
+        "failed": "Failed",
+        "scheduled": "Scheduled",
+        "waiting": "To be sent",
+        "notSent": "Not sent"
+      },
       "step": "Message {index}",
       "noText": "No text",
       "files": "{count, plural, one {# file} other {# files}}",
@@ -2133,7 +2145,16 @@
       "teams": "Teams",
       "whatsapp": "WhatsApp"
     },
+    "History": {
+      "hint": "There are older sequences to show.",
+      "more": "Show more",
+      "loading": "Loading…",
+      "error": "The finished sequences could not be loaded.",
+      "retry": "Try again"
+    },
     "Statuses": {
+      "completed": "Finished",
+      "stopped": "Stopped",
       "active": "Active",
       "all": "All statuses",
       "scheduled": "Scheduled",

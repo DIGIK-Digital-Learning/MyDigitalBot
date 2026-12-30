@@ -543,6 +543,10 @@ export async function stopMessageChainRecipient({ chainRecipientId, reason }) {
   return data;
 }
 
+/* O que as Mensagens agendadas mostram de cada corrente. */
+const CHAIN_LIST_COLUMNS =
+  "id, organization_id, created_by_user_id, channel, status, scheduled_for, timezone, recipient_count, started_at, created_at, updated_at, message_chain_step (step_index, payload), message_chain_recipient (status, current_step_index, completed_at), message_chain_delivery (step_index, status, due_at)";
+
 /*
  * Correntes abertas da organização, para as Mensagens agendadas: as que
  * esperam pela hora, as que estão a sair e as que estão a decorrer. Vêm com
@@ -551,9 +555,7 @@ export async function stopMessageChainRecipient({ chainRecipientId, reason }) {
 export async function listOpenMessageChains(organizationId) {
   const { data, error } = await sb
     .from("message_chain")
-    .select(
-      "id, organization_id, created_by_user_id, channel, status, scheduled_for, timezone, recipient_count, started_at, created_at, message_chain_step (step_index, payload), message_chain_recipient (status, current_step_index), message_chain_delivery (step_index)",
-    )
+    .select(CHAIN_LIST_COLUMNS)
     .eq("organization_id", Number(organizationId))
     .in("status", ["scheduled", "processing", "active"])
     .order("created_at", { ascending: false });
@@ -561,6 +563,75 @@ export async function listOpenMessageChains(organizationId) {
   if (error) throw error;
 
   return data || [];
+}
+
+/* Os estados em que uma corrente já não envia mais nada. */
+export const CLOSED_CHAIN_STATUSES = [
+  "completed",
+  "failed",
+  "stopped",
+  "cancelled",
+];
+
+/*
+ * Só as correntes que já acabaram (#355). Quando toda a gente chega ao fim, a
+ * corrente fica «active» na base: reconhece-se por já não ter ninguém à
+ * espera. `waiting` são os destinatários ainda à espera, e só serve de filtro.
+ */
+function closedChains(query, organizationId, status) {
+  const closed = query
+    .eq("organization_id", Number(organizationId))
+    .eq("waiting.status", "active");
+
+  if (status === "completed") {
+    return closed.or("status.eq.completed,and(status.eq.active,waiting.is.null)");
+  }
+  if (status) return closed.eq("status", status);
+
+  return closed.or(
+    `status.in.(${CLOSED_CHAIN_STATUSES.join(",")}),and(status.eq.active,waiting.is.null)`,
+  );
+}
+
+const WAITING = "waiting:message_chain_recipient!left (id)";
+
+/* As que já acabaram, da mais recente para a mais antiga, a partir de `before`. */
+export async function listClosedMessageChains(
+  organizationId,
+  { status = null, before = null, limit = 20 } = {},
+) {
+  let query = closedChains(
+    sb.from("message_chain").select(`${CHAIN_LIST_COLUMNS}, ${WAITING}`),
+    organizationId,
+    status,
+  );
+
+  if (before) query = query.lt("created_at", before);
+
+  const { data, error } = await query
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+
+  return data || [];
+}
+
+export async function countClosedMessageChains(
+  organizationId,
+  { status = null } = {},
+) {
+  const { count, error } = await closedChains(
+    sb
+      .from("message_chain")
+      .select(`id, ${WAITING}`, { count: "exact", head: true }),
+    organizationId,
+    status,
+  );
+
+  if (error) throw error;
+
+  return count || 0;
 }
 
 /*

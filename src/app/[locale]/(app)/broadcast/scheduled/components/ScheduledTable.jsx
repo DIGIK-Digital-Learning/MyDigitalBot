@@ -1,6 +1,12 @@
 import { useLocale } from "next-intl";
 import { Fragment } from "react";
-import { CalendarClock, CircleStop, Plus } from "lucide-react";
+import {
+  CalendarClock,
+  ChevronDown,
+  ChevronRight,
+  CircleStop,
+  Plus,
+} from "lucide-react";
 import styles from "../scheduled.module.css";
 import { Link } from "@/i18n/navigation";
 import {
@@ -8,6 +14,7 @@ import {
   creatorLabel,
   formatDateTime,
   isChain,
+  isClosedChain,
   previewText,
 } from "../lib/scheduled.helpers";
 import NewBadge from "@/app/components/NewBadge/NewBadge";
@@ -70,9 +77,16 @@ export default function ScheduledTable({
         return styles.statusRunning;
       case "sent":
         return styles.statusSent;
+      case "completed":
+        return styles.statusSent;
+      case "partial":
+        return styles.statusPartial;
       case "failed":
         return styles.statusFailed;
+      case "stopped":
       case "cancelled":
+      case "waiting":
+      case "notSent":
         return styles.statusCancelled;
       default:
         return "";
@@ -115,6 +129,7 @@ export default function ScheduledTable({
               {filteredItems.map((item) => {
                 const chain = isChain(item) ? item.chain : null;
                 const expanded = chain && expandedChains.has(item.id);
+                const closed = isClosedChain(item);
 
                 return (
                   <Fragment key={item.id}>
@@ -128,11 +143,27 @@ export default function ScheduledTable({
                     >
                       <td>
                         <div className={styles.messageCell}>
-                          <strong className={styles.messagePreview}>
+                          <strong
+                            className={`${styles.messagePreview} ${
+                              chain ? styles.messagePreviewChain : ""
+                            }`}
+                          >
+                            {/* Como nos Links Rastreados: a seta mostra que a
+                                linha abre. O clique é o da linha. */}
+                            {chain ? (
+                              <span className={styles.expandIcon} aria-hidden>
+                                {expanded ? (
+                                  <ChevronDown size={16} />
+                                ) : (
+                                  <ChevronRight size={16} />
+                                )}
+                              </span>
+                            ) : null}
                             {/* Abre o mesmo que "Ver" (e é o alvo do teclado). */}
                             <button
                               type="button"
                               className={styles.messageLink}
+                              aria-expanded={chain ? expanded : undefined}
                               onClick={() =>
                                 chain
                                   ? onToggleChain(item.id)
@@ -167,6 +198,30 @@ export default function ScheduledTable({
 
                       <td>
                         {formatDateTime(item.scheduledFor, item.timezone, locale)}
+                        {chain && item.status === "running" ? (
+                          <span className={styles.chainProgress}>
+                            {chain.nextAt
+                              ? translation("Chain.next", {
+                                  date: formatDateTime(
+                                    chain.nextAt,
+                                    item.timezone,
+                                    locale,
+                                  ),
+                                })
+                              : translation("Chain.nextAfterRead")}
+                          </span>
+                        ) : null}
+                        {closed && chain.endedAt ? (
+                          <span className={styles.chainProgress}>
+                            {translation("Chain.ended", {
+                              date: formatDateTime(
+                                chain.endedAt,
+                                item.timezone,
+                                locale,
+                              ),
+                            })}
+                          </span>
+                        ) : null}
                       </td>
 
                       <td>
@@ -175,7 +230,7 @@ export default function ScheduledTable({
                         >
                           {translation(`Statuses.${item.status}`)}
                         </span>
-                        {chain && item.status === "running" ? (
+                        {chain && (item.status === "running" || closed) ? (
                           <span className={styles.chainProgress}>
                             {translation("Chain.progress", {
                               done: chain.recipientsDone,
@@ -210,29 +265,34 @@ export default function ScheduledTable({
                                   : "Chain.showSteps",
                               )}
                             />
-                            <RowAction
-                              kind="edit"
-                              label={translation("Actions.edit")}
-                              disabled
-                              title={translation("Chain.noEdit")}
-                            />
-                            <RowAction
-                              kind="stop"
-                              icon={CircleStop}
-                              danger
-                              label={translation(
-                                item.status === "running"
-                                  ? "Chain.stop"
-                                  : "Chain.cancel",
-                              )}
-                              onClick={() => onCloseChain(item)}
-                              disabled={
-                                !canManage ||
-                                !canCloseChain(item) ||
-                                closingChainId === item.id
-                              }
-                              {...manageLock}
-                            />
+                            {/* Uma que já acabou só se consulta. */}
+                            {closed ? null : (
+                              <>
+                                <RowAction
+                                  kind="edit"
+                                  label={translation("Actions.edit")}
+                                  disabled
+                                  title={translation("Chain.noEdit")}
+                                />
+                                <RowAction
+                                  kind="stop"
+                                  icon={CircleStop}
+                                  danger
+                                  label={translation(
+                                    item.status === "running"
+                                      ? "Chain.stop"
+                                      : "Chain.cancel",
+                                  )}
+                                  onClick={() => onCloseChain(item)}
+                                  disabled={
+                                    !canManage ||
+                                    !canCloseChain(item) ||
+                                    closingChainId === item.id
+                                  }
+                                  {...manageLock}
+                                />
+                              </>
+                            )}
                           </RowActions>
                         ) : (
                           <RowActions
@@ -277,6 +337,15 @@ export default function ScheduledTable({
                                     index: step.index,
                                   })}
                                 </span>
+                                {step.status ? (
+                                  <span
+                                    className={`${styles.statusPill} ${statusClassName(step.status)}`}
+                                  >
+                                    {translation(
+                                      `Chain.stepStatuses.${step.status}`,
+                                    )}
+                                  </span>
+                                ) : null}
                                 <span className={styles.chainStepText}>
                                   {step.preview || translation("Chain.noText")}
                                 </span>
@@ -299,6 +368,24 @@ export default function ScheduledTable({
                                     {translation("Chain.question")}
                                   </span>
                                 ) : null}
+                                {step.dueAt ? (
+                                  <span className={styles.chainStepMeta}>
+                                    {translation("Chain.next", {
+                                      date: formatDateTime(
+                                        step.dueAt,
+                                        item.timezone,
+                                        locale,
+                                      ),
+                                    })}
+                                  </span>
+                                ) : null}
+                                {step.failed ? (
+                                  <span className={styles.chainStepProblem}>
+                                    {translation("Chain.failed", {
+                                      count: step.failed,
+                                    })}
+                                  </span>
+                                ) : null}
                                 {step.index > 1 ? (
                                   <span className={styles.chainStepMeta}>
                                     {step.delayMinutes
@@ -314,46 +401,48 @@ export default function ScheduledTable({
                                     total: chain.recipientCount,
                                   })}
                                 </span>
-                                <RowActions
-                                  label={translation("Table.actions")}
-                                  className={styles.chainStepActions}
-                                >
-                                  {/* Mudar só o texto desta mensagem. */}
-                                  <RowAction
-                                    kind="edit"
-                                    label={translation("Actions.edit")}
-                                    onClick={() => onEditStep(item, step)}
-                                    disabled={
-                                      !canManage ||
-                                      Boolean(stepEditBlockedReason(item, step))
-                                    }
-                                    title={
-                                      stepEditBlockedReason(item, step) ||
-                                      translation("Chain.editStep")
-                                    }
-                                    aria-label={translation("Chain.editStep")}
-                                    {...manageLock}
-                                  />
-                                  {/* Tirar só esta mensagem da sequência. */}
-                                  <RowAction
-                                    kind="remove"
-                                    danger
-                                    label={translation("Actions.remove")}
-                                    onClick={() => onRemoveStep(item, step)}
-                                    disabled={
-                                      !canManage ||
-                                      Boolean(stepBlockedReason(item, step)) ||
-                                      removingStepKey ===
-                                        `${item.id}:${step.index}`
-                                    }
-                                    title={
-                                      stepBlockedReason(item, step) ||
-                                      translation("Chain.removeStep")
-                                    }
-                                    aria-label={translation("Chain.removeStep")}
-                                    {...manageLock}
-                                  />
-                                </RowActions>
+                                {closed ? null : (
+                                  <RowActions
+                                    label={translation("Table.actions")}
+                                    className={styles.chainStepActions}
+                                  >
+                                    {/* Mudar só o texto desta mensagem. */}
+                                    <RowAction
+                                      kind="edit"
+                                      label={translation("Actions.edit")}
+                                      onClick={() => onEditStep(item, step)}
+                                      disabled={
+                                        !canManage ||
+                                        Boolean(stepEditBlockedReason(item, step))
+                                      }
+                                      title={
+                                        stepEditBlockedReason(item, step) ||
+                                        translation("Chain.editStep")
+                                      }
+                                      aria-label={translation("Chain.editStep")}
+                                      {...manageLock}
+                                    />
+                                    {/* Tirar só esta mensagem da sequência. */}
+                                    <RowAction
+                                      kind="remove"
+                                      danger
+                                      label={translation("Actions.remove")}
+                                      onClick={() => onRemoveStep(item, step)}
+                                      disabled={
+                                        !canManage ||
+                                        Boolean(stepBlockedReason(item, step)) ||
+                                        removingStepKey ===
+                                          `${item.id}:${step.index}`
+                                      }
+                                      title={
+                                        stepBlockedReason(item, step) ||
+                                        translation("Chain.removeStep")
+                                      }
+                                      aria-label={translation("Chain.removeStep")}
+                                      {...manageLock}
+                                    />
+                                  </RowActions>
+                                )}
                               </div>
                             </td>
                           </tr>

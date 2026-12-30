@@ -2030,6 +2030,18 @@
     "Chain": {
       "tag": "Sequência · {count, plural, one {# mensagem} other {# mensagens}}",
       "progress": "{done} de {total} pessoas terminaram",
+      "next": "Próxima mensagem a partir de {date}",
+      "nextAfterRead": "A seguinte sai depois de lerem a anterior",
+      "ended": "Acabou a {date}",
+      "failed": "{count, plural, one {Falhou para # pessoa} other {Falhou para # pessoas}}",
+      "stepStatuses": {
+        "sent": "Enviada",
+        "partial": "Enviada a alguns",
+        "failed": "Falhada",
+        "scheduled": "Marcada",
+        "waiting": "Por enviar",
+        "notSent": "Não enviada"
+      },
       "step": "Mensagem {index}",
       "noText": "Sem texto",
       "files": "{count, plural, one {# ficheiro} other {# ficheiros}}",
@@ -2133,7 +2145,16 @@
       "teams": "Teams",
       "whatsapp": "WhatsApp"
     },
+    "History": {
+      "hint": "Há sequências mais antigas por mostrar.",
+      "more": "Mostrar mais",
+      "loading": "A carregar…",
+      "error": "Não foi possível carregar as sequências que já acabaram.",
+      "retry": "Tentar de novo"
+    },
     "Statuses": {
+      "completed": "Terminada",
+      "stopped": "Parada",
       "active": "Ativas",
       "all": "Todos os estados",
       "scheduled": "Agendada",

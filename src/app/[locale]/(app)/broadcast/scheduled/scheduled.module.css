@@ -1683,6 +1683,31 @@
   }
 }
 
+/* Há sequências antigas por mostrar, ou não foi possível ir buscá-las (#355). */
+.closedMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--ui-muted, #6b7280);
+  font-size: 0.88rem;
+}
+
+/* A seta de uma sequência, ao lado do nome: a linha abre as mensagens. */
+.messagePreviewChain {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.expandIcon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 3px;
+  color: #0f1c3f;
+}
+
 /* Correntes (mensagens em cadeia) nas agendadas. */
 .chainTag {
   display: inline-flex;
