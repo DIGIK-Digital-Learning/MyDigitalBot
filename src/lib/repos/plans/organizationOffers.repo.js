@@ -66,6 +66,19 @@ export async function latestOfferOfOrg(orgId) {
   return data;
 }
 
+/* Todas as propostas de uma organização (#358), da mais recente para a mais antiga. */
+export async function listOffersOfOrg(orgId) {
+  const sb = getSupabaseAdminClient();
+  const { data, error } = await sb
+    .from("organization_offer")
+    .select(`${OFFER_COLUMNS}, updated_at`)
+    .eq("organization_id", orgId)
+    .order("id", { ascending: false });
+
+  if (error) throw error;
+  return data || [];
+}
+
 /*
  * O cliente aceita a proposta que está a ver (#333). Só uma enviada, dentro do
  * prazo, desta organização e ainda por aceitar; senão devolve null.

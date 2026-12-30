@@ -4138,7 +4138,41 @@
       "renewEmailTitle": "Renew the offer?",
       "renewEmailMessage": "The offer for {org} becomes valid for another 30 days from today, with the same values. The app emails the customer again with the new date.",
       "emailFailedTitle": "The email was not sent",
-      "emailFailedMessage": "The offer is marked as sent, but the email to the customer failed. Click «Renew for 30 days» to try again, or send them the values yourself."
+      "emailFailedMessage": "The offer is marked as sent, but the email to the customer failed. Click «Renew for 30 days» to try again, or send them the values yourself.",
+      "history": {
+        "title": "Offer history",
+        "hint": "Only the agreed limits are shown. The others are those of the starting plan.",
+        "loading": "Loading the history...",
+        "error": "The history could not be loaded.",
+        "retry": "Try again",
+        "empty": "There are no offers for this customer yet.",
+        "fromPlan": "Based on the {plan} plan",
+        "samePlan": "Same as the plan",
+        "columns": {
+          "offer": "Offer",
+          "price": "Price per month, incl. VAT",
+          "limits": "Agreed limits",
+          "status": "Status",
+          "dates": "Dates"
+        },
+        "status": {
+          "draft": "Draft",
+          "sent": "Sent",
+          "expired": "Expired",
+          "accepted": "Accepted",
+          "paid": "Paid",
+          "canceled": "Cancelled",
+          "acceptedCanceled": "Accepted, then cancelled"
+        },
+        "dates": {
+          "createdAt": "Created on {date}",
+          "sentAt": "Sent on {date}",
+          "expiresAt": "Valid until {date}",
+          "acceptedAt": "Accepted on {date}",
+          "paidAt": "Paid on {date}",
+          "canceledAt": "Cancelled on {date}"
+        }
+      }
     }
   },
   "Pagination": {

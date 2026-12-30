@@ -35,3 +35,16 @@ export function offerView(row, now = new Date()) {
     acceptedAt: row.accepted_at ?? null,
   };
 }
+
+/*
+ * Uma linha do histórico (#358). Depois de cancelada, a proposta já não muda:
+ * a data da última alteração é a do cancelamento.
+ */
+export function offerHistoryView(row, now = new Date()) {
+  return {
+    ...offerView(row, now),
+    createdAt: row.created_at,
+    paidAt: row.paid_at ?? null,
+    canceledAt: row.status === "canceled" ? row.updated_at : null,
+  };
+}
