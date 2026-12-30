@@ -1,19 +1,14 @@
-import UsageCounter from "@/app/components/UsageCounter/UsageCounter";
-
 import MessageComposer from "./MessageComposer";
 import PhoneComposer from "./PhoneComposer";
-import StartMenu from "./StartMenu";
 import QuizComposer from "./QuizComposer";
 import SurveyComposer from "./SurveyComposer";
 import OpenQuestionComposer from "./OpenQuestionComposer";
-import SchedulePanel from "./panels/SchedulePanel";
 import TrackedLinksPanel from "./panels/TrackedLinksPanel";
 import ChainMessagesBar from "./ChainMessagesBar";
 import ChainDelayTools from "./ChainDelayTools";
 
 /*
- * Coluna da esquerda: o menu de arranque ou o telemóvel do tipo de mensagem
- * escolhido, com o calendário e o painel dos links.
+ * Passo da mensagem: o telemóvel do tipo escolhido e o painel dos links.
  */
 export default function BroadcastComposer({ broadcast }) {
   const {
@@ -25,30 +20,20 @@ export default function BroadcastComposer({ broadcast }) {
     planLimits,
     planUsage,
     limits,
-    scheduledFull,
     composerWarning,
     fileWarning,
+    steps,
     messageType,
     chain,
     content,
     links,
     composerTools,
-    groups,
-    schedule,
-    actions,
   } = broadcast;
 
-  const {
-    setComposeMode,
-    showStartMenu,
-    isSurveyMode,
-    isQuizMode,
-    isOpenQuestionMode,
-  } = messageType;
+  const { isSurveyMode, isQuizMode, isOpenQuestionMode } = messageType;
   const { chainMode, activeChainStep, activeChainStepIndex } = chain;
   const { chainQuestionKind } = content;
   const variant = content.isWhatsapp ? "whatsapp" : "teams";
-  const sending = actions.sending;
 
   const chainDelayTools = chainMode ? (
     <ChainDelayTools
@@ -58,33 +43,6 @@ export default function BroadcastComposer({ broadcast }) {
       translation={translation}
     />
   ) : null;
-
-  const schedulePanel = (
-    <SchedulePanel
-      scheduledFor={schedule.scheduledFor}
-      setScheduledFor={schedule.setScheduledFor}
-      scheduleInvalid={schedule.scheduleInvalid}
-      browserTimeZone={schedule.browserTimeZone}
-      translation={translation}
-      usage={
-        chainMode ? null : (
-          <UsageCounter
-            used={planUsage?.scheduledMessages}
-            limit={planLimits?.scheduledMessages}
-            label={translation("Plans.usage.scheduledLabel")}
-            hint={translation("Plans.usage.scheduledHint")}
-          />
-        )
-      }
-      limitWarning={
-        scheduledFull
-          ? translation("Plans.limits.scheduled", {
-              limit: planLimits.scheduledMessages,
-            })
-          : null
-      }
-    />
-  );
 
   /* Painel dos links rastreados, igual em todos os tipos de mensagem. */
   const linksPanel =
@@ -112,27 +70,10 @@ export default function BroadcastComposer({ broadcast }) {
       />
     ) : null;
 
-  /* #282: na escolha do tipo de mensagem não há calendário. */
-  if (showStartMenu) {
-    return (
-      <StartMenu
-        channel={channel}
-        onChoose={setComposeMode}
-        sampleName={sampleName}
-        previewTime={previewTime}
-        translation={translation}
-      />
-    );
-  }
-
   /* O que é comum aos quatro tipos de mensagem. */
   const composerProps = {
-    onBack: () => setComposeMode(null),
+    onBack: () => steps.open("type"),
     activeToolPanel,
-    deliveryMode: schedule.deliveryMode,
-    setDeliveryMode: schedule.chooseDeliveryMode,
-    sending,
-    schedulePanel,
     translation,
   };
 
@@ -208,26 +149,23 @@ export default function BroadcastComposer({ broadcast }) {
       hint={chainQuestionKind ? null : translation("Broadcast.composer.hint")}
       warning={composerWarning}
       chainControls={
-        groups.isGroupAudience ? null : (
-          <ChainMessagesBar
-            enabled={chain.readChainsFeatureEnabled}
-            chainMode={chainMode}
-            setChainMode={chain.setChainMode}
-            chainSteps={chain.chainSteps}
-            activeChainStepIndex={activeChainStepIndex}
-            setActiveChainStepIndex={chain.setActiveChainStepIndex}
-            addChainStep={chain.addChainStep}
-            duplicateChainStep={chain.duplicateChainStep}
-            removeChainStep={chain.removeChainStep}
-            activeStepKind={activeChainStep?.kind || "message"}
-            onChangeStepKind={(kind) =>
-              chain.updateChainStepKind(activeChainStepIndex, kind)
-            }
-            maxSteps={limits.chainStepsLimit}
-            delayContent={chainDelayTools}
-            translation={translation}
-          />
-        )
+        <ChainMessagesBar
+          chainMode={chainMode}
+          setChainMode={chain.setChainMode}
+          chainSteps={chain.chainSteps}
+          activeChainStepIndex={activeChainStepIndex}
+          setActiveChainStepIndex={chain.setActiveChainStepIndex}
+          addChainStep={chain.addChainStep}
+          duplicateChainStep={chain.duplicateChainStep}
+          removeChainStep={chain.removeChainStep}
+          activeStepKind={activeChainStep?.kind || "message"}
+          onChangeStepKind={(kind) =>
+            chain.updateChainStepKind(activeChainStepIndex, kind)
+          }
+          maxSteps={limits.chainStepsLimit}
+          delayContent={chainDelayTools}
+          translation={translation}
+        />
       }
       phone={
         chainQuestionKind === "quiz" ? (

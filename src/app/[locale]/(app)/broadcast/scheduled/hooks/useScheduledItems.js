@@ -28,6 +28,9 @@ export default function useScheduledItems({
   }, [showAlert]);
 
   const [items, setItems] = useState([]);
+  /* Quantas sequências já acabaram, e quantas vezes a lista foi lida. */
+  const [closed, setClosed] = useState({ total: 0, failed: 0 });
+  const [version, setVersion] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -51,17 +54,18 @@ export default function useScheduledItems({
       }
 
       try {
-        const { broadcasts, chains } = await fetchScheduledItems(orgId);
+        const {
+          broadcasts,
+          chains,
+          closed: closedCounts,
+        } = await fetchScheduledItems(orgId);
 
-        const normalizedItems = [
+        setItems([
           ...broadcasts.map(normalizeBroadcast),
           ...chains.map(normalizeChain),
-        ].sort((a, b) =>
-          String(a.scheduledFor ?? "").localeCompare(
-            String(b.scheduledFor ?? ""),
-          ),
-        );
-        setItems(normalizedItems);
+        ]);
+        setClosed(closedCounts);
+        setVersion((previous) => previous + 1);
         setError("");
       } catch (err) {
         console.warn("[Scheduled] load items error:", err);
@@ -138,6 +142,8 @@ export default function useScheduledItems({
   return {
     items,
     setItems,
+    closed,
+    version,
     loading,
     error,
     setError,

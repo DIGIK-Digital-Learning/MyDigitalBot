@@ -11,6 +11,9 @@ import useSeenSince from "@/app/hooks/useSeenSince";
 import { useAlert } from "@/app/components/Alert/AlertProvider";
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 
+import { ACTIVE_FILTER } from "../lib/scheduled.helpers";
+
+import useClosedChains from "./useClosedChains";
 import useScheduledItems from "./useScheduledItems";
 import useScheduledFilters from "./useScheduledFilters";
 import useScheduledModals from "./useScheduledModals";
@@ -42,7 +45,21 @@ export default function useScheduledPage() {
     showAlert,
     reloadPlanUsage,
   });
-  const filters = useScheduledFilters({ items: list.items, translation: t });
+  const [statusFilter, setStatusFilter] = useState(ACTIVE_FILTER);
+  /* As sequências que já acabaram só se pedem quando o filtro as mostra. */
+  const closedChains = useClosedChains({
+    orgId: org?.id,
+    filter: statusFilter,
+    version: list.version,
+  });
+  const filters = useScheduledFilters({
+    items: list.items,
+    closedChains: closedChains.items,
+    closed: list.closed,
+    statusFilter,
+    setStatusFilter,
+    translation: t,
+  });
   const modals = useScheduledModals();
   const actions = useScheduledActions({
     orgId: org?.id,
@@ -95,6 +112,7 @@ export default function useScheduledPage() {
     planUsage,
     isNewScheduled,
     list,
+    closedChains,
     filters,
     modals,
     actions,

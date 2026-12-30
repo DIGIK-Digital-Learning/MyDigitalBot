@@ -3,18 +3,20 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { fetchActiveTeamsGroups } from "../lib/broadcast.api";
+import { groupMessageIssue } from "../lib/composer.helpers";
 
 /*
  * Destinatários: colaboradores ou grupos do Teams (#166). Os grupos só
- * recebem mensagens em branco, sem cadeia: num grupo não há um destinatário
- * único para as perguntas nem para a leitura.
+ * recebem mensagens em branco, sem cadeia, sem links rastreados e sem o nome:
+ * num grupo não há um destinatário único.
  */
 export default function useTeamsGroupsAudience({
   orgId,
   channel,
   composeMode,
-  setComposeMode,
   chainMode,
+  message,
+  trackedLinks,
 }) {
   const [audience, setAudience] = useState("users");
   const [teamsGroups, setTeamsGroups] = useState([]);
@@ -22,20 +24,17 @@ export default function useTeamsGroupsAudience({
   const [groupQuery, setGroupQuery] = useState("");
 
   const isGroupAudience = audience === "groups";
-  const canUseGroups =
-    channel === "teams" &&
-    (composeMode === null || composeMode === "blank") &&
-    !chainMode;
+  /* Porque é que esta mensagem não pode ir para grupos; null se pode. */
+  const blockedReason =
+    composeMode !== "blank" || chainMode
+      ? "onlyBlank"
+      : groupMessageIssue({ message, trackedLinks });
+  const canUseGroups = channel === "teams" && !blockedReason;
 
-  /* Fora da mensagem em branco do Teams, volta aos colaboradores (#166). */
+  /* Se a mensagem deixar de servir para grupos, volta aos colaboradores. */
   useEffect(() => {
-    if (
-      audience === "groups" &&
-      (channel !== "teams" || composeMode !== "blank" || chainMode)
-    ) {
-      setAudience("users");
-    }
-  }, [audience, channel, composeMode, chainMode]);
+    if (audience === "groups" && !canUseGroups) setAudience("users");
+  }, [audience, canUseGroups]);
 
   /* Só os grupos onde o bot ainda está podem receber mensagens. */
   useEffect(() => {
@@ -98,10 +97,13 @@ export default function useTeamsGroupsAudience({
     });
   }
 
-  /* Na mensagem em branco do Teams, "Grupos" escolhe logo esse tipo. */
+  const chosenGroups = useMemo(
+    () => teamsGroups.filter((group) => selectedGroups.has(group.id)),
+    [teamsGroups, selectedGroups],
+  );
+
   function chooseGroupAudience() {
     if (!canUseGroups) return;
-    if (composeMode === null) setComposeMode("blank");
     setAudience("groups");
   }
 
@@ -110,8 +112,10 @@ export default function useTeamsGroupsAudience({
     setAudience,
     isGroupAudience,
     canUseGroups,
+    blockedReason,
     teamsGroups,
     selectedGroups,
+    chosenGroups,
     groupQuery,
     setGroupQuery,
     filteredGroups,

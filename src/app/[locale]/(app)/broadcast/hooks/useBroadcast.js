@@ -23,7 +23,6 @@ import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import { useGlobalLoader } from "@/app/LoadingScreen/GlobalLoaderContext";
 import { useAlert } from "@/app/components/Alert/AlertProvider";
-import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import usePlanLimits from "@/app/hooks/usePlanLimits";
 import usePlanLimitPrompt from "@/app/hooks/usePlanLimitPrompt";
 
@@ -48,6 +47,7 @@ import useComposerAttachments from "./useComposerAttachments";
 import useComposerLinks from "./useComposerLinks";
 import useComposerTools from "./useComposerTools";
 import useBroadcastSchedule from "./useBroadcastSchedule";
+import useSendSteps from "./useSendSteps";
 import useBroadcastActions from "./useBroadcastActions";
 
 /*
@@ -71,7 +71,6 @@ export default function useBroadcast() {
   const locale = useLocale();
   const translation = useTranslations();
   const showAlert = useAlert();
-  const confirm = useConfirm();
   const { stopLoading } = useGlobalLoader();
 
   const editorRef = useRef(null);
@@ -82,7 +81,6 @@ export default function useBroadcast() {
 
   const messageType = useMessageType();
   const chain = useChainSteps({
-    orgId,
     composeMode: messageType.composeMode,
     chainStepsLimit: limits.chainStepsLimit,
   });
@@ -93,20 +91,21 @@ export default function useBroadcast() {
     showAlert,
     stopLoading,
   });
+  const content = useComposerContent({ channel, messageType, chain });
   const groups = useTeamsGroupsAudience({
     orgId,
     channel,
     composeMode: messageType.composeMode,
-    setComposeMode: messageType.setComposeMode,
     chainMode: chain.chainMode,
+    message: content.composerMessage,
+    trackedLinks: content.composerTrackedLinks,
   });
-  const content = useComposerContent({ channel, messageType, chain });
   const schedule = useBroadcastSchedule({ locale, translation });
 
   const { chainMode, chainSteps } = chain;
   const { isWhatsapp, composerMessage, composerFiles, composerTrackedLinks } =
     content;
-  const { isGroupAudience, selectedGroups } = groups;
+  const { isGroupAudience, chosenGroups } = groups;
 
   /* Canal à espera de ligação (#301): ver e preparar sim, enviar não. */
   const channelNotConnected = Boolean(org) && !hasChannel(org, channel);
@@ -189,11 +188,8 @@ export default function useBroadcast() {
   });
 
   const sampleRecipient = recipients.selectedUsers[0] || null;
-  const sampleGroup = groups.teamsGroups.find((group) =>
-    selectedGroups.has(group.id),
-  );
   const sampleName = isGroupAudience
-    ? sampleGroup?.name || translation("Broadcast.groups.groupFallback")
+    ? chosenGroups[0]?.name || translation("Broadcast.groups.groupFallback")
     : sampleRecipient?.name || translation("Broadcast.composer.contact");
 
   const previewTime = useMemo(
@@ -207,8 +203,7 @@ export default function useBroadcast() {
 
   const chainValid =
     !chainMode ||
-    (chain.readChainsFeatureEnabled &&
-      chainSteps.length >= 2 &&
+    (chainSteps.length >= 2 &&
       chainSteps.length <= 10 &&
       chainSteps.every((step) => chainStepHasContent(step, isWhatsapp)) &&
       chainSteps.every((step) => trackedLinksAreValid(step.trackedLinks)) &&
@@ -217,8 +212,7 @@ export default function useBroadcast() {
   const hasManualContent =
     composerMessage.trim().length > 0 || composerFiles.length > 0;
 
-  const { isSurveyMode, isQuizMode, isOpenQuestionMode, showStartMenu } =
-    messageType;
+  const { isSurveyMode, isQuizMode, isOpenQuestionMode } = messageType;
 
   const messageNeedsText =
     !isSurveyMode &&
@@ -299,17 +293,31 @@ export default function useBroadcast() {
     .error;
   const { trackedLinksValid } = links;
 
-  const baseCanSend =
-    (isGroupAudience ? selectedGroups.size : recipients.selected.size) > 0 &&
-    (isSurveyMode
-      ? surveyValid && trackedLinksValid
-      : isOpenQuestionMode
-        ? openQuestionValid && trackedLinksValid
-        : isQuizMode
-          ? quizValid && trackedLinksValid
-          : chainMode
-            ? chainValid
-            : trackedLinksValid && hasManualContent && !messageNeedsText);
+  const contentValid = isSurveyMode
+    ? surveyValid && trackedLinksValid
+    : isOpenQuestionMode
+      ? openQuestionValid && trackedLinksValid
+      : isQuizMode
+        ? quizValid && trackedLinksValid
+        : chainMode
+          ? chainValid
+          : trackedLinksValid && hasManualContent && !messageNeedsText;
+
+  /*
+   * A mensagem está pronta: completa, dentro dos limites (#187) e só com
+   * ficheiros que o canal envia. Com alguém escolhido, abre o passo «Rever».
+   */
+  const messageReady = contentValid && !composerContentOverLimit && !fileWarning;
+
+  const selectedCount = isGroupAudience
+    ? chosenGroups.length
+    : recipients.selectedUsers.length;
+
+  const steps = useSendSteps({
+    typeChosen: messageType.composeMode !== null,
+    messageReady,
+    recipientsReady: selectedCount > 0,
+  });
 
   const scheduledFull = isScheduledFull({
     deliveryMode: schedule.deliveryMode,
@@ -318,16 +326,13 @@ export default function useBroadcast() {
     planUsage,
   });
 
-  /* Mensagem acima dos limites (#187): enviar e agendar ficam desativados. */
   const canSend =
-    baseCanSend &&
+    messageReady &&
+    selectedCount > 0 &&
     !schedule.scheduleInvalid &&
     !scheduledFull &&
-    !composerContentOverLimit &&
-    !fileWarning &&
     !dailySends.full &&
-    !channelNotConnected &&
-    !showStartMenu;
+    !channelNotConnected;
 
   const actions = useBroadcastActions({
     orgId,
@@ -335,7 +340,6 @@ export default function useBroadcast() {
     translation,
     locale,
     showAlert,
-    confirm,
     promptPlanLimit,
     reloadPlanUsage,
     channel,
@@ -349,6 +353,8 @@ export default function useBroadcast() {
     groups,
     schedule,
     validity: { quizValid, surveyValid, openQuestionValid, hasManualContent },
+    /* Já saiu: volta ao princípio, com a mensagem e as pessoas por mudar. */
+    onSent: () => steps.open("type"),
   });
 
   return {
@@ -362,6 +368,8 @@ export default function useBroadcast() {
     limits,
     dailySends,
     scheduledFull,
+    steps,
+    selectedCount,
     canSend,
     composerWarning,
     fileWarning,

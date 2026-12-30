@@ -10,6 +10,7 @@ import ChainMessagesBar from "@/app/[locale]/(app)/broadcast/components/ChainMes
 import MessageComposer from "@/app/[locale]/(app)/broadcast/components/MessageComposer";
 import { PlusMenuBar } from "@/app/[locale]/(app)/broadcast/components/PlusMenu";
 import SchedulePanel from "@/app/[locale]/(app)/broadcast/components/panels/SchedulePanel";
+import DeliveryPanel from "@/app/[locale]/(app)/broadcast/components/review/DeliveryPanel";
 import {
   buildInitialScheduledDate,
   scheduleTimeSlots,
@@ -24,7 +25,7 @@ const readSource = (path) =>
 /*
  * #235: Enviar mensagem.
  * - A pré-visualização do Teams parece o Teams, como a outra parece o WhatsApp.
- * - Ao escolher «Agendar», o calendário aparece à direita do telemóvel.
+ * - «Agendar» e o calendário estão no passo «Rever» (#353).
  * - A hora proposta ao agendar é sempre futura e dentro do horário.
  */
 
@@ -73,104 +74,39 @@ describe("pré-visualização do Teams", () => {
   });
 });
 
-describe("«Agendar» ao lado do telemóvel", () => {
-  function renderComposer(deliveryMode, setDeliveryMode = vi.fn()) {
-    return render(
-      <MessageComposer
-        title="Mensagem"
-        deliveryMode={deliveryMode}
-        setDeliveryMode={setDeliveryMode}
-        activeToolPanel={null}
-        toggleToolPanel={vi.fn()}
-        schedulePanel={<div>calendário</div>}
-        trackedLinksCount={0}
-        translation={(key) => key}
-        phone={<textarea data-testid="phone" defaultValue="rascunho" />}
-      />,
-    );
-  }
+describe("«Enviar agora» ou «Agendar», no passo «Rever»", () => {
+  const panel = (deliveryMode, chooseDeliveryMode = vi.fn()) => (
+    <DeliveryPanel
+      schedule={{
+        deliveryMode,
+        chooseDeliveryMode,
+        scheduledFor: new Date(2026, 10, 12, 9, 0),
+        setScheduledFor: vi.fn(),
+        scheduleInvalid: false,
+        browserTimeZone: "Europe/Lisbon",
+      }}
+      sending={false}
+      isChain={false}
+      translation={(key) => key}
+    />
+  );
 
   it("#282: o calendário está sempre lá, inativo até carregar em «Agendar»", () => {
-    const { rerender } = renderComposer("now");
-    const inactive = screen.getByTestId("schedule-side");
-    expect(inactive).toHaveTextContent("calendário");
-    expect(inactive).toHaveAttribute("inert");
+    const { rerender } = render(panel("now"));
+    expect(screen.getByTestId("schedule-side")).toHaveAttribute("inert");
 
-    rerender(
-      <MessageComposer
-        title="Mensagem"
-        deliveryMode="schedule"
-        setDeliveryMode={vi.fn()}
-        activeToolPanel={null}
-        toggleToolPanel={vi.fn()}
-        schedulePanel={<div>calendário</div>}
-        trackedLinksCount={0}
-        translation={(key) => key}
-        phone={<textarea data-testid="phone" defaultValue="rascunho" />}
-      />,
-    );
-    const active = screen.getByTestId("schedule-side");
-    expect(active).toHaveTextContent("calendário");
-    expect(active).not.toHaveAttribute("inert");
-  });
-
-  it("mudar de modo não recria o telemóvel (não se perde o que se escreveu)", () => {
-    const { rerender } = renderComposer("now");
-    const phone = screen.getByTestId("phone");
-    fireEvent.change(phone, { target: { value: "texto novo" } });
-
-    rerender(
-      <MessageComposer
-        title="Mensagem"
-        deliveryMode="schedule"
-        setDeliveryMode={vi.fn()}
-        activeToolPanel={null}
-        toggleToolPanel={vi.fn()}
-        schedulePanel={<div>calendário</div>}
-        trackedLinksCount={0}
-        translation={(key) => key}
-        phone={<textarea data-testid="phone" defaultValue="rascunho" />}
-      />,
-    );
-
-    expect(screen.getByTestId("phone")).toBe(phone);
-    expect(screen.getByTestId("phone")).toHaveValue("texto novo");
+    rerender(panel("schedule"));
+    expect(screen.getByTestId("schedule-side")).not.toHaveAttribute("inert");
   });
 
   it("o botão «Agendar» pede o modo de agendar", () => {
-    const setDeliveryMode = vi.fn();
-    renderComposer("now", setDeliveryMode);
+    const choose = vi.fn();
+    render(panel("now", choose));
 
     fireEvent.click(
       screen.getByRole("button", { name: "Broadcast.scheduleBtn" }),
     );
-    expect(setDeliveryMode).toHaveBeenCalledWith("schedule");
-  });
-
-  it("com largura, o calendário sobe para a direita; sem ela, fica por baixo dos botões", () => {
-    const css = readSource("broadcast.module.css");
-    const wide = css.slice(css.indexOf("@container (min-width: 620px)"));
-
-    // Sem largura: telemóvel → links → aviso → envio → calendário.
-    expect(css).toMatch(
-      /"phone"\s*"links"\s*"warning"\s*"tools"\s*"schedule"/,
-    );
-    // #282: o texto de ajuda e os campos extra das perguntas ficam em linhas
-    // próprias, para o calendário ter só a altura do telemóvel.
-    expect(wide).toMatch(
-      /"hint \."\s*"phone schedule"\s*"below \."\s*"links links"\s*"warning warning"\s*"tools tools"/,
-    );
-    expect(wide).toMatch(/\.areaPhone\s*\{\s*display: contents;/);
-    expect(wide).toMatch(/"phone schedule"/);
-    // Telemóvel e calendário juntos ao centro e com a mesma altura: o
-    // telemóvel fica com o tamanho de sempre e o cartão do calendário estica.
-    expect(wide).toMatch(/minmax\(0, 480px\) 290px/);
-    expect(wide).not.toMatch(/max-width: 560px/);
-    expect(wide).toMatch(
-      /\.areaSchedule > \.toolPanelCard\s*\{\s*flex: 1 1 auto;/,
-    );
-    expect(wide).toMatch(/justify-content: center/);
-    expect(wide).toMatch(/align-items: stretch/);
+    expect(choose).toHaveBeenCalledWith("schedule");
   });
 });
 
@@ -207,8 +143,8 @@ describe("hora proposta ao agendar", () => {
     expect(page).toMatch(
       /function chooseDeliveryMode[\s\S]*?scheduledFor\.getTime\(\) <= Date\.now\(\)[\s\S]*?buildInitialScheduledDate\(\)/,
     );
-    expect(readSource("components/BroadcastComposer.jsx")).not.toContain(
-      "setDeliveryMode={setDeliveryMode}",
+    expect(readSource("components/review/DeliveryPanel.jsx")).not.toContain(
+      "setDeliveryMode",
     );
   });
 });
@@ -358,10 +294,7 @@ describe("links rastreados na barra da mensagem", () => {
     render(
       <MessageComposer
         title="Mensagem"
-        deliveryMode="now"
-        setDeliveryMode={vi.fn()}
         activeToolPanel="links"
-        schedulePanel={<div>calendário</div>}
         translation={(key) => key}
         phone={<div data-testid="phone" />}
       >
@@ -383,7 +316,6 @@ describe("opções da sequência juntas, por cima do telemóvel", () => {
   function renderBar(props = {}) {
     return render(
       <ChainMessagesBar
-        enabled
         chainMode
         setChainMode={vi.fn()}
         chainSteps={[{ id: "a" }, { id: "b" }]}

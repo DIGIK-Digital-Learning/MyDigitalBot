@@ -114,6 +114,8 @@ describe("ScheduledPage", () => {
 
     state.scheduled = [scheduledRow()];
     state.chains = [chainRow()];
+    state.closed = { total: 0, failed: 0 };
+    state.history = () => makeResponse({ items: [], nextBefore: null });
     state.users = { items: [{ id: 1, name: "Pedro Silva" }], total: 1 };
     state.responses = {};
 
@@ -130,7 +132,10 @@ describe("ScheduledPage", () => {
         return makeResponse({ items: state.scheduled });
       }
       if (url.startsWith("/api/message-chains?")) {
-        return makeResponse({ items: state.chains });
+        return makeResponse({ items: state.chains, closed: state.closed });
+      }
+      if (url.startsWith("/api/message-chains/history?")) {
+        return state.history(new URL(url, "http://x").searchParams);
       }
       if (url.startsWith("/api/users")) return makeResponse(state.users);
 
@@ -371,8 +376,10 @@ describe("ScheduledPage", () => {
   });
 
   it("cancela uma sequência agendada", async () => {
-    state.responses["POST /api/message-chains/c1/cancel"] = () =>
-      makeResponse({ action: "cancelled" });
+    state.responses["POST /api/message-chains/c1/cancel"] = () => {
+      state.chains = [];
+      return makeResponse({ action: "cancelled" });
+    };
 
     await renderPage();
 
@@ -560,6 +567,155 @@ describe("ScheduledPage", () => {
       expect(
         ["total", "scheduled", "sending", "running", "failed"].map(value),
       ).toEqual(["6", "1", "1", "1", "1"]);
+    });
+  });
+
+  describe("sequências que já acabaram (#355)", () => {
+    const closedRow = (id, status, scheduledFor) =>
+      chainRow({
+        id,
+        status,
+        preview: `Sequência ${id}`,
+        scheduledFor,
+        endedAt: "2026-02-02T10:00:00Z",
+      });
+    const historyCalls = () =>
+      callsTo("/api/message-chains/history?").map(([url]) =>
+        Object.fromEntries(new URL(url, "http://x").searchParams),
+      );
+
+    function pickStatus(from, to) {
+      fireEvent.click(screen.getByRole("button", { name: `Statuses.${from}` }));
+      fireEvent.click(screen.getByRole("option", { name: `Statuses.${to}` }));
+    }
+
+    beforeEach(() => {
+      state.closed = { total: 3, failed: 1 };
+      state.history = (params) =>
+        params.get("before")
+          ? makeResponse({
+              items: [closedRow("antiga", "cancelled", "2026-01-01T09:00:00Z")],
+              nextBefore: null,
+            })
+          : makeResponse({
+              items: [
+                closedRow("a", "cancelled", "2026-02-01T09:00:00Z"),
+                closedRow("b", "failed", "2026-03-01T09:00:00Z"),
+              ],
+              nextBefore: "2026-02-01T09:00:00.123+00:00",
+            });
+    });
+
+    it("em «Ativas» não se pedem, mas contam nos números do topo", async () => {
+      await renderPage();
+
+      expect(historyCalls()).toEqual([]);
+      const value = (key) =>
+        screen.getByText(`Stats.${key}`).parentElement.querySelector("strong")
+          .textContent;
+      expect([value("total"), value("failed")]).toEqual(["5", "1"]);
+    });
+
+    it("em «Todos os estados» aparecem, da mais recente para a mais antiga", async () => {
+      await renderPage();
+      pickStatus("active", "all");
+
+      await screen.findByRole("button", { name: "Sequência a" });
+      expect(historyCalls()).toEqual([{ orgId: String(ORG_ID) }]);
+
+      const names = screen
+        .getAllByRole("row")
+        .slice(1)
+        .map((r) => within(r).getAllByRole("button")[0].textContent);
+      expect(names).toEqual([
+        "Bem-vindo à formação",
+        "Reunião amanhã",
+        "Sequência b",
+        "Sequência a",
+      ]);
+    });
+
+    it("«Mostrar mais» traz as mais antigas e desaparece no fim", async () => {
+      await renderPage();
+      pickStatus("active", "cancelled");
+
+      await screen.findByRole("button", { name: "Sequência a" });
+      expect(screen.queryByRole("button", { name: "Sequência b" })).toBeNull();
+
+      fireEvent.click(screen.getByRole("button", { name: "History.more" }));
+      await screen.findByRole("button", { name: "Sequência antiga" });
+
+      expect(historyCalls()).toEqual([
+        { orgId: String(ORG_ID), status: "cancelled" },
+        {
+          orgId: String(ORG_ID),
+          status: "cancelled",
+          before: "2026-02-01T09:00:00.123+00:00",
+        },
+      ]);
+      expect(screen.queryByRole("button", { name: "History.more" })).toBeNull();
+    });
+
+    it("voltar a um filtro já visto não pede outra vez", async () => {
+      await renderPage();
+      pickStatus("active", "cancelled");
+      await screen.findByRole("button", { name: "Sequência a" });
+      pickStatus("cancelled", "active");
+      pickStatus("active", "cancelled");
+
+      expect(screen.getByRole("button", { name: "Sequência a" })).toBeInTheDocument();
+      expect(historyCalls()).toHaveLength(1);
+    });
+
+    it("só se consultam: sem parar, editar nem tirar mensagens", async () => {
+      await renderPage();
+      pickStatus("active", "cancelled");
+      fireEvent.click(await screen.findByRole("button", { name: "Sequência a" }));
+
+      const row = rowOf("Sequência a");
+      expect(within(row).queryByTitle("Chain.cancel")).toBeNull();
+      expect(within(row).queryByTitle("Chain.noEdit")).toBeNull();
+      expect(within(row).getByText(/^Chain\.ended/)).toBeInTheDocument();
+      expect(screen.getAllByText(/^Chain\.step(:|$)/)).toHaveLength(3);
+      expect(screen.queryByRole("button", { name: "Chain.editStep" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Chain.removeStep" })).toBeNull();
+    });
+
+    it("se falhar, avisa por baixo da lista e deixa tentar de novo", async () => {
+      const working = state.history;
+      state.history = () => makeResponse({ error: "falhou" }, 500);
+
+      await renderPage();
+      pickStatus("active", "all");
+
+      await screen.findByText("History.error");
+      expect(screen.getByRole("button", { name: "Reunião amanhã" })).toBeInTheDocument();
+      expect(historyCalls()).toHaveLength(1);
+
+      state.history = working;
+      fireEvent.click(screen.getByRole("button", { name: "History.retry" }));
+      await screen.findByRole("button", { name: "Sequência a" });
+      expect(screen.queryByText("History.error")).toBeNull();
+    });
+
+    it("depois de cancelar uma, ela aparece já como cancelada", async () => {
+      state.history = () => makeResponse({ items: [], nextBefore: null });
+      state.responses["POST /api/message-chains/c1/cancel"] = () => {
+        state.chains = [];
+        state.history = () =>
+          makeResponse({ items: [chainRow({ status: "cancelled" })], nextBefore: null });
+        return makeResponse({ ok: true, action: "cancelled" });
+      };
+
+      await renderPage();
+      pickStatus("active", "all");
+      fireEvent.click(await screen.findByTitle("Chain.cancel"));
+
+      await waitFor(() =>
+        expect(
+          within(rowOf("Bem-vindo à formação")).getByText("Statuses.cancelled"),
+        ).toBeInTheDocument(),
+      );
     });
   });
 

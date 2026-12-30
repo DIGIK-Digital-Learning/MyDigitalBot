@@ -313,14 +313,6 @@ export const SERVER_MESSAGES = [
     en: "Sequences only work on WhatsApp and Teams.",
   },
   {
-    from: [
-      "Message sequences are turned off for this organization.",
-      "Read chains are disabled for this organization.",
-    ],
-    pt: "As sequências de mensagens estão desligadas nesta organização.",
-    en: "Message sequences are turned off for this organisation.",
-  },
-  {
     from: ["A message sequence must have between 2 and {max} messages."],
     pt: "Uma sequência tem de ter entre 2 e {max} mensagens.",
     en: "A sequence must have between 2 and {max} messages.",

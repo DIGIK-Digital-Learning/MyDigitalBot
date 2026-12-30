@@ -5,12 +5,17 @@ import { describe, expect, it, vi } from "vitest";
  * cancelar/parar, com a devolução dos envios do dia só no cancelar.
  */
 
-vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({}));
+vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({
+  CLOSED_CHAIN_STATUSES: ["completed", "failed", "stopped", "cancelled"],
+}));
 vi.mock("@/lib/repos/plans/adminDailySends.repo", () => ({}));
 
 import {
+  CLOSED_CHAINS_PAGE,
   closeChain,
+  countClosedChains,
   editChainStep,
+  listClosedChains,
   listOpenChains,
   removeChainStep,
   previewText,
@@ -119,6 +124,133 @@ describe("listOpenChains", () => {
 
   it("encurta textos longos", () => {
     expect(previewText("a".repeat(200))).toHaveLength(140);
+  });
+});
+
+describe("sequências que já acabaram (#355)", () => {
+  const noEmails = { getUserById: async () => null };
+  const closed = (rows, options) =>
+    listClosedChains(7, {
+      ...options,
+      deps: { ...noEmails, listClosedMessageChains: async () => rows },
+    });
+
+  it("ativa sem ninguém à espera aparece como terminada, com a data do último", async () => {
+    const { items } = await closed([
+      row({
+        status: "active",
+        updated_at: "2026-10-28T09:00:00Z",
+        message_chain_recipient: [
+          { status: "completed", current_step_index: 2, completed_at: "2026-10-29T10:00:00Z" },
+          { status: "completed", current_step_index: 2, completed_at: "2026-10-30T10:00:00Z" },
+          { status: "completed", current_step_index: 2, completed_at: "2026-10-28T10:00:00Z" },
+        ],
+      }),
+    ]);
+
+    expect(items[0]).toMatchObject({
+      status: "completed",
+      endedAt: "2026-10-30T10:00:00Z",
+      nextAt: null,
+      recipientsDone: 3,
+    });
+    expect(items[0].steps.map((s) => s.status)).toEqual(["sent", "sent"]);
+  });
+
+  it("parada, falhada e cancelada mantêm o estado e a data em que foram fechadas", async () => {
+    const { items } = await closed(
+      ["stopped", "failed", "cancelled"].map((status) =>
+        row({ id: status, status, updated_at: "2026-10-31T08:00:00Z" }),
+      ),
+    );
+
+    expect(items.map((c) => c.status)).toEqual(["stopped", "failed", "cancelled"]);
+    expect(items[0].endedAt).toBe("2026-10-31T08:00:00Z");
+    expect(items[2].steps.map((s) => s.status)).toEqual(["notSent", "notSent"]);
+  });
+
+  it("diz em que ponto está cada mensagem e quando sai a próxima", async () => {
+    const [chain] = await listOpenChains(7, {
+      deps: {
+        ...noEmails,
+        listOpenMessageChains: async () => [
+          row({
+            status: "active",
+            message_chain_step: [1, 2, 3, 4].map((step_index) => ({
+              step_index,
+              payload: { message: `m${step_index}` },
+            })),
+            message_chain_recipient: [
+              { status: "active", current_step_index: 2 },
+              { status: "active", current_step_index: 1 },
+              { status: "active", current_step_index: 1 },
+            ],
+            message_chain_delivery: [
+              { step_index: 3, status: "scheduled", due_at: "2026-11-03T10:00:00Z" },
+              { step_index: 2, status: "failed", due_at: null },
+              { step_index: 3, status: "scheduled", due_at: "2026-11-02T10:00:00Z" },
+            ],
+          }),
+        ],
+      },
+    });
+
+    expect(chain.status).toBe("running");
+    expect(chain.nextAt).toBe("2026-11-02T10:00:00Z");
+    expect(chain.endedAt).toBeNull();
+    expect(chain.steps.map((s) => [s.status, s.failed, s.dueAt])).toEqual([
+      ["sent", 0, null],
+      ["partial", 1, null],
+      ["scheduled", 0, "2026-11-02T10:00:00Z"],
+      ["waiting", 0, null],
+    ]);
+  });
+
+  it("depois de parada, uma mensagem que estava marcada já não sai", async () => {
+    const { items } = await closed([
+      row({
+        status: "stopped",
+        message_chain_delivery: [
+          { step_index: 2, status: "scheduled", due_at: "2026-11-02T10:00:00Z" },
+        ],
+      }),
+    ]);
+
+    expect(items[0].nextAt).toBeNull();
+    expect(items[0].steps[1]).toMatchObject({ status: "notSent", dueAt: null });
+  });
+
+  it("vêm por partes: diz de onde continuar só quando há mais", async () => {
+    const rows = Array.from({ length: CLOSED_CHAINS_PAGE + 1 }, (_, i) =>
+      row({ id: `c${i}`, status: "stopped", created_at: `data-${i}` }),
+    );
+    const list = vi.fn(async () => rows);
+    const first = await listClosedChains(7, {
+      status: "stopped",
+      before: "data-x",
+      deps: { ...noEmails, listClosedMessageChains: list },
+    });
+
+    expect(list).toHaveBeenCalledWith(7, {
+      status: "stopped",
+      before: "data-x",
+      limit: CLOSED_CHAINS_PAGE + 1,
+    });
+    expect(first.items).toHaveLength(CLOSED_CHAINS_PAGE);
+    expect(first.nextBefore).toBe(`data-${CLOSED_CHAINS_PAGE - 1}`);
+
+    expect((await closed(rows.slice(1))).nextBefore).toBeNull();
+    expect(await closed([])).toEqual({ items: [], nextBefore: null });
+  });
+
+  it("conta todas e as que falharam", async () => {
+    const countClosedMessageChains = vi.fn(async (_org, options) =>
+      options?.status === "failed" ? 4 : 14,
+    );
+
+    expect(
+      await countClosedChains(7, { deps: { countClosedMessageChains } }),
+    ).toEqual({ total: 14, failed: 4 });
   });
 });
 

@@ -242,6 +242,7 @@ export function groupResultSummary(data, teamsGroups, translation, locale) {
     });
 
   return {
+    ok,
     failed: results.length - ok,
     message: [
       translation("Broadcast.groups.sent.message", {

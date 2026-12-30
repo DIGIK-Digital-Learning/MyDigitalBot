@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { dateLocale } from "@/i18n/dateLocale";
 import { translateServerMessage } from "@/lib/i18n/translateServerMessage";
 
-import { NAME_KEYS } from "../lib/constants";
 import {
   scheduleBroadcast,
   sendBroadcastNow,
@@ -25,20 +24,17 @@ import {
   groupResultSummary,
 } from "../lib/broadcastResults.helpers";
 import {
+  groupMessageIssue,
   hasInvalidDestination,
   normalizeTrackedLinks,
 } from "../lib/composer.helpers";
 import useSendProgress from "./useSendProgress";
 import useBroadcastAlerts from "./useBroadcastAlerts";
 
-const nameTokenPattern = new RegExp(
-  `\\{\\{\\s*(${NAME_KEYS.join("|")})\\s*\\}\\}`,
-  "i",
-);
-
 /*
  * Enviar e agendar: a colaboradores, em sequência ou a grupos do Teams. Cada
- * caminho valida, pede confirmação, faz o pedido e mostra o resultado.
+ * caminho valida, faz o pedido e mostra o resultado; quem confirma é o passo
+ * «Rever» (#353). handleSend e handleSchedule devolvem true se saiu.
  */
 export default function useBroadcastActions({
   orgId,
@@ -46,7 +42,6 @@ export default function useBroadcastActions({
   translation,
   locale,
   showAlert,
-  confirm,
   promptPlanLimit,
   reloadPlanUsage,
   channel,
@@ -60,18 +55,21 @@ export default function useBroadcastActions({
   groups,
   schedule,
   validity,
+  onSent,
 }) {
   const { isSurveyMode, isQuizMode, isOpenQuestionMode } = messageType;
-  const { chainMode, chainSteps, readChainsFeatureEnabled } = chain;
+  const { chainMode, chainSteps } = chain;
   const { isWhatsapp, composerMessage, composerFiles, composerTrackedLinks } =
     content;
   const { normalizedTrackedLinks, trackedLinksValid } = links;
   const { isGroupAudience, selectedGroups, teamsGroups } = groups;
-  const { scheduledFor, setDeliveryMode, browserTimeZone } = schedule;
+  const { deliveryMode, setDeliveryMode, scheduledFor, browserTimeZone } =
+    schedule;
   const { quizValid, surveyValid, openQuestionValid, hasManualContent } =
     validity;
 
   const [sending, setSending] = useState(false);
+  const busy = useRef(false);
 
   /*
    * `sending` dura até se fechar o alerta com o resultado (o botão fica
@@ -81,21 +79,17 @@ export default function useBroadcastActions({
   const sendProgress = useSendProgress();
 
   const {
-    confirmSendAction,
-    confirmScheduleAction,
     showScheduledLimitAlert,
     showContentLimitAlert,
   } = useBroadcastAlerts({
     translation,
     locale,
     showAlert,
-    confirm,
     promptPlanLimit,
     reloadPlanUsage,
     channel,
     chainMode,
     chainSteps,
-    selectedCount: selectedUsers.length,
   });
 
   function messagePayload() {
@@ -215,17 +209,8 @@ export default function useBroadcastActions({
     return true;
   }
 
-  /* Antes de enviar uma sequência: a funcionalidade ligada e os passos completos. */
+  /* Antes de enviar uma sequência: os passos completos. */
   async function validateChain(incompleteMessageKey) {
-    if (!readChainsFeatureEnabled) {
-      await showAlert({
-        title: translation("Broadcast.feedback.chainDisabled.title"),
-        message: translation("Broadcast.feedback.chainDisabled.message"),
-        tone: "warning",
-      });
-      return false;
-    }
-
     if (!chainValid) {
       await showAlert({
         title: translation("Broadcast.feedback.chainIncomplete.title"),
@@ -272,19 +257,15 @@ export default function useBroadcastActions({
 
     if (!(await validateContentBeforeAction(action))) return false;
 
-    if (composerTrackedLinks.length) {
-      await showAlert({
-        title: translation("Broadcast.groups.noTrackedLinks.title"),
-        message: translation("Broadcast.groups.noTrackedLinks.message"),
-        tone: "warning",
-      });
-      return false;
-    }
+    const issue = groupMessageIssue({
+      message: composerMessage,
+      trackedLinks: composerTrackedLinks,
+    });
 
-    if (nameTokenPattern.test(composerMessage)) {
+    if (issue) {
       await showAlert({
-        title: translation("Broadcast.groups.noNameVariable.title"),
-        message: translation("Broadcast.groups.noNameVariable.message"),
+        title: translation(`Broadcast.groups.${issue}.title`),
+        message: translation(`Broadcast.groups.${issue}.message`),
         tone: "warning",
       });
       return false;
@@ -294,25 +275,14 @@ export default function useBroadcastActions({
   }
 
   async function sendToGroups() {
-    if (!(await validateGroupBroadcast("send"))) return;
-
-    const confirmed = await confirm({
-      title: translation("Broadcast.groups.confirmSend.title"),
-      message: translation("Broadcast.groups.confirmSend.message", {
-        count: selectedGroups.size,
-      }),
-      confirmText: translation("Broadcast.confirmSend.confirm"),
-      cancelText: translation("Broadcast.confirmSend.cancel"),
-    });
-
-    if (!confirmed) return;
+    if (!(await validateGroupBroadcast("send"))) return false;
 
     setSending(true);
 
     try {
       const { ok, data } = await sendToTeamsGroups(groupPayload());
 
-      if (await showContentLimitAlert(data)) return;
+      if (await showContentLimitAlert(data)) return false;
       if (!ok) throw new Error(data?.error || translation("Common.error"));
 
       const summary = groupResultSummary(data, teamsGroups, translation, locale);
@@ -326,12 +296,16 @@ export default function useBroadcastActions({
         message: summary.message,
         tone: summary.failed ? "warning" : "success",
       });
+
+      return summary.ok > 0;
     } catch (err) {
       await showAlert({
         title: translation("Common.error"),
         message: err.message,
         tone: "danger",
       });
+
+      return false;
     } finally {
       setSending(false);
       reloadPlanUsage();
@@ -339,21 +313,9 @@ export default function useBroadcastActions({
   }
 
   async function scheduleToGroups(scheduledDate) {
-    if (!(await validateGroupBroadcast("schedule"))) return;
+    if (!(await validateGroupBroadcast("schedule"))) return false;
 
     const date = scheduledDate.toLocaleString(dateLocale(locale));
-
-    const confirmed = await confirm({
-      title: translation("Broadcast.groups.confirmSchedule.title"),
-      message: translation("Broadcast.groups.confirmSchedule.message", {
-        count: selectedGroups.size,
-        date,
-      }),
-      confirmText: translation("Broadcast.confirmSchedule.confirm"),
-      cancelText: translation("Broadcast.confirmSchedule.cancel"),
-    });
-
-    if (!confirmed) return;
 
     setSending(true);
 
@@ -366,8 +328,8 @@ export default function useBroadcastActions({
         payload: groupPayload(),
       });
 
-      if (await showScheduledLimitAlert(data)) return;
-      if (await showContentLimitAlert(data)) return;
+      if (await showScheduledLimitAlert(data)) return false;
+      if (await showContentLimitAlert(data)) return false;
       if (!ok) throw new Error(data?.error || translation("Common.error"));
 
       await showAlert({
@@ -379,14 +341,16 @@ export default function useBroadcastActions({
         tone: "success",
       });
 
-      reloadPlanUsage();
       setDeliveryMode("now");
+      return true;
     } catch (err) {
       await showAlert({
         title: translation("Common.error"),
         message: err.message,
         tone: "danger",
       });
+
+      return false;
     } finally {
       setSending(false);
       reloadPlanUsage();
@@ -399,12 +363,8 @@ export default function useBroadcastActions({
 
   async function sendChain() {
     if (!(await validateChain("Broadcast.feedback.chainIncomplete.message"))) {
-      return;
+      return false;
     }
-
-    const confirmed = await confirmSendAction({ isChain: true });
-
-    if (!confirmed) return;
 
     setSending(true);
 
@@ -414,7 +374,7 @@ export default function useBroadcastActions({
         chainPayload(),
       );
 
-      if (await showContentLimitAlert(data)) return;
+      if (await showContentLimitAlert(data)) return false;
       if (!ok) {
         throw new Error(
           data?.error || translation("Broadcast.feedback.chainSendFailed"),
@@ -440,6 +400,8 @@ export default function useBroadcastActions({
         }),
         tone: counts.failed > 0 ? "warning" : "success",
       });
+
+      return counts.ok > 0;
     } catch (err) {
       console.error("[Broadcast] handleSend chain error:", err);
 
@@ -448,6 +410,8 @@ export default function useBroadcastActions({
         message: err.message,
         tone: "danger",
       });
+
+      return false;
     } finally {
       setSending(false);
       reloadPlanUsage();
@@ -456,31 +420,25 @@ export default function useBroadcastActions({
 
   async function handleSend() {
     if (isGroupAudience) {
-      await sendToGroups();
-      return;
+      return sendToGroups();
     }
 
-    if (!(await validateTrackedDestinationsBeforeAction())) return;
+    if (!(await validateTrackedDestinationsBeforeAction())) return false;
     if (!selectedUsers.length) {
       await showAlert({
         title: translation("Broadcast.feedback.chooseRecipients"),
         message: translation("Broadcast.chooseRecipients"),
         tone: "warning",
       });
-      return;
+      return false;
     }
 
     if (chainMode) {
-      await sendChain();
-      return;
+      return sendChain();
     }
 
-    if (!(await validateContentBeforeAction("send"))) return;
-    if (!(await validateMessageLinks())) return;
-
-    const confirmed = await confirmSendAction();
-
-    if (!confirmed) return;
+    if (!(await validateContentBeforeAction("send"))) return false;
+    if (!(await validateMessageLinks())) return false;
 
     setSending(true);
 
@@ -494,7 +452,7 @@ export default function useBroadcastActions({
       if (!ok) {
         console.error("Broadcast send error", data);
 
-        if (await showContentLimitAlert(data)) return;
+        if (await showContentLimitAlert(data)) return false;
 
         await showAlert({
           title: translation("Common.error"),
@@ -505,7 +463,7 @@ export default function useBroadcastActions({
           tone: "danger",
         });
 
-        return;
+        return false;
       }
 
       const counts = getBroadcastCounts(data, selectedUsers.length);
@@ -523,6 +481,8 @@ export default function useBroadcastActions({
         }),
         tone: counts.failed > 0 ? "warning" : "success",
       });
+
+      return counts.ok > 0;
     } catch (err) {
       console.error("[Broadcast] handleSend error:", err);
 
@@ -531,6 +491,8 @@ export default function useBroadcastActions({
         message: err.message,
         tone: "danger",
       });
+
+      return false;
     } finally {
       setSending(false);
       reloadPlanUsage();
@@ -547,15 +509,8 @@ export default function useBroadcastActions({
         "Broadcast.feedback.chainIncomplete.scheduledMessage",
       ))
     ) {
-      return;
+      return false;
     }
-
-    const confirmed = await confirmScheduleAction({
-      scheduledDate,
-      isChain: true,
-    });
-
-    if (!confirmed) return;
 
     setSending(true);
 
@@ -566,7 +521,7 @@ export default function useBroadcastActions({
         timezone: browserTimeZone,
       });
 
-      if (await showContentLimitAlert(data)) return;
+      if (await showContentLimitAlert(data)) return false;
       if (!ok) {
         throw new Error(
           data?.error || translation("Broadcast.feedback.chainScheduleFailed"),
@@ -591,6 +546,7 @@ export default function useBroadcastActions({
       });
 
       setDeliveryMode("now");
+      return counts.ok > 0;
     } catch (err) {
       console.error("[Broadcast] handleSchedule chain error:", err);
 
@@ -599,6 +555,8 @@ export default function useBroadcastActions({
         message: err.message,
         tone: "danger",
       });
+
+      return false;
     } finally {
       setSending(false);
       reloadPlanUsage();
@@ -606,14 +564,14 @@ export default function useBroadcastActions({
   }
 
   async function handleSchedule() {
-    if (!(await validateTrackedDestinationsBeforeAction())) return;
+    if (!(await validateTrackedDestinationsBeforeAction())) return false;
     if (!isGroupAudience && !selectedUsers.length) {
       await showAlert({
         title: translation("Broadcast.feedback.chooseRecipients"),
         message: translation("Broadcast.chooseRecipients"),
         tone: "warning",
       });
-      return;
+      return false;
     }
 
     if (!scheduledFor || Number.isNaN(scheduledFor.getTime())) {
@@ -622,7 +580,7 @@ export default function useBroadcastActions({
         message: translation("Broadcast.feedback.chooseDateTime.message"),
         tone: "warning",
       });
-      return;
+      return false;
     }
 
     const scheduledDate = new Date(scheduledFor);
@@ -633,27 +591,19 @@ export default function useBroadcastActions({
         message: translation("Broadcast.feedback.pastDate.message"),
         tone: "warning",
       });
-      return;
+      return false;
     }
 
     if (isGroupAudience) {
-      await scheduleToGroups(scheduledDate);
-      return;
+      return scheduleToGroups(scheduledDate);
     }
 
     if (chainMode) {
-      await scheduleChain(scheduledDate);
-      return;
+      return scheduleChain(scheduledDate);
     }
 
-    if (!(await validateContentBeforeAction("schedule"))) return;
-    if (!(await validateMessageLinks())) return;
-
-    const confirmed = await confirmScheduleAction({
-      scheduledDate,
-    });
-
-    if (!confirmed) return;
+    if (!(await validateContentBeforeAction("schedule"))) return false;
+    if (!(await validateMessageLinks())) return false;
 
     setSending(true);
 
@@ -671,8 +621,8 @@ export default function useBroadcastActions({
       if (!ok) {
         console.error("Schedule broadcast error", data);
 
-        if (await showScheduledLimitAlert(data)) return;
-        if (await showContentLimitAlert(data)) return;
+        if (await showScheduledLimitAlert(data)) return false;
+        if (await showContentLimitAlert(data)) return false;
 
         await showAlert({
           title: translation("Common.error"),
@@ -680,7 +630,7 @@ export default function useBroadcastActions({
           tone: "danger",
         });
 
-        return;
+        return false;
       }
 
       const counts = getBroadcastCounts(data, selectedUsers.length);
@@ -699,8 +649,8 @@ export default function useBroadcastActions({
         tone: counts.failed > 0 ? "warning" : "success",
       });
 
-      reloadPlanUsage();
       setDeliveryMode("now");
+      return counts.ok > 0;
     } catch (err) {
       console.error(err);
 
@@ -709,16 +659,36 @@ export default function useBroadcastActions({
         message: err.message,
         tone: "danger",
       });
+
+      return false;
     } finally {
       setSending(false);
       reloadPlanUsage();
     }
   }
 
+  /*
+   * O botão do passo «Rever». O cadeado fecha no primeiro clique, antes de
+   * qualquer pedido: um duplo clique não envia duas vezes (#353).
+   */
+  async function submit() {
+    if (busy.current) return;
+    busy.current = true;
+
+    try {
+      const sent = await (deliveryMode === "schedule"
+        ? handleSchedule()
+        : handleSend());
+
+      if (sent) onSent();
+    } finally {
+      busy.current = false;
+    }
+  }
+
   return {
     sending,
     sendWaiting: sendProgress.waiting,
-    handleSend,
-    handleSchedule,
+    submit,
   };
 }

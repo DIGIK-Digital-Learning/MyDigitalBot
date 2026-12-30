@@ -3,26 +3,45 @@
 import { useEffect, useMemo, useState } from "react";
 
 import {
-  ACTIVE_FILTER,
   CHANNEL_OPTIONS,
   STATUS_OPTIONS,
+  filterIsUpcoming,
   matchesStatusFilter,
   toDateInputValue,
 } from "../lib/scheduled.helpers";
 
-/* Pesquisa, filtros, páginas e números do topo da lista. */
-export default function useScheduledFilters({ items, translation }) {
+/*
+ * Pesquisa, filtros, páginas e números do topo da lista.
+ *
+ * `items` são as agendadas e as sequências abertas; `closedChains` as
+ * sequências que já acabaram e que já vieram (#355). Os números do topo contam
+ * todas, com `closed` (os totais do servidor), e não só as que já vieram.
+ */
+export default function useScheduledFilters({
+  items,
+  closedChains,
+  closed,
+  statusFilter,
+  setStatusFilter,
+  translation,
+}) {
   const t = translation;
 
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState(ACTIVE_FILTER);
   const [channelFilter, setChannelFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("");
+
+  const allItems = useMemo(() => {
+    const byId = new Map(items.map((item) => [item.id, item]));
+    /* Se acabou entretanto, vale o estado com que acabou. */
+    for (const chain of closedChains) byId.set(chain.id, chain);
+    return [...byId.values()];
+  }, [items, closedChains]);
 
   const filteredItems = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return items.filter((item) => {
+    const matching = allItems.filter((item) => {
       const matchesSearch =
         !query ||
         item.message.toLowerCase().includes(query) ||
@@ -40,7 +59,18 @@ export default function useScheduledFilters({ items, translation }) {
 
       return matchesSearch && matchesStatus && matchesChannel && matchesDate;
     });
-  }, [items, search, statusFilter, channelFilter, dateFilter]);
+
+    /*
+     * O que vai sair: a próxima primeiro. O que já saiu ou acabou: a mais
+     * recente primeiro, para as mais antigas ficarem no fim.
+     */
+    const direction = filterIsUpcoming(statusFilter) ? 1 : -1;
+    return matching.sort(
+      (a, b) =>
+        direction *
+        ((Date.parse(a.scheduledFor) || 0) - (Date.parse(b.scheduledFor) || 0)),
+    );
+  }, [allItems, search, statusFilter, channelFilter, dateFilter]);
 
   /* Páginas: com muitas agendadas, a lista não cresce sem fim. */
   const [page, setPage] = useState(1);
@@ -60,13 +90,14 @@ export default function useScheduledFilters({ items, translation }) {
 
   const stats = useMemo(() => {
     return {
-      total: items.length,
+      total: items.length + closed.total,
       scheduled: items.filter((item) => item.status === "scheduled").length,
       sending: items.filter((item) => item.status === "sending").length,
       running: items.filter((item) => item.status === "running").length,
-      failed: items.filter((item) => item.status === "failed").length,
+      failed:
+        items.filter((item) => item.status === "failed").length + closed.failed,
     };
-  }, [items]);
+  }, [items, closed]);
 
   const channelOptions = useMemo(
     () =>

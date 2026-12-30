@@ -272,8 +272,9 @@ export default function useScheduledActions({
         throw new Error(data?.error || "Failed to close chain");
       }
 
+      /* Sai das abertas; a leitura seguinte trá-la já como acabou (#355). */
       setItems((prev) => prev.filter((row) => row.id !== item.id));
-      reloadPlanUsage();
+      loadItems({ silent: true });
 
       const done = data.action === "stopped" ? "stopped" : "cancelled";
       await showAlert({

@@ -16,7 +16,6 @@ import {
   createMessageChainRecipients,
   createMessageChainSteps,
 } from "@/lib/repos/broadcast/messageChain.repo";
-import { isReadChainsEnabled } from "@/lib/repos/organizations/organizationMessagingFeature.repo";
 import {
   refundChainStepSends,
   setAdminDailySendSource,
@@ -119,15 +118,6 @@ export async function createReadChainForOrg(
 
   if (isScheduled && new Date(scheduledForIso).getTime() <= Date.now()) {
     throwHttpResponse({ error: "scheduledFor must be in the future." }, 400);
-  }
-
-  const enabled = await isReadChainsEnabled({
-    organizationId: orgAuth.orgId,
-    channel,
-  });
-
-  if (!enabled) {
-    throwHttpResponse({ error: "Message sequences are turned off for this organization." }, 403);
   }
 
   const recipients = rawRecipients.map(normalizeRecipient).filter(Boolean);

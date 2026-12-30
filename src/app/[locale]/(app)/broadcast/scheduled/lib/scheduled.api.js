@@ -6,7 +6,10 @@
 /* O servidor limita cada página de utilizadores a este número. */
 const USERS_PAGE_SIZE = 200;
 
-/* As agendadas e as sequências (agendadas ou a decorrer), pedidas juntas. */
+/*
+ * As agendadas e as sequências (agendadas ou a decorrer), pedidas juntas, e
+ * quantas sequências já acabaram (para os números do topo).
+ */
 export async function fetchScheduledItems(orgId) {
   const [response, chainsResponse] = await Promise.all([
     fetch(`/api/scheduled-broadcasts?orgId=${orgId}&source=manual`, {
@@ -30,7 +33,29 @@ export async function fetchScheduledItems(orgId) {
   return {
     broadcasts: result.items ?? [],
     chains: chainsResult.items ?? [],
+    closed: {
+      total: chainsResult.closed?.total ?? 0,
+      failed: chainsResult.closed?.failed ?? 0,
+    },
   };
+}
+
+/* Uma parte das sequências que já acabaram (#355), das mais recentes para trás. */
+export async function fetchClosedChains(orgId, { status, before } = {}) {
+  const query = new URLSearchParams({ orgId });
+  if (status) query.set("status", status);
+  if (before) query.set("before", before);
+
+  const response = await fetch(`/api/message-chains/history?${query}`, {
+    cache: "no-store",
+  });
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result?.error || "Failed to load finished chains.");
+  }
+
+  return { chains: result.items ?? [], nextBefore: result.nextBefore ?? null };
 }
 
 /*

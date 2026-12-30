@@ -93,20 +93,6 @@ export async function fetchRecipientFilters(orgId) {
   return { assistantsData, tagsData };
 }
 
-export async function fetchReadChainsEnabled(orgId) {
-  const res = await fetch(
-    `/api/organizations/messaging-feature?orgId=${orgId}&channel=whatsapp`,
-  );
-
-  const data = await res.json().catch(() => ({}));
-
-  if (!res.ok) {
-    throw new Error(data?.error || "Failed to load read chain feature.");
-  }
-
-  return Boolean(data?.item?.read_chains_enabled);
-}
-
 /* Só os grupos onde o bot ainda está podem receber mensagens. */
 export async function fetchActiveTeamsGroups(orgId) {
   const res = await fetch(`/api/teams-groups?orgId=${orgId}`, {

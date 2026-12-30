@@ -2,29 +2,27 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import BroadcastHeader from "@/app/[locale]/(app)/broadcast/components/BroadcastHeader";
+import SendButton from "@/app/[locale]/(app)/broadcast/components/SendButton";
 
 const translation = (key) => key;
 
-function renderHeader(props = {}) {
+function renderButton(props = {}) {
   render(
-    <BroadcastHeader
+    <SendButton
       channel="whatsapp"
-      setChannel={vi.fn()}
-      selectedCount={2}
       sending={false}
       canSend
       deliveryMode="now"
-      onPrimaryClick={vi.fn()}
+      onClick={vi.fn()}
       translation={translation}
       {...props}
     />,
   );
 }
 
-describe("BroadcastHeader", () => {
+describe("SendButton", () => {
   it("enquanto envia, o botão mostra a rodinha e fica desativado", () => {
-    renderHeader({ sending: true });
+    renderButton({ sending: true });
 
     const button = screen.getByRole("button", { name: "Broadcast.sending" });
     expect(button).toBeDisabled();
@@ -33,7 +31,7 @@ describe("BroadcastHeader", () => {
   });
 
   it("sem envio a decorrer, o botão é o de enviar, sem rodinha", () => {
-    renderHeader();
+    renderButton();
 
     const button = screen.getByRole("button", { name: "Broadcast.send" });
     expect(button).toBeEnabled();

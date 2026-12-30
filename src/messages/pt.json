@@ -1459,23 +1459,6 @@
         "message": "A rotina de materialização foi executada com sucesso."
       }
     },
-    "readChains": {
-      "title": "Sequências de mensagens",
-      "text": "Envia a mensagem seguinte depois de a anterior ser lida, no WhatsApp e no Teams.",
-      "active": "Funcionalidade ativa",
-      "inactive": "Funcionalidade inativa",
-      "on": "Ligado",
-      "off": "Desligado",
-      "saving": "A guardar...",
-      "enable": "Ligar sequências de mensagens",
-      "disable": "Desligar sequências de mensagens",
-      "enabledTitle": "Sequências de mensagens ligadas",
-      "enabledMessage": "Os envios podem criar sequências de mensagens no WhatsApp e no Teams, que avançam quando cada mensagem é lida.",
-      "disabledTitle": "Sequências de mensagens desligadas",
-      "disabledMessage": "Os envios deixam de poder criar novas sequências de mensagens.",
-      "errorTitle": "Não foi possível alterar as sequências de mensagens",
-      "errorMessage": "Não foi possível atualizar a funcionalidade."
-    },
     "unknown": "Outro / desconhecido"
   },
   "Broadcast": {
@@ -1572,28 +1555,47 @@
     "label": "Nome",
     "destinationUrl": "Destino (URL)",
     "destinationUrlInvalid": "O destino tem de começar por http:// ou https://",
+    "steps": {
+      "label": "Passos do envio",
+      "channel": "Canal",
+      "type": "Canal e tipo",
+      "message": "Mensagem e destinatários",
+      "backToMessage": "Voltar à mensagem",
+      "review": "Rever",
+      "toReview": "Rever envio"
+    },
+    "review": {
+      "change": "Alterar",
+      "edit": {
+        "type": "Alterar o canal ou o tipo",
+        "message": "Alterar a mensagem",
+        "recipients": "Alterar os destinatários"
+      },
+      "messages": "{count, plural, one {# mensagem} other {# mensagens}}",
+      "people": "{count, plural, one {# destinatário} other {# destinatários}}",
+      "groups": "{count, plural, one {# grupo do Teams} other {# grupos do Teams}}",
+      "more": "{count, plural, one {e mais #} other {e mais #}}",
+      "less": "Ver menos",
+      "correct": "Certa",
+      "expectedAnswer": "Resposta esperada",
+      "when": "Quando queres enviar?"
+    },
+    "chosen": {
+      "sendsLeft": "{remaining, plural, =0 {Já não restam envios hoje} one {Resta # envio hoje} other {Restam # envios hoje}} no {channel}.",
+      "sendCost": "{count, plural, one {Esta mensagem gasta 1 envio, seja para quantas pessoas for.} other {Esta sequência gasta # envios, seja para quantas pessoas for.}}"
+    },
     "start": {
-      "title": "Como queres começar?",
-      "hint": "Escolhe um ponto de partida. Podes voltar aqui a qualquer altura.",
+      "channelTitle": "Por onde queres enviar?",
+      "title": "Que tipo de mensagem?",
+      "hint": "Podes voltar aqui a qualquer altura, sem perder o que escreveste.",
       "blank": "Em branco",
       "blankHint": "Mensagem livre com texto, imagens e links.",
-      "blankSample": "Olá {name}! Dica de hoje: verifica a pressão dos pneus antes de viajar.",
       "quiz": "Quiz",
-      "quizHint": "Pergunta com até 3 opções de resposta rápida. Ideal para verificar o que ficou retido.",
-      "quizSample": "Olá {name}! Qual é a pressão certa dos pneus?",
-      "quizOptionA": "2,2 bar",
-      "quizOptionB": "2,8 bar",
-      "quizOptionC": "3,5 bar",
+      "quizHint": "Pergunta com até 3 opções e uma resposta certa.",
       "survey": "Sondagem",
-      "surveyHint": "Pergunta com até 3 opções, sem resposta certa. Regista só a escolha de cada contacto.",
-      "surveySample": "Olá {name}! Qual o melhor horário para a próxima formação?",
-      "surveyOptionA": "Manhã",
-      "surveyOptionB": "Tarde",
-      "surveyOptionC": "Noite",
+      "surveyHint": "Pergunta com até 3 opções, sem resposta certa.",
       "question": "Pergunta aberta",
-      "questionHint": "Pergunta de resposta livre. As respostas ficam guardadas na conversa.",
-      "questionSample": "Olá {name}! O que farias se um cliente pedisse um desconto fora da tabela? Responde por aqui.",
-      "soon": "Em breve"
+      "questionHint": "Pergunta a que cada pessoa responde por escrito."
     },
     "mediaPicker": {
       "fromComputer": "Do computador",
@@ -1626,38 +1628,6 @@
       "use": "Usar",
       "failed": "Não foi possível gerar a sugestão. Tenta outra vez."
     },
-    "confirmSchedule": {
-      "isChain": {
-        "title": "Agendar Sequência de Mensagens?",
-        "message": "Estás a agendar uma sequência de mensagens para {recipientLabel}. A primeira mensagem vai ser mandada a {formattedDate}. As próximas vão ser mandadas depois de lidas e só depois do atraso.",
-        "confirm": "Confirmar",
-        "cancel": "Cancelar"
-      },
-      "opening": {
-        "title": "Agendar mensagem de abertura?",
-        "message": "Estás a agendar a mensagem de abertura para {recipientLabel} nesta data {formattedDate}."
-      },
-      "title": "Agendar Mensagem?",
-      "message": "Estás prestes a agendar esta mensagem no {channelLabel} para {recipientLabel} nesta data {formattedDate}",
-      "confirm": "Confirmar",
-      "cancel": "Cancelar"
-    },
-    "confirmSend": {
-      "isChain": {
-        "title": "Começar Sequência de Mensagens?",
-        "message": "Estás prestes a começar uma sequência de mensagens para {recipientLabel}. A primeira mensagem vai ser mandada agora. As próximas vão ser mandadas depois de lidas e só depois do atraso.",
-        "confirm": "Confirmar",
-        "cancel": "Cancelar"
-      },
-      "opening": {
-        "title": "Enviar mensagem de abertura?",
-        "message": "Estás prestes a enviar a mensagem de abertura para {recipientLabel}."
-      },
-      "title": "Mandar Mensagem?",
-      "message": "Estás prestes a mandar esta mensagem no {channelLabel} para {recipientLabel}",
-      "confirm": "Confirmar",
-      "cancel": "Cancelar"
-    },
     "groups": {
       "tabUsers": "Colaboradores",
       "tabGroups": "Grupos Teams",
@@ -1674,14 +1644,6 @@
       "noNameVariable": {
         "title": "Tag Nome",
         "message": "A tag Nome não tem valor num grupo. Remove-a antes de enviar."
-      },
-      "confirmSend": {
-        "title": "Enviar para grupos?",
-        "message": "A mensagem vai ser publicada em {count, plural, one {# grupo} other {# grupos}} do Teams."
-      },
-      "confirmSchedule": {
-        "title": "Agendar para grupos?",
-        "message": "A mensagem vai ser publicada em {count, plural, one {# grupo} other {# grupos}} do Teams a {date}."
       },
       "sent": {
         "title": "Mensagem enviada",
@@ -1804,7 +1766,6 @@
         "chainHelp": "Cria uma sequência de mensagens: quando o destinatário vê uma mensagem, recebe a seguinte logo ou algum tempo depois.",
         "createChain": "Criar sequência",
         "exitChain": "Sair da sequência",
-        "chainOff": "As sequências de mensagens estão desligadas nas Automações. Liga a opção antes de enviar.",
         "chainMessage": "Mensagem",
         "chainLengthMax": "Máximo de 10 Mensagens",
         "chainLengthAdd": "Adiciona Mensagem",
@@ -1926,7 +1887,6 @@
       "chainHelp": "Cria uma sequência de mensagens: quando o destinatário vê uma mensagem, recebe a seguinte logo ou algum tempo depois.",
       "createChain": "Criar sequência",
       "exitChain": "Sair da sequência",
-      "chainOff": "As sequências de mensagens estão desligadas nas Automações. Liga a opção antes de enviar.",
       "chainMessage": "Mensagem",
       "chainLengthMax": "Máximo de 10 Mensagens",
       "chainLengthAdd": "Adiciona Mensagem",
@@ -1964,10 +1924,6 @@
     },
     "feedback": {
       "chooseRecipients": "Escolhe os destinatários",
-      "chainDisabled": {
-        "title": "Sequências de mensagens desligadas",
-        "message": "Liga primeiro as sequências de mensagens nas Automações."
-      },
       "chainIncomplete": {
         "title": "Completa a sequência",
         "message": "Uma sequência de mensagens precisa de 2 a 10 mensagens livres, e cada mensagem tem de ter texto ou anexos. Os links rastreados também têm de estar completos.",
@@ -2030,6 +1986,18 @@
     "Chain": {
       "tag": "Sequência · {count, plural, one {# mensagem} other {# mensagens}}",
       "progress": "{done} de {total} pessoas terminaram",
+      "next": "Próxima mensagem a partir de {date}",
+      "nextAfterRead": "A seguinte sai depois de lerem a anterior",
+      "ended": "Acabou a {date}",
+      "failed": "{count, plural, one {Falhou para # pessoa} other {Falhou para # pessoas}}",
+      "stepStatuses": {
+        "sent": "Enviada",
+        "partial": "Enviada a alguns",
+        "failed": "Falhada",
+        "scheduled": "Marcada",
+        "waiting": "Por enviar",
+        "notSent": "Não enviada"
+      },
       "step": "Mensagem {index}",
       "noText": "Sem texto",
       "files": "{count, plural, one {# ficheiro} other {# ficheiros}}",
@@ -2133,7 +2101,16 @@
       "teams": "Teams",
       "whatsapp": "WhatsApp"
     },
+    "History": {
+      "hint": "Há sequências mais antigas por mostrar.",
+      "more": "Mostrar mais",
+      "loading": "A carregar…",
+      "error": "Não foi possível carregar as sequências que já acabaram.",
+      "retry": "Tentar de novo"
+    },
     "Statuses": {
+      "completed": "Terminada",
+      "stopped": "Parada",
       "active": "Ativas",
       "all": "Todos os estados",
       "scheduled": "Agendada",
