@@ -91,9 +91,11 @@ export function summarizeChain(row) {
   const recipients = row.message_chain_recipient || [];
   const deliveries = row.message_chain_delivery || [];
 
-  const recipientsWaiting = recipients.filter(
+  const waiting = recipients.filter(
     (recipient) => recipient.status === "active",
-  ).length;
+  );
+  const recipientsWaiting = waiting.length;
+  const lastStepIndex = Number(steps.at(-1)?.step_index);
   const status = displayStatus(row.status, recipientsWaiting);
   const open = OPEN_DISPLAY_STATUSES.includes(status);
   const recipientCount = row.recipient_count || recipients.length;
@@ -148,6 +150,12 @@ export function summarizeChain(row) {
       status === "running"
         ? earliest(due.map((delivery) => delivery.due_at))
         : null,
+    /* Já não há nenhuma por sair: só falta que leiam a última. */
+    waitingLastRead:
+      status === "running" &&
+      waiting.every(
+        (recipient) => Number(recipient.current_step_index) >= lastStepIndex,
+      ),
     /* Quando acabou: o último a chegar ao fim, ou quando foi fechada. */
     endedAt: open
       ? null

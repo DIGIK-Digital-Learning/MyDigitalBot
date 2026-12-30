@@ -48,6 +48,9 @@ vi.mock("@/app/components/Confirm/ConfirmProvider", () => ({
 vi.mock("@/app/components/Alert/AlertProvider", () => ({
   useAlert: () => mocks.alert,
 }));
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ children, ...rest }) => <a {...rest}>{children}</a>,
+}));
 vi.mock("@/app/[locale]/(app)/platform-admin/components/PlanPricesSection", () => ({
   default: () => <section data-testid="plan-prices" />,
 }));
@@ -158,6 +161,14 @@ function orgRows() {
 function rowOf(name) {
   return orgRows().find((row) => within(row).queryByText(name, { selector: "strong" }));
 }
+
+it("tem a entrada para «Serviços e custos» (#362)", async () => {
+  render(<AdminPage />);
+  expect(await screen.findByRole("link", { name: /Admin\.services\.title/ })).toHaveAttribute(
+    "href",
+    "/platform-admin/services",
+  );
+});
 
 describe("AdminPage — Teams sem Tenant ID (#344)", () => {
   async function renderWith(extra) {

@@ -208,7 +208,11 @@ export default function ScheduledTable({
                                     locale,
                                   ),
                                 })
-                              : translation("Chain.nextAfterRead")}
+                              : translation(
+                                  chain.waitingLastRead
+                                    ? "Chain.lastUnread"
+                                    : "Chain.nextAfterRead",
+                                )}
                           </span>
                         ) : null}
                         {closed && chain.endedAt ? (

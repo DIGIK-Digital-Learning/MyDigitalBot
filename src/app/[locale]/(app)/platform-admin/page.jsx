@@ -4,6 +4,7 @@ import AdminSkeleton from "./components/AdminSkeleton";
 import OrganizationsSection from "./components/OrganizationsSection";
 import PlanLimitsSection from "./components/PlanLimitsSection";
 import PlanPricesSection from "./components/PlanPricesSection";
+import ServicesLink from "./components/ServicesLink";
 import TryPlanSection from "./components/TryPlanSection";
 import usePlatformAdmin from "./hooks/usePlatformAdmin";
 import styles from "./admin.module.css";
@@ -43,6 +44,8 @@ export default function AdminPage() {
 
   return (
     <div className={styles.page}>
+      <ServicesLink translation={translation} />
+
       {admin.ownOrg ? (
         <TryPlanSection
           translation={translation}
