@@ -18,6 +18,7 @@ export default function BroadcastSkeleton() {
       <div className={styles.steps}>
         <Skeleton width={130} height={26} radius={999} />
         <Skeleton width={210} height={26} radius={999} />
+        <Skeleton width={80} height={26} radius={999} />
       </div>
 
       <div className={`${styles.panel} ${styles.startMenu}`}>

@@ -7,8 +7,8 @@ import { WhatsAppBubble } from "@/app/components/WhatsAppPhone/WhatsAppPhone";
 import styles from "../broadcast.module.css";
 
 /**
- * Grelha de imagens dentro de um balão, com o botão para as tirar.
- * Devolve null sem imagens.
+ * Grelha de imagens dentro de um balão, com o botão para as tirar. Sem
+ * `onRemoveFile` é só para ver. Devolve null sem imagens.
  */
 export function BubbleImages({ imageFiles = [], onRemoveFile, translation }) {
   if (!imageFiles.length) return null;
@@ -22,14 +22,16 @@ export function BubbleImages({ imageFiles = [], onRemoveFile, translation }) {
             alt={f.name || translation("Broadcast.imageFallback")}
             className={styles.bubbleImage}
           />
-          <button
-            type="button"
-            className={styles.bubbleImageRemove}
-            aria-label={`${translation("Broadcast.remove")} ${f.name || ""}`}
-            onClick={() => onRemoveFile(f.url)}
-          >
-            ✕
-          </button>
+          {onRemoveFile ? (
+            <button
+              type="button"
+              className={styles.bubbleImageRemove}
+              aria-label={`${translation("Broadcast.remove")} ${f.name || ""}`}
+              onClick={() => onRemoveFile(f.url)}
+            >
+              ✕
+            </button>
+          ) : null}
         </div>
       ))}
     </div>
@@ -38,7 +40,7 @@ export function BubbleImages({ imageFiles = [], onRemoveFile, translation }) {
 
 /**
  * Um balão por vídeo e por documento, como no WhatsApp, com as ações de
- * miniatura e remoção.
+ * miniatura e remoção. Sem `onRemoveFile` é só para ver.
  */
 export function FileBubbles({
   videoFiles = [],
@@ -56,19 +58,21 @@ export function FileBubbles({
             <FileVideo size={16} />
             <span>{f.name || translation("Broadcast.videoFallback")}</span>
           </div>
-          <div className={styles.fileBubbleActions}>
-            <button type="button" onClick={() => onPickThumbnail(f.url)}>
-              {translation("Broadcast.thumbnail")}
-            </button>
-            {f.thumbnailUrl && (
-              <button type="button" onClick={() => onRemoveThumbnail(f.url)}>
-                {translation("Broadcast.removeThumbnail")}
+          {onRemoveFile ? (
+            <div className={styles.fileBubbleActions}>
+              <button type="button" onClick={() => onPickThumbnail(f.url)}>
+                {translation("Broadcast.thumbnail")}
               </button>
-            )}
-            <button type="button" onClick={() => onRemoveFile(f.url)}>
-              {translation("Broadcast.remove")}
-            </button>
-          </div>
+              {f.thumbnailUrl && (
+                <button type="button" onClick={() => onRemoveThumbnail(f.url)}>
+                  {translation("Broadcast.removeThumbnail")}
+                </button>
+              )}
+              <button type="button" onClick={() => onRemoveFile(f.url)}>
+                {translation("Broadcast.remove")}
+              </button>
+            </div>
+          ) : null}
         </WhatsAppBubble>
       ))}
 
@@ -80,11 +84,13 @@ export function FileBubbles({
               {f.name || translation("Broadcast.fileFallback")}
             </a>
           </div>
-          <div className={styles.fileBubbleActions}>
-            <button type="button" onClick={() => onRemoveFile(f.url)}>
-              {translation("Broadcast.remove")}
-            </button>
-          </div>
+          {onRemoveFile ? (
+            <div className={styles.fileBubbleActions}>
+              <button type="button" onClick={() => onRemoveFile(f.url)}>
+                {translation("Broadcast.remove")}
+              </button>
+            </div>
+          ) : null}
         </WhatsAppBubble>
       ))}
     </>

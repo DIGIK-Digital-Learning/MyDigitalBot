@@ -3,7 +3,7 @@ import GroupsPanel from "./GroupsPanel";
 import RecipientsPanel from "./RecipientsPanel";
 
 /*
- * Coluna da direita: colaboradores ou, na mensagem em branco do Teams,
+ * Quem se pode escolher: colaboradores ou, na mensagem em branco do Teams,
  * grupos do Teams (#166).
  */
 export default function RecipientsColumn({
@@ -18,6 +18,16 @@ export default function RecipientsColumn({
         <AudienceTabs
           audience={groups.audience}
           canUseGroups={groups.canUseGroups}
+          blockedReason={
+            /* Sem grupos ligados, não há nada para explicar. */
+            groups.blockedReason && groups.teamsGroups.length
+              ? translation(
+                  groups.blockedReason === "onlyBlank"
+                    ? "Broadcast.groups.onlyBlank"
+                    : `Broadcast.groups.${groups.blockedReason}.message`,
+                )
+              : null
+          }
           onChooseUsers={() => groups.setAudience("users")}
           onChooseGroups={groups.chooseGroupAudience}
           translation={translation}

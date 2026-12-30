@@ -1576,7 +1576,30 @@
       "label": "Sending steps",
       "channel": "Channel",
       "type": "Channel and type",
-      "message": "Message and recipients"
+      "message": "Message and recipients",
+      "backToMessage": "Back to message",
+      "review": "Review",
+      "toReview": "Review message"
+    },
+    "review": {
+      "change": "Change",
+      "edit": {
+        "type": "Change the channel or type",
+        "message": "Change the message",
+        "recipients": "Change the recipients"
+      },
+      "messages": "{count, plural, one {# message} other {# messages}}",
+      "people": "{count, plural, one {# recipient} other {# recipients}}",
+      "groups": "{count, plural, one {# Teams group} other {# Teams groups}}",
+      "more": "{count, plural, one {and # more} other {and # more}}",
+      "less": "Show less",
+      "correct": "Correct",
+      "expectedAnswer": "Expected answer",
+      "when": "When do you want to send it?"
+    },
+    "chosen": {
+      "sendsLeft": "{remaining, plural, =0 {No sends left today} one {# send left today} other {# sends left today}} on {channel}.",
+      "sendCost": "{count, plural, one {This message uses 1 send, no matter how many people get it.} other {This sequence uses # sends, no matter how many people get it.}}"
     },
     "start": {
       "channelTitle": "Where do you want to send it?",
@@ -1622,38 +1645,6 @@
       "use": "Use",
       "failed": "Couldn't generate the suggestion. Try again."
     },
-    "confirmSchedule": {
-      "isChain": {
-        "title": "Schedule Message Sequence?",
-        "message": "You're scheduling a message sequence for {recipientLabel}. The first message will be sent on {formattedDate}. The next ones will be sent after they're read and only after the delay.",
-        "confirm": "Confirm",
-        "cancel": "Cancel"
-      },
-      "opening": {
-        "title": "Schedule opening message?",
-        "message": "You're scheduling the opening message for {recipientLabel} on {formattedDate}."
-      },
-      "title": "Schedule Message?",
-      "message": "You're about to schedule this message on {channelLabel} for {recipientLabel} on {formattedDate}",
-      "confirm": "Confirm",
-      "cancel": "Cancel"
-    },
-    "confirmSend": {
-      "isChain": {
-        "title": "Start Message Sequence?",
-        "message": "You're about to start a message sequence for {recipientLabel}. The first message will be sent now. The next ones will be sent after they're read and only after the delay.",
-        "confirm": "Confirm",
-        "cancel": "Cancel"
-      },
-      "opening": {
-        "title": "Send opening message?",
-        "message": "You're about to send the opening message to {recipientLabel}."
-      },
-      "title": "Send Message?",
-      "message": "You're about to send this message on {channelLabel} to {recipientLabel}",
-      "confirm": "Confirm",
-      "cancel": "Cancel"
-    },
     "groups": {
       "tabUsers": "Collaborators",
       "tabGroups": "Teams Groups",
@@ -1670,14 +1661,6 @@
       "noNameVariable": {
         "title": "Name tag",
         "message": "The Name tag has no value in a group. Remove it before sending."
-      },
-      "confirmSend": {
-        "title": "Send to groups?",
-        "message": "The message will be posted in {count, plural, one {# Teams group} other {# Teams groups}}."
-      },
-      "confirmSchedule": {
-        "title": "Schedule for groups?",
-        "message": "The message will be posted in {count, plural, one {# Teams group} other {# Teams groups}} on {date}."
       },
       "sent": {
         "title": "Message sent",

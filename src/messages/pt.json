@@ -1576,7 +1576,30 @@
       "label": "Passos do envio",
       "channel": "Canal",
       "type": "Canal e tipo",
-      "message": "Mensagem e destinatários"
+      "message": "Mensagem e destinatários",
+      "backToMessage": "Voltar à mensagem",
+      "review": "Rever",
+      "toReview": "Rever envio"
+    },
+    "review": {
+      "change": "Alterar",
+      "edit": {
+        "type": "Alterar o canal ou o tipo",
+        "message": "Alterar a mensagem",
+        "recipients": "Alterar os destinatários"
+      },
+      "messages": "{count, plural, one {# mensagem} other {# mensagens}}",
+      "people": "{count, plural, one {# destinatário} other {# destinatários}}",
+      "groups": "{count, plural, one {# grupo do Teams} other {# grupos do Teams}}",
+      "more": "{count, plural, one {e mais #} other {e mais #}}",
+      "less": "Ver menos",
+      "correct": "Certa",
+      "expectedAnswer": "Resposta esperada",
+      "when": "Quando queres enviar?"
+    },
+    "chosen": {
+      "sendsLeft": "{remaining, plural, =0 {Já não restam envios hoje} one {Resta # envio hoje} other {Restam # envios hoje}} no {channel}.",
+      "sendCost": "{count, plural, one {Esta mensagem gasta 1 envio, seja para quantas pessoas for.} other {Esta sequência gasta # envios, seja para quantas pessoas for.}}"
     },
     "start": {
       "channelTitle": "Por onde queres enviar?",
@@ -1622,38 +1645,6 @@
       "use": "Usar",
       "failed": "Não foi possível gerar a sugestão. Tenta outra vez."
     },
-    "confirmSchedule": {
-      "isChain": {
-        "title": "Agendar Sequência de Mensagens?",
-        "message": "Estás a agendar uma sequência de mensagens para {recipientLabel}. A primeira mensagem vai ser mandada a {formattedDate}. As próximas vão ser mandadas depois de lidas e só depois do atraso.",
-        "confirm": "Confirmar",
-        "cancel": "Cancelar"
-      },
-      "opening": {
-        "title": "Agendar mensagem de abertura?",
-        "message": "Estás a agendar a mensagem de abertura para {recipientLabel} nesta data {formattedDate}."
-      },
-      "title": "Agendar Mensagem?",
-      "message": "Estás prestes a agendar esta mensagem no {channelLabel} para {recipientLabel} nesta data {formattedDate}",
-      "confirm": "Confirmar",
-      "cancel": "Cancelar"
-    },
-    "confirmSend": {
-      "isChain": {
-        "title": "Começar Sequência de Mensagens?",
-        "message": "Estás prestes a começar uma sequência de mensagens para {recipientLabel}. A primeira mensagem vai ser mandada agora. As próximas vão ser mandadas depois de lidas e só depois do atraso.",
-        "confirm": "Confirmar",
-        "cancel": "Cancelar"
-      },
-      "opening": {
-        "title": "Enviar mensagem de abertura?",
-        "message": "Estás prestes a enviar a mensagem de abertura para {recipientLabel}."
-      },
-      "title": "Mandar Mensagem?",
-      "message": "Estás prestes a mandar esta mensagem no {channelLabel} para {recipientLabel}",
-      "confirm": "Confirmar",
-      "cancel": "Cancelar"
-    },
     "groups": {
       "tabUsers": "Colaboradores",
       "tabGroups": "Grupos Teams",
@@ -1670,14 +1661,6 @@
       "noNameVariable": {
         "title": "Tag Nome",
         "message": "A tag Nome não tem valor num grupo. Remove-a antes de enviar."
-      },
-      "confirmSend": {
-        "title": "Enviar para grupos?",
-        "message": "A mensagem vai ser publicada em {count, plural, one {# grupo} other {# grupos}} do Teams."
-      },
-      "confirmSchedule": {
-        "title": "Agendar para grupos?",
-        "message": "A mensagem vai ser publicada em {count, plural, one {# grupo} other {# grupos}} do Teams a {date}."
       },
       "sent": {
         "title": "Mensagem enviada",

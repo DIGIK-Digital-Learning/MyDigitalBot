@@ -1,89 +1,24 @@
 "use client";
 
-import { dateLocale } from "@/i18n/dateLocale";
 import { WHATSAPP_FILE_NOT_SUPPORTED } from "@/lib/uploads/broadcastMedia";
 import { channelPendingTextKey } from "@/lib/whatsapp/channel";
 
 import {
   formatDailyResetTime,
   getChannelLabel,
-  getRecipientLabel,
 } from "../lib/broadcastResults.helpers";
 
-/*
- * Avisos e confirmações do envio: «tens a certeza?» antes de enviar ou
- * agendar, e os avisos dos limites do plano que o servidor devolve.
- */
+/* Os avisos dos limites do plano que o servidor devolve ao enviar. */
 export default function useBroadcastAlerts({
   translation,
   locale,
   showAlert,
-  confirm,
   promptPlanLimit,
   reloadPlanUsage,
   channel,
   chainMode,
   chainSteps,
-  selectedCount,
 }) {
-  async function confirmSendAction({ isChain = false } = {}) {
-    const recipientLabel = getRecipientLabel(selectedCount, translation);
-    const channelLabel = getChannelLabel(channel);
-
-    if (isChain) {
-      return confirm({
-        title: translation("Broadcast.confirmSend.isChain.title"),
-        message: translation("Broadcast.confirmSend.isChain.message", {
-          recipientLabel,
-        }),
-        confirmText: translation("Broadcast.confirmSend.isChain.confirm"),
-        cancelText: translation("Broadcast.confirmSend.isChain.cancel"),
-      });
-    }
-
-    return confirm({
-      title: translation("Broadcast.confirmSend.title"),
-      message: translation("Broadcast.confirmSend.message", {
-        channelLabel,
-        recipientLabel,
-      }),
-      confirmText: translation("Broadcast.confirmSend.confirm"),
-      cancelText: translation("Broadcast.confirmSend.cancel"),
-    });
-  }
-
-  async function confirmScheduleAction({
-    scheduledDate,
-    isChain = false,
-  } = {}) {
-    const recipientLabel = getRecipientLabel(selectedCount, translation);
-    const channelLabel = getChannelLabel(channel);
-    const formattedDate = scheduledDate.toLocaleString(dateLocale(locale));
-
-    if (isChain) {
-      return confirm({
-        title: translation("Broadcast.confirmSchedule.isChain.title"),
-        message: translation("Broadcast.confirmSchedule.isChain.message", {
-          recipientLabel,
-          formattedDate,
-        }),
-        confirmText: translation("Broadcast.confirmSchedule.isChain.confirm"),
-        cancelText: translation("Broadcast.confirmSchedule.isChain.cancel"),
-      });
-    }
-
-    return confirm({
-      title: translation("Broadcast.confirmSchedule.title"),
-      message: translation("Broadcast.confirmSchedule.message", {
-        channelLabel,
-        recipientLabel,
-        formattedDate,
-      }),
-      confirmText: translation("Broadcast.confirmSchedule.confirm"),
-      cancelText: translation("Broadcast.confirmSchedule.cancel"),
-    });
-  }
-
   /*
    * Limite de mensagens agendadas do plano (#186): aviso simples, só com OK.
    * Devolve true se era esse o erro, para quem chama não mostrar outro aviso.
@@ -198,8 +133,6 @@ export default function useBroadcastAlerts({
   }
 
   return {
-    confirmSendAction,
-    confirmScheduleAction,
     showScheduledLimitAlert,
     showContentLimitAlert,
   };

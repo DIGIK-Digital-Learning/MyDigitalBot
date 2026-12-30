@@ -11,7 +11,13 @@ import {
 import { isOnlyTrackedLinks } from "@/lib/whatsapp/linkButton";
 import { visibleMessageLength } from "@/lib/plans/messageLimits";
 
+import { NAME_KEYS } from "./constants";
 import { buttonFieldsOf, sanitizeTrackedKey } from "./helpers";
+
+const NAME_TOKEN_PATTERN = new RegExp(
+  `\\{\\{\\s*(${NAME_KEYS.join("|")})\\s*\\}\\}`,
+  "i",
+);
 
 /* Links com nome curto, texto e destino; os incompletos ficam de fora. */
 export function normalizeTrackedLinks(links = []) {
@@ -61,6 +67,17 @@ export function needsTextBesideLinks({
     isOnlyTrackedLinks(text) ||
     (!text.trim() && (links || []).some((link) => link.button))
   );
+}
+
+/*
+ * Porque é que a mensagem não pode ir para um grupo do Teams (#166): num grupo
+ * não há um destinatário único. Devolve a chave do texto em Broadcast.groups,
+ * ou null se pode.
+ */
+export function groupMessageIssue({ message, trackedLinks }) {
+  if ((trackedLinks || []).length) return "noTrackedLinks";
+  if (NAME_TOKEN_PATTERN.test(message || "")) return "noNameVariable";
+  return null;
 }
 
 export function chainStepHasContent(step, isWhatsapp) {

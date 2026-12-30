@@ -8,6 +8,7 @@ import {
   fetchRecipientFilters,
 } from "../lib/broadcast.api";
 import {
+  canReceiveOn,
   filterBroadcastUsers,
   normalizeBroadcastUsers,
 } from "../lib/broadcastPayloads.helpers";
@@ -117,9 +118,13 @@ export default function useBroadcastRecipients({
 
   const normalizedUsers = useMemo(() => normalizeBroadcastUsers(users), [users]);
 
+  /* Quem vai mesmo receber: no WhatsApp, sem quem não tem telefone. */
   const selectedUsers = useMemo(
-    () => normalizedUsers.filter((u) => selected.has(u.id)),
-    [normalizedUsers, selected],
+    () =>
+      normalizedUsers.filter(
+        (u) => selected.has(u.id) && canReceiveOn(u, channel),
+      ),
+    [normalizedUsers, selected, channel],
   );
 
   const filtered = useMemo(

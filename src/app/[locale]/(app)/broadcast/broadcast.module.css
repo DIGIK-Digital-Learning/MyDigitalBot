@@ -74,32 +74,360 @@
   opacity: 0.6;
 }
 
-.columns {
+/* ---------- Passo «Rever» (#353) ---------- */
+
+/* As duas caixas começam e acabam na mesma linha, como no passo anterior. */
+.reviewStep {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--gutter-x);
+  align-items: stretch;
+}
+
+.reviewMain {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* O canal e as pessoas, lado a lado. */
+.reviewFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+
+.reviewFact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 2px 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+}
+
+.reviewFact .startCardIcon {
+  grid-row: 1 / span 4;
+}
+
+/* O nome e o «Alterar» na primeira linha; o resto usa a largura toda. */
+.reviewFact h2 {
+  align-self: center;
+  margin: 0;
+  color: #111827;
+}
+
+.reviewFact > .reviewFactHint,
+.reviewFact > .reviewMoreBtn {
+  grid-column: 2 / -1;
+  justify-self: start;
+}
+
+.reviewFactHint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #4b5563;
+  overflow-wrap: anywhere;
+}
+
+.reviewNamesOpen {
+  max-height: 160px;
+  overflow: auto;
+}
+
+.reviewMoreBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111827;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.reviewEditBtn {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: #fff;
+  color: #374151;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reviewEditBtn:hover:not(:disabled),
+.reviewEditBtn:focus-visible {
+  border-color: #111827;
+  color: #111827;
+}
+
+.reviewEditBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reviewMessage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.reviewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.reviewTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* O telemóvel cresce até ao fim da caixa. */
+.reviewPhone {
+  flex: 1 1 auto;
+}
+
+.reviewItem {
+  display: grid;
+  gap: 8px;
+}
+
+.reviewText {
+  margin: 0;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Entre as mensagens de uma sequência: qual é e quanto espera. */
+.reviewDivider {
+  display: grid;
+  justify-self: center;
+  max-width: 88%;
+  margin: 4px 0;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #374151;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.reviewOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reviewCorrect {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #047857;
+}
+
+.reviewNote {
+  justify-self: end;
+  max-width: 88%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4b5563;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Numa sequência comprida, o envio acompanha o deslocar da página. */
+.reviewDelivery {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.reviewDelivery .deliveryModeSwitch {
+  width: 100%;
+}
+
+.reviewDelivery .deliveryModeBtn {
+  flex: 1 1 0;
+  padding-inline: 8px;
+}
+
+.reviewDelivery .primaryBtn {
+  justify-content: center;
+  width: 100%;
+  padding-block: 13px;
+  font-weight: 600;
+}
+
+.reviewDelivery .sendsLeft,
+.reviewDelivery .composerWarning {
+  margin: 0;
+  text-align: left;
+}
+
+/* Aqui o calendário já está dentro de uma caixa: sem outra à volta. */
+.reviewDelivery .toolPanelCard {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.reviewDelivery .scheduleHint {
+  margin-top: 0;
+}
+
+.reviewDelivery .scheduleLayout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.reviewDelivery .calendarWrap :global(.react-datepicker) {
+  width: 100%;
+}
+
+.reviewDelivery .calendarWrap :global(.react-datepicker__day-names),
+.reviewDelivery .calendarWrap :global(.react-datepicker__week) {
+  display: flex;
+}
+
+.reviewDelivery .calendarWrap :global(.react-datepicker__day-names) {
+  margin: 0 0.5rem;
+}
+
+.reviewDelivery .calendarWrap :global(.react-datepicker__day-name),
+.reviewDelivery .calendarWrap :global(.react-datepicker__day) {
+  flex: 1 1 0;
+  width: auto;
+  line-height: 2.2rem;
+}
+
+.reviewSchedule {
+  min-width: 0;
+  transition:
+    opacity 0.15s ease,
+    filter 0.15s ease;
+}
+
+/* #282: em «Enviar agora» o calendário vê-se, mas cinzento e inativo. */
+.reviewScheduleInactive {
+  opacity: 0.35;
+  filter: grayscale(1);
+  user-select: none;
+}
+
+@media (max-width: 1200px) {
+  .reviewStep {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .reviewStep {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviewDelivery {
+    position: static;
+  }
+}
+
+/* ---------- Passo da mensagem e dos destinatários ---------- */
+
+.messageStep {
+  display: grid;
+  /* Nada dentro da coluna a pode alargar além da largura dela (#285). */
   grid-template-columns: minmax(0, 1fr) 420px;
   gap: var(--gutter-x);
   align-items: start;
 }
 
-.leftCol,
-.rightCol {
-  display: grid;
-  /* Nada dentro da coluna a pode alargar além da largura dela (#285). */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gutter-y);
-  align-content: start;
-  grid-auto-rows: max-content;
+.recipientsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
 
-.leftCol > .panel,
-.rightCol > .panel {
-  align-self: start;
+/*
+ * Lado a lado, os destinatários têm a altura da mensagem: as duas caixas
+ * acabam na mesma linha e a lista desliza por dentro. Com `contain: size`, uma
+ * lista comprida não estica a linha; quem manda é a caixa da mensagem.
+ */
+@media (min-width: 1201px) {
+  .recipientsCol {
+    align-self: stretch;
+    min-height: 480px;
+    contain: size;
+  }
+
+  .recipientsCol > .panel {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .recipientsCol .listBox {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
 }
 
-.columns,
-.rightCol,
-.rightCol .panel {
-  min-height: 0;
+@media (max-width: 1200px) {
+  .messageStep {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sendsLeft {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+.audienceHint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.stepBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stepBackBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .panel,
@@ -141,15 +469,6 @@
   background: #fff;
   resize: vertical;
 }
-.messageToolsRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
-}
-
 .secondaryActionBtn {
   display: inline-flex;
   align-items: center;
@@ -1004,39 +1323,7 @@
   }
 }
 
-/*
- * Lado a lado, os destinatários têm a altura da mensagem: as duas caixas
- * acabam na mesma linha e a lista desliza por dentro. Com `contain: size`, uma
- * lista comprida não estica a linha; quem manda é a coluna da mensagem.
- */
-@media (min-width: 1201px) {
-  .rightCol {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-    min-height: 480px;
-    contain: size;
-  }
-
-  .rightCol > .panel {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    align-self: stretch;
-  }
-
-  .rightCol .listBox {
-    flex: 0 1 auto;
-    min-height: 0;
-    max-height: none;
-  }
-}
-
 @media (max-width: 1200px) {
-  .columns {
-    grid-template-columns: 1fr;
-  }
-
   .toolsGridOne,
   .toolsGridTwo {
     grid-template-columns: 1fr;
@@ -1069,14 +1356,6 @@
   .modalSectionHeader {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .messageToolsRow {
-    align-items: stretch;
-  }
-
-  .messageToolsRow.areaTools {
-    justify-content: flex-start;
   }
 
   .composerDelayTools {
@@ -1255,132 +1534,6 @@ button.stepBtn:disabled {
  * Estreito: tudo numa coluna, com o calendário por baixo dos botões de envio.
  * Com 620px ou mais: o calendário sobe para a direita do telemóvel.
  */
-.composerBody {
-  container-type: inline-size;
-}
-
-.composerGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "phone"
-    "links"
-    "warning"
-    "tools"
-    "schedule";
-  align-items: start;
-}
-
-.areaPhone {
-  grid-area: phone;
-  min-width: 0;
-}
-
-.areaWarning {
-  grid-area: warning;
-}
-
-.areaTools {
-  grid-area: tools;
-  justify-content: flex-end;
-}
-
-.areaSchedule {
-  grid-area: schedule;
-  min-width: 0;
-  margin-top: 16px;
-  transition:
-    opacity 0.15s ease,
-    filter 0.15s ease;
-}
-
-/* #282: em «Enviar agora» o calendário vê-se, mas cinzento e inativo. */
-.areaScheduleInactive {
-  opacity: 0.35;
-  filter: grayscale(1);
-  user-select: none;
-}
-
-.areaLinks {
-  grid-area: links;
-}
-
-@container (min-width: 620px) {
-  /*
-   * Telemóvel e calendário juntos, ao centro, com a mesma altura: o
-   * telemóvel estica até à altura do calendário (a conversa é que cresce).
-   * Sem o resumo da data, o calendário e a hora ficam da altura do
-   * telemóvel: o telemóvel mantém os 480px de quando não há calendário e o
-   * cartão do calendário estica até ao fim do telemóvel.
-   */
-  /*
-   * #282: na pergunta aberta, na sondagem e no quiz, a coluna do telemóvel
-   * traz também o texto de ajuda (por cima) e os campos extra (por baixo).
-   * Com display: contents, cada peça vai para a sua linha da grelha: na linha
-   * do calendário fica só o telemóvel, e o calendário tem a altura dele, como
-   * na mensagem normal. Sem essas peças, as linhas «hint» e «below» ficam
-   * vazias e não ocupam espaço.
-   */
-  .composerGridScheduling {
-    grid-template-columns: minmax(0, 480px) 290px;
-    grid-template-areas:
-      "hint ."
-      "phone schedule"
-      "below ."
-      "links links"
-      "warning warning"
-      "tools tools";
-    justify-content: center;
-    align-items: stretch;
-    column-gap: 24px;
-  }
-
-  .composerGridScheduling .areaPhone {
-    display: contents;
-  }
-
-  .composerGridScheduling .areaPhone > .composerHint {
-    grid-area: hint;
-  }
-
-  .composerGridScheduling .areaPhone > .phoneWrap {
-    grid-area: phone;
-    min-width: 0;
-  }
-
-  .composerGridScheduling .areaPhone > .quizMeta {
-    grid-area: below;
-  }
-
-  .composerGridScheduling .areaSchedule {
-    margin-top: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .composerGridScheduling .areaSchedule > .toolPanelCard {
-    flex: 1 1 auto;
-  }
-
-  /* Na coluna do lado, o calendário e a hora ficam um por baixo do outro. */
-  .composerGridScheduling .scheduleLayout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .composerGridScheduling .scheduleHint {
-    margin-top: 0;
-  }
-
-  .composerGridScheduling .toolPanelCard {
-    padding: 14px;
-  }
-
-  .composerGridScheduling .calendarWrap :global(.react-datepicker) {
-    width: 100%;
-  }
-}
-
 .composerHead {
   display: flex;
   align-items: center;
@@ -2201,4 +2354,13 @@ button.stepBtn:disabled {
 .whatsappPending a {
   color: inherit;
   text-decoration: underline;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

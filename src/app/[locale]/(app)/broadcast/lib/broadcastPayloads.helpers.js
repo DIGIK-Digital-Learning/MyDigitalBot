@@ -30,6 +30,14 @@ export function normalizeBroadcastUsers(users) {
  * Pesquisa, grupos (todos) e assistentes (algum). No WhatsApp só entra quem
  * tem por onde receber.
  */
+/* No WhatsApp só recebe quem tem telefone ou outra identificação da Meta. */
+export function canReceiveOn(user, channel) {
+  return (
+    channel !== "whatsapp" ||
+    Boolean(user.phone_number || user.whatsapp_bsuid || user.bird_contact_id)
+  );
+}
+
 export function filterBroadcastUsers(
   normalizedUsers,
   { q, selectedTagIds, selectedAssistantIds, channel },
@@ -51,19 +59,13 @@ export function filterBroadcastUsers(
       selectedAssistantIds.length === 0 ||
       selectedAssistantIds.some((id) => u.assistantIds.includes(id));
 
-    const channelOk =
-      channel !== "whatsapp" ||
-      !!u.phone_number ||
-      !!u.whatsapp_bsuid ||
-      u.bird_contact_id;
-
-    return channelOk && textOk && tagsOk && assistantOk;
+    return canReceiveOn(u, channel) && textOk && tagsOk && assistantOk;
   });
 }
 
 export function buildRecipients(chosen) {
   return chosen
-    .filter((u) => u.phone_number || u.whatsapp_bsuid || u.bird_contact_id)
+    .filter((u) => canReceiveOn(u, "whatsapp"))
     .map((u) => ({
       userId: u.id,
       name: u.name || null,

@@ -26,7 +26,7 @@ export default function useDeleteTrackedLink(orgId, { onDeleted } = {}) {
           label: item.label,
         }),
         confirmText: translation("Broadcast.linkLibrary.deleteConfirm.confirm"),
-        cancelText: translation("Broadcast.confirmSend.cancel"),
+        cancelText: translation("Common.cancel"),
       });
       if (!confirmed) return false;
 

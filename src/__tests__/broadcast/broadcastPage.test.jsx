@@ -118,10 +118,23 @@ describe("BroadcastPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
   }
 
-  /* O tipo escolhe-se no primeiro passo; as pessoas só aparecem depois (#351). */
+  /* O tipo escolhe-se no primeiro passo; a mensagem vem a seguir (#351). */
   async function chooseType(type) {
     fireEvent.click(screen.getByTestId(`start-card-${type}`));
-    await screen.findByText("Pedro Silva");
+    await screen.findByTestId("next-step");
+  }
+
+  const nextStep = () => screen.getByTestId("next-step");
+
+  /* Os destinatários estão ao lado da mensagem, no mesmo passo. */
+  async function pickPeople(...names) {
+    for (const name of names) fireEvent.click(await screen.findByText(name));
+  }
+
+  /* Só se envia no último passo (#353). */
+  async function goToReview() {
+    fireEvent.click(nextStep());
+    await screen.findByTestId("review-names");
   }
 
   /* O corpo escreve-se num editor contenteditable, não num textarea. */
@@ -149,18 +162,18 @@ describe("BroadcastPage", () => {
       });
     }
 
-    it("mostra os caracteres como se veem e desativa Enviar acima do limite", async () => {
+    it("mostra os caracteres como se veem e não deixa avançar acima do limite", async () => {
       withPlanLimits({ messageChars: 10, filesPerMessage: 5 });
       await openWhatsapp();
       await chooseType("blank");
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
 
       const editor = screen.getByRole("textbox", { name: "Broadcast.message" });
       typeInEditor(editor, "*aaaaaaaaaa*");
 
-      /* As marcas do negrito não contam: 10 / 10 e ainda se pode enviar. */
+      /* As marcas do negrito não contam: 10 / 10 e ainda se pode avançar. */
       expect(await screen.findByText("10 / 10")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Broadcast.send" })).not.toBeDisabled();
+      expect(nextStep()).toBeEnabled();
 
       /*
        * Com espaço: "*aaaaaaaaaa* b" continua em negrito e vale 10 + 2 = 12.
@@ -170,7 +183,7 @@ describe("BroadcastPage", () => {
       typeInEditor(editor, " b");
 
       expect(await screen.findByText("12 / 10")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
+      expect(nextStep()).toBeDisabled();
     });
 
     it("se o servidor recusar o tamanho, mostra um aviso simples", async () => {
@@ -189,7 +202,8 @@ describe("BroadcastPage", () => {
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
       );
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
+      await goToReview();
       fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
 
       await waitFor(() =>
@@ -212,7 +226,8 @@ describe("BroadcastPage", () => {
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
       );
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
+      await goToReview();
 
       expect(
         screen.getByText("ChannelPending.sendDisabledWhatsapp"),
@@ -234,6 +249,12 @@ describe("BroadcastPage", () => {
         screen.getByText("ChannelPending.sendDisabledTeams"),
       ).toBeInTheDocument();
       await chooseType("blank");
+      typeInEditor(
+        screen.getByRole("textbox", { name: "Broadcast.message" }),
+        "Olá",
+      );
+      await pickPeople("Pedro Silva");
+      await goToReview();
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 
@@ -260,6 +281,12 @@ describe("BroadcastPage", () => {
         screen.getByRole("link", { name: "ChannelPending.bannerTeamsTenantLink" }),
       ).toHaveAttribute("href", "/settings/integrations");
       await chooseType("blank");
+      typeInEditor(
+        screen.getByRole("textbox", { name: "Broadcast.message" }),
+        "Olá",
+      );
+      await pickPeople("Pedro Silva");
+      await goToReview();
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 
@@ -312,11 +339,15 @@ describe("BroadcastPage", () => {
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
       );
-      fireEvent.click(screen.getByText("Pedro Silva"));
 
       expect(await screen.findByTestId("daily-sends")).toHaveTextContent(
         "10 / 10",
       );
+      expect(
+        screen.getByText(/Plans.limits.daily(?![A-Za-z])/),
+      ).toBeInTheDocument();
+      await pickPeople("Pedro Silva");
+      await goToReview();
       expect(
         screen.getByText(/Plans.limits.daily(?![A-Za-z])/),
       ).toBeInTheDocument();
@@ -350,7 +381,8 @@ describe("BroadcastPage", () => {
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
       );
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
+      await goToReview();
       fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
 
       await waitFor(() =>
@@ -386,14 +418,15 @@ describe("BroadcastPage", () => {
       screen.getByRole("textbox", { name: "Broadcast.message" }),
       "Olá",
     );
-    fireEvent.click(screen.getByText("Pedro Silva"));
+    await pickPeople("Pedro Silva");
+    await goToReview();
     fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
 
     /* À espera do servidor: faixa visível e ecrã bloqueado. */
     expect(
       await screen.findByText("Broadcast.sendingBanner"),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("broadcast-columns")).toHaveAttribute("inert");
+    expect(screen.getByTestId("broadcast-step")).toHaveAttribute("inert");
 
     /*
      * O alerta que a página recebe é o appMocks.alert: o
@@ -409,7 +442,7 @@ describe("BroadcastPage", () => {
         screen.queryByText("Broadcast.sendingBanner"),
       ).not.toBeInTheDocument(),
     );
-    expect(screen.getByTestId("broadcast-columns")).not.toHaveAttribute(
+    expect(screen.getByTestId("broadcast-step")).not.toHaveAttribute(
       "inert",
     );
     await waitFor(() =>
@@ -470,13 +503,12 @@ describe("BroadcastPage", () => {
   it("exige resposta esperada e envia a pergunta com avaliação por omissão", async () => {
     await openWhatsapp();
     await chooseType("question");
-    fireEvent.click(screen.getByText("Pedro Silva"));
-    const send = screen.getByRole("button", { name: "Broadcast.send" });
+    await pickPeople("Pedro Silva");
     typeInEditor(
       screen.getByLabelText("Broadcast.composer.openQuestionBody"),
       "Como verificas os pneus?",
     );
-    expect(send).toBeDisabled();
+    expect(nextStep()).toBeDisabled();
     expect(
       screen.getByLabelText("Broadcast.composer.aiEvaluation"),
     ).toBeChecked();
@@ -484,8 +516,8 @@ describe("BroadcastPage", () => {
       screen.getByLabelText("Broadcast.composer.expectedAnswer"),
       { target: { value: "Com os pneus frios." } },
     );
-    expect(send).toBeEnabled();
-    fireEvent.click(send);
+    await goToReview();
+    fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
     await waitFor(() =>
       expect(lastPostTo("/api/broadcast/whatsapp")).not.toBeNull(),
     );
@@ -532,7 +564,8 @@ describe("BroadcastPage", () => {
       { target: { value: "Quase. A certa é {{certa}}." } },
     );
 
-    fireEvent.click(screen.getByText("Pedro Silva"));
+    await pickPeople("Pedro Silva");
+    await goToReview();
 
     const send = screen.getByRole("button", { name: "Broadcast.send" });
     expect(send).toBeEnabled();
@@ -559,14 +592,12 @@ describe("BroadcastPage", () => {
     });
   });
 
-  it("keeps the send button disabled while the quiz is incomplete", async () => {
+  it("does not move on while the quiz is incomplete", async () => {
     await openWhatsapp();
 
     await chooseType("quiz");
-    fireEvent.click(screen.getByText("Pedro Silva"));
-
-    const send = screen.getByRole("button", { name: "Broadcast.send" });
-    expect(send).toBeDisabled();
+    await pickPeople("Pedro Silva");
+    expect(nextStep()).toBeDisabled();
 
     typeInEditor(
       await screen.findByLabelText("Broadcast.composer.quizBody"),
@@ -574,7 +605,7 @@ describe("BroadcastPage", () => {
     );
 
     /* Falta preencher as opções. */
-    expect(send).toBeDisabled();
+    expect(nextStep()).toBeDisabled();
   });
 
   it("offers the + menu in the quiz, with only the name and company variables", async () => {
@@ -749,7 +780,8 @@ describe("BroadcastPage", () => {
     fireEvent.change(optionInputs[1], { target: { value: "2,8 bar" } });
     fireEvent.change(optionInputs[2], { target: { value: "3,5 bar" } });
 
-    fireEvent.click(screen.getByText("Pedro Silva"));
+    await pickPeople("Pedro Silva");
+    await goToReview();
     fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
 
     await waitFor(() => {
@@ -790,7 +822,8 @@ describe("BroadcastPage", () => {
       target: { value: "Obrigado, {{nome}}!" },
     });
 
-    fireEvent.click(screen.getByText("Pedro Silva"));
+    await pickPeople("Pedro Silva");
+    await goToReview();
 
     const send = screen.getByRole("button", { name: "Broadcast.send" });
     expect(send).toBeEnabled();
@@ -823,7 +856,8 @@ describe("BroadcastPage", () => {
     typeInEditor(editor, "Olá ");
     pickFromPlusMenu("Broadcast.composer.variableName");
 
-    fireEvent.click(screen.getByText("Ana Costa"));
+    await pickPeople("Ana Costa");
+    await goToReview();
     fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
 
     await waitFor(() => {
@@ -894,7 +928,8 @@ describe("BroadcastPage", () => {
       ).toBeDisabled();
       expect(screen.getByText("Broadcast.linkLimitHint")).toBeInTheDocument();
 
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
+      await goToReview();
       fireEvent.click(screen.getByRole("button", { name: "Broadcast.send" }));
 
       await waitFor(() => {
@@ -987,7 +1022,7 @@ describe("BroadcastPage", () => {
     it("no WhatsApp, um link novo vai no botão e pede texto", async () => {
       await openWhatsapp();
       await chooseType("blank");
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
 
       createTrackedLink();
 
@@ -995,8 +1030,7 @@ describe("BroadcastPage", () => {
         "Guia",
       );
 
-      const send = screen.getByRole("button", { name: "Broadcast.send" });
-      expect(send).toBeDisabled();
+      expect(nextStep()).toBeDisabled();
       expect(
         screen.getByText("Broadcast.composer.linkNeedsText"),
       ).toBeInTheDocument();
@@ -1006,7 +1040,7 @@ describe("BroadcastPage", () => {
         "Vê o guia",
       );
 
-      expect(send).toBeEnabled();
+      expect(nextStep()).toBeEnabled();
       expect(
         screen.queryByText("Broadcast.composer.linkNeedsText"),
       ).not.toBeInTheDocument();
@@ -1015,7 +1049,7 @@ describe("BroadcastPage", () => {
     it("no WhatsApp, com uma imagem deixa enviar e o link segue num balão à parte", async () => {
       await openWhatsapp();
       await chooseType("blank");
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
 
       createTrackedLink();
       fireEvent.change(screen.getByTestId("file-input"), {
@@ -1026,7 +1060,7 @@ describe("BroadcastPage", () => {
       await screen.findByAltText("foto.png");
 
       expect(
-        screen.getByRole("button", { name: "Broadcast.send" }),
+        nextStep(),
       ).toBeEnabled();
       expect(screen.queryByTestId("link-button-preview")).toBeNull();
       expect(screen.getByTestId("link-bubble-preview")).toHaveTextContent(
@@ -1046,7 +1080,7 @@ describe("BroadcastPage", () => {
 
       await openWhatsapp();
       await chooseType("blank");
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
       fireEvent.click(
         await screen.findByRole("button", {
           name: "Broadcast.broadcastChain.createChain",
@@ -1065,8 +1099,7 @@ describe("BroadcastPage", () => {
       );
       createTrackedLink();
 
-      const send = screen.getByRole("button", { name: "Broadcast.send" });
-      expect(send).toBeDisabled();
+      expect(nextStep()).toBeDisabled();
 
       /* O aviso continua visível noutro passo e aponta para o certo. */
       fireEvent.click(
@@ -1091,7 +1124,7 @@ describe("BroadcastPage", () => {
       expect(
         screen.queryByText("Broadcast.composer.chainStepNeedsText"),
       ).not.toBeInTheDocument();
-      expect(send).toBeEnabled();
+      expect(nextStep()).toBeEnabled();
     });
 
     it("ao trocar do Teams para o WhatsApp, o link sai do texto e vai no botão", async () => {
@@ -1183,13 +1216,13 @@ describe("BroadcastPage", () => {
       fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
       const blankOnWhatsapp = screen.queryByText("Broadcast.start.blank");
       if (blankOnWhatsapp) fireEvent.click(blankOnWhatsapp);
-      fireEvent.click(screen.getByText("Pedro Silva"));
 
       expect(
         screen.getByText("Broadcast.composer.whatsappImageTooLarge:grande.png"),
       ).toBeInTheDocument();
+      await pickPeople("Pedro Silva");
       expect(
-        screen.getByRole("button", { name: "Broadcast.send" }),
+        nextStep(),
       ).toBeDisabled();
     });
 
@@ -1219,15 +1252,15 @@ describe("BroadcastPage", () => {
 
       const blank = screen.queryByText("Broadcast.start.blank");
       if (blank) fireEvent.click(blank);
+      await pickPeople("Pedro Silva");
 
       fireEvent.change(screen.getByTestId("file-input"), {
         target: { files: [VIDEO()] },
       });
       await waitFor(() => expect(storageMock.upload).toHaveBeenCalled());
       await screen.findByText("aula.mp4");
-      fireEvent.click(screen.getByText("Pedro Silva"));
       expect(
-        screen.getByRole("button", { name: "Broadcast.send" }),
+        nextStep(),
       ).toBeEnabled();
 
       fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
@@ -1240,7 +1273,7 @@ describe("BroadcastPage", () => {
         ),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: "Broadcast.send" }),
+        nextStep(),
       ).toBeDisabled();
     });
 
@@ -1248,8 +1281,7 @@ describe("BroadcastPage", () => {
       render(<BroadcastPage />);
       await screen.findByTestId("start-menu");
       await chooseType("blank");
-
-      fireEvent.click(screen.getByText("Pedro Silva"));
+      await pickPeople("Pedro Silva");
 
       createTrackedLink();
       pickFromPlusMenu("Link: Guia");
@@ -1257,7 +1289,7 @@ describe("BroadcastPage", () => {
       expect(screen.queryByTestId("link-button-preview")).toBeNull();
 
       expect(
-        screen.getByRole("button", { name: "Broadcast.send" }),
+        nextStep(),
       ).toBeEnabled();
       expect(
         screen.queryByText("Broadcast.composer.linkNeedsText"),
