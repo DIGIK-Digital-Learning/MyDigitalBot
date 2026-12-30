@@ -7,6 +7,7 @@ import { hasOwnLimits, selectablePlans } from "../lib/platformAdmin.helpers";
 import styles from "../admin.module.css";
 import ChannelConnections from "./ChannelConnections";
 import DemoDeadlineCell from "./DemoDeadlineCell";
+import OfferHistory from "./OfferHistory";
 import OrganizationLimitsPanel from "./OrganizationLimitsPanel";
 import OrganizationOfferPanel from "./OrganizationOfferPanel";
 import UsageMeter from "./UsageMeter";
@@ -156,6 +157,7 @@ export default function OrganizationRow({ translation, org, plans, admin }) {
           offers={offers}
         />
       ) : null}
+      {offerOpen ? <OfferHistory translation={translation} org={org} plans={plans} /> : null}
     </li>
   );
 }

@@ -4138,7 +4138,41 @@
       "renewEmailTitle": "Renovar a proposta?",
       "renewEmailMessage": "A proposta da {org} fica válida por mais 30 dias, a contar de hoje, com os mesmos valores. A app volta a mandar o email ao cliente com a data nova.",
       "emailFailedTitle": "O email não saiu",
-      "emailFailedMessage": "A proposta ficou enviada, mas o email ao cliente falhou. Carrega em «Renovar 30 dias» para tentar outra vez, ou envia-lhe tu os valores."
+      "emailFailedMessage": "A proposta ficou enviada, mas o email ao cliente falhou. Carrega em «Renovar 30 dias» para tentar outra vez, ou envia-lhe tu os valores.",
+      "history": {
+        "title": "Histórico de propostas",
+        "hint": "Dos limites, só aparecem os combinados. Os outros são os do plano de partida.",
+        "loading": "A carregar o histórico...",
+        "error": "Não foi possível carregar o histórico.",
+        "retry": "Tentar outra vez",
+        "empty": "Ainda não há propostas para este cliente.",
+        "fromPlan": "A partir do plano {plan}",
+        "samePlan": "Iguais ao plano",
+        "columns": {
+          "offer": "Proposta",
+          "price": "Preço por mês, com IVA",
+          "limits": "Limites combinados",
+          "status": "Estado",
+          "dates": "Datas"
+        },
+        "status": {
+          "draft": "Rascunho",
+          "sent": "Enviada",
+          "expired": "Expirada",
+          "accepted": "Aceite",
+          "paid": "Paga",
+          "canceled": "Cancelada",
+          "acceptedCanceled": "Aceite e depois cancelada"
+        },
+        "dates": {
+          "createdAt": "Criada a {date}",
+          "sentAt": "Enviada a {date}",
+          "expiresAt": "Válida até {date}",
+          "acceptedAt": "Aceite a {date}",
+          "paidAt": "Paga a {date}",
+          "canceledAt": "Cancelada a {date}"
+        }
+      }
     }
   },
   "Pagination": {

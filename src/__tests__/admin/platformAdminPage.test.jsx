@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
     updateOrganizationLimits: vi.fn(() => Promise.resolve()),
     createOffer: vi.fn(() => Promise.resolve()),
     changeOffer: vi.fn(() => Promise.resolve()),
+    fetchOfferHistory: vi.fn(() => Promise.resolve({ items: [] })),
     announceAdminPlanChanged: vi.fn(),
     connectOrganizationWhatsapp: vi.fn(() => Promise.resolve()),
     connectOrganizationTeams: vi.fn(() => Promise.resolve()),
@@ -630,5 +631,97 @@ describe("AdminPage — proposta à medida (#332)", () => {
     );
     await waitFor(() => expect(mocks.confirm).toHaveBeenCalled());
     expect(mocks.api.changeOffer).not.toHaveBeenCalled();
+  });
+});
+
+describe("AdminPage — histórico de propostas (#358)", () => {
+  const T = "Admin.offer.history";
+  const open = (name) =>
+    fireEvent.click(within(rowOf(name)).getByRole("button", { name: /Admin\.offer\.openFor/ }));
+  const history = () => screen.getByRole("region", { name: `${T}.title` });
+
+  it("só pede o histórico quando se abre a proposta, e só dessa organização", async () => {
+    await renderReady();
+    expect(mocks.api.fetchOfferHistory).not.toHaveBeenCalled();
+    open("Zeta");
+    expect(await within(history()).findByText(`${T}.empty`)).toBeInTheDocument();
+    expect(mocks.api.fetchOfferHistory.mock.calls).toEqual([[10]]);
+  });
+
+  it("mostra todas, com preço, limites combinados, estado e datas, sem nada para mudar", async () => {
+    mocks.api.fetchOfferHistory.mockResolvedValueOnce({
+      items: [
+        {
+          id: 8,
+          planId: 1,
+          name: "Segunda",
+          amountCents: 45050,
+          limits: { users: 50, assistants: null },
+          status: "sent",
+          createdAt: "2026-12-20T10:00:00Z",
+          sentAt: "2026-12-21T10:00:00Z",
+          expiresAt: "2027-01-20T10:00:00Z",
+        },
+        {
+          id: 7,
+          planId: 77,
+          name: "Primeira",
+          amountCents: 30000,
+          limits: {},
+          status: "canceled",
+          createdAt: "2026-11-01T10:00:00Z",
+          acceptedAt: "2026-11-05T10:00:00Z",
+          canceledAt: "2026-11-09T10:00:00Z",
+        },
+      ],
+    });
+    await renderReady();
+    open("Zeta");
+    const second = await within(history()).findByRole("row", { name: /Segunda/ });
+    expect(second).toHaveTextContent(/450,50/);
+    expect(second).toHaveTextContent("Admin.limits.users: 50");
+    expect(second).not.toHaveTextContent("Admin.limits.assistants");
+    expect(second).toHaveTextContent(`${T}.status.sent`);
+    expect(second).toHaveTextContent(`${T}.dates.expiresAt|{"date":"20/01/2027"}`);
+
+    const first = within(history()).getByRole("row", { name: /Primeira/ });
+    expect(first).toHaveTextContent(`${T}.samePlan`);
+    expect(first).toHaveTextContent(`${T}.status.acceptedCanceled`);
+    expect(first).toHaveTextContent(`${T}.dates.canceledAt|{"date":"09/11/2026"}`);
+    expect(first).not.toHaveTextContent(`${T}.dates.sentAt`);
+    expect(within(history()).queryByRole("button")).toBeNull();
+    expect(within(history()).queryByRole("textbox")).toBeNull();
+  });
+
+  it("se falhar, avisa e deixa tentar outra vez", async () => {
+    mocks.api.fetchOfferHistory.mockRejectedValueOnce(new Error("x"));
+    await renderReady();
+    open("Zeta");
+    fireEvent.click(await within(history()).findByRole("button", { name: `${T}.retry` }));
+    expect(await within(history()).findByText(`${T}.empty`)).toBeInTheDocument();
+    expect(mocks.api.fetchOfferHistory).toHaveBeenCalledTimes(2);
+  });
+
+  it("depois de guardar uma proposta, volta a pedir o histórico", async () => {
+    await renderReady();
+    open("Zeta");
+    await within(history()).findByText(`${T}.empty`);
+    mocks.api.fetchAdminOverview.mockImplementation(async () => {
+      const data = overview();
+      data.organizations[0].offer = {
+        id: 9,
+        planId: 1,
+        name: "Nova",
+        amountCents: 1000,
+        limits: {},
+        status: "draft",
+      };
+      return data;
+    });
+    const form = screen.getByRole("form");
+    fireEvent.change(within(form).getByLabelText("Admin.offer.name"), { target: { value: "Nova" } });
+    fireEvent.change(within(form).getByLabelText("Admin.offer.price"), { target: { value: "10" } });
+    fireEvent.submit(form);
+    await waitFor(() => expect(mocks.api.fetchOfferHistory).toHaveBeenCalledTimes(2));
   });
 });

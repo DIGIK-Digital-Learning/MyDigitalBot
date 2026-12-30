@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   auth: { error: null, user: { id: "admin" }, orgId: 1 },
   insertOffer: vi.fn(),
   updateOfferIn: vi.fn(),
+  listOffersOfOrg: vi.fn(),
   getPlanById: vi.fn(),
   setOrganizationLimits: vi.fn(),
   setOrganizationPlan: vi.fn(),
@@ -16,6 +17,7 @@ vi.mock("@/lib/auth/platformAdmin", () => ({
 vi.mock("@/lib/repos/plans/organizationOffers.repo", () => ({
   insertOffer: mocks.insertOffer,
   updateOfferIn: mocks.updateOfferIn,
+  listOffersOfOrg: mocks.listOffersOfOrg,
 }));
 vi.mock("@/lib/repos/plans/plans.repo", () => ({
   getPlanById: mocks.getPlanById,
@@ -29,6 +31,7 @@ import {
   cancelOffer,
   createOffer,
   editOffer,
+  listOfferHistory,
   renewOffer,
   sendOffer,
 } from "@/lib/services/plans/organizationOffers.service";
@@ -138,6 +141,41 @@ describe("propostas à medida", () => {
     const sent = { ...row, status: "sent", expires_at: IN_30_DAYS };
     expect(offerView(sent, NOW).status).toBe("sent");
     expect(offerView(sent, new Date(IN_30_DAYS)).status).toBe("expired");
+  });
+});
+
+describe("histórico de propostas (#358)", () => {
+  const history = [
+    { ...row, id: 9, status: "sent", expires_at: IN_30_DAYS, created_at: "c", updated_at: "u" },
+    { ...row, id: 8, status: "canceled", accepted_at: "a", created_at: "c", updated_at: "u" },
+  ];
+  const params = (id) => ({ params: Promise.resolve({ id }) });
+
+  it("mantém a ordem e só dá data de cancelamento às canceladas", async () => {
+    mocks.listOffersOfOrg.mockResolvedValue(history);
+    const items = await listOfferHistory(10, { now: NOW });
+    expect(items.map((item) => [item.id, item.status, item.canceledAt, item.acceptedAt])).toEqual([
+      [9, "sent", null, null],
+      [8, "canceled", "u", "a"],
+    ]);
+    const [late] = await listOfferHistory(10, { now: new Date(IN_30_DAYS) });
+    expect(late.status).toBe("expired");
+  });
+
+  it("só a DIGIK o pode ler", async () => {
+    mocks.auth = { error: Response.json({ error: "Forbidden" }, { status: 403 }) };
+    const { GET } = await import("@/app/api/admin/organizations/[id]/offers/route");
+    expect((await GET(new Request("http://x"), params("10"))).status).toBe(403);
+    expect(mocks.listOffersOfOrg).not.toHaveBeenCalled();
+  });
+
+  it("responde com as propostas da organização pedida, e 400 a um id inválido", async () => {
+    mocks.listOffersOfOrg.mockResolvedValue(history);
+    const { GET } = await import("@/app/api/admin/organizations/[id]/offers/route");
+    const res = await GET(new Request("http://x"), params("10"));
+    expect((await res.json()).items).toHaveLength(2);
+    expect(mocks.listOffersOfOrg).toHaveBeenCalledWith(10);
+    expect((await GET(new Request("http://x"), params("abc"))).status).toBe(400);
   });
 });
 

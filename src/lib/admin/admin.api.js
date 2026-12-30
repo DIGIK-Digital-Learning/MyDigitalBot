@@ -130,6 +130,11 @@ export function createOffer(orgId, body) {
   });
 }
 
+/** Histórico de propostas (#358): `{ items }`, da mais recente para a mais antiga. */
+export function fetchOfferHistory(orgId) {
+  return request(`/api/admin/organizations/${encodeURIComponent(orgId)}/offers`);
+}
+
 /* `action`: edit (com os campos em `body`), send, renew ou cancel. */
 export function changeOffer(offerId, action, body = {}) {
   return request(`/api/admin/offers/${encodeURIComponent(offerId)}`, {

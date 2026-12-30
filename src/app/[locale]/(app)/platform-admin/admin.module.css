@@ -556,3 +556,28 @@
 .costOk .costVerdict {
   color: #027a48;
 }
+
+/* Histórico de propostas (#358). */
+.historyTable th,
+.historyTable td {
+  vertical-align: top;
+  white-space: normal;
+}
+
+.historyTable tbody th {
+  min-width: 140px;
+  overflow-wrap: anywhere;
+}
+
+.historyTable td:nth-child(2),
+.historyTable td:last-child {
+  white-space: nowrap;
+}
+
+.historyList {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

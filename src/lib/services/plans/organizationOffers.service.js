@@ -1,6 +1,10 @@
 import { parseAmountToCents } from "@/lib/billing/amount";
-import { offerExpiry, offerView } from "@/lib/plans/offers";
-import { insertOffer, updateOfferIn } from "@/lib/repos/plans/organizationOffers.repo";
+import { offerExpiry, offerHistoryView, offerView } from "@/lib/plans/offers";
+import {
+  insertOffer,
+  listOffersOfOrg,
+  updateOfferIn,
+} from "@/lib/repos/plans/organizationOffers.repo";
 import { getPlanById, listOrganizationsWithPlan } from "@/lib/repos/plans/plans.repo";
 
 import { emailOfferToCustomer } from "./offerNotices.service";
@@ -42,6 +46,11 @@ async function offerFields({ name, planId, limits, amount }) {
       ),
     },
   };
+}
+
+/** O histórico de propostas de uma organização (#358), só para consulta. */
+export async function listOfferHistory(orgId, { now = new Date() } = {}) {
+  return (await listOffersOfOrg(orgId)).map((row) => offerHistoryView(row, now));
 }
 
 /** Cria uma proposta em rascunho. Só uma em aberto por organização. */
