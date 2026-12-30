@@ -97,7 +97,6 @@ export default function useBroadcast() {
     orgId,
     channel,
     composeMode: messageType.composeMode,
-    setComposeMode: messageType.setComposeMode,
     chainMode: chain.chainMode,
   });
   const content = useComposerContent({ channel, messageType, chain });

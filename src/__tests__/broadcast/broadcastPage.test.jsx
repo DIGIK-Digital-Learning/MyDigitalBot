@@ -114,8 +114,14 @@ describe("BroadcastPage", () => {
 
   async function openWhatsapp() {
     render(<BroadcastPage />);
-    await screen.findByText("Pedro Silva");
+    await screen.findByTestId("start-menu");
     fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
+  }
+
+  /* O tipo escolhe-se no primeiro passo; as pessoas só aparecem depois (#351). */
+  async function chooseType(type) {
+    fireEvent.click(screen.getByTestId(`start-card-${type}`));
+    await screen.findByText("Pedro Silva");
   }
 
   /* O corpo escreve-se num editor contenteditable, não num textarea. */
@@ -146,7 +152,7 @@ describe("BroadcastPage", () => {
     it("mostra os caracteres como se veem e desativa Enviar acima do limite", async () => {
       withPlanLimits({ messageChars: 10, filesPerMessage: 5 });
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(screen.getByText("Pedro Silva"));
 
       const editor = screen.getByRole("textbox", { name: "Broadcast.message" });
@@ -178,7 +184,7 @@ describe("BroadcastPage", () => {
       });
 
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       typeInEditor(
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
@@ -201,7 +207,7 @@ describe("BroadcastPage", () => {
       });
 
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       typeInEditor(
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
@@ -223,10 +229,11 @@ describe("BroadcastPage", () => {
       });
 
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
+      await screen.findByTestId("start-menu");
       expect(
         screen.getByText("ChannelPending.sendDisabledTeams"),
       ).toBeInTheDocument();
+      await chooseType("blank");
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 
@@ -245,13 +252,14 @@ describe("BroadcastPage", () => {
       });
 
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
+      await screen.findByTestId("start-menu");
       expect(
         screen.getByText("ChannelPending.sendDisabledTeamsTenant"),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("link", { name: "ChannelPending.bannerTeamsTenantLink" }),
       ).toHaveAttribute("href", "/settings/integrations");
+      await chooseType("blank");
       expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeDisabled();
     });
 
@@ -261,7 +269,7 @@ describe("BroadcastPage", () => {
       });
 
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
+      await screen.findByTestId("start-menu");
       expect(screen.queryByText("ChannelPending.sendDisabledWhatsapp")).toBeNull();
     });
   });
@@ -286,7 +294,7 @@ describe("BroadcastPage", () => {
     it("mostra os envios de hoje do canal escolhido", async () => {
       withDailySends({ teams: 3, whatsapp: 7 });
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
+      await screen.findByTestId("start-menu");
 
       expect(await screen.findByTestId("daily-sends")).toHaveTextContent(
         "3 / 10",
@@ -299,7 +307,7 @@ describe("BroadcastPage", () => {
     it("no 10/10 desativa Enviar e diz quando repõe", async () => {
       withDailySends({ teams: 0, whatsapp: 10 });
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       typeInEditor(
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
@@ -337,7 +345,7 @@ describe("BroadcastPage", () => {
       });
 
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       typeInEditor(
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
@@ -373,7 +381,7 @@ describe("BroadcastPage", () => {
     });
 
     await openWhatsapp();
-    fireEvent.click(screen.getByText("Broadcast.start.blank"));
+    await chooseType("blank");
     typeInEditor(
       screen.getByRole("textbox", { name: "Broadcast.message" }),
       "Olá",
@@ -411,9 +419,9 @@ describe("BroadcastPage", () => {
     );
   });
 
-  it("shows the start menu on Teams and on WhatsApp", async () => {
+  it("o primeiro passo só tem o canal e o tipo, nos dois canais (#351)", async () => {
     render(<BroadcastPage />);
-    await screen.findByText("Pedro Silva");
+    await screen.findByTestId("start-menu");
 
     expect(screen.getByTestId("start-menu")).toBeInTheDocument();
     expect(screen.getByText("Broadcast.start.quiz")).toBeInTheDocument();
@@ -426,9 +434,23 @@ describe("BroadcastPage", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByText("Broadcast.start.blank")).toBeInTheDocument();
     expect(screen.getByText("Broadcast.start.survey")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Broadcast.send" }),
-    ).toBeDisabled();
+
+    /* Nem pessoas, nem a contagem, nem o botão de enviar. */
+    await waitFor(() =>
+      expect(
+        mocks.fetch.mock.calls.some(([url]) => String(url).startsWith("/api/users")),
+      ).toBe(true),
+    );
+    expect(screen.queryByText("Pedro Silva")).toBeNull();
+    expect(screen.queryByText("Broadcast.selected")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Broadcast.send" })).toBeNull();
+
+    /* O passo seguinte só se abre depois de escolher um tipo. */
+    expect(screen.getByText("Broadcast.steps.type").closest("li")).toHaveAttribute(
+      "aria-current",
+      "step",
+    );
+    expect(screen.queryByRole("button", { name: "Broadcast.steps.message" })).toBeNull();
   });
 
   it("disponibiliza a pergunta aberta e o quiz", async () => {
@@ -437,9 +459,7 @@ describe("BroadcastPage", () => {
     const quiz = screen.getByTestId("start-card-quiz");
     const question = screen.getByTestId("start-card-question");
     expect(quiz).toBeEnabled();
-    expect(quiz).not.toHaveTextContent("Broadcast.start.soon");
     expect(question).toBeEnabled();
-    expect(question).not.toHaveTextContent("Broadcast.start.soon");
 
     fireEvent.click(question);
     expect(
@@ -449,7 +469,7 @@ describe("BroadcastPage", () => {
 
   it("exige resposta esperada e envia a pergunta com avaliação por omissão", async () => {
     await openWhatsapp();
-    fireEvent.click(screen.getByTestId("start-card-question"));
+    await chooseType("question");
     fireEvent.click(screen.getByText("Pedro Silva"));
     const send = screen.getByRole("button", { name: "Broadcast.send" });
     typeInEditor(
@@ -480,7 +500,7 @@ describe("BroadcastPage", () => {
   it("sends a quiz with its options, the correct one and the feedback", async () => {
     await openWhatsapp();
 
-    fireEvent.click(screen.getByTestId("start-card-quiz"));
+    await chooseType("quiz");
 
     const body = await screen.findByLabelText("Broadcast.composer.quizBody");
     typeInEditor(body, "Qual é a pressão certa dos pneus?");
@@ -542,7 +562,7 @@ describe("BroadcastPage", () => {
   it("keeps the send button disabled while the quiz is incomplete", async () => {
     await openWhatsapp();
 
-    fireEvent.click(screen.getByTestId("start-card-quiz"));
+    await chooseType("quiz");
     fireEvent.click(screen.getByText("Pedro Silva"));
 
     const send = screen.getByRole("button", { name: "Broadcast.send" });
@@ -559,7 +579,7 @@ describe("BroadcastPage", () => {
 
   it("offers the + menu in the quiz, with only the name and company variables", async () => {
     await openWhatsapp();
-    fireEvent.click(screen.getByTestId("start-card-quiz"));
+    await chooseType("quiz");
 
     fireEvent.click(
       screen.getByRole("button", { name: "Broadcast.composer.add" }),
@@ -591,7 +611,7 @@ describe("BroadcastPage", () => {
     storageMock.upload.mockClear();
 
     await openWhatsapp();
-    fireEvent.click(screen.getByTestId("start-card-quiz"));
+    await chooseType("quiz");
 
     fireEvent.click(
       screen.getByRole("button", { name: "Broadcast.composer.add" }),
@@ -654,7 +674,7 @@ describe("BroadcastPage", () => {
     });
 
     await openWhatsapp();
-    fireEvent.click(screen.getByTestId("start-card-quiz"));
+    await chooseType("quiz");
 
     fireEvent.click(
       screen.getByRole("button", { name: "Broadcast.composer.add" }),
@@ -695,7 +715,7 @@ describe("BroadcastPage", () => {
 
   it("sends a quiz with a variable chip, a tracked link and an image", async () => {
     await openWhatsapp();
-    fireEvent.click(screen.getByTestId("start-card-quiz"));
+    await chooseType("quiz");
 
     const body = await screen.findByLabelText("Broadcast.composer.quizBody");
     typeInEditor(body, "Olá ");
@@ -750,7 +770,7 @@ describe("BroadcastPage", () => {
   it("sends a survey with its options and thanks text, without a correct option", async () => {
     await openWhatsapp();
 
-    fireEvent.click(screen.getByTestId("start-card-survey"));
+    await chooseType("survey");
 
     const body = await screen.findByLabelText("Broadcast.composer.surveyBody");
     typeInEditor(body, "Qual o melhor horário para a formação?");
@@ -797,7 +817,7 @@ describe("BroadcastPage", () => {
   it("sends a blank message written in the bubble with a variable chip", async () => {
     await openWhatsapp();
 
-    fireEvent.click(screen.getByText("Broadcast.start.blank"));
+    await chooseType("blank");
 
     const editor = screen.getByRole("textbox", { name: "Broadcast.message" });
     typeInEditor(editor, "Olá ");
@@ -846,7 +866,7 @@ describe("BroadcastPage", () => {
       mockLibrary([OLA, GUIA]);
 
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
 
       const editor = screen.getByRole("textbox", {
         name: "Broadcast.message",
@@ -901,7 +921,7 @@ describe("BroadcastPage", () => {
       mockLibrary([OLA]);
 
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       pickFromPlusMenu("Broadcast.composer.addLink");
       fireEvent.click(
         await screen.findByRole("button", {
@@ -930,7 +950,7 @@ describe("BroadcastPage", () => {
       mockLibrary([OLA]);
 
       await openWhatsapp();
-      fireEvent.click(screen.getByTestId("start-card-quiz"));
+      await chooseType("quiz");
       const body = await screen.findByLabelText("Broadcast.composer.quizBody");
 
       pickFromPlusMenu("Broadcast.composer.addLink");
@@ -966,7 +986,7 @@ describe("BroadcastPage", () => {
 
     it("no WhatsApp, um link novo vai no botão e pede texto", async () => {
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(screen.getByText("Pedro Silva"));
 
       createTrackedLink();
@@ -994,7 +1014,7 @@ describe("BroadcastPage", () => {
 
     it("no WhatsApp, com uma imagem deixa enviar e o link segue num balão à parte", async () => {
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(screen.getByText("Pedro Silva"));
 
       createTrackedLink();
@@ -1025,7 +1045,7 @@ describe("BroadcastPage", () => {
       });
 
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(screen.getByText("Pedro Silva"));
       fireEvent.click(
         await screen.findByRole("button", {
@@ -1076,11 +1096,8 @@ describe("BroadcastPage", () => {
 
     it("ao trocar do Teams para o WhatsApp, o link sai do texto e vai no botão", async () => {
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
-
-      /* No staging, o Teams também abre com o menu inicial. */
-      const blank = screen.queryByText("Broadcast.start.blank");
-      if (blank) fireEvent.click(blank);
+      await screen.findByTestId("start-menu");
+      await chooseType("blank");
 
       typeInEditor(
         screen.getByRole("textbox", { name: "Broadcast.message" }),
@@ -1105,7 +1122,7 @@ describe("BroadcastPage", () => {
 
     it("ao trocar do WhatsApp para o Teams, o link volta ao texto", async () => {
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       typeInEditor(
         screen.getByRole("textbox", { name: "Broadcast.message" }),
         "Olá",
@@ -1134,7 +1151,7 @@ describe("BroadcastPage", () => {
 
     it("no WhatsApp, recusa imagens acima de 5 MB antes de as enviar", async () => {
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
 
       fireEvent.change(screen.getByTestId("file-input"), {
         target: { files: [imageOfMb("grande.png", 6)] },
@@ -1152,11 +1169,8 @@ describe("BroadcastPage", () => {
 
     it("uma imagem de 6 MB junta no Teams bloqueia o envio ao passar para o WhatsApp", async () => {
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
-
-      /* No staging, o Teams também abre com o menu inicial. */
-      const blank = screen.queryByText("Broadcast.start.blank");
-      if (blank) fireEvent.click(blank);
+      await screen.findByTestId("start-menu");
+      await chooseType("blank");
 
       fireEvent.change(screen.getByTestId("file-input"), {
         target: { files: [imageOfMb("grande.png", 6)] },
@@ -1183,7 +1197,7 @@ describe("BroadcastPage", () => {
 
     it("no WhatsApp, recusa um vídeo antes de o enviar para o armazenamento (#338)", async () => {
       await openWhatsapp();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
 
       fireEvent.change(screen.getByTestId("file-input"), {
         target: { files: [VIDEO()] },
@@ -1201,7 +1215,7 @@ describe("BroadcastPage", () => {
 
     it("um vídeo junto no Teams bloqueia o envio ao passar para o WhatsApp (#338)", async () => {
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
+      await screen.findByTestId("start-menu");
 
       const blank = screen.queryByText("Broadcast.start.blank");
       if (blank) fireEvent.click(blank);
@@ -1232,11 +1246,8 @@ describe("BroadcastPage", () => {
 
     it("no Teams, o link entra no texto e deixa enviar só o link", async () => {
       render(<BroadcastPage />);
-      await screen.findByText("Pedro Silva");
-
-      /* No staging, o Teams também abre com o menu inicial. */
-      const blank = screen.queryByText("Broadcast.start.blank");
-      if (blank) fireEvent.click(blank);
+      await screen.findByTestId("start-menu");
+      await chooseType("blank");
 
       fireEvent.click(screen.getByText("Pedro Silva"));
 
@@ -1257,7 +1268,7 @@ describe("BroadcastPage", () => {
   it("goes back to the start menu from the editor", async () => {
     await openWhatsapp();
 
-    fireEvent.click(screen.getByText("Broadcast.start.blank"));
+    await chooseType("blank");
     fireEvent.click(
       screen.getByRole("button", { name: "Broadcast.composer.back" }),
     );

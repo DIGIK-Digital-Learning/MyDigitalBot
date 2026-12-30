@@ -7,44 +7,29 @@ import {
 import styles from "./broadcast.module.css";
 
 /**
- * O Enviar mensagem a carregar (loading.jsx): os canais em cima, a mensagem
- * à esquerda e os destinatários à direita.
+ * O Enviar mensagem a carregar (loading.jsx), com a forma do primeiro passo:
+ * os passos em cima e, no painel, o canal e os tipos de mensagem.
  */
 export default function BroadcastSkeleton() {
   return (
     <SkeletonStatus className={styles.screen}>
       <SkeletonHeader />
 
-      <div className={styles.headerRow}>
-        <Skeleton width={120} height={38} radius={999} />
-        <Skeleton width={120} height={38} radius={999} />
+      <div className={styles.steps}>
+        <Skeleton width={130} height={26} radius={999} />
+        <Skeleton width={210} height={26} radius={999} />
       </div>
 
-      <div className={styles.columns}>
-        <div className={styles.leftCol}>
-          <div className={`${styles.panel} ${styles.skeletonPanel}`}>
-            <Skeleton width="30%" height={16} />
-            <Skeleton height={260} radius={12} />
-            <Skeleton width={140} height={38} radius={12} />
-          </div>
-        </div>
+      <div className={`${styles.panel} ${styles.startMenu}`}>
+        <Skeleton width={210} height={45} radius={999} />
 
-        <div className={styles.rightCol}>
-          <div className={`${styles.panel} ${styles.skeletonPanel}`}>
-            <Skeleton height={40} radius={12} />
-            <div className={styles.listBox}>
-              {[0, 1, 2, 3, 4, 5].map((index) => (
-                <div
-                  key={index}
-                  className={`${styles.row} ${index % 2 ? styles.rowAlt : ""}`}
-                >
-                  <Skeleton width={16} height={16} radius={4} />
-                  <Skeleton width={28} height={28} radius="50%" />
-                  <SkeletonText />
-                </div>
-              ))}
+        <div className={styles.startGrid}>
+          {[0, 1, 2, 3].map((index) => (
+            <div key={index} className={styles.startCard}>
+              <Skeleton width={42} height={42} radius={10} />
+              <SkeletonText />
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </SkeletonStatus>

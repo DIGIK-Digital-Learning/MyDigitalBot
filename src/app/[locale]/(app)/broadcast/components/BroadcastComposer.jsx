@@ -2,7 +2,6 @@ import UsageCounter from "@/app/components/UsageCounter/UsageCounter";
 
 import MessageComposer from "./MessageComposer";
 import PhoneComposer from "./PhoneComposer";
-import StartMenu from "./StartMenu";
 import QuizComposer from "./QuizComposer";
 import SurveyComposer from "./SurveyComposer";
 import OpenQuestionComposer from "./OpenQuestionComposer";
@@ -12,8 +11,8 @@ import ChainMessagesBar from "./ChainMessagesBar";
 import ChainDelayTools from "./ChainDelayTools";
 
 /*
- * Coluna da esquerda: o menu de arranque ou o telemóvel do tipo de mensagem
- * escolhido, com o calendário e o painel dos links.
+ * Coluna da esquerda: o telemóvel do tipo de mensagem escolhido, com o
+ * calendário e o painel dos links.
  */
 export default function BroadcastComposer({ broadcast }) {
   const {
@@ -38,13 +37,7 @@ export default function BroadcastComposer({ broadcast }) {
     actions,
   } = broadcast;
 
-  const {
-    setComposeMode,
-    showStartMenu,
-    isSurveyMode,
-    isQuizMode,
-    isOpenQuestionMode,
-  } = messageType;
+  const { isSurveyMode, isQuizMode, isOpenQuestionMode } = messageType;
   const { chainMode, activeChainStep, activeChainStepIndex } = chain;
   const { chainQuestionKind } = content;
   const variant = content.isWhatsapp ? "whatsapp" : "teams";
@@ -112,22 +105,9 @@ export default function BroadcastComposer({ broadcast }) {
       />
     ) : null;
 
-  /* #282: na escolha do tipo de mensagem não há calendário. */
-  if (showStartMenu) {
-    return (
-      <StartMenu
-        channel={channel}
-        onChoose={setComposeMode}
-        sampleName={sampleName}
-        previewTime={previewTime}
-        translation={translation}
-      />
-    );
-  }
-
   /* O que é comum aos quatro tipos de mensagem. */
   const composerProps = {
-    onBack: () => setComposeMode(null),
+    onBack: messageType.openStartMenu,
     activeToolPanel,
     deliveryMode: schedule.deliveryMode,
     setDeliveryMode: schedule.chooseDeliveryMode,

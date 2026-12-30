@@ -134,12 +134,19 @@ describe("BroadcastPage — fluxos", () => {
 
   async function openPage() {
     render(<BroadcastPage />);
+    await screen.findByTestId("start-menu");
+  }
+
+  /* O tipo escolhe-se no primeiro passo; as pessoas só aparecem depois (#351). */
+  async function chooseType(type) {
+    fireEvent.click(screen.getByTestId(`start-card-${type}`));
     await screen.findByText("Pedro Silva");
   }
 
   describe("lista de destinatários", () => {
     it("no WhatsApp esconde quem não tem telefone; no Teams mostra todos", async () => {
       await openPage();
+      await chooseType("blank");
       expect(screen.getByText("Rui Sem Telefone")).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
@@ -149,6 +156,7 @@ describe("BroadcastPage — fluxos", () => {
 
     it("a pesquisa filtra pelo nome e «Selecionar todos» só apanha os visíveis", async () => {
       await openPage();
+      await chooseType("blank");
 
       fireEvent.change(screen.getByPlaceholderText("Broadcast.searchPeople"), {
         target: { value: "ana" },
@@ -164,9 +172,85 @@ describe("BroadcastPage — fluxos", () => {
     });
   });
 
+  describe("voltar ao primeiro passo não perde nada (#351)", () => {
+    const goBack = () =>
+      fireEvent.click(screen.getByRole("button", { name: "Broadcast.steps.type" }));
+    const goToMessage = () =>
+      fireEvent.click(screen.getByRole("button", { name: "Broadcast.steps.message" }));
+
+    it("a mensagem e as pessoas escolhidas continuam lá", async () => {
+      await openPage();
+      await chooseType("blank");
+      typeInEditor("Olá");
+      fireEvent.click(screen.getByText("Pedro Silva"));
+
+      goBack();
+      expect(screen.getByTestId("start-menu")).toBeInTheDocument();
+      expect(screen.queryByText("Pedro Silva")).toBeNull();
+      expect(screen.getByTestId("start-card-blank")).toHaveAttribute("aria-pressed", "true");
+
+      goToMessage();
+      expect(screen.getByRole("textbox", { name: "Broadcast.message" })).toHaveTextContent("Olá");
+      expect(screen.getByText("Broadcast.selected").parentElement).toHaveTextContent(
+        "Broadcast.selected 1",
+      );
+      expect(screen.getByRole("button", { name: "Broadcast.send" })).toBeEnabled();
+    });
+
+    it("passar por outro tipo e voltar também não apaga a mensagem", async () => {
+      await openPage();
+      await chooseType("blank");
+      typeInEditor("Olá");
+      goBack();
+      await chooseType("quiz");
+      goBack();
+      await chooseType("blank");
+
+      expect(screen.getByRole("textbox", { name: "Broadcast.message" })).toHaveTextContent("Olá");
+    });
+
+    it("a sequência continua ligada, mas não conta noutro tipo", async () => {
+      state.readChains = true;
+      await openPage();
+      await chooseType("blank");
+      fireEvent.click(await screen.findByText("Broadcast.broadcastChain.createChain"));
+      typeInEditor("Primeira");
+
+      goBack();
+      await chooseType("survey");
+      expect(
+        screen.queryByRole("button", { name: "Broadcast.broadcastChain.chainMessage 2" }),
+      ).toBeNull();
+
+      goBack();
+      await chooseType("blank");
+      expect(
+        screen.getByRole("button", { name: "Broadcast.broadcastChain.chainMessage 2" }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("textbox", { name: "Broadcast.message" })).toHaveTextContent(
+        "Primeira",
+      );
+    });
+
+    it("os grupos do Teams escolhidos continuam escolhidos", async () => {
+      await openPage();
+      await chooseType("blank");
+      fireEvent.click(screen.getByRole("tab", { name: "Broadcast.groups.tabGroups" }));
+      fireEvent.click(await screen.findByText("Equipa Vendas"));
+
+      goBack();
+      goToMessage();
+
+      expect(screen.getAllByText("Equipa Vendas").length).toBeGreaterThan(0);
+      expect(screen.getByText("Broadcast.selected").parentElement).toHaveTextContent(
+        "Broadcast.selected 1",
+      );
+    });
+  });
+
   it("agenda uma mensagem e volta a «Enviar agora»", async () => {
     await openPage();
-    fireEvent.click(screen.getByText("Broadcast.start.blank"));
+    await chooseType("blank");
     typeInEditor("Olá");
     fireEvent.click(screen.getByText("Pedro Silva"));
 
@@ -217,7 +301,7 @@ describe("BroadcastPage — fluxos", () => {
 
     await openPage();
     fireEvent.click(screen.getByRole("button", { name: "WhatsApp" }));
-    fireEvent.click(screen.getByText("Broadcast.start.blank"));
+    await chooseType("blank");
     typeInEditor("Olá");
     fireEvent.click(screen.getByText("Pedro Silva"));
     fireEvent.click(screen.getByText("Ana Costa"));
@@ -248,7 +332,7 @@ describe("BroadcastPage — fluxos", () => {
 
     it("envia as duas mensagens com o tempo de espera do segundo passo", async () => {
       await openPage();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(
         await screen.findByText("Broadcast.broadcastChain.createChain"),
       );
@@ -297,7 +381,7 @@ describe("BroadcastPage — fluxos", () => {
 
     it("duplicar acrescenta um passo e eliminar volta aos dois", async () => {
       await openPage();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(
         await screen.findByText("Broadcast.broadcastChain.createChain"),
       );
@@ -321,7 +405,7 @@ describe("BroadcastPage — fluxos", () => {
 
     it("o agendamento da sequência leva a hora e a zona", async () => {
       await openPage();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(
         await screen.findByText("Broadcast.broadcastChain.createChain"),
       );
@@ -356,7 +440,7 @@ describe("BroadcastPage — fluxos", () => {
   describe("grupos do Teams", () => {
     it("só mostra os grupos ativos e envia a mensagem ao grupo escolhido", async () => {
       await openPage();
-      fireEvent.click(screen.getByText("Broadcast.start.blank"));
+      await chooseType("blank");
       fireEvent.click(screen.getByRole("tab", { name: "Broadcast.groups.tabGroups" }));
 
       expect(await screen.findByText("Equipa Vendas")).toBeInTheDocument();
@@ -392,6 +476,7 @@ describe("BroadcastPage — fluxos", () => {
 
     it("no WhatsApp não há separador de grupos", async () => {
       await openPage();
+      await chooseType("blank");
       expect(
         screen.getByRole("tab", { name: "Broadcast.groups.tabGroups" }),
       ).toBeInTheDocument();
@@ -414,7 +499,7 @@ describe("BroadcastPage — fluxos", () => {
     });
 
     await openPage();
-    fireEvent.click(screen.getByText("Broadcast.start.blank"));
+    await chooseType("blank");
     typeInEditor("Olá");
     fireEvent.click(screen.getByText("Pedro Silva"));
     fireEvent.click(screen.getByText("Broadcast.scheduleBtn", { selector: "button" }));

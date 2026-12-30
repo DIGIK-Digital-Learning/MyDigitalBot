@@ -18,7 +18,13 @@ import {
 export default function useChainSteps({ orgId, composeMode, chainStepsLimit }) {
   const [readChainsFeatureEnabled, setReadChainsFeatureEnabled] =
     useState(false);
-  const [chainMode, setChainMode] = useState(false);
+  const [chainRequested, setChainMode] = useState(false);
+  /*
+   * A corrente só existe na mensagem livre, no WhatsApp e no Teams. Noutro
+   * tipo de mensagem não conta, senão o envio seguia por ela; ao voltar à
+   * mensagem livre, continua como estava.
+   */
+  const chainMode = chainRequested && composeMode === "blank";
   const [activeChainStepIndex, setActiveChainStepIndex] = useState(0);
   const [chainSteps, setChainSteps] = useState(() => [
     makeChainStep(),
@@ -52,17 +58,6 @@ export default function useChainSteps({ orgId, composeMode, chainStepsLimit }) {
       alive = false;
     };
   }, [orgId]);
-
-  /*
-   * A corrente só existe na mensagem livre, no WhatsApp e no Teams. Sair
-   * dela (mudar de tipo de mensagem) desliga-a, senão o envio seguia pela
-   * corrente.
-   */
-  useEffect(() => {
-    if (chainMode && composeMode !== "blank") {
-      setChainMode(false);
-    }
-  }, [chainMode, composeMode]);
 
   const updateActiveChainStep = useCallback(
     (patchOrUpdater) => {

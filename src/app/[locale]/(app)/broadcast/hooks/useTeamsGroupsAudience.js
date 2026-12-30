@@ -13,7 +13,6 @@ export default function useTeamsGroupsAudience({
   orgId,
   channel,
   composeMode,
-  setComposeMode,
   chainMode,
 }) {
   const [audience, setAudience] = useState("users");
@@ -23,9 +22,7 @@ export default function useTeamsGroupsAudience({
 
   const isGroupAudience = audience === "groups";
   const canUseGroups =
-    channel === "teams" &&
-    (composeMode === null || composeMode === "blank") &&
-    !chainMode;
+    channel === "teams" && composeMode === "blank" && !chainMode;
 
   /* Fora da mensagem em branco do Teams, volta aos colaboradores (#166). */
   useEffect(() => {
@@ -98,10 +95,8 @@ export default function useTeamsGroupsAudience({
     });
   }
 
-  /* Na mensagem em branco do Teams, "Grupos" escolhe logo esse tipo. */
   function chooseGroupAudience() {
     if (!canUseGroups) return;
-    if (composeMode === null) setComposeMode("blank");
     setAudience("groups");
   }
 

@@ -1004,6 +1004,34 @@
   }
 }
 
+/*
+ * Lado a lado, os destinatários têm a altura da mensagem: as duas caixas
+ * acabam na mesma linha e a lista desliza por dentro. Com `contain: size`, uma
+ * lista comprida não estica a linha; quem manda é a coluna da mensagem.
+ */
+@media (min-width: 1201px) {
+  .rightCol {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-height: 480px;
+    contain: size;
+  }
+
+  .rightCol > .panel {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .rightCol .listBox {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
 @media (max-width: 1200px) {
   .columns {
     grid-template-columns: 1fr;
@@ -1061,42 +1089,116 @@
   }
 }
 
-/* ---------- Início: escolher o tipo de mensagem ---------- */
+/* ---------- Passos do envio (#351) ---------- */
 
-/*
- * O espaço do menu depende do menu lateral e da coluna dos destinatários,
- * por isso as regras seguem a largura do próprio menu e não a do ecrã.
- */
-.startMenu {
-  container-type: inline-size;
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.startIntro {
-  margin-bottom: 12px;
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font: inherit;
+  font-size: 14px;
+}
+
+button.stepBtn {
+  cursor: pointer;
+}
+
+button.stepBtn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+button.stepBtn:disabled {
+  cursor: not-allowed;
+}
+
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stepActive .stepBtn,
+.stepDone .stepBtn {
+  color: #111827;
+}
+
+.stepActive .stepBtn {
+  font-weight: 700;
+}
+
+.stepActive .stepNumber {
+  border-color: var(--brand-1);
+  background: var(--brand-1);
+  color: #fff;
+}
+
+.stepDone .stepNumber {
+  border-color: var(--brand-1);
+  color: var(--brand-1);
+}
+
+/* ---------- Primeiro passo: o canal e o tipo de mensagem ---------- */
+
+.startMenu {
+  display: grid;
+  gap: 24px;
+  padding: 20px;
 }
 
 .startTitle {
+  margin: 0;
   font-size: 16px;
   font-weight: 700;
   color: #111827;
 }
 
 .startHint {
+  margin: 2px 0 0;
   font-size: 13px;
   color: #6b7280;
 }
 
+.startChannel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 10px;
+}
+
+/* As colunas seguem a largura do painel: quatro, duas ou uma no telemóvel. */
 .startGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 12px;
+  margin-top: 12px;
 }
 
 .startCard {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
   border: 1px solid var(--ui-border);
   border-radius: 12px;
   background: #fff;
@@ -1112,78 +1214,37 @@
   outline: none;
 }
 
-.startCardSoon {
-  cursor: default;
+.startCardChosen {
+  border-color: var(--brand-1);
+  box-shadow: 0 0 0 1px var(--brand-1);
 }
 
-.startCardSoon:hover,
-.startCardSoon:focus-visible {
-  border-color: var(--ui-border);
-}
-
-.startCardSoon .startThumb,
-.startCardSoon .startCardHint {
-  opacity: 0.55;
-}
-
-.startThumb {
-  min-height: 300px;
-  border-radius: 8px;
-  background: #f3f4f6;
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-  padding: 10px;
-}
-
-.startCard .startThumb > * {
-  width: 100%;
-  max-width: 300px;
-  font-size: 13.5px;
-  border-radius: 16px;
+.startCardIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--ui-pill);
+  color: var(--brand-1);
 }
 
 .startCardText {
   display: grid;
-  gap: 6px;
-  align-content: start;
-  padding-top: 4px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .startCardTitle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
-.startCardBadge {
-  font-size: 11px;
-  font-weight: 600;
-  color: #6b7280;
-  border: 1px solid var(--ui-border);
-  border-radius: 999px;
-  padding: 1px 8px;
-}
-
 .startCardHint {
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.4;
   color: #6b7280;
-}
-
-/* Texto ao lado do telemóvel só quando o cartão tem largura para isso. */
-@container (min-width: 1100px) {
-  .startCard {
-    grid-template-columns: 300px minmax(0, 1fr);
-  }
-}
-
-/* Uma coluna só no telemóvel; aí há largura para o texto ao lado. */
-@container (max-width: 440px) {
-  .startGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ---------- Compor dentro do telemóvel ---------- */

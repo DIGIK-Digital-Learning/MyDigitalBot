@@ -1,5 +1,7 @@
 import { Loader2 } from "lucide-react";
 
+import ChannelSwitch from "./ChannelSwitch";
+import DailySends from "./DailySends";
 import styles from "../broadcast.module.css";
 import usePermissions from "@/app/PermissionsContext";
 import { sendPermissionFor } from "@/lib/auth/permissions";
@@ -10,8 +12,7 @@ export default function BroadcastHeader({
   selectedCount,
   sending,
   canSend,
-  dailyCounter = null,
-  dailyCounterLabel = null,
+  dailySends = null,
   deliveryMode,
   scheduleActionLabel,
   onPrimaryClick,
@@ -23,35 +24,14 @@ export default function BroadcastHeader({
 
   return (
     <div className={styles.headerRow}>
-      <div className={styles.channelSwitch}>
-        <button
-          type="button"
-          className={`${styles.channelBtn} ${
-            channel === "teams" ? styles.channelBtnActive : ""
-          }`}
-          onClick={() => setChannel("teams")}
-        >
-          Teams
-        </button>
-
-        <button
-          type="button"
-          className={`${styles.channelBtn} ${
-            channel === "whatsapp" ? styles.channelBtnActive : ""
-          }`}
-          onClick={() => setChannel("whatsapp")}
-        >
-          WhatsApp
-        </button>
-      </div>
+      <ChannelSwitch
+        channel={channel}
+        setChannel={setChannel}
+        translation={translation}
+      />
 
       <div className={styles.actionsRight}>
-        {/* Envios de hoje no canal escolhido (#188). */}
-        {dailyCounterLabel ? (
-          <div className={styles.selectedLabel} data-testid="daily-sends">
-            {dailyCounterLabel} {dailyCounter}
-          </div>
-        ) : null}
+        <DailySends dailySends={dailySends} translation={translation} />
 
         <div className={styles.selectedLabel}>
           {translation("Broadcast.selected")} <strong>{selectedCount}</strong>
