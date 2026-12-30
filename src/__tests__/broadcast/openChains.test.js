@@ -105,6 +105,29 @@ describe("listOpenChains", () => {
     expect(chain.recipientsDone).toBe(1);
   });
 
+  it("diz quando já só falta lerem a última mensagem (#355)", async () => {
+    const waitingLastRead = async (...recipients) => {
+      const [chain] = await listOpenChains(7, {
+        deps: {
+          listOpenMessageChains: async () => [
+            row({
+              status: "active",
+              message_chain_recipient: recipients.map(
+                ([status, current_step_index]) => ({ status, current_step_index }),
+              ),
+            }),
+          ],
+        },
+      });
+      return chain.waitingLastRead;
+    };
+
+    expect(await waitingLastRead(["active", 2], ["completed", 2])).toBe(true);
+    /* Quem falhou a meio não espera por nada. */
+    expect(await waitingLastRead(["active", 2], ["failed", 1])).toBe(true);
+    expect(await waitingLastRead(["active", 2], ["active", 1])).toBe(false);
+  });
+
   it("uma corrente a decorrer sem ninguém à espera já terminou e não aparece", async () => {
     const items = await listOpenChains(7, {
       deps: {

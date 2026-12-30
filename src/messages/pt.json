@@ -1988,6 +1988,7 @@
       "progress": "{done} de {total} pessoas terminaram",
       "next": "Próxima mensagem a partir de {date}",
       "nextAfterRead": "A seguinte sai depois de lerem a anterior",
+      "lastUnread": "À espera que leiam a última mensagem",
       "ended": "Acabou a {date}",
       "failed": "{count, plural, one {Falhou para # pessoa} other {Falhou para # pessoas}}",
       "stepStatuses": {

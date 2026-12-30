@@ -124,6 +124,19 @@ describe("correntes nas agendadas", () => {
   });
 });
 
+describe("o que falta numa sequência a decorrer (#355)", () => {
+  it("só fala da seguinte se ainda houver uma por sair", () => {
+    const running = chainItem("running");
+    const { unmount } = renderTable(running);
+    expect(screen.getByText("Chain.nextAfterRead")).toBeInTheDocument();
+    unmount();
+
+    renderTable({ ...running, chain: { ...running.chain, waitingLastRead: true } });
+    expect(screen.getByText("Chain.lastUnread")).toBeInTheDocument();
+    expect(screen.queryByText("Chain.nextAfterRead")).toBeNull();
+  });
+});
+
 describe("tirar mensagens na tabela", () => {
   function expandedTable(item, props = {}) {
     return render(
