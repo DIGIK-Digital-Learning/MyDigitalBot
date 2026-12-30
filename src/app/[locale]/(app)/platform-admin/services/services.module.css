@@ -131,6 +131,335 @@
   font-weight: 700;
 }
 
+/* Resumo do mês e evolução (#363). */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px 36px;
+}
+
+.summary,
+.total,
+.shares,
+.chart {
+  display: grid;
+  /* Uma tabela larga desliza por dentro, sem alargar o cartão. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+
+.summary {
+  gap: 22px;
+}
+
+.total {
+  gap: 8px;
+  color: #334155;
+}
+
+.total h2,
+.shares h3,
+.chart h2,
+.listTitle {
+  margin: 0;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.shares h3 {
+  font-size: 14px;
+}
+
+.total p,
+.shares p {
+  margin: 0;
+  color: #475569;
+}
+
+.total p strong {
+  color: #0f172a;
+}
+
+.total small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.totalValue {
+  color: #0f172a;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+}
+
+.split div {
+  display: grid;
+  gap: 2px;
+}
+
+.split dt,
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.split dd {
+  margin: 0;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.key {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.key[data-source="invoice"],
+.segment[data-source="invoice"] {
+  background: #1d7fae;
+}
+
+.key[data-source="estimate"],
+.segment[data-source="estimate"] {
+  background: #6cb4d8;
+}
+
+.shares {
+  gap: 10px;
+}
+
+.shares ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shares li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  color: #0f172a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.shareValue {
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.shareTrack {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: #e8f3fa;
+}
+
+.shareTrack span {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: #1d7fae;
+}
+
+.chart {
+  gap: 14px;
+}
+
+.chartHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O espaço em cima é para a leitura do mês não tapar o título. */
+.chartBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+}
+
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+  color: #64748b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Três linhas finas: o topo, o meio e a base. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  background-image: linear-gradient(#e2e8f0, #e2e8f0), linear-gradient(#e2e8f0, #e2e8f0),
+    linear-gradient(#cbd5e1, #cbd5e1);
+  background-position: 0 0, 0 100px, 0 199px;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  list-style: none;
+}
+
+.column {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #64748b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.column:hover,
+.column[aria-pressed="true"] {
+  background: rgba(48, 169, 224, 0.1);
+}
+
+.column:focus-visible {
+  outline: 2px solid #1d7fae;
+}
+
+.plot {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  height: 200px;
+}
+
+.segment {
+  width: min(24px, 64%);
+  min-height: 2px;
+}
+
+.segment:last-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.columnLabel {
+  display: grid;
+  min-height: 34px;
+  align-content: start;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.columnLabel small {
+  font-size: 11px;
+}
+
+.column[aria-pressed="true"] .columnLabel {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 60px);
+  left: 50%;
+  display: none;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tooltip strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+.column:hover .tooltip,
+.column:focus-visible .tooltip {
+  display: grid;
+}
+
+/* Nas pontas, a leitura fica dentro do gráfico. */
+.columns li:nth-child(-n + 3) .tooltip {
+  left: 0;
+  transform: none;
+}
+
+.columns li:nth-last-child(-n + 3) .tooltip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.chartTable summary {
+  color: #1d7fae;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.chartTable table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  color: #334155;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chartTable th,
+.chartTable td {
+  padding: 6px 8px;
+  border-top: 1px solid #eef2f7;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.chartTable th:first-child {
+  text-align: left;
+}
+
 /* Um serviço por linha. */
 .list {
   display: grid;
@@ -420,12 +749,21 @@
 }
 
 @media (max-width: 1100px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
+  /* Não cabem os 12 nomes: mostra mês sim, mês não. O ano fica. */
+  .columns li:nth-child(odd) .columnLabel {
+    font-size: 0;
+  }
+
   .row,
   .fields {
     grid-template-columns: minmax(0, 1fr);

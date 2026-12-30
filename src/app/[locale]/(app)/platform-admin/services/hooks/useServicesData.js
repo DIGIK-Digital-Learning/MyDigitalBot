@@ -2,17 +2,17 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import { fetchMonthCosts, fetchServices } from "../lib/services.api";
+import { fetchCosts, fetchServices } from "../lib/services.api";
 
 /*
- * Os serviços e os custos do mês escolhido.
- * `status`: loading | ready | forbidden | failed. `costsStatus` é só do mês:
- * enquanto não estiver «ready», não se sabe o que falta registar.
+ * Os serviços e os custos dos meses que se podem escolher.
+ * `status`: loading | ready | forbidden | failed. `costsStatus` é só dos
+ * custos: enquanto não estiver «ready», não se sabe o que falta registar.
  */
-export default function useServicesData(month) {
+export default function useServicesData({ firstMonth, latestMonth }) {
   const [status, setStatus] = useState("loading");
   const [services, setServices] = useState([]);
-  const [costs, setCosts] = useState({ month: null, status: "loading", byService: {} });
+  const [costs, setCosts] = useState({ status: "loading", byMonth: {} });
   const [attempt, setAttempt] = useState(0);
 
   const load = useCallback(async () => {
@@ -29,38 +29,38 @@ export default function useServicesData(month) {
     load();
   }, [load]);
 
+  /* Vêm os meses todos de uma vez: servem à lista, à comparação e ao gráfico. */
   useEffect(() => {
     let current = true;
-    fetchMonthCosts(month)
+    fetchCosts(firstMonth, latestMonth)
       .then(({ items }) => {
         if (!current) return;
-        const byService = Object.fromEntries(items.map((item) => [item.serviceId, item]));
-        setCosts({ month, status: "ready", byService });
+        const byMonth = {};
+        for (const item of items) {
+          byMonth[item.month] = { ...byMonth[item.month], [item.serviceId]: item };
+        }
+        setCosts({ status: "ready", byMonth });
       })
       .catch(() => {
-        if (current) setCosts({ month, status: "failed", byService: {} });
+        if (current) setCosts({ status: "failed", byMonth: {} });
       });
     return () => {
       current = false;
     };
-  }, [month, attempt]);
-
-  /* Os valores do mês anterior nunca aparecem como sendo deste. */
-  const loaded = costs.month === month;
+  }, [firstMonth, latestMonth, attempt]);
 
   const retryCosts = useCallback(() => {
-    setCosts({ month: null, status: "loading", byService: {} });
+    setCosts({ status: "loading", byMonth: {} });
     setAttempt((value) => value + 1);
   }, []);
 
   /* `cost` a null retira o valor. */
-  const putCost = useCallback((serviceId, costMonth, cost) => {
+  const putCost = useCallback((serviceId, month, cost) => {
     setCosts((prev) => {
-      if (prev.month !== costMonth) return prev;
-      const byService = { ...prev.byService };
+      const byService = { ...prev.byMonth[month] };
       if (cost) byService[serviceId] = cost;
       else delete byService[serviceId];
-      return { ...prev, byService };
+      return { ...prev, byMonth: { ...prev.byMonth, [month]: byService } };
     });
   }, []);
 
@@ -80,8 +80,8 @@ export default function useServicesData(month) {
     status,
     load,
     services,
-    costs: loaded ? costs.byService : {},
-    costsStatus: loaded ? costs.status : "loading",
+    costsByMonth: costs.byMonth,
+    costsStatus: costs.status,
     retryCosts,
     putCost,
     putService,

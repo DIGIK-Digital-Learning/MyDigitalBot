@@ -30,6 +30,33 @@ export function formatMoney(cents, locale, currency = "EUR") {
   }).format(cents / 100);
 }
 
+/* Eixo do gráfico: «50 €», sem casas decimais quando não fazem falta. */
+export function formatAxis(cents, locale) {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: cents % 100 ? 2 : 0,
+    maximumFractionDigits: 2,
+    useGrouping: "always",
+  }).format(cents / 100);
+}
+
+/* 0.253 → «25,3%»; `signed` mostra também o «+». */
+export function formatPercent(ratio, locale, signed = false) {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: "percent",
+    maximumFractionDigits: 1,
+    signDisplay: signed ? "exceptZero" : "auto",
+  }).format(ratio);
+}
+
+/* "2026-12" → "dez" */
+export function shortMonth(month, locale) {
+  return new Intl.DateTimeFormat(intlLocale(locale), { month: "short", timeZone: "UTC" })
+    .format(new Date(`${month}-01T00:00:00Z`))
+    .slice(0, 3);
+}
+
 export function formatDateTime(iso, locale) {
   return new Intl.DateTimeFormat(intlLocale(locale), {
     day: "numeric",

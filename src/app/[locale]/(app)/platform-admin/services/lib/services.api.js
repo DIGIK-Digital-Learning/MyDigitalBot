@@ -34,9 +34,9 @@ export function deleteService(serviceId) {
   return send(serviceUrl(serviceId), "DELETE");
 }
 
-/** `{ items }`: os custos de um mês («2026-12»). */
-export function fetchMonthCosts(month) {
-  const query = new URLSearchParams({ from: month, to: month });
+/** `{ items }`: os custos de um intervalo de meses («2026-01» a «2026-12»). */
+export function fetchCosts(from, to) {
+  const query = new URLSearchParams({ from, to });
   return request(`${BASE}/costs?${query}`);
 }
 

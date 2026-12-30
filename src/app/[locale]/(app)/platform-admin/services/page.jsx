@@ -7,16 +7,19 @@ import { Link } from "@/i18n/navigation";
 
 import adminStyles from "../admin.module.css";
 import AdminSkeleton from "../components/AdminSkeleton";
+import CostChart from "./components/CostChart";
 import InactiveServices from "./components/InactiveServices";
 import MonthPicker from "./components/MonthPicker";
+import MonthSummary from "./components/MonthSummary";
 import ServiceForm from "./components/ServiceForm";
 import ServiceRow from "./components/ServiceRow";
 import useServicesPage from "./hooks/useServicesPage";
+import { formatMonth } from "./lib/services.helpers";
 import styles from "./services.module.css";
 
 /**
- * Administração → Serviços e custos (#362), só para a equipa DIGIK: o que
- * custou cada serviço em cada mês. Os valores entram à mão, em euros sem IVA.
+ * Administração → Serviços e custos (#362, #363), só para a equipa DIGIK:
+ * o que custou cada serviço em cada mês, o total e a evolução. Os valores entram à mão, em euros sem IVA.
  */
 export default function ServicesPage() {
   const page = useServicesPage();
@@ -65,7 +68,7 @@ export default function ServicesPage() {
         </section>
       ) : null}
 
-      <section className={adminStyles.section} aria-label={t("monthValues")}>
+      <section className={adminStyles.section} aria-label={t("summary.title")}>
         <div className={styles.toolbar}>
           <MonthPicker page={page} />
           {costsStatus === "ready" ? (
@@ -84,6 +87,18 @@ export default function ServicesPage() {
           </p>
         ) : null}
 
+        {costsStatus === "ready" ? (
+          <div className={styles.overview}>
+            <MonthSummary page={page} />
+            <CostChart page={page} />
+          </div>
+        ) : null}
+      </section>
+
+      <section className={adminStyles.section} aria-labelledby="month-values">
+        <h2 id="month-values" className={styles.listTitle}>
+          {t("monthValues", { month: formatMonth(page.month, page.locale) })}
+        </h2>
         {page.shown.length ? (
           <ul className={styles.list}>
             {page.shown.map((service) => (

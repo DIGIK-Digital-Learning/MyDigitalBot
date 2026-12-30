@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
-import { currentMonth, isFreeMonth } from "@/lib/platform/serviceCosts";
+import { addMonths, currentMonth, isFreeMonth } from "@/lib/platform/serviceCosts";
 
 import {
   clearCost,
@@ -14,6 +14,7 @@ import {
   updateService,
 } from "../lib/services.api";
 import {
+  MONTHS_BACK,
   costBody,
   costDraft,
   formatMonth,
@@ -22,11 +23,12 @@ import {
   serviceDraft,
   splitServices,
 } from "../lib/services.helpers";
+import { buildSummary } from "../lib/summary.helpers";
 import useServicesData from "./useServicesData";
 
 /**
- * Estado da página «Serviços e custos» (#362): o mês, a lista e o formulário
- * aberto. Só há um formulário de cada vez:
+ * Estado da página «Serviços e custos» (#362, #363): o mês, o resumo, a lista
+ * e o formulário aberto. Só há um formulário de cada vez:
  * { type: "cost" | "service", serviceId (null = novo), draft, initial, error }.
  */
 export default function useServicesPage() {
@@ -38,10 +40,16 @@ export default function useServicesPage() {
   const [month, setMonth] = useState(latestMonth);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
-  const data = useServicesData(month);
-  const { services, costs } = data;
+  const firstMonth = addMonths(latestMonth, 1 - MONTHS_BACK);
+  const data = useServicesData({ firstMonth, latestMonth });
+  const { services, costsByMonth } = data;
+  const costs = useMemo(() => costsByMonth[month] ?? {}, [costsByMonth, month]);
 
   const lists = useMemo(() => splitServices(services, costs, month), [services, costs, month]);
+  const summary = useMemo(
+    () => buildSummary({ services, costsByMonth, month, latestMonth, firstMonth }),
+    [services, costsByMonth, month, latestMonth, firstMonth],
+  );
 
   /* Com texto por guardar, pergunta antes de o perder. */
   async function canLeaveForm() {
@@ -159,6 +167,7 @@ export default function useServicesPage() {
     costsStatus: data.costsStatus,
     retryCosts: data.retryCosts,
     ...lists,
+    summary,
     form,
     busy,
     toggleForm,
