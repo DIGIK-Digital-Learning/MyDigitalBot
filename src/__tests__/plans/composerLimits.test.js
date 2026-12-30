@@ -51,10 +51,6 @@ vi.mock("@/lib/services/audit/recordAuditEvent", () => ({
   recordAuditEvent: vi.fn(),
 }));
 
-vi.mock("@/lib/repos/organizations/organizationMessagingFeature.repo", () => ({
-  isReadChainsEnabled: vi.fn(async () => true),
-}));
-
 vi.mock("@/lib/repos/broadcast/messageChain.repo", () => ({
   createMessageChain: mocks.createMessageChain,
   createMessageChainRecipients: vi.fn(),

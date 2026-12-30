@@ -5,8 +5,8 @@ async function readJson(res) {
 }
 
 /*
- * Regras, fila, envios, assistentes e o estado das correntes de leitura,
- * pedidos em paralelo. Falha se qualquer um falhar.
+ * Regras, fila, envios e assistentes, pedidos em paralelo. Falha se qualquer
+ * um falhar.
  */
 export async function fetchAutomationsOverview(orgId) {
   const responses = await Promise.all([
@@ -14,13 +14,11 @@ export async function fetchAutomationsOverview(orgId) {
     fetch(`/api/automations/runs?orgId=${orgId}&limit=100`),
     fetch(`/api/automations/materialized?orgId=${orgId}&limit=100`),
     fetch(`/api/assistants?orgId=${orgId}`),
-    fetch(`/api/organizations/messaging-feature?orgId=${orgId}&channel=whatsapp`),
   ]);
 
-  const [rulesRes, runsRes, materializedRes, assistantsRes, featureRes] =
-    responses;
+  const [rulesRes, runsRes, materializedRes, assistantsRes] = responses;
 
-  const [rulesData, runsData, materializedData, assistantsData, featureData] =
+  const [rulesData, runsData, materializedData, assistantsData] =
     await Promise.all(responses.map(readJson));
 
   if (!rulesRes.ok) {
@@ -41,12 +39,6 @@ export async function fetchAutomationsOverview(orgId) {
     throw new Error(assistantsData?.error || "Failed to load assistants.");
   }
 
-  if (!featureRes.ok) {
-    throw new Error(
-      featureData?.error || "Failed to load messaging feature settings.",
-    );
-  }
-
   return {
     rules: Array.isArray(rulesData?.items) ? rulesData.items : [],
     runs: Array.isArray(runsData?.items) ? runsData.items : [],
@@ -54,7 +46,6 @@ export async function fetchAutomationsOverview(orgId) {
       ? materializedData.items
       : [],
     assistants: Array.isArray(assistantsData) ? assistantsData : [],
-    readChainsEnabled: Boolean(featureData?.item?.read_chains_enabled),
   };
 }
 
@@ -97,27 +88,6 @@ export async function deleteAutomationRule(ruleId) {
   if (!res.ok) {
     throw new Error(data?.error || "Failed to delete automation rule");
   }
-}
-
-/* Devolve o estado guardado das correntes de leitura. */
-export async function setReadChainsEnabled(orgId, enabled) {
-  const res = await fetch("/api/organizations/messaging-feature", {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      organizationId: orgId,
-      channel: "whatsapp",
-      readChainsEnabled: enabled,
-    }),
-  });
-
-  const data = await readJson(res);
-
-  if (!res.ok) {
-    throw new Error(data?.error || "Failed to update read chain feature.");
-  }
-
-  return Boolean(data?.item?.read_chains_enabled);
 }
 
 /* Corre à mão um dos trabalhos das automações (inatividade, materializar). */

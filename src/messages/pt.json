@@ -1459,23 +1459,6 @@
         "message": "A rotina de materialização foi executada com sucesso."
       }
     },
-    "readChains": {
-      "title": "Sequências de mensagens",
-      "text": "Envia a mensagem seguinte depois de a anterior ser lida, no WhatsApp e no Teams.",
-      "active": "Funcionalidade ativa",
-      "inactive": "Funcionalidade inativa",
-      "on": "Ligado",
-      "off": "Desligado",
-      "saving": "A guardar...",
-      "enable": "Ligar sequências de mensagens",
-      "disable": "Desligar sequências de mensagens",
-      "enabledTitle": "Sequências de mensagens ligadas",
-      "enabledMessage": "Os envios podem criar sequências de mensagens no WhatsApp e no Teams, que avançam quando cada mensagem é lida.",
-      "disabledTitle": "Sequências de mensagens desligadas",
-      "disabledMessage": "Os envios deixam de poder criar novas sequências de mensagens.",
-      "errorTitle": "Não foi possível alterar as sequências de mensagens",
-      "errorMessage": "Não foi possível atualizar a funcionalidade."
-    },
     "unknown": "Outro / desconhecido"
   },
   "Broadcast": {
@@ -1783,7 +1766,6 @@
         "chainHelp": "Cria uma sequência de mensagens: quando o destinatário vê uma mensagem, recebe a seguinte logo ou algum tempo depois.",
         "createChain": "Criar sequência",
         "exitChain": "Sair da sequência",
-        "chainOff": "As sequências de mensagens estão desligadas nas Automações. Liga a opção antes de enviar.",
         "chainMessage": "Mensagem",
         "chainLengthMax": "Máximo de 10 Mensagens",
         "chainLengthAdd": "Adiciona Mensagem",
@@ -1905,7 +1887,6 @@
       "chainHelp": "Cria uma sequência de mensagens: quando o destinatário vê uma mensagem, recebe a seguinte logo ou algum tempo depois.",
       "createChain": "Criar sequência",
       "exitChain": "Sair da sequência",
-      "chainOff": "As sequências de mensagens estão desligadas nas Automações. Liga a opção antes de enviar.",
       "chainMessage": "Mensagem",
       "chainLengthMax": "Máximo de 10 Mensagens",
       "chainLengthAdd": "Adiciona Mensagem",
@@ -1943,10 +1924,6 @@
     },
     "feedback": {
       "chooseRecipients": "Escolhe os destinatários",
-      "chainDisabled": {
-        "title": "Sequências de mensagens desligadas",
-        "message": "Liga primeiro as sequências de mensagens nas Automações."
-      },
       "chainIncomplete": {
         "title": "Completa a sequência",
         "message": "Uma sequência de mensagens precisa de 2 a 10 mensagens livres, e cada mensagem tem de ter texto ou anexos. Os links rastreados também têm de estar completos.",

@@ -2,7 +2,6 @@ import { Copy, MessageSquarePlus, Plus, Trash2, X } from "lucide-react";
 import styles from "../broadcast.module.css";
 
 export default function ChainMessagesBar({
-  enabled,
   chainMode,
   setChainMode,
   chainSteps,
@@ -19,10 +18,6 @@ export default function ChainMessagesBar({
   delayContent = null,
   translation,
 }) {
-  if (!enabled && !chainMode) {
-    return null;
-  }
-
   const stepKinds = [
     ["message", "Broadcast.broadcastChain.stepKindMessage"],
     ["quiz", "Broadcast.broadcastChain.stepKindQuiz"],
@@ -64,12 +59,6 @@ export default function ChainMessagesBar({
           )}
         </button>
       </div>
-
-      {!enabled && chainMode && (
-        <div className={styles.chainWarning}>
-          {translation("Broadcast.broadcastChain.chainOff")}
-        </div>
-      )}
 
       {chainMode && (
         <>

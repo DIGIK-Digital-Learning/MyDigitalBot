@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
-import { fetchReadChainsEnabled } from "../lib/broadcast.api";
 import { makeChainStep } from "../lib/helpers";
 import {
   clampChainDelay,
@@ -12,12 +11,9 @@ import {
 
 /*
  * Sequência (corrente de leitura): os passos, o passo aberto e o tempo de
- * espera de cada um. Só existe na mensagem livre, e só para as organizações
- * com a funcionalidade ligada.
+ * espera de cada um. Só existe na mensagem livre.
  */
-export default function useChainSteps({ orgId, composeMode, chainStepsLimit }) {
-  const [readChainsFeatureEnabled, setReadChainsFeatureEnabled] =
-    useState(false);
+export default function useChainSteps({ composeMode, chainStepsLimit }) {
   const [chainRequested, setChainMode] = useState(false);
   /*
    * A corrente só existe na mensagem livre, no WhatsApp e no Teams. Noutro
@@ -32,32 +28,6 @@ export default function useChainSteps({ orgId, composeMode, chainStepsLimit }) {
   ]);
 
   const activeChainStep = chainSteps[activeChainStepIndex] || chainSteps[0];
-
-  useEffect(() => {
-    if (!orgId) return;
-
-    let alive = true;
-
-    (async () => {
-      try {
-        const enabled = await fetchReadChainsEnabled(orgId);
-
-        if (!alive) return;
-
-        setReadChainsFeatureEnabled(enabled);
-      } catch (err) {
-        console.warn("[Broadcast] read chain feature load error:", err);
-
-        if (!alive) return;
-
-        setReadChainsFeatureEnabled(false);
-      }
-    })();
-
-    return () => {
-      alive = false;
-    };
-  }, [orgId]);
 
   const updateActiveChainStep = useCallback(
     (patchOrUpdater) => {
@@ -162,7 +132,6 @@ export default function useChainSteps({ orgId, composeMode, chainStepsLimit }) {
   }
 
   return {
-    readChainsFeatureEnabled,
     chainMode,
     setChainMode,
     chainSteps,

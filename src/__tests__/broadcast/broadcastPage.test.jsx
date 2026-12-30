@@ -79,9 +79,6 @@ describe("BroadcastPage", () => {
       if (url.startsWith("/api/users")) return makeResponse({ items: USERS });
       if (url.startsWith("/api/assistants")) return makeResponse({ items: [] });
       if (url.startsWith("/api/tags")) return makeResponse({ items: [] });
-      if (url.startsWith("/api/organizations/messaging-feature")) {
-        return makeResponse({ item: { read_chains_enabled: false } });
-      }
       if (url.startsWith("/api/organizations/opening-message")) {
         return makeResponse({ item: OPENING });
       }
@@ -1069,15 +1066,6 @@ describe("BroadcastPage", () => {
     });
 
     it("numa corrente, diz qual é o passo que só tem o link", async () => {
-      const baseFetch = mocks.fetch.getMockImplementation();
-      mocks.fetch.mockImplementation((input, init = {}) => {
-        const url = typeof input === "string" ? input : input.url;
-        if (url.startsWith("/api/organizations/messaging-feature")) {
-          return makeResponse({ item: { read_chains_enabled: true } });
-        }
-        return baseFetch(input, init);
-      });
-
       await openWhatsapp();
       await chooseType("blank");
       await pickPeople("Pedro Silva");

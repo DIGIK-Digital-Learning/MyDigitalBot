@@ -16,12 +16,11 @@ import {
   runAutomationJob,
   saveAutomationRule,
   setAutomationRuleActive,
-  setReadChainsEnabled as saveReadChainsEnabled,
 } from "../lib/automations.api";
 
 /*
  * Estado e ações do ecrã das automações: as listas, o formulário de uma
- * regra, ativar, apagar, as correntes de leitura e correr os trabalhos à mão.
+ * regra, ativar, apagar e correr os trabalhos à mão.
  * `ready` diz se a sessão e a organização já carregaram.
  */
 export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
@@ -48,9 +47,6 @@ export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingRule, setEditingRule] = useState(null);
   const [saving, setSaving] = useState(false);
-
-  const [readChainsEnabled, setReadChainsEnabled] = useState(false);
-  const [readChainsSaving, setReadChainsSaving] = useState(false);
 
   const assistantsById = useMemo(() => {
     const map = new Map();
@@ -88,7 +84,6 @@ export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
         setRuns(overview.runs);
         setMaterialized(overview.materialized);
         setAssistants(overview.assistants);
-        setReadChainsEnabled(overview.readChainsEnabled);
       } catch (err) {
         console.warn("[Automations] refresh error:", err);
 
@@ -273,38 +268,6 @@ export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
     }
   }
 
-  async function toggleReadChainsFeature() {
-    if (!orgId || readChainsSaving) return;
-
-    const nextEnabled = !readChainsEnabled;
-
-    setReadChainsSaving(true);
-
-    try {
-      setReadChainsEnabled(await saveReadChainsEnabled(orgId, nextEnabled));
-
-      await showAlert({
-        title: nextEnabled
-          ? translation("readChains.enabledTitle")
-          : translation("readChains.disabledTitle"),
-        message: nextEnabled
-          ? translation("readChains.enabledMessage")
-          : translation("readChains.disabledMessage"),
-        tone: "success",
-      });
-    } catch (err) {
-      console.warn("[Automations] read chain feature toggle error:", err);
-
-      await showAlert({
-        title: translation("readChains.errorTitle"),
-        message: err.message || translation("readChains.errorMessage"),
-        tone: "danger",
-      });
-    } finally {
-      setReadChainsSaving(false);
-    }
-  }
-
   async function runAutomation(job) {
     try {
       await runAutomationJob(job, orgId);
@@ -334,11 +297,6 @@ export default function useAutomations({ orgId, ready, reloadPlanUsage }) {
     },
     deleteRule: handleDeleteRule,
     toggleRule,
-    readChains: {
-      enabled: readChainsEnabled,
-      saving: readChainsSaving,
-      toggle: toggleReadChainsFeature,
-    },
     runAutomation,
   };
 }

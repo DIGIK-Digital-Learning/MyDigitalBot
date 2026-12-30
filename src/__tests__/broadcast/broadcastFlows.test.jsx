@@ -58,7 +58,7 @@ function makeResponse(data, ok = true) {
 }
 
 describe("BroadcastPage — fluxos", () => {
-  const state = { readChains: false, whatsappResult: null };
+  const state = { whatsappResult: null };
   const fetchMock = vi.fn();
 
   beforeEach(() => {
@@ -74,7 +74,6 @@ describe("BroadcastPage — fluxos", () => {
         loading: false,
       },
     });
-    state.readChains = false;
     state.whatsappResult = { ok: 1, failed: 0, results: [], note: null };
 
     fetchMock.mockImplementation((input, init = {}) => {
@@ -86,9 +85,6 @@ describe("BroadcastPage — fluxos", () => {
       if (url.startsWith("/api/tags")) return makeResponse({ items: [] });
       if (url.startsWith("/api/teams-groups")) {
         return makeResponse({ items: GROUPS });
-      }
-      if (url.startsWith("/api/organizations/messaging-feature")) {
-        return makeResponse({ item: { read_chains_enabled: state.readChains } });
       }
       if (url === "/api/broadcast/whatsapp" && method === "POST") {
         return makeResponse(state.whatsappResult);
@@ -244,7 +240,6 @@ describe("BroadcastPage — fluxos", () => {
     });
 
     it("a sequência continua ligada, mas não conta noutro tipo", async () => {
-      state.readChains = true;
       await openPage();
       await chooseType("blank");
       fireEvent.click(await screen.findByText("Broadcast.broadcastChain.createChain"));
@@ -433,10 +428,6 @@ describe("BroadcastPage — fluxos", () => {
   });
 
   describe("sequência", () => {
-    beforeEach(() => {
-      state.readChains = true;
-    });
-
     it("envia as duas mensagens com o tempo de espera do segundo passo", async () => {
       await openPage();
       await chooseType("blank");

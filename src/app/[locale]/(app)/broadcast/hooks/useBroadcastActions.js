@@ -58,7 +58,7 @@ export default function useBroadcastActions({
   onSent,
 }) {
   const { isSurveyMode, isQuizMode, isOpenQuestionMode } = messageType;
-  const { chainMode, chainSteps, readChainsFeatureEnabled } = chain;
+  const { chainMode, chainSteps } = chain;
   const { isWhatsapp, composerMessage, composerFiles, composerTrackedLinks } =
     content;
   const { normalizedTrackedLinks, trackedLinksValid } = links;
@@ -209,17 +209,8 @@ export default function useBroadcastActions({
     return true;
   }
 
-  /* Antes de enviar uma sequência: a funcionalidade ligada e os passos completos. */
+  /* Antes de enviar uma sequência: os passos completos. */
   async function validateChain(incompleteMessageKey) {
-    if (!readChainsFeatureEnabled) {
-      await showAlert({
-        title: translation("Broadcast.feedback.chainDisabled.title"),
-        message: translation("Broadcast.feedback.chainDisabled.message"),
-        tone: "warning",
-      });
-      return false;
-    }
-
     if (!chainValid) {
       await showAlert({
         title: translation("Broadcast.feedback.chainIncomplete.title"),

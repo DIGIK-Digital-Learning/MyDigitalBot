@@ -150,7 +150,6 @@ export default function BroadcastComposer({ broadcast }) {
       warning={composerWarning}
       chainControls={
         <ChainMessagesBar
-          enabled={chain.readChainsFeatureEnabled}
           chainMode={chainMode}
           setChainMode={chain.setChainMode}
           chainSteps={chain.chainSteps}

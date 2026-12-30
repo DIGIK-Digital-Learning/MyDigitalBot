@@ -1,4 +1,4 @@
-import { isReadChainsEnabled } from "@/lib/repos/organizations/organizationMessagingFeature.repo";
+import { getOldSequencesSwitch } from "@/lib/repos/organizations/organizationMessagingFeature.repo";
 import {
   completeMessageChainRecipient,
   createMessageChainDelivery,
@@ -29,6 +29,20 @@ function getDelayAfterPreviousReadMinutes(stepPayload) {
   return Math.floor(value);
 }
 
+/*
+ * As sequências estão sempre disponíveis (#356). As que ficaram a meio porque
+ * a organização desligou o antigo interruptor continuam paradas: sem isto,
+ * bastava alguém ler uma mensagem antiga para sair a seguinte, meses depois.
+ */
+async function wasStoppedByOldSwitch(chain) {
+  const old = await getOldSequencesSwitch(chain.organization_id);
+
+  return (
+    old?.read_chains_enabled === false &&
+    new Date(chain.created_at) <= new Date(old.updated_at)
+  );
+}
+
 export async function processReadChainAfterRead(message) {
   if (!message?.message_chain_id) {
     return {
@@ -50,19 +64,6 @@ export async function processReadChainAfterRead(message) {
     };
   }
 
-  const enabled = await isReadChainsEnabled({
-    organizationId: message.organization_id,
-    channel: message.channel || "whatsapp",
-  });
-
-  if (!enabled) {
-    return {
-      ok: true,
-      skipped: true,
-      reason: "Read chains are disabled for this organization.",
-    };
-  }
-
   const chain = await getMessageChainById(message.message_chain_id);
 
   if (!chain || chain.status !== "active") {
@@ -70,6 +71,14 @@ export async function processReadChainAfterRead(message) {
       ok: true,
       skipped: true,
       reason: "Chain is not active.",
+    };
+  }
+
+  if (await wasStoppedByOldSwitch(chain)) {
+    return {
+      ok: true,
+      skipped: true,
+      reason: "Chain was stopped before sequences became always available.",
     };
   }
 

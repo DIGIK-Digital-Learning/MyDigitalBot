@@ -118,7 +118,6 @@ const materialized = [
 ];
 
 let saveResponse;
-let featureEnabled;
 
 function routeFetch({ failRules = false } = {}) {
   mocks.fetch.mockImplementation(async (url, options = {}) => {
@@ -131,12 +130,6 @@ function routeFetch({ failRules = false } = {}) {
     if (url === "/api/automations/materialized?orgId=7&limit=100")
       return json({ items: materialized });
     if (url === "/api/assistants?orgId=7") return json([{ id: 1, name: "Ajuda" }]);
-    if (url === "/api/organizations/messaging-feature?orgId=7&channel=whatsapp")
-      return json({ item: { read_chains_enabled: featureEnabled } });
-    if (url === "/api/organizations/messaging-feature" && method === "PATCH") {
-      featureEnabled = JSON.parse(options.body).readChainsEnabled;
-      return json({ item: { read_chains_enabled: featureEnabled } });
-    }
     if (url === "/api/automations/rules" && method === "POST") return saveResponse;
     if (url.startsWith("/api/automations/rules/") && method === "PATCH")
       return json({ ok: true });
@@ -159,7 +152,6 @@ beforeEach(() => {
   mocks.planPrompt.mockResolvedValue(false);
   mocks.confirm.mockResolvedValue(true);
   saveResponse = json({ ok: true });
-  featureEnabled = false;
   vi.stubGlobal("fetch", mocks.fetch);
 });
 
@@ -298,24 +290,15 @@ describe("ecrã das automações", () => {
     expect(callsTo("/api/automations/rules/1", "DELETE")).toHaveLength(1);
   });
 
-  it("liga as correntes de leitura", async () => {
+  it("não há interruptor das sequências: estão sempre disponíveis (#356)", async () => {
     await ready();
 
-    fireEvent.click(screen.getByTitle("readChains.enable"));
-
-    await waitFor(() =>
-      expect(screen.getByText("readChains.active")).toBeInTheDocument(),
-    );
+    expect(screen.queryByText(/readChains/)).toBeNull();
     expect(
-      JSON.parse(
-        callsTo("/api/organizations/messaging-feature", "PATCH")[0][1].body,
+      mocks.fetch.mock.calls.some(([url]) =>
+        String(url).includes("messaging-feature"),
       ),
-    ).toEqual({ organizationId: 7, channel: "whatsapp", readChainsEnabled: true });
-    expect(mocks.alert).toHaveBeenCalledWith({
-      title: "readChains.enabledTitle",
-      message: "readChains.enabledMessage",
-      tone: "success",
-    });
+    ).toBe(false);
   });
 
   it("corre a inatividade com a organização", async () => {

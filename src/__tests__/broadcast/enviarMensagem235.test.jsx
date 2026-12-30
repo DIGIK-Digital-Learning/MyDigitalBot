@@ -316,7 +316,6 @@ describe("opções da sequência juntas, por cima do telemóvel", () => {
   function renderBar(props = {}) {
     return render(
       <ChainMessagesBar
-        enabled
         chainMode
         setChainMode={vi.fn()}
         chainSteps={[{ id: "a" }, { id: "b" }]}

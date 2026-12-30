@@ -81,7 +81,6 @@ export default function useBroadcast() {
 
   const messageType = useMessageType();
   const chain = useChainSteps({
-    orgId,
     composeMode: messageType.composeMode,
     chainStepsLimit: limits.chainStepsLimit,
   });
@@ -204,8 +203,7 @@ export default function useBroadcast() {
 
   const chainValid =
     !chainMode ||
-    (chain.readChainsFeatureEnabled &&
-      chainSteps.length >= 2 &&
+    (chainSteps.length >= 2 &&
       chainSteps.length <= 10 &&
       chainSteps.every((step) => chainStepHasContent(step, isWhatsapp)) &&
       chainSteps.every((step) => trackedLinksAreValid(step.trackedLinks)) &&

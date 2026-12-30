@@ -13,7 +13,6 @@ import AutomationTabs from "./components/AutomationTabs";
 import AutomationsToolbar from "./components/AutomationsToolbar";
 import DeliveriesTable from "./components/DeliveriesTable";
 import QueueTable from "./components/QueueTable";
-import ReadChainsCard from "./components/ReadChainsCard";
 import { RuleModal } from "./components/RuleModal";
 import RulesTable from "./components/RulesTable";
 import useAutomations from "./hooks/useAutomations";
@@ -123,12 +122,6 @@ export default function AutomationsPage() {
       ) : (
         <DeliveriesTable items={filteredDeliveries} ruleMap={ruleMap} />
       )}
-
-      <ReadChainsCard
-        enabled={automations.readChains.enabled}
-        saving={automations.readChains.saving}
-        onToggle={automations.readChains.toggle}
-      />
 
       <RuleModal
         open={ruleModal.open}
