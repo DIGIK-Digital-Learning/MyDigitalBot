@@ -1,6 +1,6 @@
 /* Chamadas HTTP da área de administração dos planos (#208), para os ecrãs. */
 
-async function request(url, init) {
+export async function request(url, init) {
   const res = await fetch(url, { cache: "no-store", ...init });
   const data = await res.json().catch(() => ({}));
 

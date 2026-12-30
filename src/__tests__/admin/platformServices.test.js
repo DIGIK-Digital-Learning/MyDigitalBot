@@ -30,7 +30,7 @@ import * as list from "@/app/api/admin/services/route";
 import * as one from "@/app/api/admin/services/[id]/route";
 import * as cost from "@/app/api/admin/services/[id]/costs/[month]/route";
 import * as history from "@/app/api/admin/services/[id]/costs/[month]/history/route";
-import { addMonths, currentMonth, isMonth, monthCount } from "@/lib/platform/serviceCosts";
+import { addMonths, currentMonth, isFreeMonth, isMonth, monthCount } from "@/lib/platform/serviceCosts";
 
 const URL_BASE = "http://localhost/api/admin/services";
 const request = (body, query = "") =>
@@ -98,8 +98,26 @@ describe("serviços", () => {
     expect(mocks.repo.updatePlatformService).toHaveBeenCalledWith(1, { is_active: false, updated_by: "ana" });
   });
 
+  it("guarda, corrige e tira o período gratuito (#362)", async () => {
+    const patch = (body) => one.PATCH(request(body), context({ id: "1" })).then(answer);
+    const { body } = await patch({ freeFrom: "2026-01", paidFrom: "2026-11" });
+    expect(mocks.repo.updatePlatformService).toHaveBeenLastCalledWith(1, {
+      free_from: "2026-01-01", paid_from: "2026-11-01", updated_by: "ana",
+    });
+    expect(body.item).toMatchObject({ freeFrom: "2026-01", paidFrom: "2026-11" });
+
+    await patch({ freeFrom: null, paidFrom: null });
+    expect(mocks.repo.updatePlatformService).toHaveBeenLastCalledWith(1, {
+      free_from: null, paid_from: null, updated_by: "ana",
+    });
+  });
+
   it.each([
     [{}, "NAME_REQUIRED"],
+    [{ name: "X", freeFrom: "2026-13" }, "INVALID_MONTH"],
+    [{ name: "X", freeFrom: "2099-01" }, "MONTH_IN_FUTURE"],
+    [{ name: "X", paidFrom: "2026-11" }, "INVALID_FREE_PERIOD"],
+    [{ name: "X", freeFrom: "2026-11", paidFrom: "2026-11" }, "INVALID_FREE_PERIOD"],
     [{ name: "x".repeat(81) }, "FIELD_TOO_LONG"],
     [{ name: 5 }, "INVALID_FIELD"],
     [{ name: "X", panelUrl: "javascript:alert(1)" }, "INVALID_URL"],
@@ -203,6 +221,10 @@ it("contas com meses", () => {
   expect([isMonth("2026-12"), isMonth("2026-1"), isMonth("2026-12-01"), isMonth(null)]).toEqual([true, false, false, false]);
   expect([addMonths("2026-01", -1), addMonths("2026-12", 1), addMonths("2026-12", -11)]).toEqual(["2025-12", "2027-01", "2026-01"]);
   expect(monthCount("2026-01", "2026-12")).toBe(12);
+  const free = { freeFrom: "2026-10", paidFrom: "2026-12" };
+  expect(["2026-09", "2026-10", "2026-11", "2026-12"].map((month) => isFreeMonth(free, month))).toEqual([false, true, true, false]);
+  expect(isFreeMonth({ freeFrom: "2026-10", paidFrom: null }, "2027-05")).toBe(true);
+  expect(isFreeMonth({ freeFrom: null, paidFrom: null }, "2026-12")).toBe(false);
   /* À meia-noite em Lisboa, no verão, ainda é o dia anterior em UTC. */
   expect(currentMonth(new Date("2026-06-30T23:30:00Z"))).toBe("2026-07");
 });

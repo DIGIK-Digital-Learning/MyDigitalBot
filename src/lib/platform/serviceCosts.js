@@ -29,6 +29,12 @@ export function addMonths(month, count) {
   return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}`;
 }
 
+/* Mês em plano gratuito (#362): de `freeFrom` até ao mês antes de `paidFrom`. */
+export function isFreeMonth(service, month) {
+  if (!service.freeFrom || month < service.freeFrom) return false;
+  return !service.paidFrom || month < service.paidFrom;
+}
+
 /* Quantos meses vão de um ao outro, a contar com os dois. */
 export function monthCount(from, to) {
   const index = (month) => {

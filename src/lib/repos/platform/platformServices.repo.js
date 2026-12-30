@@ -2,11 +2,12 @@ import { getSupabaseAdminClient } from "@/lib/db/admin";
 
 /*
  * Serviços que a aplicação usa e o custo de cada mês (#361). Só o servidor lê
- * e escreve (service role); ver 20261230120000_platform_services.sql.
+ * e escreve (service role); ver 20261230120000_platform_services.sql e
+ * 20261230130000_platform_service_free_plan.sql.
  */
 
 const SERVICE_COLUMNS =
-  "id, name, purpose, plan_name, is_active, owner_name, panel_url, notes, created_at, updated_at, updated_by";
+  "id, name, purpose, plan_name, is_active, owner_name, panel_url, notes, free_from, paid_from, created_at, updated_at, updated_by";
 
 const COST_COLUMNS =
   "service_id, month, amount_cents, source, original_amount_cents, original_currency, note, updated_at, updated_by";

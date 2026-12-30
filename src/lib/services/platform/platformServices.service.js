@@ -60,8 +60,23 @@ function cleanPanelUrl(text) {
   return refuse("INVALID_URL", 400, { field: "panelUrl" });
 }
 
+/*
+ * O período gratuito vem inteiro: sem `freeFrom` não é gratuito, e sem
+ * `paidFrom` ainda não passou a pago.
+ */
+function freePeriod({ freeFrom, paidFrom }, now) {
+  const from = freeFrom || null;
+  const paid = paidFrom || null;
+  for (const [field, month] of [["freeFrom", from], ["paidFrom", paid]]) {
+    if (month !== null && !isMonth(month)) refuse("INVALID_MONTH", 400, { field });
+  }
+  if (from && from > currentMonth(now)) refuse("MONTH_IN_FUTURE", 400, { field: "freeFrom" });
+  if (paid && (!from || paid <= from)) refuse("INVALID_FREE_PERIOD", 400, { field: "paidFrom" });
+  return { free_from: from && `${from}-01`, paid_from: paid && `${paid}-01` };
+}
+
 /* Só os campos que vieram no pedido: os outros ficam como estão. */
-function serviceRow(input = {}) {
+function serviceRow(input = {}, now = new Date()) {
   const row = {};
   if (input.name !== undefined) {
     row.name = cleanText(input.name, "name", 80);
@@ -77,8 +92,14 @@ function serviceRow(input = {}) {
     }
     row.is_active = input.isActive;
   }
+  if (input.freeFrom !== undefined || input.paidFrom !== undefined) {
+    Object.assign(row, freePeriod(input, now));
+  }
   return row;
 }
+
+/* «2026-12-01» → «2026-12» */
+const monthOf = (day) => (day ? String(day).slice(0, 7) : null);
 
 function serviceView(row) {
   return {
@@ -90,6 +111,8 @@ function serviceView(row) {
     ownerName: row.owner_name ?? null,
     panelUrl: row.panel_url ?? null,
     notes: row.notes ?? null,
+    freeFrom: monthOf(row.free_from),
+    paidFrom: monthOf(row.paid_from),
     updatedAt: row.updated_at,
   };
 }
@@ -110,7 +133,7 @@ function costView(row, emails = {}) {
   if (!row) return null;
   return {
     serviceId: row.service_id,
-    month: String(row.month).slice(0, 7),
+    month: monthOf(row.month),
     ...valueView(row),
     updatedAt: row.updated_at,
     updatedBy: emails[row.updated_by] ?? null,

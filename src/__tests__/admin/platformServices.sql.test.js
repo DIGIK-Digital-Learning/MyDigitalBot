@@ -5,10 +5,9 @@ import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 
 /* #361: a migração dos serviços e custos, numa base PostgreSQL em memória. */
-const sql = readFileSync(
-  resolve("supabase/migrations/20261230120000_platform_services.sql"),
-  "utf8",
-);
+const migration = (name) => readFileSync(resolve(`supabase/migrations/${name}.sql`), "utf8");
+const sql = migration("20261230120000_platform_services");
+const freePlanSql = migration("20261230130000_platform_service_free_plan");
 const USER = "11111111-1111-1111-1111-111111111111";
 let db;
 
@@ -29,6 +28,8 @@ beforeAll(async () => {
   /* Duas vezes: a migração tem de poder repetir-se. */
   await db.exec(sql);
   await db.exec(sql);
+  await db.exec(freePlanSql);
+  await db.exec(freePlanSql);
 }, 30000);
 beforeEach(() =>
   db.exec("reset role; truncate platform_service_cost, platform_service_cost_change"),
@@ -41,6 +42,27 @@ it("traz os 12 serviços uma só vez, sem planos nem valores", async () => {
   expect(services.every((service) => service.plan_name === null)).toBe(true);
   expect(services.filter((service) => !service.is_active).map((s) => s.name)).toEqual(["Stripe"]);
   expect(await rows("select 1 from platform_service_cost")).toHaveLength(0);
+});
+
+it("Supabase, Vercel e GitHub ficam gratuitos desde dezembro de 2026 (#362)", async () => {
+  expect(
+    await rows("select name, free_from::text, paid_from from platform_service where free_from is not null order by id"),
+  ).toEqual(["Supabase", "Vercel", "GitHub"].map((name) => ({ name, free_from: "2026-12-01", paid_from: null })));
+});
+
+it("repetir a migração não volta a marcar um serviço já editado", async () => {
+  await db.query("update platform_service set free_from = null, updated_by = $1 where name = 'GitHub'", [USER]);
+  await db.exec(freePlanSql);
+  expect(await rows("select free_from from platform_service where name = 'GitHub'")).toEqual([{ free_from: null }]);
+});
+
+it("recusa períodos gratuitos sem sentido", async () => {
+  const period = (from, paid) =>
+    db.query("update platform_service set free_from = $1, paid_from = $2 where id = 3", [from, paid]);
+  await expect(period("2026-12-15", null)).rejects.toThrow(/free_period/);
+  await expect(period(null, "2026-12-01")).rejects.toThrow(/free_period/);
+  await expect(period("2026-12-01", "2026-12-01")).rejects.toThrow(/free_period/);
+  await period("2026-10-01", "2026-12-01");
 });
 
 it("não deixa dois serviços com o mesmo nome", async () => {
