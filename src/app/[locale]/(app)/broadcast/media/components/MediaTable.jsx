@@ -88,7 +88,7 @@ export default function MediaTable({
                   </td>
 
                   <td className={styles.numeric}>
-                    {formatBytes(item.size)}
+                    {formatBytes(item.size, locale)}
                   </td>
 
                   <td>{formatDate(item.createdAt, locale)}</td>

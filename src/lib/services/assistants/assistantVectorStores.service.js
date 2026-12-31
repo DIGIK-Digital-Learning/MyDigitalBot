@@ -28,6 +28,7 @@ import {
   deleteOpenAiFile,
   deleteOpenAiVectorStoreAndFiles,
   detachOpenAiFileFromVectorStore,
+  removeStagedAssistantFiles,
   updateOpenAiVectorStore,
   uploadOpenAiFilesFromStorage,
 } from "@/lib/services/openai/openaiFiles.service";
@@ -68,9 +69,18 @@ export async function getAssistantStore(auth, storeId) {
 
 /**
  * Cria o vector store do assistente com os primeiros ficheiros.
- * `storeName` e `files` já vêm validados pela route.
+ * `storeName` e `files` já vêm validados pela route. As cópias de passagem
+ * saem do Supabase no fim, também quando o pedido é recusado ou falha.
  */
-export async function createAssistantVectorStore(auth, { storeName, files }) {
+export async function createAssistantVectorStore(auth, input) {
+  try {
+    return await createStoreWithFiles(auth, input);
+  } finally {
+    await removeStagedAssistantFiles(input.files, auth.orgId);
+  }
+}
+
+async function createStoreWithFiles(auth, { storeName, files }) {
   /*
    * Ficheiros por assistente (#185), antes de enviar para a OpenAI: se for
    * recusado, nada é enviado nem pago.
@@ -139,8 +149,17 @@ async function cleanupNewOpenAiFiles(vectorStoreId, fileIds = [], attachedFileId
 /**
  * Acrescenta e tira ficheiros e muda o nome. `files` e `removedFileIds` já
  * vêm validados como arrays pela route; `storeName` undefined mantém o nome.
+ * As cópias de passagem saem do Supabase no fim, como na criação.
  */
-export async function updateAssistantStore(
+export async function updateAssistantStore(auth, target, changes) {
+  try {
+    return await applyStoreChanges(auth, target, changes);
+  } finally {
+    await removeStagedAssistantFiles(changes.files, auth.orgId);
+  }
+}
+
+async function applyStoreChanges(
   auth,
   { storeId, store },
   { files, removedFileIds: rawRemovedFileIds, storeName: rawStoreName },

@@ -12,13 +12,13 @@ export async function stageAssistantFiles(supabase, { orgId, assistantId, files 
   const basePath = `${orgId}/${assistantId}/${Date.now()}`;
   const uploaded = [];
 
+  /* Valida todos antes de subir o primeiro, para não ficar meio envio. */
+  if (files.some((f) => !resolveAssistantFileType(f))) {
+    throw Object.assign(new Error("fileType"), { code: "fileType" });
+  }
+
   for (const f of files) {
     const contentType = resolveAssistantFileType(f);
-
-    if (!contentType) {
-      throw Object.assign(new Error("fileType"), { code: "fileType" });
-    }
-
     const path = `${basePath}-${f.name}`;
 
     const { error } = await supabase.storage

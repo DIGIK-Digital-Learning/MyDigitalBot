@@ -39,6 +39,79 @@
   white-space: nowrap;
 }
 
+/* Espaço usado: números, barra e aviso. */
+.space {
+  --space-fill: #1a7fb0;
+  width: 290px;
+  display: flex;
+  flex-direction: column;
+}
+
+.spaceNumbers {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f1c3f;
+  font-variant-numeric: tabular-nums;
+}
+
+.spaceTrack {
+  margin-top: auto;
+  height: 8px;
+  border-radius: 999px;
+  background: #e3ebf2;
+  overflow: hidden;
+}
+
+.spaceTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--space-fill);
+}
+
+.space.high {
+  --space-fill: #c77700;
+}
+
+.space.critical,
+.space.full {
+  --space-fill: #c62828;
+}
+
+.spaceNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #f1d08a;
+  border-radius: var(--radius);
+  background: #fff8e6;
+  color: #6b4300;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.spaceNotice p {
+  margin: 0;
+}
+
+.spaceNotice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.spaceNotice.critical,
+.spaceNotice.full {
+  border-color: #f0b4b4;
+  background: #fdeeee;
+  color: #8c1d1d;
+}
+
 .toolbar {
   display: flex;
   align-items: center;
@@ -313,6 +386,18 @@
 
   .statCard {
     flex: 1 1 0;
+  }
+
+  .space {
+    flex: 2 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .spaceNumbers {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin-bottom: 8px;
   }
 
   .searchWrap {

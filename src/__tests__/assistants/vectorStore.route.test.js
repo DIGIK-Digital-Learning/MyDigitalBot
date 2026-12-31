@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   uploadOpenAiFilesFromStorage: vi.fn(),
   attachOpenAiFileToVectorStore: vi.fn(),
   detachOpenAiFileFromVectorStore: vi.fn(),
+  removeStagedAssistantFiles: vi.fn(),
   deleteOpenAiFile: vi.fn(),
   updateOpenAiVectorStore: vi.fn(),
   deleteOpenAiVectorStoreAndFiles: vi.fn(),
@@ -53,6 +54,7 @@ vi.mock("@/lib/services/openai/openaiFiles.service", () => ({
   uploadOpenAiFilesFromStorage: mocks.uploadOpenAiFilesFromStorage,
   attachOpenAiFileToVectorStore: mocks.attachOpenAiFileToVectorStore,
   detachOpenAiFileFromVectorStore: mocks.detachOpenAiFileFromVectorStore,
+  removeStagedAssistantFiles: mocks.removeStagedAssistantFiles,
   deleteOpenAiFile: mocks.deleteOpenAiFile,
   updateOpenAiVectorStore: mocks.updateOpenAiVectorStore,
   deleteOpenAiVectorStoreAndFiles: mocks.deleteOpenAiVectorStoreAndFiles,
@@ -153,6 +155,11 @@ describe("PATCH /api/assistants/[assistantId]/vector-store/[storeId]", () => {
       11,
     );
     expect(mocks.deleteFileById).toHaveBeenCalledWith(3);
+    // A cópia de passagem sai do Supabase, da pasta da organização.
+    expect(mocks.removeStagedAssistantFiles).toHaveBeenCalledWith(
+      [expect.objectContaining({ path: "9/7/new.pdf" })],
+      9,
+    );
   });
 
   it("if it fails halfway, the files already sent to OpenAI are detached and deleted", async () => {
@@ -178,6 +185,8 @@ describe("PATCH /api/assistants/[assistantId]/vector-store/[storeId]", () => {
       "file_new",
     );
     expect(mocks.deleteOpenAiFile).toHaveBeenCalledWith("file_new");
+    // …a cópia de passagem também sai do Supabase…
+    expect(mocks.removeStagedAssistantFiles).toHaveBeenCalledTimes(1);
     // …e nada chega à base de dados.
     expect(mocks.createDBFiles).not.toHaveBeenCalled();
     expect(mocks.deleteFileById).not.toHaveBeenCalled();

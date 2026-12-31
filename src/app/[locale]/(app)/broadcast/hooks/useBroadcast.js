@@ -119,6 +119,7 @@ export default function useBroadcast() {
     translation,
     showAlert,
     composerFiles,
+    allFiles: content.allFiles,
     setComposerFiles: content.setComposerFiles,
     filesPerMessageLimit: limits.filesPerMessageLimit,
     fileSizeLimitMb: limits.fileSizeLimitMb,
@@ -385,6 +386,12 @@ export default function useBroadcast() {
     recipients,
     groups,
     schedule,
-    actions,
+    actions: {
+      ...actions,
+      submit: () => {
+        attachments.keepUploadedFiles();
+        return actions.submit();
+      },
+    },
   };
 }

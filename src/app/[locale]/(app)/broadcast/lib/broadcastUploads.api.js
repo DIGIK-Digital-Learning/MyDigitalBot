@@ -25,7 +25,8 @@ export async function uploadBroadcastFiles(orgId, files, contentTypeOf) {
 
     if (upErr) {
       console.error("Supabase upload error:", upErr);
-      throw upErr;
+      /* Os que já subiram não entram na mensagem: quem chama liberta-os. */
+      throw Object.assign(upErr, { uploaded });
     }
 
     const { data: pub } = supabase.storage.from(bucket).getPublicUrl(key);

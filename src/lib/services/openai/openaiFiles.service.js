@@ -47,6 +47,33 @@ export async function createOpenAiFile(file) {
   }
 }
 
+/* Zona de passagem dos documentos dos assistentes, a caminho da OpenAI. */
+const STAGING_BUCKET = "assistant-uploads";
+
+/**
+ * Apaga as cópias de passagem no Supabase: depois de chegar à OpenAI, o
+ * documento já não é lido daqui. Só apaga na pasta da organização e nunca
+ * lança erro, para uma falha na limpeza não estragar o envio.
+ */
+export async function removeStagedAssistantFiles(files, organizationId) {
+  const orgPrefix = `${String(organizationId || "").trim()}/`;
+  if (orgPrefix === "/" || !Array.isArray(files)) return;
+
+  const paths = files
+    .filter((file) => file?.bucket === STAGING_BUCKET && typeof file.path === "string")
+    .map((file) => file.path.trim())
+    .filter((path) => path.startsWith(orgPrefix) && !path.split("/").includes(".."));
+
+  if (!paths.length) return;
+
+  try {
+    const { error } = await storageClient.storage.from(STAGING_BUCKET).remove(paths);
+    if (error) throw error;
+  } catch (error) {
+    console.error("[Assistant Files] failed to remove staged copies:", error);
+  }
+}
+
 /**
  * Download staged files from Supabase Storage and create OpenAI File
  * resources for them. The caller can then attach the returned IDs to a

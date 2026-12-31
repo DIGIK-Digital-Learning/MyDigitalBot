@@ -77,6 +77,28 @@ async function getWaitingOutreach(admin, orgId) {
   }
 }
 
+/** Espaço ocupado pelos ficheiros da organização e o limite, em bytes. */
+export async function getMediaUsageRow(admin, orgId) {
+  const { data, error } = await admin.rpc("broadcast_media_usage", {
+    p_org_id: orgId,
+  });
+
+  if (error) throw error;
+  return data?.[0] ?? null;
+}
+
+/** Ficheiro acabado de carregar por esta pessoa e que nenhuma mensagem usa. */
+export async function isMediaReleasable(admin, { orgId, path, userId }) {
+  const { data, error } = await admin.rpc("broadcast_media_releasable", {
+    p_org_id: orgId,
+    p_path: path,
+    p_user_id: userId,
+  });
+
+  if (error) throw error;
+  return data === true;
+}
+
 /**
  * Mensagens agendadas por enviar (da mais próxima para a mais distante),
  * passos das cadeias ainda ativas e mensagens à espera do toque no template,

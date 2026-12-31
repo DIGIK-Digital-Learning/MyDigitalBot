@@ -1,18 +1,22 @@
 "use client";
 
 import PageHeader from "@/app/components/PageHeader/PageHeader";
+import usePermissions from "@/app/PermissionsContext";
+import { PERMISSIONS } from "@/lib/auth/permissions";
 import { Search } from "lucide-react";
+import { useLocale } from "next-intl";
 
 import { SkeletonTable } from "@/app/components/Skeleton/Skeleton";
 
 import styles from "./media.module.css";
 import MediaTable from "./components/MediaTable";
+import SpaceMeter, { SpaceNotice } from "./components/SpaceMeter";
 import useMediaLibrary from "./hooks/useMediaLibrary";
 import { formatBytes } from "./lib/media.helpers";
 
 /**
  * Ficheiros carregados nas mensagens (imagens, PDF e vídeos), com o espaço
- * que ocupam. Um ficheiro usado numa mensagem por enviar não pode ser apagado.
+ * que ocupam e o que ainda há. Um ficheiro usado numa mensagem por enviar não pode ser apagado.
  */
 export default function MediaPage() {
   const {
@@ -20,6 +24,7 @@ export default function MediaPage() {
     items,
     filtered,
     totalBytes,
+    space,
     q,
     setQ,
     loading,
@@ -27,6 +32,8 @@ export default function MediaPage() {
     deletingPath,
     handleDelete,
   } = useMediaLibrary();
+  const { can } = usePermissions();
+  const locale = useLocale();
 
   return (
     <div className={styles.screen}>
@@ -35,12 +42,16 @@ export default function MediaPage() {
         subtitle={translation("Media.subtitle")}
       >
         <div className={styles.stats}>
-          <div className={styles.statCard}>
-            <div className={styles.statLabel}>
-              {translation("Media.totalSize")}
+          {space ? (
+            <SpaceMeter space={space} translation={translation} />
+          ) : (
+            <div className={styles.statCard}>
+              <div className={styles.statLabel}>
+                {translation("Media.totalSize")}
+              </div>
+              <div className={styles.statValue}>{formatBytes(totalBytes, locale)}</div>
             </div>
-            <div className={styles.statValue}>{formatBytes(totalBytes)}</div>
-          </div>
+          )}
 
           <div className={styles.statCard}>
             <div className={styles.statLabel}>
@@ -50,6 +61,14 @@ export default function MediaPage() {
           </div>
         </div>
       </PageHeader>
+
+      {space && (
+        <SpaceNotice
+          space={space}
+          canDelete={can(PERMISSIONS.MEDIA_EDIT)}
+          translation={translation}
+        />
+      )}
 
       <div className={styles.toolbar}>
         <div className={styles.searchWrap}>

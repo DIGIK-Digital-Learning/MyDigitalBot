@@ -144,7 +144,7 @@ describe("Multimédia", () => {
     render(<MediaPage />);
     await screen.findByText("foto.png");
 
-    expect(screen.getAllByText("3.0 MB")).toHaveLength(2);
+    expect(screen.getAllByText("3 MB")).toHaveLength(2);
     expect(within(row("foto.png")).getByText("2 KB")).toBeInTheDocument();
     expect(within(row("foto.png")).getByText("Media.type.image")).toBeInTheDocument();
     expect(within(row("guia.pdf")).getByText("PDF")).toBeInTheDocument();
@@ -153,6 +153,23 @@ describe("Multimédia", () => {
       "/broadcast/scheduled?view=s%201",
     );
     expect(within(row("guia.pdf")).getByRole("button", { name: "Common.delete" })).toBeDisabled();
+  });
+
+  it("com limite, mostra a barra e o aviso, e atualiza ao eliminar", async () => {
+    const MB = 1024 * 1024;
+    const big = [{ ...FILES[0], size: 20 * MB }, { ...FILES[1], size: 78 * MB }];
+    routes[`GET /api/media?orgId=${ORG_ID}`] = () =>
+      reply({ items: big, usage: { usedBytes: 98 * MB, limitBytes: 100 * MB } });
+    routes["DELETE /api/media"] = () => reply({ ok: true });
+    render(<MediaPage />);
+    await screen.findByText("foto.png");
+
+    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "98");
+    expect(screen.getByRole("alert")).toHaveTextContent("Media.space.critical");
+    fireEvent.click(within(row("foto.png")).getByRole("button", { name: "Common.delete" }));
+
+    await waitFor(() => expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "78"));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("a explicação aparece ao focar o ícone e sai ao desfocar", async () => {

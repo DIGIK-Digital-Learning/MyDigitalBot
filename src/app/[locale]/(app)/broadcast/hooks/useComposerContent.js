@@ -27,6 +27,12 @@ export default function useComposerContent({ channel, messageType, chain }) {
   const activeChainStepTrackedLinks =
     activeChainStep?.trackedLinks || EMPTY_ARRAY;
 
+  /* Todos os ficheiros por enviar, também os dos passos fechados. */
+  const allFiles = [
+    ...files,
+    ...chain.chainSteps.flatMap((step) => step.files || EMPTY_ARRAY),
+  ];
+
   /* Numa cadeia, o passo ativo pode ser um quiz ou uma pergunta aberta. */
   const chainQuestionKind =
     chainMode && ["quiz", "survey", "open"].includes(activeChainStep?.kind)
@@ -177,6 +183,7 @@ export default function useComposerContent({ channel, messageType, chain }) {
     chainQuestionKind,
     composerMessage,
     composerFiles,
+    allFiles,
     composerTrackedLinks,
     setComposerMessage,
     setComposerFiles,

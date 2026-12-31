@@ -8,8 +8,9 @@ import { useConfirm } from "@/app/components/Confirm/ConfirmProvider";
 import { useAuth } from "@/app/AuthContext";
 import useOrganization from "@/app/hooks/useOrganization";
 import { useGlobalLoader } from "@/app/LoadingScreen/GlobalLoaderContext";
+import { mediaSpace } from "@/lib/uploads/mediaSpace";
 
-import { deleteMedia, fetchMedia } from "../lib/media.api";
+import { deleteMedia, fetchMediaLibrary } from "../lib/media.api";
 
 /* Os ficheiros da organização: carregar, pesquisar e apagar. */
 export default function useMediaLibrary() {
@@ -30,6 +31,7 @@ export default function useMediaLibrary() {
   }, [showAlert, translation]);
 
   const [items, setItems] = useState([]);
+  const [limitBytes, setLimitBytes] = useState(null);
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -48,11 +50,12 @@ export default function useMediaLibrary() {
         setLoading(true);
         setError("");
 
-        const list = await fetchMedia(org.id);
+        const library = await fetchMediaLibrary(org.id);
 
         if (!alive) return;
 
-        setItems(list);
+        setItems(library.items);
+        setLimitBytes(library.usage?.limitBytes ?? null);
       } catch {
         if (!alive) return;
 
@@ -81,6 +84,9 @@ export default function useMediaLibrary() {
     () => items.reduce((sum, item) => sum + (item.size || 0), 0),
     [items],
   );
+
+  /* Contado pela lista, para a barra mudar logo ao eliminar. */
+  const space = mediaSpace({ usedBytes: totalBytes, limitBytes });
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -145,6 +151,7 @@ export default function useMediaLibrary() {
     items,
     filtered,
     totalBytes,
+    space,
     q,
     setQ,
     loading,

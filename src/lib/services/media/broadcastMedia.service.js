@@ -1,10 +1,13 @@
 import {
+  BROADCAST_MEDIA_BUCKET,
   BROADCAST_MEDIA_BUCKETS,
   broadcastMediaFolder,
 } from "@/lib/uploads/broadcastMedia";
 import {
+  getMediaUsageRow,
   getPendingMessageRefs,
   getStoragePublicUrl,
+  isMediaReleasable,
   listStorageFolder,
   removeStorageObject,
 } from "@/lib/repos/broadcast/broadcastMedia.repo";
@@ -38,6 +41,16 @@ export function isOwnMediaPath(orgId, bucket, path) {
   const rest = path.startsWith(prefix) ? path.slice(prefix.length) : "";
 
   return Boolean(rest) && !rest.includes("/");
+}
+
+/** Espaço usado e limite da organização (100 MB, definidos na base de dados). */
+export async function getMediaUsage(admin, orgId) {
+  const row = await getMediaUsageRow(admin, orgId);
+
+  return {
+    usedBytes: Number(row?.used_bytes) || 0,
+    limitBytes: Number(row?.limit_bytes) || null,
+  };
 }
 
 export async function listBroadcastMedia(admin, orgId) {
@@ -74,10 +87,7 @@ export async function listBroadcastMedia(admin, orgId) {
     String(b.createdAt || "").localeCompare(String(a.createdAt || "")),
   );
 
-  return {
-    items,
-    totalBytes: items.reduce((sum, item) => sum + item.size, 0),
-  };
+  return { items, usage: await getMediaUsage(admin, orgId) };
 }
 
 export async function deleteBroadcastMedia(admin, orgId, { bucket, path }) {
@@ -94,4 +104,20 @@ export async function deleteBroadcastMedia(admin, orgId, { bucket, path }) {
   await removeStorageObject(admin, bucket, path);
 
   return { name: displayName(path.split("/").pop()) };
+}
+
+/**
+ * Elimina um ficheiro tirado da mensagem antes do envio, para libertar o
+ * espaço. Devolve false, sem tocar nele, se não foi esta pessoa que acabou de
+ * o carregar ou se alguma mensagem o usa.
+ */
+export async function releaseBroadcastMedia(admin, orgId, { path, userId }) {
+  if (!isOwnMediaPath(orgId, BROADCAST_MEDIA_BUCKET, path)) {
+    throwHttpError("Invalid file", 400);
+  }
+
+  if (!(await isMediaReleasable(admin, { orgId, path, userId }))) return false;
+
+  await removeStorageObject(admin, BROADCAST_MEDIA_BUCKET, path);
+  return true;
 }
