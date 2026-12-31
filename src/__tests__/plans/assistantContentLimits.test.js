@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   updateAssistant: vi.fn(),
   getStoreById: vi.fn(),
   uploadOpenAiFilesFromStorage: vi.fn(),
+  removeStagedAssistantFiles: vi.fn(),
 }));
 
 vi.mock("@/lib/db/readAccess", () => ({
@@ -72,6 +73,7 @@ vi.mock("@/lib/services/openai/openaiFiles.service", () => ({
   createOpenAiVectorStore: vi.fn(),
   attachOpenAiFileToVectorStore: vi.fn(),
   detachOpenAiFileFromVectorStore: vi.fn(),
+  removeStagedAssistantFiles: mocks.removeStagedAssistantFiles,
   deleteOpenAiFile: vi.fn(),
   updateOpenAiVectorStore: vi.fn(),
   deleteOpenAiVectorStoreAndFiles: vi.fn(),

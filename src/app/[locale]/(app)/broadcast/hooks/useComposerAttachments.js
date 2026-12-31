@@ -1,14 +1,21 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { useLocale } from "next-intl";
+
+import usePermissions from "@/app/PermissionsContext";
+import { PERMISSIONS } from "@/lib/auth/permissions";
 
 import {
   BROADCAST_MEDIA_ACCEPT,
+  broadcastMediaPathFromUrl,
   broadcastMediaRejection,
   isWhatsappImageTooLarge,
   whatsappUnsupportedFile,
 } from "@/lib/uploads/broadcastMedia";
+import { formatMegabytes, missingMediaSpace } from "@/lib/uploads/mediaSpace";
 
+import { fetchMediaUsage, releaseMedia } from "../media/lib/media.api";
 import { uploadBroadcastFiles } from "../lib/broadcastUploads.api";
 import {
   guessContentTypeFromName,
@@ -22,7 +29,8 @@ const contentTypeOf = (file) =>
 /*
  * Anexos da mensagem (ou do passo aberto da sequência): escolher no
  * computador, juntar da multimédia, miniatura dos vídeos e os limites do
- * plano (#187).
+ * plano (#187) e do espaço. Um ficheiro acabado de carregar que se tira antes
+ * de enviar é eliminado, para não ficar a ocupar espaço.
  */
 export default function useComposerAttachments({
   orgId,
@@ -30,6 +38,7 @@ export default function useComposerAttachments({
   translation,
   showAlert,
   composerFiles,
+  allFiles,
   setComposerFiles,
   filesPerMessageLimit,
   fileSizeLimitMb,
@@ -37,6 +46,10 @@ export default function useComposerAttachments({
 }) {
   const fileInputRef = useRef(null);
   const thumbInputRef = useRef(null);
+  const locale = useLocale();
+  const { can } = usePermissions();
+  /* URLs carregados aqui e ainda não enviados: só estes se podem libertar. */
+  const uploadedHere = useRef(new Set());
   const [thumbForVideoUrl, setThumbForVideoUrl] = useState(null);
   /* Tipo escolhido em "Da multimédia" no menu "+"; null com a janela fechada. */
   const [mediaPickerKind, setMediaPickerKind] = useState(null);
@@ -115,8 +128,67 @@ export default function useComposerAttachments({
       }
     }
 
-    return uploadBroadcastFiles(orgId, pickedFiles, contentTypeOf);
+    await requireSpaceFor(pickedFiles);
+
+    try {
+      const uploaded = await uploadBroadcastFiles(orgId, pickedFiles, contentTypeOf);
+      uploaded.forEach((file) => uploadedHere.current.add(file.url));
+      return uploaded;
+    } catch (error) {
+      error?.uploaded?.forEach((file) => releaseUrl(file.url));
+      throw error;
+    }
   };
+
+  /*
+   * Recusa antes de carregar, com o que falta e como libertar espaço. Quem
+   * garante o limite é a base de dados; se não se souber o espaço, segue.
+   */
+  async function requireSpaceFor(pickedFiles) {
+    const usage = await fetchMediaUsage(orgId);
+    const missing = missingMediaSpace(usage, pickedFiles);
+    if (!missing) return;
+
+    const what = translation("Broadcast.composer.noSpace", {
+      count: pickedFiles.length,
+      missing: formatMegabytes(missing, locale, { roundUp: true }),
+      used: formatMegabytes(usage.usedBytes, locale),
+      limit: formatMegabytes(usage.limitBytes, locale),
+    });
+    const how = translation(
+      can(PERMISSIONS.MEDIA_EDIT) ? "Media.space.howToFree" : "Media.space.askManager",
+    );
+
+    throw Object.assign(new Error(`${what} ${how}`), { code: "space" });
+  }
+
+  function showUploadError(error) {
+    const noSpace = error?.code === "space";
+
+    return showAlert({
+      title: translation(noSpace ? "Broadcast.composer.noSpaceTitle" : "Common.error"),
+      message: error.message,
+      tone: noSpace ? "warning" : "danger",
+    });
+  }
+
+  function releaseUrl(url) {
+    const path = broadcastMediaPathFromUrl(url);
+    if (path) void releaseMedia({ orgId, path });
+  }
+
+  /* Liberta o que foi carregado aqui e não está noutro passo da sequência. */
+  function releaseUnused(urls) {
+    for (const url of urls) {
+      if (!uploadedHere.current.has(url)) continue;
+
+      const uses = allFiles.filter((f) => f.url === url || f.thumbnailUrl === url);
+      if (uses.length > 1) continue;
+
+      uploadedHere.current.delete(url);
+      releaseUrl(url);
+    }
+  }
 
   /*
    * Ficheiros por mensagem (#187): quantos ainda cabem. Uma escolha que passe
@@ -151,11 +223,7 @@ export default function useComposerAttachments({
       const uploaded = await supabaseUpload(picked);
       setComposerFiles((prev) => [...prev, ...uploaded]);
     } catch (err) {
-      await showAlert({
-        title: translation("Common.error"),
-        message: err.message,
-        tone: "danger",
-      });
+      await showUploadError(err);
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -197,11 +265,7 @@ export default function useComposerAttachments({
         );
       }
     } catch (err) {
-      await showAlert({
-        title: translation("Common.error"),
-        message: err.message,
-        tone: "danger",
-      });
+      await showUploadError(err);
     } finally {
       setThumbForVideoUrl(null);
       if (thumbInputRef.current) thumbInputRef.current.value = "";
@@ -209,12 +273,18 @@ export default function useComposerAttachments({
   }
 
   function removeThumbnail(videoUrl) {
+    const video = composerFiles.find((f) => f.url === videoUrl);
+    if (video?.thumbnailUrl) releaseUnused([video.thumbnailUrl]);
+
     setComposerFiles((prev) =>
       prev.map((f) => (f.url === videoUrl ? { ...f, thumbnailUrl: null } : f)),
     );
   }
 
   function removeFile(url) {
+    const file = composerFiles.find((f) => f.url === url);
+    releaseUnused([url, file?.thumbnailUrl].filter(Boolean));
+
     setComposerFiles((prev) => prev.filter((f) => f.url !== url));
   }
 
@@ -225,8 +295,16 @@ export default function useComposerAttachments({
       throw new Error("Plan limit reached: filesPerMessage");
     }
 
-    const uploaded = await supabaseUpload([file]);
-    setComposerFiles((prev) => [...prev, ...uploaded]);
+    try {
+      const uploaded = await supabaseUpload([file]);
+      setComposerFiles((prev) => [...prev, ...uploaded]);
+    } catch (error) {
+      /* O balão só diz que falhou; a falta de espaço precisa de explicação. */
+      if (error?.code === "space") {
+        await showUploadError(error);
+      }
+      throw error;
+    }
   }
 
   /* Ficheiros escolhidos na multimédia; devolve false se ficaram por juntar. */
@@ -283,5 +361,7 @@ export default function useComposerAttachments({
     removeFile,
     attachSuggestedImage,
     addFromMediaPicker,
+    /* Ao enviar: a partir daqui, nenhum destes ficheiros se elimina sozinho. */
+    keepUploadedFiles: () => uploadedHere.current.clear(),
   };
 }

@@ -1,6 +1,7 @@
 /* Textos e tipos dos ficheiros da multimédia. */
 
 import { dateLocale } from "@/i18n/dateLocale";
+import { formatMegabytes } from "@/lib/uploads/mediaSpace";
 
 export function formatDate(value, locale) {
   if (!value) return "-";
@@ -11,12 +12,12 @@ export function formatDate(value, locale) {
   return d.toLocaleDateString(dateLocale(locale));
 }
 
-export function formatBytes(bytes) {
+export function formatBytes(bytes, locale) {
   const n = Number(bytes) || 0;
 
   if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
 
-  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+  return formatMegabytes(n, locale);
 }
 
 export function fileExtension(name) {

@@ -61,6 +61,12 @@ export function buildBroadcastMediaKey(orgId, fileName) {
   return `${broadcastMediaFolder(orgId)}/${unique}-${makeSafeName(fileName)}`;
 }
 
+/** Caminho no bucket de um ficheiro nosso, a partir do URL público, ou null. */
+export function broadcastMediaPathFromUrl(url) {
+  const [, path] = String(url || "").split(`/${BROADCAST_MEDIA_BUCKET}/`);
+  return path?.startsWith("broadcasts/") ? path : null;
+}
+
 /**
  * Motivo para recusar o ficheiro antes do upload, ou null se pode subir.
  * O bucket recusa na mesma, isto só evita o erro genérico do Storage.
